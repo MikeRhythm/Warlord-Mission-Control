@@ -2288,6 +2288,7 @@ const { resolveTenantContext } = require('./Tenant_Scope_Resolver');
 const PORT = process.env.PORT || 8081;
 
 require('./Auth_Middleware')(app, DATA_PATH);
+require('./Comms_Triage')(app, DATA_PATH);
 
 app.post('/api/campaigns/artifacts/delete', (req, res) => {
   try {
@@ -2329,3 +2330,4 @@ server.listen(PORT, () => {
     console.log(`[STATUS]                 : 100% OPERATIONAL // UNIVERSAL FAILOVER ACTIVE`);
     console.log(`====================================================`);
 });
+
