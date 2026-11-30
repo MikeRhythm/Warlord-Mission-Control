@@ -301,9 +301,9 @@ module.exports = function registerAuthAndTenants(app, DATA_PATH) {
         });
     });
 
-    // 1C. Forgot Password Recovery Code Generator
-    app.post('/api/auth/forgot-password', (req, res) => {
-        const { username } = req.body || {};
+    // 1C. Forgot Password Recovery Code Generator (Emails Code via SMTP_RHYTHM)
+    app.post('/api/auth/forgot-password', async (req, res) => {
+        const { username, email } = req.body || {};
         const cleanUser = String(username || '').trim();
         if (!cleanUser) {
             return res.status(400).json({ success: false, error: 'Enter your operator username first' });
@@ -323,15 +323,35 @@ module.exports = function registerAuthAndTenants(app, DATA_PATH) {
                 expiresAt: Date.now() + 15 * 60 * 1000
             });
 
-            console.log(`\n======================================================`);
-            console.log(`[MCNC PASSWORD RECOVERY] Operator: ${user.Username}`);
-            console.log(`[MCNC PASSWORD RECOVERY] 6-Digit Reset Code: ${code} (Valid 15m)`);
-            console.log(`======================================================\n`);
-            logAudit(user.User_ID, user.Tenant_ID, 'PASSWORD_RESET_REQUESTED', '/api/auth/forgot-password');
+            let targetEmail = String(email || '').trim();
+            if (!targetEmail && user.Username.toLowerCase() === 'mike') {
+                targetEmail = process.env.SMTP_RHYTHM_USER || 'mike@rhythmtradingco.com';
+            }
+
+            let emailed = false;
+            if (targetEmail && process.env.SMTP_RHYTHM_HOST && process.env.SMTP_RHYTHM_USER && process.env.SMTP_RHYTHM_PASS) {
+                const transporter = nodemailer.createTransport({
+                    host: process.env.SMTP_RHYTHM_HOST,
+                    port: Number(process.env.SMTP_RHYTHM_PORT || 465),
+                    secure: String(process.env.SMTP_RHYTHM_SECURE || 'true').toLowerCase() !== 'false',
+                    auth: { user: process.env.SMTP_RHYTHM_USER, pass: process.env.SMTP_RHYTHM_PASS }
+                });
+                await transporter.sendMail({
+                    from: process.env.SMTP_RHYTHM_FROM || process.env.SMTP_RHYTHM_USER,
+                    to: targetEmail,
+                    subject: `MCNC Password Recovery Code: ${code}`,
+                    text: `Operator: ${user.Username}\nYour 6-digit MCNC recovery code is: ${code}\nThis code expires in 15 minutes.`
+                });
+                emailed = true;
+            }
+
+            logAudit(user.User_ID, user.Tenant_ID, 'PASSWORD_RESET_REQUESTED', targetEmail || 'TERMINAL');
 
             return res.json({
                 success: true,
-                message: '6-digit recovery code dispatched to Base 1 Server Terminal (valid 15 mins).'
+                message: emailed
+                    ? `6-digit recovery code sent to ${targetEmail} (valid 15 mins).`
+                    : 'Enter your registered email address so the recovery code can be dispatched.'
             });
         } catch (err) {
             return res.status(500).json({ success: false, error: err.message });
@@ -680,3 +700,4 @@ module.exports = function registerAuthAndTenants(app, DATA_PATH) {
 
     console.log('[AUTH & TENANT ENGINE]   : /api/auth/* + SMTP_RHYTHM Invite Mailer MOUNTED');
 };
+

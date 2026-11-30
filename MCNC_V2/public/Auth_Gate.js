@@ -1003,17 +1003,107 @@
                 <div class="mcnc-auth-card">
                     <div class="mcnc-auth-title">MCNC // SOVEREIGN ACCESS GATE</div>
                     <div class="mcnc-auth-sub">Authenticate to initialize isolated tenant workspace.</div>
-                    <form id="mcnc-login-form">
+
+                    <form id="mcnc-login-form" name="mcnc_login" action="#" method="post" autocomplete="on">
                         <label class="mcnc-auth-label" for="mcnc-user-in">Operator Username</label>
-                        <input id="mcnc-user-in" class="mcnc-auth-input" type="text" autocomplete="username" required />
+                        <input id="mcnc-user-in" name="username" class="mcnc-auth-input" type="text" autocomplete="username" required />
                         <label class="mcnc-auth-label" for="mcnc-pass-in">Access Key / Password</label>
-                        <input id="mcnc-pass-in" class="mcnc-auth-input" type="password" autocomplete="current-password" required />
+                        <input id="mcnc-pass-in" name="password" class="mcnc-auth-input" type="password" autocomplete="current-password" required />
                         <button type="submit" class="mcnc-auth-btn">AUTHENTICATE</button>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+                            <button type="button" id="mcnc-forgot-toggle" style="background:none;border:none;color:#38bdf8;font-family:inherit;font-size:11px;cursor:pointer;padding:0;text-decoration:underline;">
+                                FORGOT PASSWORD?
+                            </button>
+                            <span style="color:#64748b;font-size:10px;">ROBOFORM READY</span>
+                        </div>
                         <div id="mcnc-login-err" class="mcnc-auth-err"></div>
+                    </form>
+
+                    <form id="mcnc-reset-form" name="mcnc_password_reset" action="#" method="post" autocomplete="on" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid #1f242d;">
+                        <div class="mcnc-auth-title" style="font-size:11px;color:#38bdf8;">EMAIL PASSWORD RECOVERY</div>
+                        <label class="mcnc-auth-label" for="mcnc-rec-user">Operator Username</label>
+                        <input id="mcnc-rec-user" name="username" class="mcnc-auth-input" type="text" autocomplete="username" placeholder="Mike" required />
+                        <label class="mcnc-auth-label" for="mcnc-rec-email">Recovery Email (Optional for Mike)</label>
+                        <input id="mcnc-rec-email" name="email" class="mcnc-auth-input" type="email" autocomplete="email" placeholder="mike@rhythmtradingco.com" />
+                        <button type="button" id="mcnc-send-code-btn" class="mcnc-hud-btn" style="width:100%;padding:8px;margin-bottom:12px;border-color:#38bdf8;color:#38bdf8;">
+                            1. EMAIL 6-DIGIT RECOVERY CODE
+                        </button>
+                        <label class="mcnc-auth-label" for="mcnc-rec-code">6-Digit Code From Email</label>
+                        <input id="mcnc-rec-code" name="one-time-code" class="mcnc-auth-input" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" />
+                        <label class="mcnc-auth-label" for="mcnc-rec-newpass">New Password (Min 8 Chars)</label>
+                        <input id="mcnc-rec-newpass" name="password" class="mcnc-auth-input" type="password" minlength="8" autocomplete="new-password" />
+                        <button type="submit" class="mcnc-auth-btn" style="background:#10b981;">2. RESET & SAVE PASSWORD</button>
+                        <div id="mcnc-rec-msg" class="mcnc-auth-err"></div>
                     </form>
                 </div>
             `;
             document.body.appendChild(overlay);
+
+            document.getElementById('mcnc-forgot-toggle').addEventListener('click', () => {
+                const rf = document.getElementById('mcnc-reset-form');
+                const loginUser = document.getElementById('mcnc-user-in').value.trim();
+                if (loginUser) document.getElementById('mcnc-rec-user').value = loginUser;
+                rf.style.display = rf.style.display === 'none' ? 'block' : 'none';
+            });
+
+            document.getElementById('mcnc-send-code-btn').addEventListener('click', async () => {
+                const msgEl = document.getElementById('mcnc-rec-msg');
+                msgEl.style.color = '#ef4444';
+                msgEl.textContent = '';
+                const username = document.getElementById('mcnc-rec-user').value.trim();
+                const email = document.getElementById('mcnc-rec-email').value.trim();
+                if (!username) {
+                    msgEl.textContent = 'Enter your Operator Username first.';
+                    return;
+                }
+                try {
+                    const res = await originalFetch(API_BASE + '/api/auth/forgot-password', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, email })
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        msgEl.textContent = data.error || 'Could not send recovery code.';
+                        return;
+                    }
+                    msgEl.style.color = '#10b981';
+                    msgEl.textContent = data.message;
+                } catch (err) {
+                    msgEl.textContent = 'Server error: ' + err.message;
+                }
+            });
+
+            document.getElementById('mcnc-reset-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const msgEl = document.getElementById('mcnc-rec-msg');
+                msgEl.style.color = '#ef4444';
+                msgEl.textContent = '';
+                const username = document.getElementById('mcnc-rec-user').value.trim();
+                const code = document.getElementById('mcnc-rec-code').value.trim();
+                const newPassword = document.getElementById('mcnc-rec-newpass').value;
+                try {
+                    const res = await originalFetch(API_BASE + '/api/auth/reset-password', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, code, newPassword })
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        msgEl.textContent = data.error || 'Password reset failed.';
+                        return;
+                    }
+                    msgEl.style.color = '#10b981';
+                    msgEl.textContent = data.message;
+                    document.getElementById('mcnc-user-in').value = username;
+                    document.getElementById('mcnc-pass-in').value = newPassword;
+                    setTimeout(() => {
+                        document.getElementById('mcnc-reset-form').style.display = 'none';
+                    }, 1200);
+                } catch (err) {
+                    msgEl.textContent = 'Server error: ' + err.message;
+                }
+            });
 
             document.getElementById('mcnc-login-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
@@ -1039,7 +1129,7 @@
                     overlay.remove();
                     applyAuthenticatedState(data.user);
                 } catch (err) {
-                    errEl.textContent = 'Backend unreachable on 8081: ' + err.message;
+                    errEl.textContent = 'Backend unreachable: ' + err.message;
                 }
             });
         }
@@ -1451,6 +1541,7 @@
         bootAuthGate();
     }
 })();
+
 
 
 

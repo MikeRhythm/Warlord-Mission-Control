@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // WARLORD WASP // MCNC BACKEND PIPELINE & EXECUTION SERVER
 // PORT: 8082
 // RUNTIME: C:\Warlord_Inc\Warlord_WASP\MCNC
@@ -673,18 +673,25 @@ app.get('/api/previews/list', (req, res) => {
 app.get('/api/previews/content', (req, res) => {
   const __tenantCtx = resolveTenantContext(req);
   const PROJECTS_ROOT = __tenantCtx.projectsRoot;
+  const GLOBAL_PROJECTS_ROOT = path.join(__dirname, 'Data', 'Projects');
   try {
     const relPath = req.query.path;
     if (!relPath) return res.status(400).send('Path parameter missing');
 
-    const cleanRelPath = decodeURIComponent(relPath).replace(/[\/\\]+/g, path.sep);
-    const targetPath = path.resolve(PROJECTS_ROOT, cleanRelPath);
-
-    const normTarget = targetPath.toLowerCase();
-    const normRoot = PROJECTS_ROOT.toLowerCase();
+    const cleanRelPath = decodeURIComponent(relPath).replace(/[/\\]+/g, path.sep).replace(/^[/\\]+/, '');
+    let targetPath = path.resolve(PROJECTS_ROOT, cleanRelPath);
+    let normTarget = targetPath.toLowerCase();
+    let normRoot = PROJECTS_ROOT.toLowerCase();
 
     if (!normTarget.startsWith(normRoot) || !fs.existsSync(targetPath)) {
-      return res.status(404).send('Artifact boundary fault: File not found on disk.');
+      const fallbackPath = path.resolve(GLOBAL_PROJECTS_ROOT, cleanRelPath);
+      const normFallback = fallbackPath.toLowerCase();
+      const normGlobal = GLOBAL_PROJECTS_ROOT.toLowerCase();
+      if (normFallback.startsWith(normGlobal) && fs.existsSync(fallbackPath)) {
+        targetPath = fallbackPath;
+      } else {
+        return res.status(404).send('Artifact boundary fault: File not found on disk.');
+      }
     }
 
     const content = fs.readFileSync(targetPath, 'utf8');
