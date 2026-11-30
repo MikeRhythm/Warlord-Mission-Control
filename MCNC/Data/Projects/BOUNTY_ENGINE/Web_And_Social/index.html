@@ -1,2 +1,408 @@
-javascript
-   return () => observer.disconnect()
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythm Trading AI | Autonomous Algorithmic Execution</title>
+    <style>
+        /* ========================================
+           CSS CUSTOM PROPERTIES & RESET
+           ======================================== */
+        :root {
+            --bg-obsidian: #0C0C0C;
+            --wire-border: #1E1E1E;
+            --text-smoke: #E2E8F0;
+            --text-glint: #F8FAFC;
+            --text-mist: #94A3B8;
+            --gold-core: #DAA520;
+            --emerald-core: #047857;
+            --ruby-core: #B91C1C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+            background-color: var(--bg-obsidian);
+            color: var(--text-smoke);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: radial-gradient(ellipse at center, rgba(218, 165, 32, 0.05) 0%, transparent 70%);
+            animation: hero-fade-in 0.8s ease;
+        }
+
+        @keyframes hero-fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .brand-lockup {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--text-glint);
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .tagline {
+            font-size: 20px;
+            color: var(--text-mist);
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        .subheadline {
+            font-size: 16px;
+            color: var(--text-smoke);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            padding: 16px 48px;
+            background-color: var(--gold-core);
+            color: var(--bg-obsidian);
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-primary:hover {
+            filter: brightness(1.15);
+            transform: translateY(-2px);
+        }
+
+        .cta-primary:active {
+            transform: translateY(0);
+        }
+
+        /* ========================================
+           FEATURE CARDS SECTION
+           ======================================== */
+        .features-section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background-color: rgba(30, 30, 30, 0.4);
+            border: 1px solid var(--wire-border);
+            border-radius: 8px;
+            padding: 32px;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card:hover {
+            border-color: var(--gold-core);
+            box-shadow: 0 8px 24px rgba(218, 165, 32, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-glint);
+            margin-bottom: 12px;
+        }
+
+        .feature-description {
+            font-size: 14px;
+            color: var(--text-smoke);
+            line-height: 1.6;
+        }
+
+        /* ========================================
+           MEMBER ACCESS CTA SECTION
+           ======================================== */
+        .access-section {
+            border-top: 1px solid var(--wire-border);
+            padding: 60px 40px;
+            text-align: center;
+            background-color: var(--bg-obsidian);
+        }
+
+        .access-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .access-headline {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-glint);
+            margin-bottom: 16px;
+        }
+
+        .access-text {
+            font-size: 16px;
+            color: var(--text-mist);
+            margin-bottom: 32px;
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            padding: 14px 40px;
+            background-color: var(--emerald-core);
+            color: var(--text-glint);
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-secondary:hover {
+            filter: brightness(1.2);
+        }
+
+        .legal-disclaimer {
+            font-size: 12px;
+            color: var(--text-mist);
+            opacity: 0.6;
+            margin-top: 32px;
+            line-height: 1.5;
+        }
+
+        /* ========================================
+           RESPONSIVE BREAKPOINTS
+           ======================================== */
+        @media (max-width: 768px) {
+            .brand-lockup {
+                font-size: 36px;
+            }
+
+            .tagline {
+                font-size: 18px;
+            }
+
+            .subheadline {
+                font-size: 14px;
+            }
+
+            .features-section {
+                padding: 60px 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .access-headline {
+                font-size: 28px;
+            }
+
+            .access-section {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-lockup {
+                font-size: 28px;
+            }
+
+            .cta-primary,
+            .cta-secondary {
+                padding: 12px 32px;
+                font-size: 14px;
+            }
+
+            .feature-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================
+         HERO SECTION
+         ======================================== -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <h1 class="brand-lockup">Rhythm Trading AI</h1>
+            <p class="tagline">Autonomous Algorithmic Execution at Institutional Velocity</p>
+            <p class="subheadline">
+                Precision volatility scanning, real-time order routing, and persistent telemetry integration. 
+                Built for operators who demand zero-latency execution and full operational transparency.
+            </p>
+            <a href="#access" class="cta-primary">Access Member Portal</a>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FEATURE CARDS SECTION
+         ======================================== -->
+    <section class="features-section">
+        <div class="features-grid">
+            
+            <!-- Feature Card 1: Algorithmic Precision -->
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="8" width="48" height="48" stroke="#DAA520" stroke-width="2" rx="4"/>
+                    <path d="M16 32L28 20L36 28L48 16" stroke="#DAA520" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="28" cy="20" r="2" fill="#DAA520"/>
+                    <circle cx="36" cy="28" r="2" fill="#DAA520"/>
+                    <circle cx="48" cy="16" r="2" fill="#DAA520"/>
+                </svg>
+                <h3 class="feature-title">Algorithmic Precision</h3>
+                <p class="feature-description">
+                    Advanced volatility scanning engine with multi-timeframe confluence detection. 
+                    Quantitative models calibrated for high-probability entry zones and dynamic risk scaling.
+                </p>
+            </div>
+
+            <!-- Feature Card 2: Real-Time Execution -->
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="24" stroke="#DAA520" stroke-width="2"/>
+                    <path d="M32 16V32L42 42" stroke="#DAA520" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="32" cy="32" r="3" fill="#DAA520"/>
+                </svg>
+                <h3 class="feature-title">Real-Time Execution</h3>
+                <p class="feature-description">
+                    Sub-millisecond order routing with direct broker integration. 
+                    Autonomous trade execution synchronized to live market conditions without manual intervention.
+                </p>
+            </div>
+
+            <!-- Feature Card 3: Persistent Telemetry -->
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="12" y="20" width="40" height="32" stroke="#DAA520" stroke-width="2" rx="2"/>
+                    <path d="M20 28H44M20 36H44M20 44H36" stroke="#DAA520" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="32" cy="12" r="4" stroke="#DAA520" stroke-width="2"/>
+                    <path d="M32 16V20" stroke="#DAA520" stroke-width="2"/>
+                </svg>
+                <h3 class="feature-title">Persistent Telemetry</h3>
+                <p class="feature-description">
+                    Continuous performance analytics with full trade history logging. 
+                    Real-time dashboard integration and exportable metrics for audit-grade transparency.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================
+         MEMBER ACCESS CTA SECTION
+         ======================================== -->
+    <section class="access-section" id="access">
+        <div class="access-container">
+            <h2 class="access-headline">Ready to Deploy?</h2>
+            <p class="access-text">
+                Authorized members access the full operational dashboard and live execution terminal.
+            </p>
+            <a href="/member-login" class="cta-secondary">Member Login</a>
+            <p class="legal-disclaimer">
+                Rhythm Trading AI is a proprietary algorithmic trading system operated under Rhythm Holdings. 
+                Access is restricted to verified members only. All trading activity carries inherent risk. 
+                Past performance does not guarantee future results.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================
+         JAVASCRIPT FUNCTIONALITY
+         ======================================== -->
+    <script>
+        // Smooth Scroll to Top on Logo Click
+        document.querySelector('.brand-lockup').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Intersection Observer for Feature Card Fade-In
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry, index) {
+                if (entry.isIntersecting) {
+                    setTimeout(function() {
+                        entry.target.classList.add('visible');
+                    }, index * 200);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach(function(card) {
+            observer.observe(card);
+        });
+
+        // Prevent Double-Click on CTA Buttons
+        document.querySelectorAll('.cta-primary, .cta-secondary').forEach(function(button) {
+            button.addEventListener('click', function(e) {
+                if (this.classList.contains('active')) {
+                    e.preventDefault();
+                    return false;
+                }
+                this.classList.add('active');
+                setTimeout(function() {
+                    button.classList.remove('active');
+                }, 1000);
+            });
+        });
+    </script>
+
+</body>
+</html>
