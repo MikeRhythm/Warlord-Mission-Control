@@ -151,6 +151,11 @@ export default function Tab06LaunchPad({ ws }) {
   const [newBilling, setNewBilling] = useState('MONTHLY');
   const [copiedId, setCopiedKey] = useState(null);
   const [syncLabel, setSyncLabel] = useState('');
+  const [deployProject, setDeployProject] = useState('Bounty_Engine');
+  const [deploySlug, setDeploySlug] = useState('rhythm-trading-ai');
+  const [deployDomain, setDeployDomain] = useState('https://rhythmtradingco.com');
+  const [isDeploying, setIsDeploying] = useState(false);
+  const [deployResult, setDeployResult] = useState(null);
 
   useEffect(() => {
     try {
@@ -225,7 +230,8 @@ export default function Tab06LaunchPad({ ws }) {
     { id: 'PAYMENTS', label: '02 // PAYMENT RAILS (HOW-TO)', tip: 'Step-by-step KYC & merchant setup for PayPal, Stripe, and PayFast' },
     { id: 'VPS', label: '03 // VPS & INFRASTRUCTURE', tip: 'Clinical server provisioning, firewall lockdown, and HTTPS tunnel steps' },
     { id: 'OFFERS', label: '04 // MEMBER GATE & OFFERS', tip: 'Lock members-only portal access and manage active pricing tiers' },
-    { id: 'ECONOMICS', label: '05 // UNIT ECONOMICS', tip: 'Calculate net margin per conversion and exact break-even volume' }
+    { id: 'ECONOMICS', label: '05 // UNIT ECONOMICS', tip: 'Calculate net margin per conversion and exact break-even volume' },
+    { id: 'DEPLOY', label: '06 // EDGE DEPLOY & SEO', tip: 'Generate canonical SEO bundle (robots.txt + sitemap.xml) and deploy to Cloudflare Pages' }
   ];
 
   return (
@@ -338,7 +344,7 @@ export default function Tab06LaunchPad({ ws }) {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(5, 1fr)',
+          gridTemplateColumns: 'repeat(6, 1fr)',
           gap: '6px',
           padding: '6px',
           background: 'linear-gradient(180deg, #11151d 0%, #090b10 100%)',
@@ -789,6 +795,145 @@ export default function Tab06LaunchPad({ ws }) {
           </div>
         )}
 
+        {/* SUB-TAB 6: EDGE DEPLOY & SEO */}
+        {subTab === 'DEPLOY' && (
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+            <div style={{ padding: '12px', backgroundColor: '#0d1118', border: '1px solid #222b3a', borderRadius: '4px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ color: '#DAA520', fontSize: '0.78rem', fontWeight: 'bold', borderBottom: '1px solid #1e2634', paddingBottom: '6px' }}>
+                SELF-CONTAINED SEO BUNDLE &amp; CLOUDFLARE EDGE DEPLOY
+              </div>
+
+              <div>
+                <label style={{ fontSize: '0.68rem', color: '#94a3b8', display: 'block', marginBottom: '4px' }}>SOURCE PROJECT FOLDER (Data/Projects/&lt;Project&gt;/Web_And_Social)</label>
+                <input
+                  type="text"
+                  value={deployProject}
+                  onChange={(e) => setDeployProject(e.target.value)}
+                  style={{ width: '100%', padding: '8px 10px', backgroundColor: '#090c11', border: '1px solid #2a3446', borderRadius: '3px', color: '#fff', fontSize: '0.75rem', boxSizing: 'border-box', outline: 'none' }}
+                />
+              </div>
+
+              <div>
+                <label style={{ fontSize: '0.68rem', color: '#94a3b8', display: 'block', marginBottom: '4px' }}>CLOUDFLARE PAGES PROJECT SLUG</label>
+                <input
+                  type="text"
+                  value={deploySlug}
+                  onChange={(e) => setDeploySlug(e.target.value)}
+                  style={{ width: '100%', padding: '8px 10px', backgroundColor: '#090c11', border: '1px solid #2a3446', borderRadius: '3px', color: '#38bdf8', fontSize: '0.75rem', boxSizing: 'border-box', outline: 'none' }}
+                />
+              </div>
+
+              <div>
+                <label style={{ fontSize: '0.68rem', color: '#94a3b8', display: 'block', marginBottom: '4px' }}>CANONICAL TARGET DOMAIN (FOR SITEMAP.XML &amp; OG TAGS)</label>
+                <input
+                  type="text"
+                  value={deployDomain}
+                  onChange={(e) => setDeployDomain(e.target.value)}
+                  style={{ width: '100%', padding: '8px 10px', backgroundColor: '#090c11', border: '1px solid #2a3446', borderRadius: '3px', color: '#10b981', fontSize: '0.75rem', boxSizing: 'border-box', outline: 'none' }}
+                />
+              </div>
+
+              <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
+                <button
+                  type="button"
+                  disabled={isDeploying}
+                  onClick={async () => {
+                    setIsDeploying(true);
+                    setDeployResult(null);
+                    try {
+                      const token = localStorage.getItem('MCNC_AUTH_TOKEN') || '';
+                      const res = await fetch('http://localhost:8082/api/deploy/cloudflare', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+                        body: JSON.stringify({ project: deployProject, slug: deploySlug, domain: deployDomain, mode: 'SEO_ONLY' })
+                      });
+                      const data = await res.json();
+                      setDeployResult(data);
+                    } catch (e) {
+                      setDeployResult({ success: false, error: e.message });
+                    } finally {
+                      setIsDeploying(false);
+                    }
+                  }}
+                  style={{
+                    flex: 1,
+                    padding: '9px 10px',
+                    backgroundColor: '#161c26',
+                    border: '1px solid #DAA520',
+                    borderRadius: '3px',
+                    color: '#FFE082',
+                    fontSize: '0.71rem',
+                    fontWeight: 'bold',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {isDeploying ? 'PROCESSING...' : '1. GENERATE SEO BUNDLE (DRY RUN)'}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isDeploying}
+                  onClick={async () => {
+                    setIsDeploying(true);
+                    setDeployResult(null);
+                    try {
+                      const token = localStorage.getItem('MCNC_AUTH_TOKEN') || '';
+                      const res = await fetch('http://localhost:8082/api/deploy/cloudflare', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+                        body: JSON.stringify({ project: deployProject, slug: deploySlug, domain: deployDomain, mode: 'SEO_BUNDLE_AND_DEPLOY' })
+                      });
+                      const data = await res.json();
+                      setDeployResult(data);
+                    } catch (e) {
+                      setDeployResult({ success: false, error: e.message });
+                    } finally {
+                      setIsDeploying(false);
+                    }
+                  }}
+                  style={{
+                    flex: 1,
+                    padding: '9px 10px',
+                    background: 'linear-gradient(180deg, #10b981 0%, #059669 100%)',
+                    border: '1px solid #34d399',
+                    borderRadius: '3px',
+                    color: '#080a0c',
+                    fontSize: '0.71rem',
+                    fontWeight: 'bold',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {isDeploying ? 'DEPLOYING...' : '2. PUSH LIVE TO CLOUDFLARE'}
+                </button>
+              </div>
+            </div>
+
+            <div style={{ padding: '12px', backgroundColor: '#0d1118', border: '1px solid #222b3a', borderRadius: '4px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{ color: '#DAA520', fontSize: '0.78rem', fontWeight: 'bold', borderBottom: '1px solid #1e2634', paddingBottom: '6px' }}>
+                DEPLOYMENT &amp; SEO TELEMETRY OUTPUT
+              </div>
+              <pre
+                style={{
+                  flex: 1,
+                  margin: 0,
+                  padding: '10px',
+                  backgroundColor: '#090c11',
+                  border: '1px solid #1c2432',
+                  borderRadius: '3px',
+                  color: deployResult ? (deployResult.success ? '#10b981' : '#f87171') : '#94a3b8',
+                  fontSize: '0.71rem',
+                  whiteSpace: 'pre-wrap',
+                  overflowY: 'auto'
+                }}
+              >
+                {deployResult
+                  ? JSON.stringify(deployResult, null, 2)
+                  : '// Ready. Click "1. GENERATE SEO BUNDLE (DRY RUN)" to inject canonical/OpenGraph tags and write robots.txt + sitemap.xml into Web_And_Social.\n// Zero external APIs or Google tools required.'}
+              </pre>
+            </div>
+          </div>
+        )}
+
         {/* SUB-TAB 5: UNIT ECONOMICS */}
         {subTab === 'ECONOMICS' && (
           <div style={{ display: 'grid', gridTemplateColumns: '340px 1fr', gap: '14px' }}>
@@ -859,3 +1004,4 @@ export default function Tab06LaunchPad({ ws }) {
     </div>
   );
 }
+
