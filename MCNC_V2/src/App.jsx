@@ -62,6 +62,7 @@ export default function App() {
   const [showHeartbeatModal, setShowHeartbeatModal] = useState(false);
   const [showTabBriefModal, setShowTabBriefModal] = useState(false);
   const [showOverviewModal, setShowOverviewModal] = useState(false);
+  const [overviewChapterIdx, setOverviewChapterIdx] = useState(0);
 
   // Universal Busy State
   const [isSystemBusy, setIsSystemBusy] = useState(false);
@@ -177,10 +178,10 @@ export default function App() {
             onClick={() => setShowOverviewModal(true)}
             style={{
               background: showOverviewModal
-                ? 'linear-gradient(180deg, rgba(218, 165, 32, 0.25) 0%, rgba(16, 12, 4, 0.95) 100%)'
-                : 'linear-gradient(180deg, #16140e 0%, #0a0906 100%)',
-              border: '1px solid #DAA520',
-              color: '#ffb800',
+                ? 'linear-gradient(180deg, rgba(155, 181, 162, 0.28) 0%, rgba(15, 22, 18, 0.95) 100%)'
+                : 'linear-gradient(180deg, #16201a 0%, #0b100d 100%)',
+              border: '1px solid #9BB5A2',
+              color: '#9BB5A2',
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: '11px',
               fontWeight: '700',
@@ -188,37 +189,24 @@ export default function App() {
               borderRadius: '4px',
               cursor: 'pointer',
               letterSpacing: '1px',
-              boxShadow: '0 0 10px rgba(218, 165, 32, 0.22), inset 0 1px 0 rgba(255, 215, 0, 0.14)',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
               transition: 'all 0.18s cubic-bezier(0.4, 0, 0.2, 1)',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px'
             }}
             onMouseOver={(e) => {
-              e.currentTarget.style.background = 'linear-gradient(180deg, #2b2210 0%, #140f06 100%)';
-              e.currentTarget.style.boxShadow = '0 0 14px rgba(218, 165, 32, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2)';
-              e.currentTarget.style.color = '#FFE082';
+              e.currentTarget.style.borderColor = '#C5E1CD';
+              e.currentTarget.style.color = '#E2F2E7';
+              e.currentTarget.style.boxShadow = '0 0 12px rgba(155, 181, 162, 0.35)';
             }}
             onMouseOut={(e) => {
-              e.currentTarget.style.background = 'linear-gradient(180deg, #16140e 0%, #0a0906 100%)';
-              e.currentTarget.style.boxShadow = '0 0 10px rgba(218, 165, 32, 0.22), inset 0 1px 0 rgba(255, 215, 0, 0.14)';
-              e.currentTarget.style.color = '#ffb800';
+              e.currentTarget.style.borderColor = '#9BB5A2';
+              e.currentTarget.style.color = '#9BB5A2';
+              e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14)';
             }}
             title="Full MCNC Architecture Overview & Guest Orientation Guide"
           >
-            <span style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '14px',
-              height: '14px',
-              borderRadius: '50%',
-              backgroundColor: '#DAA520',
-              color: '#080a0c',
-              fontWeight: '900',
-              fontSize: '10px',
-              lineHeight: 1
-            }}>?</span>
             <span>OVERVIEW</span>
           </button>
 
@@ -256,20 +244,6 @@ export default function App() {
             }}
             title="Executive Briefing: What This Tab Does (Shift + ?)"
           >
-            <span style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '14px',
-              height: '14px',
-              borderRadius: '50%',
-              backgroundColor: 'rgba(218,165,32,0.2)',
-              border: '1px solid #DAA520',
-              color: '#DAA520',
-              fontWeight: '900',
-              fontSize: '10px',
-              lineHeight: 1
-            }}>?</span>
             <span>TAB BRIEF</span>
           </button>
         </div>
@@ -468,173 +442,378 @@ export default function App() {
       />
 
       {/* FULL MCNC MASTER ARCHITECTURE OVERVIEW & GUEST ORIENTATION MODAL */}
-      {showOverviewModal && (
-        <div
-          onClick={() => setShowOverviewModal(false)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(5, 7, 10, 0.90)',
-            backdropFilter: 'blur(8px)',
-            zIndex: 100001,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '20px',
-            fontFamily: "'JetBrains Mono', monospace"
-          }}
-        >
+      {showOverviewModal && (() => {
+        const CLIENT_MANUAL_CHAPTERS = [
+          {
+            tab: '01 EXEC',
+            title: '01 EXEC // Executive Command & Chief of Staff Chat',
+            img: '/docs/tabs/Tab_01_Exec.png',
+            role: 'Your daily command desk to brainstorm, plan, and give instructions in plain English.',
+            steps: [
+              'Select an existing project sub-chat on the left ledger or click [+ NEW] to start a clean thread.',
+              'Type or dictate your goal in the bottom console and choose a mode (GENERAL, CODE, MQL, GRAPHICS, CONTENT, or QUANT).',
+              'Click [PUSH TO WAR ROOM] whenever a raw idea is ready to become a formal project specification.'
+            ]
+          },
+          {
+            tab: '02 WAR ROOM',
+            title: '02 WAR ROOM // Multi-AI Strategy & Code Synthesis',
+            img: '/docs/tabs/Tab_02_WarRoom.png',
+            role: 'Turns your approved idea into a full architectural blueprint (Stage 1 PRD) and working code (Stage 2 HTML/App).',
+            steps: [
+              'Confirm your active project in the top-left [PROJECT CONTAINER] dropdown.',
+              'Run Stage 1 (PRD) to lock the specification, then switch to Stage 2 (HTML) to synthesize the build.',
+              'Use the 4-Turn Elite cascade or click [RUN SOLO] on an individual model, then click [RUN ARTIFACT BUILD (STAGE 2)].'
+            ]
+          },
+          {
+            tab: '03 PROJECTS',
+            title: '03 PROJECTS // Disk-Truth Project Directory',
+            img: '/docs/tabs/Tab_03_Projects.png',
+            role: 'Shows every active venture workspace stored on Base 1 along with its live folder tree and file count.',
+            steps: [
+              'Click [+ NEW PROJECT INTAKE] to spin up a clean folder structure for a new client or business line.',
+              'Inspect folder badges (/01_PRD, /Web_And_Social, /clips) to verify where build artifacts live.',
+              'Click [VIEW PILLARS & DAEMONS] on any project card to inspect its assigned automation rules.'
+            ]
+          },
+          {
+            tab: '04 TASK BOARD',
+            title: '04 TASK BOARD // 5-Floor Kanban & Human Approval Gate',
+            img: '/docs/tabs/Tab_04_TaskBoard.png',
+            role: 'Tracks work from initial idea intake through mandatory human sign-off before anything ships.',
+            steps: [
+              'Drop a new task into the [FLOOR 1 CAPTURE] bar and assign it to Monty or a specialist director.',
+              'Review pending items in [FLOOR 03 // HUMAN GATE]—nothing deploys without explicit sign-off.',
+              'Monitor active builds in Floor 04 and verify completed deliveries archived in Floor 05.'
+            ]
+          },
+          {
+            tab: '05 CALENDAR',
+            title: '05 CALENDAR // Automated Cron Daemons & Schedules',
+            img: '/docs/tabs/Tab_05_Calendar.png',
+            role: 'Displays all recurring background routines, model registry syncs, and timed campaign dispatches (SAST).',
+            steps: [
+              'Check the top [Active Cron Daemons] strip to confirm scheduled background workers are armed.',
+              'Review daily SAST execution blocks across Sunday–Saturday to verify when automated audits run.'
+            ]
+          },
+          {
+            tab: '06 LAUNCH-PAD',
+            title: '06 LAUNCH-PAD // Go-Live, Payments, Member Gate & Edge SEO',
+            img: '/docs/tabs/Tab_06_LaunchPad.png',
+            role: 'Your commercial launch playbook—connects your domain, payment rails, member access gate, and Cloudflare Edge SEO.',
+            steps: [
+              'Sub-tab 01: Verify your production domain, Cloudflare Tunnel status, and 4 pre-flight release gates.',
+              'Sub-tabs 02–05: Configure PayPal/Stripe/PayFast links, VPS health, member pricing, and break-even ROI.',
+              'Sub-tab 06: Run a Dry Run or Live Deploy to inject SEO meta tags, OpenGraph cards, and JSON-LD schema directly at the Cloudflare edge.'
+            ]
+          },
+          {
+            tab: '07 CEO ENGINE',
+            title: '07 CEO ENGINE // Autonomous Project CEOs & Founder Override',
+            img: '/docs/tabs/Tab_07_CEOEngine.png',
+            role: 'Assigns a dedicated AI Project CEO (such as Charlie) to manage deliverables and accept direct Founder overrides.',
+            steps: [
+              'Select your target enterprise project from the top-left dropdown.',
+              'Issue a high-priority instruction via [FOUNDER DIRECT OVERRIDE] and click [DISPATCH DIRECTIVE].',
+              'Approve or reject completed deliverables in the right-hand sign-off ledger.'
+            ]
+          },
+          {
+            tab: '08 PALETTES',
+            title: '08 PALETTES // High-Finance Visual & Material Studio',
+            img: '/docs/tabs/Tab_08_Palettes.png',
+            role: 'Standardizes brand colors, metallic gradients, and woven textures across dashboards and client websites.',
+            steps: [
+              'Pick a metallic swatch (such as Metal Sage, Metal Champagne, or Obsidian) or blend a custom weave in the sandbox.',
+              'Use the right-hand [UI DROP SHELF] to map colors directly to headers, cards, borders, and CTA buttons.'
+            ]
+          },
+          {
+            tab: '09 PREVIEWS',
+            title: '09 PREVIEWS // Live Multi-Device Artifact Approval Cockpit',
+            img: '/docs/tabs/Tab_09_Previews.png',
+            role: 'Lets you visually inspect rendered web pages across Desktop, Tablet, and Mobile before publishing.',
+            steps: [
+              'Select a staged file (such as index.html) from the left [STAGED ARTIFACTS] list.',
+              'Toggle between [DESKTOP 1920], [TABLET 768], and [MOBILE 375], or switch between [RENDER], [SPLIT], and [CODE].',
+              'Click [ACCEPT & STAGE] to lock the build for launch, or [RED-LINE / REVISE] to request changes.'
+            ]
+          },
+          {
+            tab: '10 TOKENS',
+            title: '10 TOKENS // AI Compute Telemetry & Cost Guardian',
+            img: '/docs/tabs/Tab_10_Tokens.png',
+            role: 'Tracks real-time AI usage, free tier credits, and routing guardrails so compute costs stay predictable.',
+            steps: [
+              'Monitor remaining credits across NVIDIA NIM, Google Gemini, Groq LPU, Kaggle GPU, and OpenRouter.',
+              'Verify [ENGINE ROUTING GUARDRAILS] on the bottom right to ensure heavy tasks offload to free/local tiers first.'
+            ]
+          },
+          {
+            tab: '11 CAMPAIGNS',
+            title: '11 CAMPAIGNS // Universal Automated Campaign Action Station',
+            img: '/docs/tabs/Tab_11_Campaigns.png',
+            role: 'Runs multi-channel automated campaigns, creator bounties, and fund outreach from one central desk.',
+            steps: [
+              'Switch campaign modes across the top bar (Creator Bounties, Chief Madothi Fund, Automated Campaigns, Becks Soccer Academy).',
+              'Configure campaign rules on the left, monitor live daemon logs in the center, and manage output files on the right.'
+            ]
+          },
+          {
+            tab: '12 REVIEW',
+            title: '12 REVIEW // Research & Intelligence Refinery',
+            img: '/docs/tabs/Tab_12_Review.png',
+            role: 'Distills long videos, transcripts, or raw notes into clean, duplicate-free knowledge dossiers.',
+            steps: [
+              'Paste a video URL or raw transcript on the left and select the target Topic Domain and Sub-Niche.',
+              'Click [HARVEST PURE NUGGET] to strip fluff, review the extracted summary on the right, and click [PUSH TO 13 DOCS LIBRARY].'
+            ]
+          },
+          {
+            tab: '13 DOCS',
+            title: '13 DOCS // Knowledge Vault & Standard Operating Procedures',
+            img: '/docs/tabs/Tab_13_Docs.png',
+            role: 'Your searchable library of system manuals, agent protocols, and business playbooks.',
+            steps: [
+              'Filter by Knowledge Domain or Subject, or type any keyword into [QUICK SEARCH ACROSS VAULT].',
+              'Click any dossier on the left to read, copy, or edit its Markdown source directly.'
+            ]
+          },
+          {
+            tab: '14 PIPE-LINE',
+            title: '14 PIPE-LINE // Provider Key Pools & Failover Control',
+            img: '/docs/tabs/Tab_14_PipeLine.png',
+            role: 'Manages multi-key API pools, latency health checks, and automatic failover across AI and voice providers.',
+            steps: [
+              'Check the left summary cards for active key counts, RPM capacity, and remaining voice synthesis hours.',
+              'Click [AUDIT POOL] on any provider card to verify live endpoint health and automatic rollover readiness.'
+            ]
+          }
+        ];
+
+        const activeChapter = CLIENT_MANUAL_CHAPTERS[overviewChapterIdx] || CLIENT_MANUAL_CHAPTERS[0];
+
+        return (
           <div
-            onClick={(e) => e.stopPropagation()}
+            onClick={() => setShowOverviewModal(false)}
             style={{
-              width: '100%',
-              maxWidth: '980px',
-              maxHeight: '90vh',
-              overflowY: 'auto',
-              background: 'linear-gradient(180deg, #131822 0%, #090c11 100%)',
-              border: '1px solid #DAA520',
-              borderRadius: '6px',
-              padding: '24px',
-              boxShadow: '0 24px 60px rgba(0,0,0,0.95), inset 0 1px 0 rgba(255,224,130,0.2)',
+              position: 'fixed',
+              inset: 0,
+              backgroundColor: 'rgba(4, 6, 10, 0.90)',
+              backdropFilter: 'blur(6px)',
+              zIndex: 99999,
               display: 'flex',
-              flexDirection: 'column',
-              gap: '18px'
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '20px',
+              fontFamily: "'JetBrains Mono', monospace"
             }}
           >
-            {/* MODAL TOP BAR */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #1f2736', paddingBottom: '14px' }}>
-              <div>
-                <div style={{ display: 'inline-block', padding: '3px 9px', borderRadius: '3px', border: '1px solid #DAA520', backgroundColor: 'rgba(218,165,32,0.14)', color: '#ffb800', fontSize: '10px', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '6px' }}>
-                  MISSION CONTROL NERVE CENTER // MASTER SYSTEM OVERVIEW
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: '100%',
+                maxWidth: '1220px',
+                maxHeight: '92vh',
+                overflowY: 'auto',
+                backgroundColor: '#0c1017',
+                border: '1px solid #9BB5A2',
+                borderRadius: '6px',
+                padding: '22px',
+                boxShadow: '0 24px 60px rgba(0,0,0,0.95), inset 0 1px 0 rgba(155,181,162,0.22)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '16px'
+              }}
+            >
+              {/* MODAL TOP BAR */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #1f2736', paddingBottom: '12px' }}>
+                <div>
+                  <div style={{ display: 'inline-block', padding: '3px 9px', borderRadius: '3px', border: '1px solid #9BB5A2', backgroundColor: 'rgba(155,181,162,0.14)', color: '#C5E1CD', fontSize: '10px', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '6px' }}>
+                    MCNC CLIENT ORIENTATION &amp; ILLUSTRATED 14-TAB FIELD MANUAL
+                  </div>
+                  <div style={{ fontSize: '1.12rem', fontWeight: 'bold', color: '#F8FAFC' }}>
+                    How Mission Control Works: From Idea to Live Commercial Deployment
+                  </div>
+                  <div style={{ fontSize: '0.73rem', color: '#94A3B8', marginTop: '3px' }}>
+                    Select any station below to preview its live interface, understand its role, and follow step-by-step operator instructions.
+                  </div>
                 </div>
-                <div style={{ fontSize: '1.15rem', fontWeight: 'bold', color: '#F8FAFC' }}>
-                  Sovereign Multi-Agent Orchestration &amp; Commercial Deployment Cockpit
-                </div>
-                <div style={{ fontSize: '0.74rem', color: '#94A3B8', marginTop: '4px' }}>
-                  Built by Rhythm Holdings on Base 1 to convert executive strategy into deterministic software, trading systems, and automated campaigns.
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowOverviewModal(false)}
+                  style={{ padding: '6px 12px', backgroundColor: '#141923', border: '1px solid #2b3545', borderRadius: '4px', color: '#C5BD9F', fontSize: '11px', fontWeight: 'bold', cursor: 'pointer' }}
+                >
+                  [ ESC ]
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowOverviewModal(false)}
-                style={{ padding: '6px 12px', backgroundColor: '#141923', border: '1px solid #2b3545', borderRadius: '4px', color: '#C5BD9F', fontSize: '11px', fontWeight: 'bold', cursor: 'pointer' }}
-              >
-                [ ESC ]
-              </button>
-            </div>
 
-            {/* VISUAL END-TO-END FLOW DIAGRAM */}
-            <div style={{ padding: '14px', backgroundColor: '#080b10', border: '1px solid #1e2636', borderRadius: '5px' }}>
-              <div style={{ color: '#DAA520', fontSize: '10px', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '10px' }}>
-                END-TO-END ARCHITECTURE PIPELINE (HOW DATA &amp; DECISIONS FLOW)
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '8px', alignItems: 'stretch' }}>
+              {/* 4-STEP CLIENT JOURNEY STRIP */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' }}>
                 {[
-                  { step: '01 // INTAKE', title: 'Monty Exec Chat', desc: 'Discuss ideas & scope with Monty on Tab 01', color: '#DAA520' },
-                  { step: '02 // COUNCIL', title: '16-Director War Room', desc: 'Multi-LLM synthesis & PRD verification (Tab 02)', color: '#38bdf8' },
-                  { step: '03 // BUILD', title: 'Projects & Tasks', desc: 'Atomic code execution & schedules (Tabs 03–05)', color: '#C5BD9F' },
-                  { step: '04 // DEPLOY', title: 'Commercial Launch-Pad', desc: 'Payments, VPS, Member Gate & ROI (Tab 06)', color: '#10b981' },
-                  { step: '05 // TELEMETRY', title: 'Tokens & Pipe-Line', desc: 'Model budgets, SOP docs & live streams (Tabs 07–14)', color: '#a78bfa' }
+                  { step: 'STEP 1 // SCOPE', title: 'Chat & Blueprint', desc: 'Discuss your project in 01 EXEC, then generate a verified plan & code in 02 WAR ROOM.', color: '#DAA520' },
+                  { step: 'STEP 2 // VERIFY', title: 'Preview & Approve', desc: 'Inspect desktop/mobile layouts in 09 PREVIEWS and approve builds at the 04 TASK BOARD gate.', color: '#38bdf8' },
+                  { step: 'STEP 3 // LAUNCH', title: 'Payments & Edge SEO', desc: 'Connect checkout links, member access, and Cloudflare Edge SEO inside 06 LAUNCH-PAD.', color: '#10b981' },
+                  { step: 'STEP 4 // SCALE', title: 'Campaigns & Knowledge', desc: 'Automate outreach in 11 CAMPAIGNS and store playbooks in 13 DOCS.', color: '#C5BD9F' }
                 ].map((node, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      padding: '10px',
-                      backgroundColor: '#0e131c',
-                      border: `1px solid ${node.color}55`,
-                      borderRadius: '4px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      gap: '4px'
-                    }}
-                  >
+                  <div key={i} style={{ padding: '10px', backgroundColor: '#080b10', border: `1px solid ${node.color}55`, borderRadius: '4px' }}>
                     <div style={{ fontSize: '9px', fontWeight: 'bold', color: node.color }}>{node.step}</div>
-                    <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#F8FAFC' }}>{node.title}</div>
-                    <div style={{ fontSize: '10px', color: '#94A3B8', lineHeight: 1.4 }}>{node.desc}</div>
+                    <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#F8FAFC', marginTop: '2px' }}>{node.title}</div>
+                    <div style={{ fontSize: '10px', color: '#94A3B8', marginTop: '3px', lineHeight: 1.4 }}>{node.desc}</div>
                   </div>
                 ))}
               </div>
-            </div>
 
-            {/* 4 SYSTEM PILLARS */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-              {OVERVIEW_PILLARS.map((p, idx) => (
-                <div key={idx} style={{ padding: '12px', backgroundColor: '#0b0e14', border: '1px solid #1e2636', borderRadius: '4px' }}>
-                  <div style={{ color: '#DAA520', fontSize: '10px', fontWeight: 'bold' }}>{p.code}</div>
-                  <div style={{ color: '#38bdf8', fontSize: '10px', fontWeight: 'bold', marginTop: '2px' }}>{p.tabs}</div>
-                  <div style={{ color: '#cbd5e1', fontSize: '11px', marginTop: '6px', lineHeight: 1.5 }}>{p.summary}</div>
+              {/* INTERACTIVE 14-CHAPTER VISUAL WALKTHROUGH */}
+              <div style={{ display: 'grid', gridTemplateColumns: '230px 1fr', gap: '14px', minHeight: '420px' }}>
+                {/* LEFT CHAPTER SELECTOR */}
+                <div style={{ backgroundColor: '#080b10', border: '1px solid #1e2636', borderRadius: '5px', padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px', overflowY: 'auto', maxHeight: '460px' }}>
+                  <div style={{ fontSize: '9px', fontWeight: 'bold', color: '#9BB5A2', padding: '4px 6px', letterSpacing: '1px' }}>
+                    14 STATION GUIDES
+                  </div>
+                  {CLIENT_MANUAL_CHAPTERS.map((ch, idx) => {
+                    const isSelected = idx === overviewChapterIdx;
+                    return (
+                      <button
+                        key={ch.tab}
+                        type="button"
+                        onClick={() => setOverviewChapterIdx(idx)}
+                        style={{
+                          textAlign: 'left',
+                          padding: '7px 9px',
+                          borderRadius: '4px',
+                          border: isSelected ? '1px solid #DAA520' : '1px solid transparent',
+                          backgroundColor: isSelected ? 'rgba(218,165,32,0.16)' : 'transparent',
+                          color: isSelected ? '#FFE082' : '#CBD5E1',
+                          fontSize: '10.5px',
+                          fontWeight: isSelected ? 'bold' : 'normal',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center'
+                        }}
+                      >
+                        <span>{ch.tab}</span>
+                        {isSelected && <span style={{ color: '#DAA520', fontSize: '10px' }}>&rarr;</span>}
+                      </button>
+                    );
+                  })}
                 </div>
-              ))}
-            </div>
 
-            {/* GUEST ORIENTATION & HOW TO USE TAB BRIEF */}
-            <div style={{ padding: '14px', backgroundColor: 'rgba(218, 165, 32, 0.08)', border: '1px solid rgba(218, 165, 32, 0.45)', borderRadius: '5px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
-              <div>
-                <div style={{ color: '#FFE082', fontSize: '11px', fontWeight: 'bold', marginBottom: '6px' }}>
-                  GUEST ORIENTATION GUIDE (FINDING YOUR FEET)
+                {/* RIGHT SCREENSHOT & OPERATOR INSTRUCTIONS */}
+                <div style={{ backgroundColor: '#080b10', border: '1px solid #1e2636', borderRadius: '5px', padding: '14px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+                    <div>
+                      <div style={{ color: '#FFE082', fontSize: '12px', fontWeight: 'bold' }}>{activeChapter.title}</div>
+                      <div style={{ color: '#CBD5E1', fontSize: '11px', marginTop: '3px' }}>{activeChapter.role}</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveTab(activeChapter.tab);
+                        setShowOverviewModal(false);
+                      }}
+                      style={{
+                        padding: '6px 12px',
+                        backgroundColor: 'rgba(155,181,162,0.16)',
+                        border: '1px solid #9BB5A2',
+                        borderRadius: '4px',
+                        color: '#E2F2E7',
+                        fontSize: '10px',
+                        fontWeight: 'bold',
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap'
+                      }}
+                    >
+                      OPEN {activeChapter.tab} &rarr;
+                    </button>
+                  </div>
+
+                  {/* LIVE SCREENSHOT CAPTURE */}
+                  <div style={{ border: '1px solid #263042', borderRadius: '4px', overflow: 'hidden', backgroundColor: '#05070a' }}>
+                    <img
+                      src={activeChapter.img}
+                      alt={activeChapter.title}
+                      style={{ width: '100%', maxHeight: '265px', objectFit: 'contain', display: 'block', margin: '0 auto' }}
+                    />
+                  </div>
+
+                  {/* STEP-BY-STEP HOW-TO */}
+                  <div style={{ backgroundColor: '#0d121b', border: '1px solid #1e2636', borderRadius: '4px', padding: '10px 14px' }}>
+                    <div style={{ color: '#9BB5A2', fontSize: '10px', fontWeight: 'bold', letterSpacing: '0.8px', marginBottom: '6px' }}>
+                      WHAT YOU DO ON THIS SCREEN:
+                    </div>
+                    <ol style={{ margin: 0, paddingLeft: '18px', color: '#E2E8F0', fontSize: '11px', lineHeight: 1.55 }}>
+                      {activeChapter.steps.map((s, sIdx) => (
+                        <li key={sIdx}>{s}</li>
+                      ))}
+                    </ol>
+                  </div>
                 </div>
-                <ul style={{ margin: 0, paddingLeft: '16px', color: '#e2e8f0', fontSize: '11px', lineHeight: 1.6 }}>
-                  <li><strong>Browse All 14 Stations:</strong> Click any tab across the top bar (including <strong>10 TOKENS</strong> and <strong>14 PIPE-LINE</strong>) to inspect live layouts and telemetry in Read-Only mode.</li>
-                  <li><strong>Talk to Monty on Tab 01:</strong> Head to <strong>01 EXEC</strong> to open a conversation with Monty on Base 1 and ask questions about the platform.</li>
-                  <li><strong>Unlock Full Control:</strong> Execution dispatches, server writes, and autonomous pipelines unlock once you activate a full membership at <strong>rhythmtradingco.com</strong>.</li>
-                </ul>
               </div>
 
-              <div>
-                <div style={{ color: '#FFE082', fontSize: '11px', fontWeight: 'bold', marginBottom: '6px' }}>
-                  HOW TO USE THE [ ? TAB BRIEF ] BUTTON
+              {/* FOOTER ACTIONS */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '4px' }}>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button
+                    type="button"
+                    onClick={() => setOverviewChapterIdx((prev) => (prev > 0 ? prev - 1 : CLIENT_MANUAL_CHAPTERS.length - 1))}
+                    style={{ padding: '8px 12px', backgroundColor: '#141923', border: '1px solid #2b3545', borderRadius: '4px', color: '#CBD5E1', fontSize: '10.5px', fontWeight: 'bold', cursor: 'pointer' }}
+                  >
+                    &larr; PREV STATION
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOverviewChapterIdx((prev) => (prev < CLIENT_MANUAL_CHAPTERS.length - 1 ? prev + 1 : 0))}
+                    style={{ padding: '8px 12px', backgroundColor: '#141923', border: '1px solid #2b3545', borderRadius: '4px', color: '#CBD5E1', fontSize: '10.5px', fontWeight: 'bold', cursor: 'pointer' }}
+                  >
+                    NEXT STATION &rarr;
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowOverviewModal(false);
+                      setShowTabBriefModal(true);
+                    }}
+                    style={{
+                      padding: '8px 14px',
+                      backgroundColor: '#141923',
+                      border: '1px solid #C5BD9F',
+                      borderRadius: '4px',
+                      color: '#C5BD9F',
+                      fontSize: '10.5px',
+                      fontWeight: 'bold',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    OPEN CURRENT TAB BRIEF
+                  </button>
                 </div>
-                <ul style={{ margin: 0, paddingLeft: '16px', color: '#e2e8f0', fontSize: '11px', lineHeight: 1.6 }}>
-                  <li><strong>Instant Station Manual:</strong> On any tab, click the <strong>? TAB BRIEF</strong> button (or press <strong>Shift + ?</strong>) to see what that exact station does, who commands it, and how its inputs and outputs connect.</li>
-                  <li><strong>Step Through All 14 Tabs:</strong> Use <strong>&larr; PREV TAB</strong> and <strong>NEXT TAB &rarr;</strong> inside the Tab Brief modal to tour the entire cockpit without losing your place.</li>
-                </ul>
+
+                <button
+                  type="button"
+                  onClick={() => setShowOverviewModal(false)}
+                  style={{
+                    padding: '9px 22px',
+                    background: 'linear-gradient(180deg, #F7D154 0%, #DAA520 100%)',
+                    border: 'none',
+                    borderRadius: '4px',
+                    color: '#080a0c',
+                    fontSize: '11px',
+                    fontWeight: '900',
+                    cursor: 'pointer',
+                    letterSpacing: '1px'
+                  }}
+                >
+                  START EXPLORING MCNC
+                </button>
               </div>
-            </div>
-
-            {/* FOOTER ACTIONS */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '6px' }}>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowOverviewModal(false);
-                  setShowTabBriefModal(true);
-                }}
-                style={{
-                  padding: '9px 16px',
-                  backgroundColor: '#141923',
-                  border: '1px solid #DAA520',
-                  borderRadius: '4px',
-                  color: '#FFE082',
-                  fontSize: '11px',
-                  fontWeight: 'bold',
-                  cursor: 'pointer'
-                }}
-              >
-                OPEN CURRENT TAB BRIEF ( ? )
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowOverviewModal(false)}
-                style={{
-                  padding: '9px 22px',
-                  background: 'linear-gradient(180deg, #F7D154 0%, #DAA520 100%)',
-                  border: 'none',
-                  borderRadius: '4px',
-                  color: '#080a0c',
-                  fontSize: '11px',
-                  fontWeight: '900',
-                  cursor: 'pointer',
-                  letterSpacing: '1px'
-                }}
-              >
-                START EXPLORING MCNC
-              </button>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* WARLORD WASP // HEARTBEAT MODAL */}
       {showHeartbeatModal && (

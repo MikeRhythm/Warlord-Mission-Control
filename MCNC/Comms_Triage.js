@@ -77,27 +77,16 @@ module.exports = function registerCommsTriage(app, DATA_PATH) {
     }
 
     function getConfiguredMailboxes() {
-        const boxes = [];
-        if (process.env.SMTP_RHYTHM_HOST && process.env.SMTP_RHYTHM_USER && process.env.SMTP_RHYTHM_PASS) {
-            boxes.push({
-                label: 'RHYTHM',
-                host: process.env.SMTP_RHYTHM_HOST,
-                user: process.env.SMTP_RHYTHM_USER,
-                pass: process.env.SMTP_RHYTHM_PASS,
-                from: process.env.SMTP_RHYTHM_FROM || process.env.SMTP_RHYTHM_USER
-            });
-        }
-        if (process.env.SMTP_CHIEF_HOST && process.env.SMTP_CHIEF_USER && process.env.SMTP_CHIEF_PASS) {
-            boxes.push({
-                label: 'CHIEF_FUND',
-                host: process.env.SMTP_CHIEF_HOST,
-                user: process.env.SMTP_CHIEF_USER,
-                pass: process.env.SMTP_CHIEF_PASS,
-                from: process.env.SMTP_CHIEF_FROM || process.env.SMTP_CHIEF_USER
-            });
-        }
-        return boxes;
-    }
+    const list = [['RHYTHM','SMTP_RHYTHM'],['CHIEF_FUND','SMTP_CHIEF'],['ROBERT','SMTP_ROBERT'],['WILLIAM','SMTP_WILLIAM']];
+    return list.map(([label, p]) => {
+        const host = process.env[p + '_HOST'], user = process.env[p + '_USER'], pass = process.env[p + '_PASS'];
+        if (!host || !user || !pass) return null;
+        const port = Number(process.env[p + '_PORT'] || 465);
+        const sec = String(process.env[p + '_SECURE'] || '').toLowerCase();
+        const secure = sec ? (sec === 'true' || sec === '1') : (port === 465);
+        return { label, host: host.trim(), port, secure, user: user.trim(), pass, from: (process.env[p + '_FROM'] || user).trim() };
+    }).filter(Boolean);
+}
 
     let isSyncing = false;
     async function syncAllMailboxes(limitPerBox = 25) {
@@ -269,8 +258,7 @@ module.exports = function registerCommsTriage(app, DATA_PATH) {
 
             const transporter = nodemailer.createTransport({
                 host: box.host,
-                port: 465,
-                secure: true,
+                port: box.port, secure: box.secure,
                 auth: { user: box.user, pass: box.pass }
             });
 

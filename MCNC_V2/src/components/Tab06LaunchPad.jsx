@@ -114,29 +114,31 @@ const DEFAULT_CFG = {
   },
   offers: [
     {
-      id: 'lp-1',
-      name: 'Single-Tier Member Portal',
-      price: 29,
+      id: 'lp-managed-79',
+      planId: 'MANAGED_79',
+      name: 'RhythmTradingCo AI ? Managed Contabo Cloud (R1,449 / $79)',
+      price: 79,
       billing: 'MONTHLY',
-      rail: 'PayPal',
+      rail: 'PayFast',
       mode: 'MEMBERS_ONLY',
-      url: 'https://rhythmtradingco.com/members'
+      url: 'https://rhythmtradingco.com'
     },
     {
-      id: 'lp-2',
-      name: 'Project / Fund Supporter Pass',
-      price: 15,
-      billing: 'ONE-TIME',
+      id: 'lp-byo-49',
+      planId: 'BYO_49',
+      name: 'RhythmTradingCo AI ? BYO-VPS License (R899 / $49)',
+      price: 49,
+      billing: 'MONTHLY',
       rail: 'PayFast',
-      mode: 'PUBLIC_CHECKOUT',
-      url: 'https://rhythmtradingco.com/support'
+      mode: 'MEMBERS_ONLY',
+      url: 'https://rhythmtradingco.com'
     }
   ]
 };
 
 export default function Tab06LaunchPad({ ws }) {
   const [subTab, setSubTab] = useState('GOLIVE'); // 'GOLIVE' | 'PAYMENTS' | 'VPS' | 'OFFERS' | 'ECONOMICS'
-  const [selectedRailGuide, setSelectedRailGuide] = useState('PayPal');
+  const [selectedRailGuide, setSelectedRailGuide] = useState('PayFast');
   const [cfg, setCfg] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -156,12 +158,62 @@ export default function Tab06LaunchPad({ ws }) {
   const [deployDomain, setDeployDomain] = useState('https://rhythmtradingco.com');
   const [isDeploying, setIsDeploying] = useState(false);
   const [deployResult, setDeployResult] = useState(null);
+  const [payfastStatus, setPayfastStatus] = useState({ configured: false, env: 'sandbox', plans: [] });
+  const [clientEmail, setClientEmail] = useState('');
+  const [clientTenant, setClientTenant] = useState('');
+  const [checkoutBusy, setCheckoutBusy] = useState('');
+  const [checkoutMsg, setCheckoutMsg] = useState('');
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
     } catch (e) {}
   }, [cfg]);
+
+  useEffect(() => {
+    const apiBase = window.location.port === '5173' ? 'http://localhost:8081' : '';
+    fetch(`${apiBase}/api/billing/payfast/plans`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (data && data.success) {
+          setPayfastStatus({ configured: Boolean(data.configured), env: data.env || 'sandbox', plans: data.plans || [] });
+          if (data.configured) {
+            setCfg((prev) => (prev.gates.paymentVerified ? prev : { ...prev, gates: { ...prev.gates, paymentVerified: true } }));
+          }
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const triggerPayFastCheckout = async (planId) => {
+    setCheckoutBusy(planId);
+    setCheckoutMsg('');
+    try {
+      const apiBase = window.location.port === '5173' ? 'http://localhost:8081' : '';
+      const res = await fetch(`${apiBase}/api/billing/payfast/create-checkout`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          planId,
+          email: clientEmail.trim() || undefined,
+          tenantName: clientTenant.trim() || undefined
+        })
+      });
+      const data = await res.json();
+      if (!data.success || !data.checkoutUrl) {
+        setCheckoutMsg(`ERROR: ${data.error || 'Failed to create PayFast checkout'}`);
+      } else {
+        setVal('checkoutUrl', data.checkoutUrl);
+        navigator.clipboard.writeText(data.checkoutUrl);
+        setCheckoutMsg(`PAYFAST (${String(data.env || 'SANDBOX').toUpperCase()}) URL READY & COPIED: ${data.checkoutUrl}`);
+        window.open(data.checkoutUrl, '_blank', 'noopener,noreferrer');
+      }
+    } catch (err) {
+      setCheckoutMsg(`ERROR: ${err.message}`);
+    } finally {
+      setCheckoutBusy('');
+    }
+  };
 
   const setVal = (key, val) => setCfg((prev) => ({ ...prev, [key]: val }));
   const toggleGate = (key) =>
@@ -385,24 +437,6 @@ export default function Tab06LaunchPad({ ws }) {
               }}
             >
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.label}</span>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '14px',
-                  height: '14px',
-                  borderRadius: '50%',
-                  backgroundColor: active ? '#DAA520' : 'rgba(218,165,32,0.18)',
-                  color: active ? '#080a0c' : '#DAA520',
-                  border: '1px solid #DAA520',
-                  fontSize: '9px',
-                  fontWeight: '900',
-                  flexShrink: 0
-                }}
-              >
-                ?
-              </span>
             </button>
           );
         })}
@@ -662,6 +696,53 @@ export default function Tab06LaunchPad({ ws }) {
         {/* SUB-TAB 4: MEMBER GATE & OFFERS */}
         {subTab === 'OFFERS' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ padding: '12px', backgroundColor: '#0d1118', border: '1px solid #DAA520', borderRadius: '4px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ color: '#DAA520', fontSize: '0.76rem', fontWeight: 'bold' }}>
+                  PAYFAST SUBSCRIPTION CHECKOUT GENERATOR (R899 BYO-VPS / R1,449 MANAGED CONTABO)
+                </span>
+                <span style={{ fontSize: '0.68rem', fontWeight: 'bold', color: payfastStatus.configured ? '#10b981' : '#f59e0b' }}>
+                  {payfastStatus.configured ? `PAYFAST (${payfastStatus.env.toUpperCase()}): CONNECTED` : 'PAYFAST: AWAITING .ENV KEYS'}
+                </span>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto auto', gap: '8px' }}>
+                <input
+                  type="email"
+                  value={clientEmail}
+                  onChange={(e) => setClientEmail(e.target.value)}
+                  placeholder="Client email (optional pre-fill)..."
+                  style={{ padding: '8px 10px', backgroundColor: '#090c11', border: '1px solid #2a3446', borderRadius: '3px', color: '#fff', fontSize: '0.73rem', outline: 'none' }}
+                />
+                <input
+                  type="text"
+                  value={clientTenant}
+                  onChange={(e) => setClientTenant(e.target.value)}
+                  placeholder="Client / Workspace name..."
+                  style={{ padding: '8px 10px', backgroundColor: '#090c11', border: '1px solid #2a3446', borderRadius: '3px', color: '#fff', fontSize: '0.73rem', outline: 'none' }}
+                />
+                <button
+                  type="button"
+                  disabled={Boolean(checkoutBusy)}
+                  onClick={() => triggerPayFastCheckout('BYO_49')}
+                  style={{ padding: '8px 12px', backgroundColor: '#161c26', border: '1px solid #38bdf8', borderRadius: '3px', color: '#38bdf8', fontSize: '0.71rem', fontWeight: 'bold', cursor: 'pointer' }}
+                >
+                  {checkoutBusy === 'BYO_49' ? 'SIGNING...' : 'LAUNCH R899 BYO-VPS'}
+                </button>
+                <button
+                  type="button"
+                  disabled={Boolean(checkoutBusy)}
+                  onClick={() => triggerPayFastCheckout('MANAGED_79')}
+                  style={{ padding: '8px 12px', background: 'linear-gradient(180deg, #F7D154 0%, #DAA520 100%)', border: 'none', borderRadius: '3px', color: '#080a0c', fontSize: '0.71rem', fontWeight: 'bold', cursor: 'pointer' }}
+                >
+                  {checkoutBusy === 'MANAGED_79' ? 'SIGNING...' : 'LAUNCH R1,449 MANAGED'}
+                </button>
+              </div>
+              {checkoutMsg && (
+                <div style={{ fontSize: '0.7rem', color: checkoutMsg.startsWith('ERROR') ? '#f87171' : '#10b981', wordBreak: 'break-all' }}>
+                  {checkoutMsg}
+                </div>
+              )}
+            </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
               <button
                 type="button"
