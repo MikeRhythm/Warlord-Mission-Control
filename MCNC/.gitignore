@@ -15,3 +15,8 @@ vault/Projects/*/06_ASSETS_GRAPHICS/
 *.png
 *.jpg
 *.jpeg
+.env
+*.db
+*.db-shm
+*.db-wal
+node_modules/

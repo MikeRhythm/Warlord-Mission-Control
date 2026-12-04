@@ -139,48 +139,82 @@ module.exports = function registerPayFastBilling(app, DATA_PATH) {
         });
     });
 
+function buildSignedPayFastPayload({ planId = 'MANAGED_79', email, tenantName }) {
+    const pf = getPayFastConfig();
+    if (!pf.configured) {
+        throw new Error('PAYFAST_MERCHANT_ID / KEY not configured in MCNC/.env');
+    }
+    const catalog = getPlanCatalog();
+    const plan = catalog[String(planId).toUpperCase()] || catalog.MANAGED_79;
+    const cleanEmail = String(email || '').trim();
+    const cleanTenant = String(tenantName || (cleanEmail ? cleanEmail.split('@')[0] : 'Member'))
+        .trim().replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 40) || 'Member';
+    const mPaymentId = 'MCNC-' + plan.id + '-' + Date.now();
+    const portalUrl = String(process.env.PUBLIC_PORTAL_URL || 'https://rhythmtradingco.com').replace(/\/+$/, '');
+    const todayIso = new Date().toISOString().slice(0, 10);
+
+    const payload = {
+        merchant_id: pf.merchantId,
+        merchant_key: pf.merchantKey,
+        return_url: portalUrl + '/?checkout=success&rail=payfast&ref=' + encodeURIComponent(mPaymentId),
+        cancel_url: portalUrl + '/?checkout=cancelled&rail=payfast',
+        notify_url: portalUrl + '/api/billing/payfast/itn',
+        name_first: cleanTenant,
+        email_address: cleanEmail || 'client@rhythmtradingco.com',
+        m_payment_id: mPaymentId,
+        amount: plan.amountZar,
+        item_name: plan.name,
+        item_description: plan.description,
+        custom_str1: plan.id,
+        custom_str2: cleanTenant,
+        custom_int1: String(plan.quotaMb),
+        subscription_type: '1',
+        billing_date: todayIso,
+        recurring_amount: plan.amountZar,
+        frequency: '3',
+        cycles: '0'
+    };
+
+    const orderedKeys = [
+        'merchant_id', 'merchant_key', 'return_url', 'cancel_url', 'notify_url',
+        'name_first', 'email_address', 'm_payment_id', 'amount', 'item_name',
+        'item_description', 'custom_str1', 'custom_str2', 'custom_int1',
+        'subscription_type', 'billing_date', 'recurring_amount', 'frequency', 'cycles'
+    ];
+
+    const { signature, queryString } = generatePayFastSignature(payload, pf.passphrase, orderedKeys);
+    const fields = {};
+    for (const k of orderedKeys) fields[k] = payload[k];
+    fields.signature = signature;
+
+    return { pf, plan, mPaymentId, fields, queryString };
+}
+
+    app.get('/api/billing/payfast/redirect/:planId', (req, res) => {
+        try {
+            const { pf, fields } = buildSignedPayFastPayload({
+                planId: req.params.planId,
+                email: req.query.email,
+                tenantName: req.query.tenantName
+            });
+            const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const inputs = Object.entries(fields).map(([k, v]) => '<input type="hidden" name="' + esc(k) + '" value="' + esc(v) + '" />').join('\n');
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            return res.send('<!doctype html><html><body style="background:#080a0e;color:#DAA520;font-family:monospace;padding:24px;"><p>Redirecting to PayFast (' + esc(pf.env.toUpperCase()) + ')...</p><form id="pf" method="POST" action="' + esc(pf.processUrl) + '">' + inputs + '</form><script>document.getElementById("pf").submit();</script></body></html>');
+        } catch (err) {
+            return res.status(400).send(err.message);
+        }
+    });
+
     app.post('/api/billing/payfast/create-checkout', (req, res) => {
         try {
-            const pf = getPayFastConfig();
-            if (!pf.configured) {
-                return res.status(503).json({ success: false, error: 'PAYFAST_MERCHANT_ID / KEY not configured in MCNC/.env' });
-            }
-
-            const catalog = getPlanCatalog();
             const { planId = 'MANAGED_79', email, tenantName } = req.body || {};
-            const plan = catalog[String(planId).toUpperCase()] || catalog.MANAGED_79;
-
-            const cleanEmail = String(email || '').trim();
-            const cleanTenant = String(tenantName || (cleanEmail ? cleanEmail.split('@')[0] : 'Member'))
-                .trim().replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 40) || 'Member';
-            const mPaymentId = 'MCNC-' + plan.id + '-' + Date.now();
-            const portalUrl = String(process.env.PUBLIC_PORTAL_URL || 'https://rhythmtradingco.com').replace(/\/+$/, '');
-            const todayIso = new Date().toISOString().slice(0, 10);
-
-            const payload = {
-                merchant_id: pf.merchantId,
-                merchant_key: pf.merchantKey,
-                return_url: portalUrl + '/?checkout=success&rail=payfast&ref=' + encodeURIComponent(mPaymentId),
-                cancel_url: portalUrl + '/?checkout=cancelled&rail=payfast',
-                notify_url: portalUrl + '/api/billing/payfast/itn',
-                name_first: cleanTenant,
-                email_address: cleanEmail || 'client@rhythmtradingco.com',
-                m_payment_id: mPaymentId,
-                amount: plan.amountZar,
-                item_name: plan.name,
-                item_description: plan.description,
-                custom_str1: plan.id,
-                custom_str2: cleanTenant,
-                custom_int1: String(plan.quotaMb),
-                subscription_type: '1',
-                billing_date: todayIso,
-                recurring_amount: plan.amountZar,
-                frequency: '3',
-                cycles: '0'
-            };
-
-            const { signature, queryString } = generatePayFastSignature(payload, pf.passphrase);
-            const checkoutUrl = pf.processUrl + '?' + queryString + '&signature=' + signature;
+            const { pf, plan, mPaymentId, fields } = buildSignedPayFastPayload({ planId, email, tenantName });
+            const baseHost = req.protocol + '://' + req.get('host');
+            const qs = new URLSearchParams();
+            if (email) qs.set('email', String(email).trim());
+            if (tenantName) qs.set('tenantName', String(tenantName).trim());
+            const checkoutUrl = baseHost + '/api/billing/payfast/redirect/' + encodeURIComponent(plan.id) + (qs.toString() ? '?' + qs.toString() : '');
 
             return res.json({
                 success: true,
@@ -190,7 +224,7 @@ module.exports = function registerPayFastBilling(app, DATA_PATH) {
                 paymentId: mPaymentId,
                 plan: plan.id,
                 amountZar: plan.amountZar,
-                fields: { ...payload, signature }
+                fields
             });
         } catch (err) {
             return res.status(500).json({ success: false, error: err.message });
