@@ -19,7 +19,7 @@ function scoreModelForModes(modelId, providerId, meta = {}) {
   const s = { general: 65, code: 60, mql: 55, graphics: 30, content: 65, quant: 60 };
 
   // Filter out non-chat / embedding / audio-only models
-  if (/(embed|rerank|whisper|tts|moderation|guard|bge-|e5-|aqa|imagen|veo|lyria|audio-only)/i.test(id)) {
+  if (/(embed|rerank|whisper|tts|moderation|guard|bge-|e5-|aqa|imagen|veo|lyria|audio-only|detector|gliner|pii|nvclip|riva-|translate|content-safety|parse|ocr|retriever)/i.test(id)) {
     return null;
   }
 
@@ -351,7 +351,7 @@ function createLLMRouter(options = {}) {
 
     Object.values(registryCache.providers).forEach((prov) => {
       const isReady = Boolean(providerKeyReady[prov.id]);
-      const sortedModels = [...prov.models].sort((a, b) => (b.scores[activeMode] || 0) - (a.scores[activeMode] || 0));
+      const sortedModels = [...prov.models].sort((a, b) => (b.scores[activeMode] || 0) - (a.scores[activeMode] || 0)).slice(0, 6);
 
       tiers.push({
         id: prov.tierId,

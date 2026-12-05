@@ -1619,19 +1619,6 @@ ${activeDirective}`;
             <button onClick={() => { setIsDirectorsOpen(!isDirectorsOpen); setAnalysisMode('DIRECTORS'); }} className="w-full flex items-center justify-between px-3 py-2 bg-[#14171c] hover:bg-[#1a1f26] text-[#ffb800] font-bold text-xs transition-colors cursor-pointer border-b border-[#1f242d]">
               <span>DIRECTOR BOARD</span>
               <div className="flex items-center gap-2">
-            <select
-              value={builderToolchain}
-              onChange={(e) => {
-                setBuilderToolchain(e.target.value);
-                localStorage.setItem('MCNC_BUILDER_TOOLCHAIN', e.target.value);
-              }}
-              title="Select Website Builder / Export Toolchain (MCNC Native, Antigravity IDE Pack, or Lead Funnel)"
-              className="bg-[#14171c] text-[#38bdf8] border border-[#38bdf8]/50 rounded px-2 py-1 text-[10px] font-mono font-bold outline-none cursor-pointer"
-            >
-              <option value="MCNC_NATIVE_HTML">WEB BUILDER: MCNC NATIVE HTML5</option>
-              <option value="ANTIGRAVITY_IDE_PACK">WEB BUILDER: ANTIGRAVITY / IDE PACK</option>
-              <option value="LEAD_FUNNEL_STATIC">WEB BUILDER: STATIC LEAD FUNNEL</option>
-            </select>
                 <span className="text-[9px] border border-[#38bdf8] text-[#38bdf8] px-1.5 py-0.5 rounded font-mono font-bold">
                   {selectedLLM === 'KAGGLE-T4' ? 'KAGGLE' : selectedLLM === 'LOCAL_CLUSTERS' ? 'LOCAL/NIM' : 'OPENROUTER'}
                 </span>
@@ -1652,19 +1639,6 @@ ${activeDirective}`;
                   }`}
                 >
                   <div className="flex items-center gap-2">
-            <select
-              value={builderToolchain}
-              onChange={(e) => {
-                setBuilderToolchain(e.target.value);
-                localStorage.setItem('MCNC_BUILDER_TOOLCHAIN', e.target.value);
-              }}
-              title="Select Website Builder / Export Toolchain (MCNC Native, Antigravity IDE Pack, or Lead Funnel)"
-              className="bg-[#14171c] text-[#38bdf8] border border-[#38bdf8]/50 rounded px-2 py-1 text-[10px] font-mono font-bold outline-none cursor-pointer"
-            >
-              <option value="MCNC_NATIVE_HTML">WEB BUILDER: MCNC NATIVE HTML5</option>
-              <option value="ANTIGRAVITY_IDE_PACK">WEB BUILDER: ANTIGRAVITY / IDE PACK</option>
-              <option value="LEAD_FUNNEL_STATIC">WEB BUILDER: STATIC LEAD FUNNEL</option>
-            </select>
                     {isCascading && <Loader2 className="w-3.5 h-3.5 animate-spin text-[#ffb800]" />}
                     <span className="truncate pr-1">5-TURN ROUND-ROBIN CASCADE</span>
                   </div>
@@ -1700,19 +1674,6 @@ ${activeDirective}`;
                       className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded text-[11px] font-mono transition-all cursor-pointer ${isSelectedTarget ? 'bg-[#38bdf8]/10 text-[#38bdf8] border border-[#38bdf8]/50 font-bold' : 'bg-[#14171c] text-[#8fa0b5] border border-[#1f242d] hover:bg-[#1a1f26] hover:text-white'}`}
                     >
                       <div className="flex items-center gap-2">
-            <select
-              value={builderToolchain}
-              onChange={(e) => {
-                setBuilderToolchain(e.target.value);
-                localStorage.setItem('MCNC_BUILDER_TOOLCHAIN', e.target.value);
-              }}
-              title="Select Website Builder / Export Toolchain (MCNC Native, Antigravity IDE Pack, or Lead Funnel)"
-              className="bg-[#14171c] text-[#38bdf8] border border-[#38bdf8]/50 rounded px-2 py-1 text-[10px] font-mono font-bold outline-none cursor-pointer"
-            >
-              <option value="MCNC_NATIVE_HTML">WEB BUILDER: MCNC NATIVE HTML5</option>
-              <option value="ANTIGRAVITY_IDE_PACK">WEB BUILDER: ANTIGRAVITY / IDE PACK</option>
-              <option value="LEAD_FUNNEL_STATIC">WEB BUILDER: STATIC LEAD FUNNEL</option>
-            </select>
                         {isSpinning && <Loader2 className="w-3.5 h-3.5 animate-spin text-[#38bdf8]" />}
                         <span className="truncate pr-1">{agentName}</span>
                       </div>
@@ -1772,19 +1733,6 @@ ${activeDirective}`;
           <div className="bg-[#140b09] border-b border-[#ef4444]/60 p-2 font-mono z-10 transition-all">
             <div className="flex items-center justify-between pb-1.5 border-b border-[#ef4444]/20">
               <div className="flex items-center gap-2">
-            <select
-              value={builderToolchain}
-              onChange={(e) => {
-                setBuilderToolchain(e.target.value);
-                localStorage.setItem('MCNC_BUILDER_TOOLCHAIN', e.target.value);
-              }}
-              title="Select Website Builder / Export Toolchain (MCNC Native, Antigravity IDE Pack, or Lead Funnel)"
-              className="bg-[#14171c] text-[#38bdf8] border border-[#38bdf8]/50 rounded px-2 py-1 text-[10px] font-mono font-bold outline-none cursor-pointer"
-            >
-              <option value="MCNC_NATIVE_HTML">WEB BUILDER: MCNC NATIVE HTML5</option>
-              <option value="ANTIGRAVITY_IDE_PACK">WEB BUILDER: ANTIGRAVITY / IDE PACK</option>
-              <option value="LEAD_FUNNEL_STATIC">WEB BUILDER: STATIC LEAD FUNNEL</option>
-            </select>
                 <AlertTriangle className="w-4 h-4 text-[#ef4444]" />
                 <span className="text-[#ef4444] font-bold text-[11px] tracking-wider uppercase">
                   TAB 09 DISPATCH QUEUE: {incomingCritiques.length} STAGED CRITIQUE(S)
@@ -1794,19 +1742,6 @@ ${activeDirective}`;
                 </span>
               </div>
               <div className="flex items-center gap-2">
-            <select
-              value={builderToolchain}
-              onChange={(e) => {
-                setBuilderToolchain(e.target.value);
-                localStorage.setItem('MCNC_BUILDER_TOOLCHAIN', e.target.value);
-              }}
-              title="Select Website Builder / Export Toolchain (MCNC Native, Antigravity IDE Pack, or Lead Funnel)"
-              className="bg-[#14171c] text-[#38bdf8] border border-[#38bdf8]/50 rounded px-2 py-1 text-[10px] font-mono font-bold outline-none cursor-pointer"
-            >
-              <option value="MCNC_NATIVE_HTML">WEB BUILDER: MCNC NATIVE HTML5</option>
-              <option value="ANTIGRAVITY_IDE_PACK">WEB BUILDER: ANTIGRAVITY / IDE PACK</option>
-              <option value="LEAD_FUNNEL_STATIC">WEB BUILDER: STATIC LEAD FUNNEL</option>
-            </select>
                 <button
                   type="button"
                   onClick={() => setIsCritiqueTrayOpen(!isCritiqueTrayOpen)}
@@ -1826,19 +1761,6 @@ ${activeDirective}`;
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-            <select
-              value={builderToolchain}
-              onChange={(e) => {
-                setBuilderToolchain(e.target.value);
-                localStorage.setItem('MCNC_BUILDER_TOOLCHAIN', e.target.value);
-              }}
-              title="Select Website Builder / Export Toolchain (MCNC Native, Antigravity IDE Pack, or Lead Funnel)"
-              className="bg-[#14171c] text-[#38bdf8] border border-[#38bdf8]/50 rounded px-2 py-1 text-[10px] font-mono font-bold outline-none cursor-pointer"
-            >
-              <option value="MCNC_NATIVE_HTML">WEB BUILDER: MCNC NATIVE HTML5</option>
-              <option value="ANTIGRAVITY_IDE_PACK">WEB BUILDER: ANTIGRAVITY / IDE PACK</option>
-              <option value="LEAD_FUNNEL_STATIC">WEB BUILDER: STATIC LEAD FUNNEL</option>
-            </select>
                         <span className="text-[#ef4444] font-bold text-[10px]">#{idx + 1}</span>
                         <span className="text-[#DAA520] font-bold text-[11px]">{item.target}</span>
                         <span className="text-[#9ca3af] text-[10px]">[{item.project}]</span>

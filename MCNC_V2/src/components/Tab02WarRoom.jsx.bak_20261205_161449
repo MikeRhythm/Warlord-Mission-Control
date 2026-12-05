@@ -192,14 +192,16 @@ export default function Tab02WarRoom({ ws }) {
         const mapTierModels = (tierIds, limit) => {
           const roles = ['Architectural Synthesis', 'Logic & Scaffolding', 'Contextual Deep Dive', 'Validation & PRD Lock', 'Sovereign Fallback'];
           const collected = data.tiers
-            .filter(t => tierIds.includes(t.id) && t.available)
-            .flatMap(t => t.models || [])
+            .filter(t => tierIds.includes(t.id))
+            .flatMap(t => (t.models || []).map(m => ({ ...m, _tierAvailable: Boolean(t.available) })))
+            .sort((a, b) => Number(b._tierAvailable) - Number(a._tierAvailable))
             .slice(0, limit);
           return collected.map((m, idx) => ({
             id: m.id,
             name: m.name || m.id,
             role: roles[idx] || 'Cascade Specialist',
-            tag: m.badge || `Turn ${idx + 1}`
+            tag: m.badge || `Turn ${idx + 1}`,
+            hasKey: m._tierAvailable
           }));
         };
 
@@ -1558,10 +1560,27 @@ ${activeDirective}`;
                         </div>
 
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between">
-                            <span className="font-bold text-[#e2e8f0] text-[11px] truncate">{model.name}</span>
-                            <span className="text-[8px] bg-[#1a202c] text-[#8fa0b5] px-1 py-0.2 rounded border border-[#2d3748]">
-                              {model.tag}
+                          <div className="flex items-center justify-between gap-1.5">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <span
+                                title={model.hasKey !== false ? 'Active in client API portfolio' : 'No API key configured — add key in Tab 14 (PIPE-LINE)'}
+                                style={{
+                                  width: '8px',
+                                  height: '8px',
+                                  borderRadius: '50%',
+                                  flexShrink: 0,
+                                  backgroundColor: model.hasKey !== false ? '#10b981' : '#475569',
+                                  boxShadow: model.hasKey !== false ? '0 0 8px rgba(16, 185, 129, 0.85)' : 'none'
+                                }}
+                              />
+                              <span className="font-bold text-[#e2e8f0] text-[11px] truncate">{model.name}</span>
+                            </div>
+                            <span className={`text-[8px] px-1.5 py-0.2 rounded border shrink-0 ${
+                              model.hasKey !== false
+                                ? 'bg-[#10b981]/10 text-[#10b981] border-[#10b981]/40 font-bold'
+                                : 'bg-[#1a202c] text-[#8fa0b5] border-[#2d3748]'
+                            }`}>
+                              {model.hasKey !== false ? `${model.tag} • READY` : `${model.tag} • NO KEY`}
                             </span>
                           </div>
                           <p className="text-[9px] text-[#8fa0b5] leading-tight truncate">{model.role}</p>
