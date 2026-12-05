@@ -64,7 +64,7 @@ export default function Tab01Exec({ ws }) {
   const fetchLiveModels = async (modeToLoad, autoSelectTop = false, forceRefresh = false) => {
     setIsSyncingModels(true);
     try {
-      const url = http://localhost:8081/api/llm/models?mode=;
+      const url = `http://localhost:8081/api/llm/models?mode=${encodeURIComponent(modeToLoad || 'general')}${forceRefresh ? '&refresh=true' : ''}`;
       const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
@@ -76,7 +76,7 @@ export default function Tab01Exec({ ws }) {
           if (data.recommended.tierId) {
             setCollapsedTiers((prev) => ({ ...prev, [data.recommended.tierId]: false }));
           }
-          setRoutingRationale(AUTO-SELECTED []:  ());
+          setRoutingRationale(`AUTO-SELECTED [${modeToLoad.toUpperCase()}]: ${data.recommended.name} (${data.recommended.badge})`);
           setTimeout(() => setRoutingRationale(''), 5000);
         }
       }

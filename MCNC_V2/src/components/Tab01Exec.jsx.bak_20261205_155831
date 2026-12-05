@@ -64,7 +64,7 @@ export default function Tab01Exec({ ws }) {
   const fetchLiveModels = async (modeToLoad, autoSelectTop = false, forceRefresh = false) => {
     setIsSyncingModels(true);
     try {
-      const url = http://localhost:8081/api/llm/models?mode=;
+      const url = `http://localhost:8081/api/llm/models?mode=${encodeURIComponent(modeToLoad || 'general')}${forceRefresh ? '&refresh=true' : ''}`;
       const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
@@ -748,67 +748,59 @@ export default function Tab01Exec({ ws }) {
     setIsDistilling(false);
   };
 
-  // --- AUTO-ROUTE LLM ---
+  // --- LIVE REGISTRY SYNC & AUTO-ROUTE LLM ---
   const handleAutoRouteLLM = async () => {
-    const promptDraft = inputCommand.trim();
-    if (!promptDraft) {
-      setRoutingRationale('PROMPT DOCK EMPTY // ENTER TEXT FIRST TO AUTO-ROUTE');
-      setTimeout(() => setRoutingRationale(''), 3000);
-      return;
+    setIsRouting(true);
+    setIsSyncingModels(true);
+
+    const text = inputCommand.trim().toLowerCase();
+    let effectiveMode = activeMode || 'general';
+    if (text) {
+      if (/\b(mql4|mql5|mt4|mt5|deriv|indicator|expert advisor|ea)\b/.test(text)) effectiveMode = 'mql';
+      else if (/\b(quant|backtest|volatility|martingale|sharpe|odds|probability|prd)\b/.test(text)) effectiveMode = 'quant';
+      else if (/\b(html|css|react|jsx|node|server\.js|script|code|powershell|api)\b/.test(text)) effectiveMode = 'code';
+      else if (/\b(image|logo|palette|ui|ux|design|banner|thumbnail|video)\b/.test(text)) effectiveMode = 'graphics';
+      else if (/\b(copy|marketing|script|email|article|post|hook|youtube)\b/.test(text)) effectiveMode = 'content';
     }
 
-    setIsRouting(true);
-    setRoutingRationale('ANALYZING COGNITIVE DENSITY & TAXONOMY...');
+    setRoutingRationale(`SYNCING LIVE PROVIDER REGISTRIES & RANKING [${effectiveMode.toUpperCase()}]...`);
 
     try {
-      const res = await fetch('http://localhost:8082/api/router/classify', {
+      const res = await fetch('http://localhost:8081/api/llm/sync', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ promptText: promptDraft, activeMode })
+        body: JSON.stringify({ mode: effectiveMode })
       });
 
-      if (!res.ok) throw new Error('Classifier conduit unavailable on 8082');
+      if (!res.ok) throw new Error('LLM Router sync unavailable on 8081');
       const data = await res.json();
 
-      if (data.recommendedModel) {
-        const cleanRec = data.recommendedModel.includes('claude-3.5-sonnet')
-          ? 'anthropic/claude-3.7-sonnet'
-          : data.recommendedModel;
-        handleSelectModel(cleanRec);
+      if (Array.isArray(data.tiers) && data.tiers.length > 0) {
+        setLiveTiers(data.tiers);
+      }
 
-        if (data.tierId) {
-          setCollapsedTiers((prev) => ({ ...prev, [data.tierId]: false }));
+      if (effectiveMode !== activeMode) {
+        setActiveModeState(effectiveMode);
+        localStorage.setItem('mcnc_active_mode', effectiveMode);
+      }
+
+      if (data.recommended && data.recommended.id) {
+        handleSelectModel(data.recommended.id);
+        if (data.recommended.tierId) {
+          setCollapsedTiers((prev) => ({ ...prev, [data.recommended.tierId]: false }));
         }
-
-        setRoutingRationale(`ROUTED: ${cleanRec.toUpperCase()} // ${data.rationale}`);
+        setRoutingRationale(`SYNCED & ROUTED [${effectiveMode.toUpperCase()}]: ${data.recommended.name} (${data.recommended.badge})`);
+        setTimeout(() => setRoutingRationale(''), 6000);
+      } else {
+        setRoutingRationale('SYNCED // NO ACTIVE PROVIDER KEYS DETECTED — CHECK TAB 14');
         setTimeout(() => setRoutingRationale(''), 6000);
       }
     } catch (err) {
-      const text = promptDraft.toLowerCase();
-      let targetModel = 'hermes3:latest';
-      let tier = 'tier1';
-      let rationale = 'LOCAL SOVEREIGN DISPATCH';
-
-      if (text.includes('prd') || text.includes('war room') || text.includes('directive //')) {
-        targetModel = 'deepseek/deepseek-r1';
-        tier = 'tier3';
-        rationale = 'REASONING ARCHITECTURE // DEEPSEEK R1';
-      } else if (text.includes('landing page') || text.includes('html') || text.includes('code') || text.includes('react')) {
-        targetModel = 'anthropic/claude-3.7-sonnet';
-        tier = 'tier3';
-        rationale = 'FRONTEND SYNTHESIS // CLAUDE 3.7 SONNET';
-      } else if (text.includes('copy') || text.includes('marketing') || text.includes('story')) {
-        targetModel = 'google/gemini-1.5-pro-latest';
-        tier = 'tier2';
-        rationale = 'CONTENT & NARRATIVE // GEMINI 1.5 PRO';
-      }
-
-      handleSelectModel(targetModel);
-      setCollapsedTiers((prev) => ({ ...prev, [tier]: false }));
-      setRoutingRationale(`AUTO-LOCKED: ${targetModel.toUpperCase()} // ${rationale}`);
+      setRoutingRationale(`SYNC FAULT: ${err.message}`);
       setTimeout(() => setRoutingRationale(''), 5000);
     } finally {
       setIsRouting(false);
+      setIsSyncingModels(false);
     }
   };
 
@@ -1583,11 +1575,11 @@ export default function Tab01Exec({ ws }) {
 
               <button
                 type="button"
-                disabled={isMasterChat || activeChatId === null || isRouting}
+                disabled={isRouting || isSyncingModels}
                 onClick={handleAutoRouteLLM}
                 onMouseEnter={() => setAutoRouteHover(true)}
                 onMouseLeave={() => setAutoRouteHover(false)}
-                title="Analyze input text & auto-select optimal LLM engine"
+                title="Sync live provider registries & auto-select the #1 model for your active mode"
                 style={{
                   position: 'relative',
                   padding: '6px 14px',
@@ -1595,8 +1587,8 @@ export default function Tab01Exec({ ws }) {
                   fontWeight: 900,
                   letterSpacing: '1px',
                   borderRadius: '3px',
-                  cursor: isMasterChat || activeChatId === null ? 'not-allowed' : 'pointer',
-                  opacity: isMasterChat || activeChatId === null ? 0.45 : 1,
+                  cursor: (isRouting || isSyncingModels) ? 'wait' : 'pointer',
+                  opacity: (isRouting || isSyncingModels) ? 0.75 : 1,
                   transition: 'all 0.16s ease-in-out',
                   color: autoRouteHover ? '#ffffff' : '#f0f9ff',
                   background: autoRouteHover
@@ -1623,7 +1615,7 @@ export default function Tab01Exec({ ws }) {
                   boxShadow: '0 0 8px #38bdf8, 0 0 16px #0284c7',
                   animation: isRouting ? 'pulse 0.8s infinite' : 'none'
                 }} />
-                {isRouting ? 'ROUTING...' : 'AUTO-ROUTE LLM'}
+                {(isRouting || isSyncingModels) ? 'SYNCING & ROUTING...' : 'AUTO-ROUTE LLM'}
               </button>
             </div>
 
