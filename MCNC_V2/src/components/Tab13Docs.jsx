@@ -21,7 +21,57 @@ import {
 } from 'lucide-react';
 import SpeakerBtn from './SpeakerBtn';
 
+const CANONICAL_KNOWLEDGE_DOMAINS = {
+  'Agent Protocols & System SOPs': {
+    tip: 'Core Warlord agent charters (Monty, Charlie, Roxy, Jack, Tess, Amber), operational ROE, and system governance rules. Preserved & protected.',
+    niches: ['16-Director Charters & Roles', 'System SOPs & Rules of Engagement', 'Multi-Model Routing & Escalation']
+  },
+  'Client Onboarding & Operations': {
+    tip: 'Client setup checklists, 80/20 OpenRouter cost rules (no "use it or lose it" monthly resets), tier comparisons (R899 vs R1,449), and daily operator playbooks.',
+    niches: ['Client Onboarding & Setup', '80/20 OpenRouter Cost Playbook', 'Billing & Subscription Tiers']
+  },
+  'Cutting-Edge AI & Models': {
+    tip: 'Daily-updated frontier LLM releases, benchmarks, local runtimes, and routing rules (Claude, GPT, Grok, Hermes, NIM, Gemini, Groq).',
+    niches: ['Frontier LLMs (Claude / GPT / Grok)', 'Local & Open-Weights (Hermes / Ollama / Qwen)', 'Free-Tier Pools (NIM / Gemini / Groq)', 'AI Agents, MCP & Automation Workflows']
+  },
+  'SEO & Search Domination': {
+    tip: 'Technical SEO, Cloudflare Edge meta/JSON-LD injection, keyword architecture, schema markup, and organic search ranking playbooks.',
+    niches: ['Cloudflare Edge SEO & Schema', 'Keyword & Search Intent Strategy', 'Technical Site Audits & Speed']
+  },
+  'Email Marketing & Funnels': {
+    tip: 'Automated email sequences, deliverability/DKIM setup, high-converting landing pages, lead magnets, and checkout funnels.',
+    niches: ['Automated Email Sequences', 'Landing Pages & Conversion Copy', 'Deliverability & List Segmentation']
+  },
+  'Social Media & Viral Distribution': {
+    tip: 'Short-form video clipping pipelines, YouTube Shorts / TikTok / Instagram / Pinterest scheduling, hooks, and automated posting engines.',
+    niches: ['Short-Form Video & Clipping Engines', 'YouTube, TikTok & Instagram Growth', 'Pinterest & Visual Traffic Automation']
+  },
+  'Graphics, Branding & UI/UX': {
+    tip: 'High-finance visual systems, Metal Midnight & Goldenrod design rules, AI image/video generation prompts, and brand kits.',
+    niches: ['High-Finance UI & Palette Systems', 'AI Image & Visual Prompting', 'Brand Identity & Marketing Assets']
+  },
+  'AI Side Hustles & Ventures': {
+    tip: 'Validated commercial playbooks, micro-SaaS templates, creator bounty systems, and client-ready monetization models.',
+    niches: ['Creator Bounties & Content Arbitrage', 'Micro-SaaS & Digital Products', 'AI Agency & Client Fulfillment']
+  },
+  'Quantitative Trading & MQL5': {
+    tip: 'Algorithmic trading systems, Deriv/MT5 options execution, volatility scans, trigger analytics, and risk/Martingale guardrails.',
+    niches: ['MQL5 & Deriv Options Systems', 'Volatility & Trigger Analytics', 'Risk & Capital Guardrails']
+  },
+  'Engineering & Server Infrastructure': {
+    tip: 'Node.js/React codebases, WebSocket bridges, Base 1 hardware specs, Oracle Cloud VPS setups, and Cloudflare tunnels.',
+    niches: ['Node.js & React Dashboards', 'Base 1 & Server Hardware', 'Oracle VPS & Cloudflare Tunnels']
+  }
+};
+
 export default function Tab13Docs({ ws }) {
+  const [customDomains, setCustomDomains] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('mcnc_custom_doc_domains') || '[]');
+    } catch (e) {
+      return [];
+    }
+  });
   const [docs, setDocs] = useState([]);
   const [selectedDoc, setSelectedDoc] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
@@ -532,21 +582,42 @@ export default function Tab13Docs({ ws }) {
     (selectedDoc.title && selectedDoc.title.toLowerCase().includes('master chat ledger'))
   );
 
-  // Unique Domains List
+  // Canonical 10 Knowledge Domains + Custom User-Added Domains
   const domains = useMemo(() => {
-    const list = Array.from(new Set(docs.map(d => (d.domain || '').trim()).filter(Boolean)));
-    return ['ALL', ...list];
-  }, [docs]);
+    const base = Object.keys(CANONICAL_KNOWLEDGE_DOMAINS);
+    const merged = Array.from(new Set([...base, ...customDomains]));
+    return ['ALL', ...merged];
+  }, [customDomains]);
 
   // Contextual Niches List (strictly scoped to active domain)
   const niches = useMemo(() => {
+    if (domainFilter === 'ALL') {
+      const allCanonical = Object.values(CANONICAL_KNOWLEDGE_DOMAINS).flatMap(d => d.niches);
+      const fromDocs = docs.map(d => (d.niche || '').trim()).filter(Boolean);
+      return ['ALL', ...Array.from(new Set([...allCanonical, ...fromDocs]))];
+    }
+    const preset = CANONICAL_KNOWLEDGE_DOMAINS[domainFilter]?.niches || [];
     const targetDomain = domainFilter.trim().toLowerCase();
-    const relevant = targetDomain === 'all'
-      ? docs 
-      : docs.filter(d => (d.domain || '').trim().toLowerCase() === targetDomain);
-    const list = Array.from(new Set(relevant.map(d => (d.niche || '').trim()).filter(Boolean)));
-    return ['ALL', ...list];
+    const fromDocs = docs
+      .filter(d => (d.domain || '').trim().toLowerCase() === targetDomain)
+      .map(d => (d.niche || '').trim())
+      .filter(Boolean);
+    return ['ALL', ...Array.from(new Set([...preset, ...fromDocs]))];
   }, [docs, domainFilter]);
+
+  const handleAddCustomDomain = () => {
+    const raw = window.prompt('ENTER NEW CANONICAL KNOWLEDGE DOMAIN:');
+    if (!raw || !raw.trim()) return;
+    const clean = raw.trim();
+    const next = Array.from(new Set([...customDomains, clean]));
+    setCustomDomains(next);
+    localStorage.setItem('mcnc_custom_doc_domains', JSON.stringify(next));
+    handleDomainFilterChange(clean);
+  };
+
+  const activeDomainTip = domainFilter === 'ALL'
+    ? '10 Canonical Knowledge Domains keep agent training dossiers isolated by discipline. Select a domain to inspect its exact scope and niche sub-folders.'
+    : (CANONICAL_KNOWLEDGE_DOMAINS[domainFilter]?.tip || `Custom Knowledge Domain: ${domainFilter}`);
 
   // Strict Filtering Logic: Domain and Niche matches are enforced
   const filteredDocs = useMemo(() => {
@@ -663,9 +734,39 @@ export default function Tab13Docs({ ws }) {
       </div>
 
       {/* FILTER & SEARCH ROW */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 2fr', gap: '12px', alignItems: 'center' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1.15fr 1.7fr', gap: '12px', alignItems: 'center' }}>
         <div>
-          <label style={{ fontSize: '0.65rem', color: '#64748b', display: 'block', marginBottom: '4px' }}>1. KNOWLEDGE DOMAIN</label>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <label style={{ fontSize: '0.65rem', color: '#64748b' }}>1. KNOWLEDGE DOMAIN</label>
+              <span
+                title={activeDomainTip}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '14px',
+                  height: '14px',
+                  borderRadius: '50%',
+                  border: '1px solid #DAA520',
+                  color: '#DAA520',
+                  fontSize: '0.6rem',
+                  fontWeight: 'bold',
+                  cursor: 'help'
+                }}
+              >
+                ?
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleAddCustomDomain}
+              style={{ background: 'transparent', border: 'none', color: '#DAA520', fontSize: '0.62rem', fontWeight: 'bold', cursor: 'pointer', padding: 0 }}
+              title="Add a new Knowledge Domain category"
+            >
+              + ADD DOMAIN
+            </button>
+          </div>
           <select 
             value={domainFilter} 
             onChange={(e) => handleDomainFilterChange(e.target.value)}
@@ -676,7 +777,27 @@ export default function Tab13Docs({ ws }) {
         </div>
 
         <div>
-          <label style={{ fontSize: '0.65rem', color: '#64748b', display: 'block', marginBottom: '4px' }}>2. SUBJECT / NICHE</label>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.65rem', color: '#64748b' }}>2. SUBJECT / NICHE</label>
+            <span
+              title="Sub-folder specialization inside the active Knowledge Domain. AI Directors read the matching niche dossier before executing any task in that discipline."
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: '14px',
+                height: '14px',
+                borderRadius: '50%',
+                border: '1px solid #DAA520',
+                color: '#DAA520',
+                fontSize: '0.6rem',
+                fontWeight: 'bold',
+                cursor: 'help'
+              }}
+            >
+              ?
+            </span>
+          </div>
           <select 
             value={nicheFilter} 
             onChange={(e) => handleNicheFilterChange(e.target.value)}

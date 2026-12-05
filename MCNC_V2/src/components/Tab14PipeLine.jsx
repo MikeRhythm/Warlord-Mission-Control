@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Key, ShieldCheck, ArrowRight, RefreshCw, Terminal, 
   Play, Volume2, Cpu, Sliders, Layers, Server, Zap, Check, Eye, EyeOff,
@@ -120,8 +120,77 @@ const INITIAL_PROVIDERS = [
     keys: [
       { id: 'kg-1', key: 'kg_cluster_node_daemon_port_8081', status: 'VALID', lastChecked: '07:42', credits: 'LOCAL_GPU' }
     ]
+  },
+  {
+    id: 'anthropic',
+    name: 'Anthropic (Claude Personal API)',
+    badge: 'CLIENT PAID API',
+    badgeColor: 'border-[#a855f7] text-[#a855f7] bg-[#a855f7]/10',
+    tier: 'Direct Claude Sonnet / Opus Coding & Architecture Key',
+    storageKey: 'MCNC_POOL_ANTHROPIC_V9',
+    endpoint: 'https://api.anthropic.com/v1',
+    quotaInfo: 'Client Direct Console Billing',
+    latency: '95ms',
+    status: 'STANDBY',
+    keys: []
+  },
+  {
+    id: 'xai',
+    name: 'xAI (Grok Personal API)',
+    badge: 'CLIENT PAID API',
+    badgeColor: 'border-[#a855f7] text-[#a855f7] bg-[#a855f7]/10',
+    tier: 'Direct Grok Reasoning & Real-Time Synthesis Key',
+    storageKey: 'MCNC_POOL_XAI_V9',
+    endpoint: 'https://api.x.ai/v1',
+    quotaInfo: 'Client Direct Console Billing',
+    latency: '88ms',
+    status: 'STANDBY',
+    keys: []
+  },
+  {
+    id: 'openai',
+    name: 'OpenAI (GPT / o-Series Personal API)',
+    badge: 'CLIENT PAID API',
+    badgeColor: 'border-[#a855f7] text-[#a855f7] bg-[#a855f7]/10',
+    tier: 'Direct GPT / Reasoning Frontier Key',
+    storageKey: 'MCNC_POOL_OPENAI_V9',
+    endpoint: 'https://api.openai.com/v1',
+    quotaInfo: 'Client Direct Console Billing',
+    latency: '92ms',
+    status: 'STANDBY',
+    keys: []
   }
 ];
+
+function getActiveOperatorId() {
+  try {
+    const rawUser = localStorage.getItem('mcnc_auth_user');
+    if (rawUser) {
+      const parsed = JSON.parse(rawUser);
+      if (parsed?.username) return String(parsed.username).trim();
+    }
+    const tenant = localStorage.getItem('mcnc_active_tenant');
+    if (tenant) return String(tenant).trim();
+  } catch (e) {}
+  return 'Mike';
+}
+
+function getTenantScopedStorageKey(baseKey, operatorId = getActiveOperatorId()) {
+  const safeOp = String(operatorId || 'Mike').replace(/[^a-zA-Z0-9_-]/g, '_');
+  return `${baseKey}__${safeOp}`;
+}
+
+function buildDefaultProvidersForUser(operatorId) {
+  const isMaster = String(operatorId || '').toLowerCase() === 'mike';
+  if (isMaster) return INITIAL_PROVIDERS;
+  // Clients start with 0 pre-filled master keys — 100% isolated personal portfolio
+  return INITIAL_PROVIDERS.map((p) => ({
+    ...p,
+    status: p.id === 'kaggle' ? 'STANDBY' : 'NO KEY',
+    keys: [],
+    usageData: p.usageData ? { ...p.usageData, usedChars: 0 } : undefined
+  }));
+}
 
 const WARLORD_16_CALIBRATED_ROSTER = [
   { id: 'monty', name: 'Monty', role: 'Chief of Staff', model: 'Google Gemini', voiceId: 'TX3LPaxmHKxFdv7VOQHJ', pitch: 1.0, speed: 1.0, tone: 0.2, testPhrase: 'Chief of Staff Monty online. Sovereign command sequence locked.' },
@@ -144,12 +213,21 @@ const WARLORD_16_CALIBRATED_ROSTER = [
 
 export default function Tab14PipeLine({ ws }) {
   const [activeTab, setActiveTab] = useState('PROVIDERS');
+  const [operatorId, setOperatorId] = useState(() => getActiveOperatorId());
+
   const [providers, setProviders] = useState(() => {
+    const op = getActiveOperatorId();
+    const defaults = buildDefaultProvidersForUser(op);
     try {
-      const stored = localStorage.getItem('MCNC_PROVIDER_KEY_POOLS_V9');
-      return stored ? JSON.parse(stored) : INITIAL_PROVIDERS;
+      const scopedKey = getTenantScopedStorageKey('MCNC_PROVIDER_KEY_POOLS_V9', op);
+      const stored = localStorage.getItem(scopedKey);
+      if (!stored) return defaults;
+      const parsed = JSON.parse(stored);
+      const existingIds = new Set(parsed.map((p) => p.id));
+      const missingDefaults = defaults.filter((p) => !existingIds.has(p.id));
+      return [...parsed, ...missingDefaults];
     } catch (e) {
-      return INITIAL_PROVIDERS;
+      return defaults;
     }
   });
 
@@ -160,7 +238,8 @@ export default function Tab14PipeLine({ ws }) {
 
   const [agents, setAgents] = useState(() => {
     try {
-      const stored = localStorage.getItem('MCNC_VOICE_ROSTER_CALIBRATED_V8');
+      const scopedVoiceKey = getTenantScopedStorageKey('MCNC_VOICE_ROSTER_CALIBRATED_V8', getActiveOperatorId());
+      const stored = localStorage.getItem(scopedVoiceKey) || localStorage.getItem('MCNC_VOICE_ROSTER_CALIBRATED_V8');
       return stored ? JSON.parse(stored) : WARLORD_16_CALIBRATED_ROSTER;
     } catch (e) {
       return WARLORD_16_CALIBRATED_ROSTER;
@@ -168,17 +247,50 @@ export default function Tab14PipeLine({ ws }) {
   });
 
   const [elevenApiKey, setElevenApiKey] = useState(() => {
-    return localStorage.getItem('MCNC_ELEVENLABS_KEY') || '';
+    return localStorage.getItem(getTenantScopedStorageKey('MCNC_ELEVENLABS_KEY', getActiveOperatorId())) || '';
   });
 
   const [logs, setLogs] = useState([
-    { id: 1, time: '07:48:10', tag: 'CLUSTER', text: 'Multi-Key Provider Deck initialized. NIM & Gemini pool managers ready.' },
-    { id: 2, time: '07:48:15', tag: 'BACKEND', text: 'Bridge Port 8081 cluster synchronization active.' }
+    { id: 1, time: '07:48:10', tag: 'CLUSTER', text: `Isolated Provider Deck initialized for operator [${getActiveOperatorId().toUpperCase()}].` },
+    { id: 2, time: '07:48:15', tag: 'BACKEND', text: 'Bridge Port 8081 per-tenant key vault synchronization active.' }
   ]);
 
+  // Reload isolated vault automatically if user switches tenant/login
+  useEffect(() => {
+    const syncTenantDeck = () => {
+      const op = getActiveOperatorId();
+      setOperatorId(op);
+      const defaults = buildDefaultProvidersForUser(op);
+      try {
+        const stored = localStorage.getItem(getTenantScopedStorageKey('MCNC_PROVIDER_KEY_POOLS_V9', op));
+        if (!stored) {
+          setProviders(defaults);
+        } else {
+          const parsed = JSON.parse(stored);
+          const existingIds = new Set(parsed.map((p) => p.id));
+          setProviders([...parsed, ...defaults.filter((p) => !existingIds.has(p.id))]);
+        }
+        setElevenApiKey(localStorage.getItem(getTenantScopedStorageKey('MCNC_ELEVENLABS_KEY', op)) || '');
+      } catch (e) {
+        setProviders(defaults);
+      }
+    };
+    window.addEventListener('storage', syncTenantDeck);
+    window.addEventListener('mcnc-tenant-changed', syncTenantDeck);
+    return () => {
+      window.removeEventListener('storage', syncTenantDeck);
+      window.removeEventListener('mcnc-tenant-changed', syncTenantDeck);
+    };
+  }, []);
+
   const saveProviders = (updated) => {
-    setProviders(updated);
-    localStorage.setItem('MCNC_PROVIDER_KEY_POOLS_V9', JSON.stringify(updated));
+    const normalized = updated.map((p) => ({
+      ...p,
+      status: p.keys.length > 0 ? 'ACTIVE' : 'NO KEY'
+    }));
+    setProviders(normalized);
+    localStorage.setItem(getTenantScopedStorageKey('MCNC_PROVIDER_KEY_POOLS_V9', operatorId), JSON.stringify(normalized));
+    window.dispatchEvent(new Event('mcnc-onboarding-updated'));
   };
 
   const updateAgentVoice = (id, field, val) => {
@@ -577,14 +689,14 @@ export default function Tab14PipeLine({ ws }) {
                     value={elevenApiKey}
                     onChange={(e) => {
                       setElevenApiKey(e.target.value);
-                      localStorage.setItem('MCNC_ELEVENLABS_KEY', e.target.value);
+                      localStorage.setItem(getTenantScopedStorageKey('MCNC_ELEVENLABS_KEY', operatorId), e.target.value);
                     }}
                     placeholder="Enter ElevenLabs API key for direct neural streaming..."
                     className="bg-[#14171c] border border-[#1f242d] rounded px-2.5 py-1 text-[9px] text-gray-200 font-mono w-96 outline-none focus:border-[#DAA520]"
                   />
                   <button
                     onClick={() => {
-                      localStorage.setItem('MCNC_ELEVENLABS_KEY', elevenApiKey);
+                      localStorage.setItem(getTenantScopedStorageKey('MCNC_ELEVENLABS_KEY', operatorId), elevenApiKey);
                       setLogs(prev => [
                         { id: Date.now(), time: new Date().toLocaleTimeString(), tag: 'VAULT', text: 'ElevenLabs master API key verified and locked in persistent vault.' },
                         ...prev.slice(0, 30)
@@ -837,20 +949,27 @@ export default function Tab14PipeLine({ ws }) {
 
                       saveProviders(updated);
 
-                      // Direct Sync with Base 1 Server daemon
+                      if (activeModalProvider.id === 'nvidia_nim') {
+                        localStorage.setItem(getTenantScopedStorageKey('MCNC_LAST_NIM_KEY_AT', operatorId), String(Date.now()));
+                        window.dispatchEvent(new Event('mcnc-onboarding-updated'));
+                      }
+
+                      // Direct Sync with Base 1 Per-Tenant Server Vault
                       try {
                         let syncUrl = '';
                         if (activeModalProvider.id === 'gemini') syncUrl = 'http://localhost:8081/api/cluster/gemini/add';
                         else if (activeModalProvider.id === 'nvidia_nim') syncUrl = 'http://localhost:8081/api/cluster/nim/add';
                         else if (activeModalProvider.id === 'groq') syncUrl = 'http://localhost:8081/api/cluster/groq/add';
+                        else syncUrl = `http://localhost:8081/api/cluster/${activeModalProvider.id}/add`;
 
                         if (syncUrl) {
                           await fetch(syncUrl, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ rawKeys: incoming.join('\n') })
+                            body: JSON.stringify({ rawKeys: incoming.join('\n'), operator: operatorId })
                           });
                         }
+                        await fetch('http://localhost:8081/api/llm/sync', { method: 'POST' });
                       } catch (e) {
                         console.warn("Backend sync failed:", e.message);
                       }

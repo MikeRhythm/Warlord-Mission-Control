@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { 
   RefreshCw, 
   Search, 
@@ -410,7 +410,8 @@ export default function Tab13Docs({ ws }) {
 
   const isCurrentDocTodo = selectedDoc && (
     selectedDoc.filename.toLowerCase().includes('todo') || 
-    (selectedDoc.title && selectedDoc.title.toLowerCase().includes('todo'))
+    (selectedDoc.title && selectedDoc.title.toLowerCase().includes('todo')) ||
+    (selectedDoc.niche && selectedDoc.niche.toLowerCase().includes('todo'))
   );
 
   // Parse markdown into discrete sections (### headings or DD Mon YYYY date blocks)

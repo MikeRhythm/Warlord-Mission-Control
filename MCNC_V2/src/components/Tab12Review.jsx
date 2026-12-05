@@ -1,33 +1,66 @@
-﻿import React, { useState } from 'react';
-import { Sparkles, Loader2, Database, AlertOctagon, CheckCircle, Trash2, Copy, Check } from 'lucide-react';
+import React, { useState } from 'react';
+import { Sparkles, Loader2, Database, AlertOctagon, CheckCircle, Trash2, Copy, Check, ShieldCheck, Cpu, Headphones } from 'lucide-react';
 import SpeakerBtn from './SpeakerBtn';
 
 const INITIAL_DOMAINS = [
-  'Market & Currency Pairs',
-  'System Architecture & Code',
-  'Hardware & Infrastructure',
-  'Tactical & Historical Archives',
-  'Cutting Edge AI',
-  'General Research'
+  'Agent Protocols & System SOPs',
+  'Client Onboarding & Operations',
+  'Cutting-Edge AI & Models',
+  'SEO & Search Domination',
+  'Email Marketing & Funnels',
+  'Social Media & Viral Distribution',
+  'Graphics, Branding & UI/UX',
+  'AI Side Hustles & Ventures',
+  'Quantitative Trading & MQL5',
+  'Engineering & Server Infrastructure'
 ];
 
 const INITIAL_SPECIALIZATIONS = {
-  'Market & Currency Pairs': ['EURUSD Volatility & London/NY Overlap', 'GBPUSD Flow & Liquidity', 'Cross-Asset Momentum'],
-  'System Architecture & Code': ['MQL5 / Node.js Bridges', 'React Vite Interfaces', 'OpenClaw Agent Routing', 'Reverse Engineering & Decompilation'],
-  'Hardware & Infrastructure': ['Dell PowerEdge R520 Logs', 'Base 1 Server Setup', 'Network & Power Routing'],
-  'Tactical & Historical Archives': ['Caprivi Patrol Memoirs', 'Zanzibar Operations', 'Riverine Navigation'],
-  'Cutting Edge AI': ['Hermes', 'Ollama Runtimes', 'Local LLM Ingestion'],
-  'General Research': ['General Intelligence', 'Open Source Tooling', 'Literature & Excerpts']
+  'Agent Protocols & System SOPs': ['16-Director Charters & Roles', 'System SOPs & Rules of Engagement', 'Multi-Model Routing & Escalation'],
+  'Client Onboarding & Operations': ['Client Onboarding & Setup', '80/20 OpenRouter Cost Playbook', 'Billing & Subscription Tiers'],
+  'Cutting-Edge AI & Models': ['Frontier LLMs (Claude / GPT / Grok)', 'Local & Open-Weights (Hermes / Ollama / Qwen)', 'Free-Tier Pools (NIM / Gemini / Groq)', 'AI Agents, MCP & Automation Workflows'],
+  'SEO & Search Domination': ['Cloudflare Edge SEO & Schema', 'Keyword & Search Intent Strategy', 'Technical Site Audits & Speed'],
+  'Email Marketing & Funnels': ['Automated Email Sequences', 'Landing Pages & Conversion Copy', 'Deliverability & List Segmentation'],
+  'Social Media & Viral Distribution': ['Short-Form Video & Clipping Engines', 'YouTube, TikTok & Instagram Growth', 'Pinterest & Visual Traffic Automation'],
+  'Graphics, Branding & UI/UX': ['High-Finance UI & Palette Systems', 'AI Image & Visual Prompting', 'Brand Identity & Marketing Assets'],
+  'AI Side Hustles & Ventures': ['Creator Bounties & Content Arbitrage', 'Micro-SaaS & Digital Products', 'AI Agency & Client Fulfillment'],
+  'Quantitative Trading & MQL5': ['MQL5 & Deriv Options Systems', 'Volatility & Trigger Analytics', 'Risk & Capital Guardrails'],
+  'Engineering & Server Infrastructure': ['Node.js & React Dashboards', 'Base 1 & Server Hardware', 'Oracle VPS & Cloudflare Tunnels']
 };
 
+function isExecAdminOperator() {
+  try {
+    const rawUser = localStorage.getItem('mcnc_auth_user');
+    if (rawUser) {
+      const parsed = JSON.parse(rawUser);
+      if (parsed?.role === 'EXEC_ADMIN') return true;
+      if (parsed?.username) return String(parsed.username).trim().toLowerCase() === 'mike';
+    }
+    const tenant = localStorage.getItem('mcnc_active_tenant');
+    if (tenant) return String(tenant).trim().toLowerCase() === 'mike';
+  } catch (e) {}
+  return true;
+}
+
 export default function Tab12Review() {
+  const [isAdmin, setIsAdmin] = useState(() => isExecAdminOperator());
+
+  React.useEffect(() => {
+    const syncRole = () => setIsAdmin(isExecAdminOperator());
+    window.addEventListener('storage', syncRole);
+    window.addEventListener('mcnc-tenant-changed', syncRole);
+    return () => {
+      window.removeEventListener('storage', syncRole);
+      window.removeEventListener('mcnc-tenant-changed', syncRole);
+    };
+  }, []);
   const [topicDomains, setTopicDomains] = useState(INITIAL_DOMAINS);
   const [specializationsMap, setSpecializationsMap] = useState(INITIAL_SPECIALIZATIONS);
 
   const [url, setUrl] = useState('');
   const [contentDump, setContentDump] = useState('');
-  const [topicDomain, setTopicDomain] = useState('Cutting Edge AI');
-  const [specialization, setSpecialization] = useState('Hermes');
+  const [topicDomain, setTopicDomain] = useState('Cutting-Edge AI & Models');
+  const [specialization, setSpecialization] = useState('Frontier LLMs (Claude / GPT / Grok)');
   const [pruneAndMerge, setPruneAndMerge] = useState(true);
 
   const [harvestedNugget, setHarvestedNugget] = useState(
@@ -268,6 +301,76 @@ export default function Tab12Review() {
       setIsSaving(false);
     }
   };
+
+  if (!isAdmin) {
+    return (
+      <div className="flex flex-col items-center justify-center h-full w-full bg-[#080a0c] text-xs font-mono text-[#e2e8f0] p-6 select-none">
+        <div
+          className="max-w-2xl w-full rounded-md border border-[#DAA520]/60 p-6 space-y-5 shadow-[0_0_30px_rgba(0,0,0,0.85)]"
+          style={{ background: 'linear-gradient(135deg, #162238 0%, #0b101b 55%, #080c14 100%)' }}
+        >
+          <div className="flex items-center justify-between border-b border-[#1e293b] pb-3">
+            <div className="flex items-center gap-2.5">
+              <ShieldCheck className="w-5 h-5 text-[#fbbf24]" />
+              <div>
+                <div className="text-sm font-bold text-[#fbbf24] tracking-wider uppercase">
+                  12 REVIEW // MANAGED INTELLIGENCE REFINERY
+                </div>
+                <div className="text-[10px] text-[#94a3b8]">
+                  CURATED &amp; MAINTAINED BY RHYTHMTRADINGCO RESEARCH OPERATIONS
+                </div>
+              </div>
+            </div>
+            <span className="px-2.5 py-1 rounded border border-[#10b981]/50 bg-[#10b981]/10 text-[#10b981] text-[9px] font-bold">
+              MANAGED SERVICE ACTIVE
+            </span>
+          </div>
+
+          <p className="text-[#e2e8f0] leading-relaxed text-[11px]">
+            You never have to waste time or API credits scraping videos and raw research feeds. Our research desk continuously tracks breakthroughs across the AI industry and distills them into verified operational dossiers inside <strong className="text-[#fbbf24]">13 DOCS</strong>—keeping your AI agents current before they execute any task.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[10px]">
+            <div className="bg-[#080c14] border border-[#1e293b] rounded p-3 space-y-1">
+              <div className="text-[#fbbf24] font-bold flex items-center gap-1.5">
+                <Cpu className="w-3.5 h-3.5" />
+                <span>MANDATORY AGENT BRIEFING BEFORE EXECUTION</span>
+              </div>
+              <p className="text-[#94a3b8] leading-relaxed">
+                <strong>13 DOCS</strong> is built primarily for your AI agents. Before an agent builds an automated email marketing strategy or deploys a workflow, it consults its assigned domain dossier in <strong>13 DOCS</strong> so every execution reflects current AI industry standards.
+              </p>
+            </div>
+
+            <div className="bg-[#080c14] border border-[#1e293b] rounded p-3 space-y-1">
+              <div className="text-[#38bdf8] font-bold flex items-center gap-1.5">
+                <Headphones className="w-3.5 h-3.5" />
+                <span>CLIENT ACCESS: READ OR LISTEN ANYTIME</span>
+              </div>
+              <p className="text-[#94a3b8] leading-relaxed">
+                While maintained for your agents, you have full visibility into <strong>13 DOCS</strong>. Browse any dossier to see what your agents know, or click the speaker icon to listen to audio briefings anytime.
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-2 border-t border-[#1e293b] flex items-center justify-between">
+            <span className="text-[9px] text-[#64748b]">
+              RAW VIDEO INGESTION IS RESTRICTED TO EXEC_ADMIN TO PROTECT YOUR API QUOTAS.
+            </span>
+            <button
+              onClick={() => {
+                const navButtons = Array.from(document.querySelectorAll('nav button'));
+                const docsBtn = navButtons.find((b) => b.textContent && b.textContent.includes('13 DOCS'));
+                if (docsBtn) docsBtn.click();
+              }}
+              className="px-4 py-2 rounded bg-[#fbbf24] hover:bg-[#f59e0b] text-black font-bold text-[10px] tracking-wider uppercase cursor-pointer transition-all"
+            >
+              OPEN 13 DOCS LIBRARY &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative flex flex-col h-full w-full bg-[#080a0c] text-xs font-mono text-[#e2e8f0] p-3 gap-3 select-none">

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import './index.css';
 import './high_finance_master.css';
 import { initGlobalInterceptor } from './utils/execBus';
@@ -18,6 +18,7 @@ import Tab12Review from './components/Tab12Review';
 import Tab13Docs from './components/Tab13Docs';
 import Tab14PipeLine from './components/Tab14PipeLine';
 import TabBriefModal from './components/TabBriefModal';
+import OnboardingDrawer, { evaluateOnboardingUrgency } from './components/OnboardingDrawer';
 
 // Initialize global network listener once across entire runtime
 initGlobalInterceptor();
@@ -61,6 +62,8 @@ export default function App() {
   // INITIALIZED TO FALSE: NEVER AUTO-POPS ON REFRESH
   const [showHeartbeatModal, setShowHeartbeatModal] = useState(false);
   const [showTabBriefModal, setShowTabBriefModal] = useState(false);
+  const [showOnboardingDrawer, setShowOnboardingDrawer] = useState(false);
+  const [onboardingState, setOnboardingState] = useState(() => evaluateOnboardingUrgency('01 EXEC'));
   const [showOverviewModal, setShowOverviewModal] = useState(false);
   const [overviewChapterIdx, setOverviewChapterIdx] = useState(0);
 
@@ -88,6 +91,7 @@ export default function App() {
       }
       if (e.key === 'Escape') {
         setShowOverviewModal(false);
+        setShowOnboardingDrawer(false);
       }
     };
     window.addEventListener('keydown', handleShortcut);
@@ -116,6 +120,22 @@ export default function App() {
       window.removeEventListener('mcnc-busy-state', handleBusy);
     };
   }, []);
+
+  // Recalculate Metal Midnight + Goldenrod Onboarding button state on tab change or key update
+  useEffect(() => {
+    const updateOnboardingStatus = () => {
+      setOnboardingState(evaluateOnboardingUrgency(activeTab));
+    };
+    updateOnboardingStatus();
+    window.addEventListener('mcnc-onboarding-updated', updateOnboardingStatus);
+    window.addEventListener('mcnc-tenant-changed', updateOnboardingStatus);
+    window.addEventListener('storage', updateOnboardingStatus);
+    return () => {
+      window.removeEventListener('mcnc-onboarding-updated', updateOnboardingStatus);
+      window.removeEventListener('mcnc-tenant-changed', updateOnboardingStatus);
+      window.removeEventListener('storage', updateOnboardingStatus);
+    };
+  }, [activeTab]);
 
   // WebSocket Connection Lifecycle
   useEffect(() => {
@@ -245,6 +265,72 @@ export default function App() {
             title="Executive Briefing: What This Tab Does (Shift + ?)"
           >
             <span>TAB BRIEF</span>
+          </button>
+
+          {/* 3. METAL MIDNIGHT + GOLDENROD CONTEXTUAL ONBOARDING TRIGGER */}
+          <button
+            onClick={() => setShowOnboardingDrawer(true)}
+            style={{
+              background: onboardingState.urgent
+                ? 'linear-gradient(135deg, #162238 0%, #0f172a 55%, #1e293b 100%)'
+                : '#080c14',
+              border: onboardingState.urgent
+                ? '1px solid rgba(251, 191, 36, 0.7)'
+                : '1px solid rgba(30, 41, 59, 0.75)',
+              color: onboardingState.urgent
+                ? '#fbbf24'
+                : 'rgba(251, 191, 36, 0.35)',
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: '11px',
+              fontWeight: '700',
+              padding: '4px 12px',
+              borderRadius: '4px',
+              cursor: 'pointer',
+              letterSpacing: '1px',
+              boxShadow: onboardingState.urgent
+                ? '0 0 12px rgba(251, 191, 36, 0.28), inset 0 1px 0 rgba(148, 163, 184, 0.25)'
+                : 'none',
+              transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.background = 'linear-gradient(135deg, #162238 0%, #0f172a 55%, #1e293b 100%)';
+              e.currentTarget.style.borderColor = '#fbbf24';
+              e.currentTarget.style.color = '#fbbf24';
+              e.currentTarget.style.boxShadow = '0 0 12px rgba(251, 191, 36, 0.28), inset 0 1px 0 rgba(148, 163, 184, 0.25)';
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.background = onboardingState.urgent
+                ? 'linear-gradient(135deg, #162238 0%, #0f172a 55%, #1e293b 100%)'
+                : '#080c14';
+              e.currentTarget.style.borderColor = onboardingState.urgent
+                ? 'rgba(251, 191, 36, 0.7)'
+                : 'rgba(30, 41, 59, 0.75)';
+              e.currentTarget.style.color = onboardingState.urgent
+                ? '#fbbf24'
+                : 'rgba(251, 191, 36, 0.35)';
+              e.currentTarget.style.boxShadow = onboardingState.urgent
+                ? '0 0 12px rgba(251, 191, 36, 0.28), inset 0 1px 0 rgba(148, 163, 184, 0.25)'
+                : 'none';
+            }}
+            title={onboardingState.urgent ? `Action Due (${onboardingState.badge}) — Click to view Onboarding Checklist` : 'Station Ready — Click to view Onboarding Receipt'}
+          >
+            {onboardingState.urgent && (
+              <span
+                style={{
+                  display: 'inline-block',
+                  width: '6px',
+                  height: '6px',
+                  borderRadius: '50%',
+                  backgroundColor: '#fbbf24',
+                  boxShadow: '0 0 8px #fbbf24',
+                  animation: 'pulse 1.5s infinite'
+                }}
+              />
+            )}
+            <span>ONBOARDING</span>
           </button>
         </div>
 
@@ -439,6 +525,13 @@ export default function App() {
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         allTabs={TABS}
+      />
+
+      <OnboardingDrawer
+        isOpen={showOnboardingDrawer}
+        onClose={() => setShowOnboardingDrawer(false)}
+        activeTabId={activeTab}
+        onNavigateTab={setActiveTab}
       />
 
       {/* FULL MCNC MASTER ARCHITECTURE OVERVIEW & GUEST ORIENTATION MODAL */}
