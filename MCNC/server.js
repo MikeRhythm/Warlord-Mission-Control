@@ -20,6 +20,7 @@ app.use(cors());
 app.use(express.json({ limit: '50mb', verify: (req, res, buf) => { req.rawBody = buf; } }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.resolve(__dirname, '..', 'MCNC_V2', 'dist')));
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -2287,10 +2288,10 @@ const { scrapeBounties } = require('./Bounty_Scraper');
 const { resolveTenantContext } = require('./Tenant_Scope_Resolver');
 const PORT = process.env.PORT || 8081;
 
+require('./PayFast_Billing')(app, DATA_PATH);
 require('./Auth_Middleware')(app, DATA_PATH);
 require('./Comms_Triage')(app, DATA_PATH);
 require('./Stripe_Billing')(app, DATA_PATH);
-require('./PayFast_Billing')(app, DATA_PATH);
 
 app.post('/api/campaigns/artifacts/delete', (req, res) => {
   try {
