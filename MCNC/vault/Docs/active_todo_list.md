@@ -1,4 +1,4 @@
-﻿# BASE 1 MISSION CONTROL // ACTIVE TASK REGISTER & ROADMAP
+# BASE 1 MISSION CONTROL // ACTIVE TASK REGISTER & ROADMAP
 **Authority:** Commander Mike // Supreme Command
 **Updated:** 2026-10-08
 **Classification:** Operational Master Task Board
@@ -26,3 +26,7 @@
 - [ ] **Tab 13 Unified Docs Sync:** Expand `/api/docs/refresh` in `server.js` to index `WASP Documents` and `vault`.
 - [ ] **Kaggle Bridge Verification:** Confirm Dual-T4 GPU fallback bridge responsiveness on port 8081.
 - [ ] **Zero-State Verification:** Ensure memory stability across all 16 director profiles to prevent NaN drift.
+
+05 Dec 2026
+• I think it's going to be very important  for us to also have  a detailed  onboarding process  explaining the various  actions that clients need to do  for example signing up and downloading the video and API keys  setting up the kaggle account  sitting up the cloudflare  oracle vpss  etc etc
+• we must also  have another look at  the  llms available to all of us  for example if I continue my subscription with Google pro  then I would like to be able to use  you  hydrogen  or  even  Neon  and other people as well will also have their own  and other people will also have their own  paid subscriptions potentially  so that when I do use Monty  in the mtnc dashboard  I can actually select that  so that's something to think about and something to update
