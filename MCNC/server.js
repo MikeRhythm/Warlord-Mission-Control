@@ -1,4 +1,4 @@
-﻿const { creditMeterMiddleware } = require('./Credit_Meter');
+const { creditMeterMiddleware } = require('./Credit_Meter');
 require('dotenv').config();
 const express = require('express');
 const http = require('http');
@@ -1777,7 +1777,9 @@ app.post('/api/chat', creditMeterMiddleware, async (req, res) => {
         let finalModel = "";
 
         while (attempt <= maxAttempts) {
-            const { reply, modelUsed } = await dispatchToBrain(baseSystemPrompt, currentPromptBody);
+            const rawPromptText = extractPromptText(currentPromptBody);
+            const enrichedPrompt = rawPromptText + resolveReferencedDirectories(rawPromptText) + resolveReferencedFiles(rawPromptText);
+            const { reply, modelUsed } = await llmRouter.dispatchToBrain(baseSystemPrompt, { ...currentPromptBody, prompt: enrichedPrompt }, __tCtx);
             finalModel = modelUsed;
             
             const audit = warlordJudgeInterceptor(reply);
@@ -2292,6 +2294,19 @@ require('./PayFast_Billing')(app, DATA_PATH);
 require('./Auth_Middleware')(app, DATA_PATH);
 require('./Comms_Triage')(app, DATA_PATH);
 require('./Stripe_Billing')(app, DATA_PATH);
+
+// Dynamic Multi-Provider LLM Router & Discipline Auto-Selector
+const { createLLMRouter } = require('./LLM_Router');
+const llmRouter = createLLMRouter({
+    keysDir: KEYS_DIR,
+    resolveTenantContext,
+    broadcast
+});
+llmRouter.mountRoutes(app);
+llmRouter.syncProviderRegistry(true).catch(() => {});
+cron.schedule('0 */6 * * *', () => {
+    llmRouter.syncProviderRegistry(true).catch(() => {});
+});
 
 app.post('/api/campaigns/artifacts/delete', (req, res) => {
   try {

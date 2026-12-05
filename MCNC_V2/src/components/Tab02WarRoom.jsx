@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { 
   Paperclip, ChevronDown, ChevronUp, AlertOctagon, Loader2, Check, UserCheck, Mic, MicOff, X, Copy, Square, Cpu, CheckSquare, Sparkles, FileText, Server, AlertTriangle, Eye, Trash2, Code, ArrowRight, Lock, RotateCcw
 } from 'lucide-react';
@@ -162,6 +162,13 @@ export default function Tab02WarRoom({ ws }) {
     return localStorage.getItem('MCNC_SELECTED_LLM') || 'LOCAL_CLUSTERS';
   });
 
+  // Live Dynamic Model Pools (Synced from LLM_Router.js)
+  const [livePools, setLivePools] = useState({
+    KAGGLE: KAGGLE_MODELS_POOL,
+    LOCAL: LOCAL_CLUSTERS_MODELS_POOL,
+    ELITE: ELITE_MODELS_POOL
+  });
+
   // Dynamic Selected Sub-Models
   const [selectedSubModels, setSelectedSubModels] = useState(() => {
     const defaultPlatform = localStorage.getItem('MCNC_SELECTED_LLM') || 'LOCAL_CLUSTERS';
@@ -173,6 +180,48 @@ export default function Tab02WarRoom({ ws }) {
     }
     return ELITE_MODELS_POOL.map(m => m.id);
   });
+
+  useEffect(() => {
+    const loadLiveWarRoomPools = async () => {
+      try {
+        const res = await fetch('http://localhost:8081/api/llm/models?mode=code');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data.tiers)) return;
+
+        const mapTierModels = (tierIds, limit) => {
+          const roles = ['Architectural Synthesis', 'Logic & Scaffolding', 'Contextual Deep Dive', 'Validation & PRD Lock', 'Sovereign Fallback'];
+          const collected = data.tiers
+            .filter(t => tierIds.includes(t.id) && t.available)
+            .flatMap(t => t.models || [])
+            .slice(0, limit);
+          return collected.map((m, idx) => ({
+            id: m.id,
+            name: m.name || m.id,
+            role: roles[idx] || 'Cascade Specialist',
+            tag: m.badge || `Turn ${idx + 1}`
+          }));
+        };
+
+        const nextKaggle = mapTierModels(['tier4'], 4);
+        const nextLocal  = mapTierModels(['tier2', 'tier2b', 'tier2c', 'tier1'], 5);
+        const nextElite  = mapTierModels(['tier3'], 4);
+
+        const updatedPools = {
+          KAGGLE: nextKaggle.length > 0 ? nextKaggle : KAGGLE_MODELS_POOL,
+          LOCAL:  nextLocal.length > 0  ? nextLocal  : LOCAL_CLUSTERS_MODELS_POOL,
+          ELITE:  nextElite.length > 0  ? nextElite  : ELITE_MODELS_POOL
+        };
+        setLivePools(updatedPools);
+
+        const activePlat = localStorage.getItem('MCNC_SELECTED_LLM') || 'LOCAL_CLUSTERS';
+        if (activePlat === 'KAGGLE-T4') setSelectedSubModels(updatedPools.KAGGLE.map(m => m.id));
+        else if (activePlat === 'LOCAL_CLUSTERS') setSelectedSubModels(updatedPools.LOCAL.slice(0, 4).map(m => m.id));
+        else setSelectedSubModels(updatedPools.ELITE.map(m => m.id));
+      } catch (e) {}
+    };
+    loadLiveWarRoomPools();
+  }, []);
   
   const [projects, setProjects] = useState(() => {
     try {
@@ -790,11 +839,11 @@ export default function Tab02WarRoom({ ws }) {
   const handleSwitchPlatform = (targetPlatform) => {
     setSelectedLLM(targetPlatform);
     if (targetPlatform === 'KAGGLE-T4') {
-      setSelectedSubModels(KAGGLE_MODELS_POOL.map(m => m.id));
+      setSelectedSubModels(livePools.KAGGLE.map(m => m.id));
     } else if (targetPlatform === 'LOCAL_CLUSTERS') {
-      setSelectedSubModels(LOCAL_CLUSTERS_MODELS_POOL.slice(0, 4).map(m => m.id));
+      setSelectedSubModels(livePools.LOCAL.slice(0, 4).map(m => m.id));
     } else {
-      setSelectedSubModels(ELITE_MODELS_POOL.map(m => m.id));
+      setSelectedSubModels(livePools.ELITE.map(m => m.id));
     }
   };
 
@@ -808,9 +857,9 @@ export default function Tab02WarRoom({ ws }) {
   };
 
   const selectAllSubModels = () => {
-    let currentPool = LOCAL_CLUSTERS_MODELS_POOL;
-    if (selectedLLM === 'KAGGLE-T4') currentPool = KAGGLE_MODELS_POOL;
-    if (selectedLLM === 'ELITE_CASCADE') currentPool = ELITE_MODELS_POOL;
+    let currentPool = livePools.LOCAL;
+    if (selectedLLM === 'KAGGLE-T4') currentPool = livePools.KAGGLE;
+    if (selectedLLM === 'ELITE_CASCADE') currentPool = livePools.ELITE;
     setSelectedSubModels(currentPool.map(m => m.id));
   };
 
@@ -1029,9 +1078,7 @@ ${activeDirective}`;
     setInputBuffer('');
 
     try {
-      const codeModel = selectedLLM === 'ELITE_CASCADE' 
-        ? 'anthropic/claude-3.5-sonnet-20241022' 
-        : 'meta-llama/llama-3.3-70b-instruct';
+      const codeModel = selectedSubModels[0] || 'AUTO';
 
       const payload = {
         prompt: stage2Prompt,
@@ -1154,9 +1201,9 @@ ${activeDirective}`;
       setIsBoardroomOpen(true); 
       setIsDirectorsOpen(false);
 
-      let activePool = LOCAL_CLUSTERS_MODELS_POOL;
-      if (selectedLLM === 'KAGGLE-T4') activePool = KAGGLE_MODELS_POOL;
-      if (selectedLLM === 'ELITE_CASCADE') activePool = ELITE_MODELS_POOL;
+      let activePool = livePools.LOCAL;
+      if (selectedLLM === 'KAGGLE-T4') activePool = livePools.KAGGLE;
+      if (selectedLLM === 'ELITE_CASCADE') activePool = livePools.ELITE;
 
       const filteredExecutionChain = activePool.filter(m => selectedSubModels.includes(m.id));
 
@@ -1348,9 +1395,9 @@ ${activeDirective}`;
 
   const lastAgentLog = [...streamLog].reverse().find(l => l.type === 'agent' || l.type === 'system');
   
-  let currentSubPool = LOCAL_CLUSTERS_MODELS_POOL;
-  if (selectedLLM === 'KAGGLE-T4') currentSubPool = KAGGLE_MODELS_POOL;
-  if (selectedLLM === 'ELITE_CASCADE') currentSubPool = ELITE_MODELS_POOL;
+  let currentSubPool = livePools.LOCAL;
+  if (selectedLLM === 'KAGGLE-T4') currentSubPool = livePools.KAGGLE;
+  if (selectedLLM === 'ELITE_CASCADE') currentSubPool = livePools.ELITE;
   
   const isCascadeMode = selectedSubModels.length > 1;
 

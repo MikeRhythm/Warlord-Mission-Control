@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { 
   RefreshCw, 
   Search, 
@@ -14,7 +14,10 @@ import {
   Send,
   Calendar,
   Zap,
-  Wand2
+  Wand2,
+  Trash2,
+  CheckSquare,
+  Square
 } from 'lucide-react';
 import SpeakerBtn from './SpeakerBtn';
 
@@ -45,10 +48,11 @@ export default function Tab13Docs({ ws }) {
   const [newContent, setNewContent] = useState('');
   const [isModalRecording, setIsModalRecording] = useState(false);
 
-  // To-Do Prompter States
+  // To-Do Prompter & Section Mutation States
   const [todoInput, setTodoInput] = useState('');
   const [isTodoRecording, setIsTodoRecording] = useState(false);
   const [isAddingTodo, setIsAddingTodo] = useState(false);
+  const [isMutatingTodo, setIsMutatingTodo] = useState(false);
 
   // Speech Recognition Refs
   const modalRecognitionRef = useRef(null);
@@ -200,6 +204,33 @@ export default function Tab13Docs({ ws }) {
       console.error('Failed to commit doc to disk:', err);
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  // Persist direct markdown mutations (section delete, item delete, checkbox toggle)
+  const commitTodoMarkdown = async (updatedMarkdown) => {
+    if (!selectedDoc) return;
+    setIsMutatingTodo(true);
+    try {
+      const res = await fetch('http://localhost:8081/api/docs/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          filePath: selectedDoc.path,
+          filename: selectedDoc.filename,
+          title: selectedDoc.title || selectedDoc.filename.replace('.md', ''),
+          domain: selectedDoc.domain || 'Vault',
+          niche: selectedDoc.niche || 'General',
+          content: updatedMarkdown
+        })
+      });
+      if (res.ok) {
+        await fetchDocs();
+      }
+    } catch (err) {
+      console.error('Failed to commit todo mutation:', err);
+    } finally {
+      setIsMutatingTodo(false);
     }
   };
 
@@ -379,8 +410,114 @@ export default function Tab13Docs({ ws }) {
 
   const isCurrentDocTodo = selectedDoc && (
     selectedDoc.filename.toLowerCase().includes('todo') || 
-    (selectedDoc.title && selectedDoc.title.toLowerCase().includes('todo'))
+    (selectedDoc.title && selectedDoc.title.toLowerCase().includes('todo')) ||
+    (selectedDoc.niche && selectedDoc.niche.toLowerCase().includes('todo'))
   );
+
+  // Parse markdown into discrete sections (### headings or DD Mon YYYY date blocks)
+  const parsedTodoSections = useMemo(() => {
+    if (!isCurrentDocTodo || !selectedDoc || !selectedDoc.content) return [];
+    const lines = selectedDoc.content.split(/\r?\n/);
+    const sections = [];
+    let current = null;
+
+    const isHeaderLine = (trimmed) => {
+      if (/^#{1,4}\s+/.test(trimmed)) return true;
+      if (/^\d{1,2}\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{4}$/i.test(trimmed)) return true;
+      return false;
+    };
+
+    lines.forEach((line, idx) => {
+      const trimmed = line.trim();
+      if (isHeaderLine(trimmed)) {
+        if (current) {
+          current.endLine = idx - 1;
+          sections.push(current);
+        }
+        current = {
+          id: `sec_${idx}`,
+          header: trimmed.replace(/^#{1,4}\s+/, ''),
+          rawHeader: line,
+          startLine: idx,
+          endLine: idx,
+          items: []
+        };
+      } else {
+        if (!current) {
+          if (trimmed === '' || trimmed === '---') return;
+          current = {
+            id: `sec_${idx}`,
+            header: 'GENERAL REGISTER',
+            rawHeader: '',
+            startLine: idx,
+            endLine: idx,
+            items: []
+          };
+        }
+        if (trimmed !== '' && trimmed !== '---') {
+          const checkedMatch = trimmed.match(/^-\s*\[x\]\s*(.*)$/i);
+          const uncheckedMatch = trimmed.match(/^-\s*\[\s\]\s*(.*)$/);
+          const bulletMatch = trimmed.match(/^[•\-\*]\s*(.*)$/);
+
+          if (checkedMatch) {
+            current.items.push({ lineIndex: idx, type: 'checkbox', checked: true, text: checkedMatch[1], raw: line });
+          } else if (uncheckedMatch) {
+            current.items.push({ lineIndex: idx, type: 'checkbox', checked: false, text: uncheckedMatch[1], raw: line });
+          } else if (bulletMatch) {
+            current.items.push({ lineIndex: idx, type: 'bullet', checked: false, text: bulletMatch[1], raw: line });
+          } else {
+            current.items.push({ lineIndex: idx, type: 'text', checked: false, text: trimmed, raw: line });
+          }
+        }
+      }
+    });
+
+    if (current) {
+      current.endLine = lines.length - 1;
+      sections.push(current);
+    }
+
+    return sections;
+  }, [isCurrentDocTodo, selectedDoc]);
+
+  const handleDeleteSection = async (section) => {
+    if (!selectedDoc || !selectedDoc.content || isMutatingTodo) return;
+    if (!window.confirm(`Delete entire section "${section.header}" and all ${section.items.length} item(s) inside it?`)) return;
+
+    const lines = selectedDoc.content.split(/\r?\n/);
+    let removeEnd = section.endLine;
+    while (removeEnd + 1 < lines.length && (lines[removeEnd + 1].trim() === '' || lines[removeEnd + 1].trim() === '---')) {
+      removeEnd++;
+    }
+    const nextLines = [
+      ...lines.slice(0, section.startLine),
+      ...lines.slice(removeEnd + 1)
+    ];
+    const updatedContent = nextLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    await commitTodoMarkdown(updatedContent);
+  };
+
+  const handleDeleteTodoItem = async (item) => {
+    if (!selectedDoc || !selectedDoc.content || isMutatingTodo) return;
+    const lines = selectedDoc.content.split(/\r?\n/);
+    const nextLines = lines.filter((_, idx) => idx !== item.lineIndex);
+    const updatedContent = nextLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    await commitTodoMarkdown(updatedContent);
+  };
+
+  const handleToggleTodoItem = async (item) => {
+    if (!selectedDoc || !selectedDoc.content || isMutatingTodo) return;
+    const lines = selectedDoc.content.split(/\r?\n/);
+    const targetLine = lines[item.lineIndex];
+    if (/^-\s*\[x\]/i.test(targetLine.trim())) {
+      lines[item.lineIndex] = targetLine.replace(/^(\s*-\s*)\[x\]/i, '$1[ ]');
+    } else if (/^-\s*\[\s\]/.test(targetLine.trim())) {
+      lines[item.lineIndex] = targetLine.replace(/^(\s*-\s*)\[\s\]/, '$1[x]');
+    } else if (/^\s*[•\-\*]\s+/.test(targetLine)) {
+      lines[item.lineIndex] = targetLine.replace(/^(\s*)[•\-\*]\s+/, '$1- [x] ');
+    }
+    await commitTodoMarkdown(lines.join('\n'));
+  };
 
   // Accurate check for archived thread
   const isArchivedThread = selectedDoc && (
@@ -608,7 +745,7 @@ export default function Tab13Docs({ ws }) {
                         {doc.domain} &gt; {doc.niche}
                       </div>
                     </div>
-                    <span style={{ fontSize: '0.6rem', color: '#DAA520', border: '1px solid #2a313d', padding: '2px 5px', borderRadius: '2px', shrink: 0 }}>
+                    <span style={{ fontSize: '0.6rem', color: '#DAA520', border: '1px solid #2a313d', padding: '2px 5px', borderRadius: '2px', flexShrink: 0 }}>
                       MD
                     </span>
                   </div>
@@ -910,6 +1047,150 @@ export default function Tab13Docs({ ws }) {
                         boxSizing: 'border-box' 
                       }}
                     />
+                  </div>
+                ) : isCurrentDocTodo && parsedTodoSections.length > 0 ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                    {parsedTodoSections.map((section) => (
+                      <div
+                        key={section.id}
+                        style={{
+                          backgroundColor: '#101318',
+                          border: '1px solid #1f242d',
+                          borderRadius: '4px',
+                          overflow: 'hidden'
+                        }}
+                      >
+                        {/* SECTION HEADER WITH RIGHT-ALIGNED TRASH BIN & GOLDENROD HELP TOOLTIP */}
+                        <div style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          padding: '8px 12px',
+                          backgroundColor: '#141820',
+                          borderBottom: '1px solid #1f242d'
+                        }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <span style={{ color: '#DAA520', fontSize: '0.8rem', fontWeight: 'bold', letterSpacing: '0.5px' }}>
+                              {section.header}
+                            </span>
+                            <span style={{ fontSize: '0.65rem', color: '#64748b' }}>
+                              ({section.items.length} {section.items.length === 1 ? 'item' : 'items'})
+                            </span>
+                            <span
+                              title="Section controls: Click checkboxes to mark tasks complete, or click the Trash Bin on the right to delete an item or purge the entire section from disk."
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                width: '14px',
+                                height: '14px',
+                                borderRadius: '50%',
+                                border: '1px solid #DAA520',
+                                color: '#DAA520',
+                                fontSize: '0.6rem',
+                                fontWeight: 'bold',
+                                cursor: 'help'
+                              }}
+                            >
+                              ?
+                            </span>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteSection(section)}
+                            disabled={isMutatingTodo}
+                            title={`Delete entire section "${section.header}"`}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              padding: '4px 8px',
+                              backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                              border: '1px solid rgba(239, 68, 68, 0.45)',
+                              color: '#ef4444',
+                              fontSize: '0.66rem',
+                              fontWeight: 'bold',
+                              cursor: isMutatingTodo ? 'not-allowed' : 'pointer',
+                              borderRadius: '3px',
+                              transition: 'all 0.15s ease'
+                            }}
+                          >
+                            <Trash2 style={{ width: '12px', height: '12px' }} />
+                            <span>DELETE SECTION</span>
+                          </button>
+                        </div>
+
+                        {/* SECTION ITEMS WITH INDIVIDUAL RIGHT-ALIGNED TRASH BINS */}
+                        <div style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                          {section.items.length === 0 ? (
+                            <div style={{ fontSize: '0.72rem', color: '#64748b', fontStyle: 'italic' }}>
+                              Empty section.
+                            </div>
+                          ) : (
+                            section.items.map((item) => (
+                              <div
+                                key={item.lineIndex}
+                                style={{
+                                  display: 'flex',
+                                  justifyContent: 'space-between',
+                                  alignItems: 'flex-start',
+                                  gap: '10px',
+                                  padding: '6px 8px',
+                                  backgroundColor: item.checked ? 'rgba(16, 185, 129, 0.04)' : '#0d1015',
+                                  border: '1px solid #1a1f29',
+                                  borderRadius: '3px'
+                                }}
+                              >
+                                <div
+                                  onClick={() => handleToggleTodoItem(item)}
+                                  title="Click to toggle completed status"
+                                  style={{
+                                    display: 'flex',
+                                    alignItems: 'flex-start',
+                                    gap: '8px',
+                                    flex: 1,
+                                    cursor: 'pointer',
+                                    fontSize: '0.76rem',
+                                    lineHeight: '1.5',
+                                    color: item.checked ? '#64748b' : '#cbd5e1',
+                                    textDecoration: item.checked ? 'line-through' : 'none'
+                                  }}
+                                >
+                                  {item.checked ? (
+                                    <CheckSquare style={{ width: '14px', height: '14px', color: '#10b981', flexShrink: 0, marginTop: '3px' }} />
+                                  ) : (
+                                    <Square style={{ width: '14px', height: '14px', color: '#DAA520', flexShrink: 0, marginTop: '3px' }} />
+                                  )}
+                                  <span style={{ wordBreak: 'break-word' }}>{item.text}</span>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteTodoItem(item)}
+                                  disabled={isMutatingTodo}
+                                  title="Delete this task item"
+                                  style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    padding: '4px',
+                                    backgroundColor: 'transparent',
+                                    border: '1px solid #262c38',
+                                    color: '#ef4444',
+                                    cursor: isMutatingTodo ? 'not-allowed' : 'pointer',
+                                    borderRadius: '3px',
+                                    flexShrink: 0
+                                  }}
+                                >
+                                  <Trash2 style={{ width: '12px', height: '12px' }} />
+                                </button>
+                              </div>
+                            ))
+                          )}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 ) : (
                   <pre style={{ 

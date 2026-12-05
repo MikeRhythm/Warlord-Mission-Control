@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 
 // ============================================================================
 // MCNC TAB 01 EXEC // PERSISTENT MULTI-CHAT & DOMAIN-AWARE COCKPIT
@@ -58,13 +58,50 @@ export default function Tab01Exec({ ws }) {
     return localStorage.getItem('mcnc_active_mode') || 'general';
   });
 
+  const [liveTiers, setLiveTiers] = useState(null);
+  const [isSyncingModels, setIsSyncingModels] = useState(false);
+
+  const fetchLiveModels = async (modeToLoad, autoSelectTop = false, forceRefresh = false) => {
+    setIsSyncingModels(true);
+    try {
+      const url = http://localhost:8081/api/llm/models?mode=;
+      const res = await fetch(url);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.tiers) && data.tiers.length > 0) {
+          setLiveTiers(data.tiers);
+        }
+        if (autoSelectTop && data.recommended && data.recommended.id) {
+          handleSelectModel(data.recommended.id);
+          if (data.recommended.tierId) {
+            setCollapsedTiers((prev) => ({ ...prev, [data.recommended.tierId]: false }));
+          }
+          setRoutingRationale(AUTO-SELECTED []:  ());
+          setTimeout(() => setRoutingRationale(''), 5000);
+        }
+      }
+    } catch (e) {
+      console.warn('Live LLM registry unavailable, using local fallback:', e.message);
+    } finally {
+      setIsSyncingModels(false);
+    }
+  };
+
   const setActiveMode = (mode) => {
     setActiveModeState(mode);
     localStorage.setItem('mcnc_active_mode', mode);
+    fetchLiveModels(mode, true, false);
   };
 
-  // --- Dynamic Model Sorter ---
+  useEffect(() => {
+    fetchLiveModels(activeMode, false, false);
+  }, []);
+
+  // --- Dynamic Model Sorter (Live Registry with Fallback) ---
   const modelTiers = useMemo(() => {
+    if (Array.isArray(liveTiers) && liveTiers.length > 0) {
+      return liveTiers;
+    }
     return RAW_MODEL_TIERS.map((tier) => {
       const sortedModels = [...tier.models].sort((a, b) => {
         const scoreA = a.scores[activeMode] || 0;
@@ -73,10 +110,11 @@ export default function Tab01Exec({ ws }) {
       });
       return {
         ...tier,
+        available: true,
         models: sortedModels
       };
     });
-  }, [activeMode]);
+  }, [liveTiers, activeMode]);
 
   // --- Brain & Model Hierarchy (Auto-Upgrades Retired 3.5 Slugs) ---
   const [selectedBrain, setSelectedBrain] = useState(() => {
@@ -90,6 +128,8 @@ export default function Tab01Exec({ ws }) {
   const [collapsedTiers, setCollapsedTiers] = useState({
     tier1: true,
     tier2: true,
+    tier2b: true,
+    tier2c: true,
     tier3: true,
     tier4: true
   });
@@ -228,16 +268,65 @@ export default function Tab01Exec({ ws }) {
     };
   }, [selectedBrain, activeMode, activeProject]);
 
-  // --- Catalog API Calls (Dynamic Disk Mount) ---
+  // --- Catalog API Calls (Strict Disk-Truth Filter + Deduplication) ---
   const fetchChatCatalog = async () => {
     try {
-      const res = await fetch('http://localhost:8082/api/chats/all');
-      const data = await res.json();
+      const [chatsRes, projectsRes] = await Promise.all([
+        fetch('http://localhost:8082/api/chats/all'),
+        fetch('http://localhost:8082/api/projects').catch(() => null)
+      ]);
+      const data = await chatsRes.json();
+      const projData = projectsRes && projectsRes.ok ? await projectsRes.json() : null;
+
+      // Build canonical map of active on-disk projects from Tab 03 Projects endpoint
+      const canonicalDiskMap = new Map();
+      canonicalDiskMap.set('general_chats', 'General_Chats');
+
+      if (projData && projData.success && Array.isArray(projData.projects)) {
+        projData.projects
+          .filter(p => p.status !== 'ARCHIVED')
+          .forEach(p => {
+            const canonicalId = String(p.id || p.name || '').trim().replace(/\s+/g, '_');
+            const key = normalizeProjectKey(canonicalId);
+            if (key && !canonicalDiskMap.has(key)) {
+              canonicalDiskMap.set(key, canonicalId);
+            }
+          });
+      }
+
       if (data.success && data.catalog) {
-        setChatCatalog(data.catalog);
-        const projects = Object.keys(data.catalog);
-        if (projects.length > 0 && !data.catalog[activeProject]) {
-          const preferred = projects.find(p => normalizeProjectKey(p) === 'bounty_engine') || projects[0];
+        const cleanCatalog = {};
+
+        // Seed General_Chats + all active disk projects in exact canonical order
+        canonicalDiskMap.forEach((canonicalName) => {
+          cleanCatalog[canonicalName] = [];
+        });
+
+        Object.entries(data.catalog).forEach(([rawKey, threads]) => {
+          const norm = normalizeProjectKey(rawKey);
+          const hasDiskList = canonicalDiskMap.size > 1;
+          if (hasDiskList && !canonicalDiskMap.has(norm)) {
+            return; // Drop orphaned ledgers whose project was deleted (e.g. RHYTHM TRADING)
+          }
+
+          const targetLabel = canonicalDiskMap.get(norm) || rawKey;
+          if (!cleanCatalog[targetLabel]) {
+            cleanCatalog[targetLabel] = [];
+          }
+
+          const existingIds = new Set(cleanCatalog[targetLabel].map(t => t.id));
+          (threads || []).forEach(thread => {
+            if (!existingIds.has(thread.id)) {
+              existingIds.add(thread.id);
+              cleanCatalog[targetLabel].push({ ...thread, project: targetLabel });
+            }
+          });
+        });
+
+        setChatCatalog(cleanCatalog);
+        const validKeys = Object.keys(cleanCatalog);
+        if (validKeys.length > 0 && !cleanCatalog[activeProject]) {
+          const preferred = validKeys.find(p => normalizeProjectKey(p) === 'bounty_engine') || validKeys[0];
           setActiveProject(preferred);
         }
       }
@@ -822,6 +911,7 @@ export default function Tab01Exec({ ws }) {
         signal: abortControllerRef.current.signal,
         body: JSON.stringify({
           model: dispatchModel,
+          mode: activeMode,
           prompt: payloadText,
           project: activeProject,
           chatId: activeChatId,
@@ -1054,7 +1144,7 @@ export default function Tab01Exec({ ws }) {
           })}
         </div>
 
-        {/* DYNAMIC CHAT CATALOG LEDGERS (DRIVEN BY DISK VIA /api/chats/all) */}
+        {/* DYNAMIC CHAT CATALOG LEDGERS (DRIVEN BY DISK TRUTH) */}
         <div className="mt-6 border-t border-[#1f242d] pt-3 p-2 flex flex-col shrink-0 bg-[#0d0f12]">
           <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-[#1f242d]">
             <span className="text-[10px] font-bold text-[#DAA520] tracking-wider uppercase">
