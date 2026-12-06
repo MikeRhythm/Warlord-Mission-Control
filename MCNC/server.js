@@ -858,6 +858,7 @@ async function getLiveOpenRouterModels() {
 getLiveOpenRouterModels();
 
 app.get('/api/openrouter/balance', async (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     const openRouterKey = process.env.OPENROUTER_API_KEY || process.env.VITE_OPENROUTER_API_KEY;
     if (!openRouterKey) return res.status(401).json({ error: 'Missing OpenRouter API Key in .env' });
 
@@ -1222,6 +1223,7 @@ app.post('/api/tools/read', async (req, res) => {
 });
 
 app.post('/api/tools/write', async (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     try {
         const { filePath, content, confirmed } = req.body;
         if (!filePath) return res.status(400).json({ status: 'ERROR', message: 'filePath is required.' });
@@ -1342,11 +1344,13 @@ app.post('/api/tts', async (req, res) => {
 // CLUSTERS CONTROLLER (NIM, GROQ, GEMINI)
 // ==========================================
 app.get('/api/cluster/nim/keys', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     const keys = readNimCluster().keys.map(k => ({ masked: `nvapi-...${k.key.slice(-6)}`, status: k.status }));
     res.json({ total: keys.length, active: keys.filter(k => k.status === 'ACTIVE' || k.status === 'VALID').length, keys });
 });
 
 app.post('/api/cluster/nim/add', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     const { rawKeys } = req.body;
     if (!rawKeys) return res.status(400).json({ error: 'No keys provided.' });
     const keyList = rawKeys.split(/[\n,]+/).map(k => k.trim()).filter(k => k.startsWith('nvapi-'));
@@ -1365,11 +1369,13 @@ app.post('/api/cluster/nim/add', (req, res) => {
 });
 
 app.get('/api/cluster/groq/keys', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     const keys = readGroqCluster().keys.map(k => ({ masked: `gsk_...${k.key.slice(-6)}`, status: k.status }));
     res.json({ total: keys.length, active: keys.filter(k => k.status === 'ACTIVE' || k.status === 'VALID').length, keys });
 });
 
 app.post('/api/cluster/groq/add', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     const { rawKeys } = req.body;
     if (!rawKeys) return res.status(400).json({ error: 'No keys provided.' });
     const keyList = rawKeys.split(/[\n,]+/).map(k => k.trim()).filter(k => k.startsWith('gsk_'));
@@ -1388,11 +1394,13 @@ app.post('/api/cluster/groq/add', (req, res) => {
 });
 
 app.get('/api/cluster/gemini/keys', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     const keys = readGeminiCluster().keys.map(k => ({ masked: `AIza...${k.key.slice(-6)}`, status: k.status }));
     res.json({ total: keys.length, active: keys.filter(k => k.status === 'ACTIVE' || k.status === 'VALID').length, keys });
 });
 
 app.post('/api/cluster/gemini/add', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     const { rawKeys } = req.body;
     if (!rawKeys) return res.status(400).json({ error: 'No keys provided.' });
     const keyList = rawKeys.split(/[\n,]+/).map(k => k.trim()).filter(k => k.startsWith('AIza'));
@@ -1414,6 +1422,7 @@ app.post('/api/cluster/gemini/add', (req, res) => {
 // TAB 12 REFINERY HARVESTER
 // ==========================================
 app.post('/api/harvest', async (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     try {
         const { url, contentDump, topicDomain, specialization } = req.body;
         let rawContent = (contentDump || '').trim();
@@ -1609,6 +1618,7 @@ app.get('/api/docs/refresh', (req, res) => {
 });
 
 app.post('/api/docs/save', async (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     try {
         const { filename, domain, niche, specialization, content, filePath } = req.body;
         if (!content || !content.trim()) return res.status(400).json({ error: 'Content payload is empty.' });
@@ -2251,6 +2261,7 @@ app.get('/api/campaigns/artifacts/:projectId', (req, res) => {
 // UNIFIED NUCLEAR PURGE CONTROLLER
 // ==========================================
 app.post('/api/projects/purge', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     try {
         const { projectName } = req.body;
         if (!projectName) return res.status(400).json({ success: false, error: 'Project name required.' });
@@ -2288,6 +2299,19 @@ app.post('/api/projects/purge', (req, res) => {
 
 const { scrapeBounties } = require('./Bounty_Scraper');
 const { resolveTenantContext } = require('./Tenant_Scope_Resolver');
+
+function requireExecAdmin(req, res) {
+    const ctx = resolveTenantContext(req);
+    const isMaster = (ctx.role === 'EXEC_ADMIN' && ctx.effectiveTenant === 'Mike');
+    if (!isMaster) {
+        res.status(403).json({
+            success: false,
+            error: 'FORBIDDEN: Master EXEC_ADMIN clearance required. Client seats operate in isolated tenant scope.'
+        });
+        return false;
+    }
+    return true;
+}
 const PORT = process.env.PORT || 8081;
 
 require('./PayFast_Billing')(app, DATA_PATH);

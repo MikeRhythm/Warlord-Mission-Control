@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // WARLORD WASP // MCNC BACKEND PIPELINE & EXECUTION SERVER
 // PORT: 8082
 // RUNTIME: C:\Warlord_Inc\Warlord_WASP\MCNC
@@ -301,16 +301,7 @@ app.post('/api/projects/create', (req, res) => {
     if (!fs.existsSync(prjChatDir)) {
       fs.mkdirSync(prjChatDir, { recursive: true });
     }
-    const seedId = `chat_init_${Date.now()}`;
-    const seedPayload = {
-      id: seedId,
-      title: 'Master Chat',
-      project: cleanName,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      messages: []
-    };
-    fs.writeFileSync(path.join(prjChatDir, `${seedId}.json`), JSON.stringify(seedPayload, null, 2), 'utf8');
+
 
     // WEBSOCKET BROADCAST: PROJECT_SCAFFOLDED
     broadcast('PROJECT_SCAFFOLDED', {
@@ -472,19 +463,7 @@ app.get('/api/chats/all', (req, res) => {
 
       let files = fs.readdirSync(primaryChatDir).filter(f => f.endsWith('.json') && !f.includes('Master'));
 
-      if (files.length === 0) {
-        const seedId = `chat_init_${Date.now()}`;
-        const seedPayload = {
-          id: seedId,
-          title: 'Master Chat',
-          project: canonicalName,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-          messages: []
-        };
-        fs.writeFileSync(path.join(primaryChatDir, `${seedId}.json`), JSON.stringify(seedPayload, null, 2), 'utf8');
-        files = [`${seedId}.json`];
-      }
+
 
       catalog[canonicalName] = files.map(file => {
         try {
@@ -492,7 +471,7 @@ app.get('/api/chats/all', (req, res) => {
           const parsed = JSON.parse(raw);
           return {
             id: parsed.id || file.replace('.json', ''),
-            title: parsed.title || 'Master Chat',
+            title: parsed.title || parsed.id || file.replace('.json', ''),
             project: canonicalName,
             updatedAt: parsed.updatedAt || new Date().toISOString()
           };

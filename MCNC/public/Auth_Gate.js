@@ -1,9 +1,19 @@
-﻿// MCNC_AUTO_SUBCHAT_V1_START
+// MCNC_AUTO_SUBCHAT_V1_START
 (function initMcncAutoSubchat() {
     let attemptedAutoOpen = false;
     setInterval(() => {
         const overlay = document.getElementById('mcnc-login-overlay');
         if (overlay && overlay.offsetParent !== null) return;
+
+        // Hide hardcoded "* MASTER CHAT [LOCK]" placeholder rows from Project Chat Ledgers
+        document.querySelectorAll('div, li, button, span').forEach((el) => {
+            if (el.children.length > 3) return;
+            const txt = (el.textContent || '').replace(/\s+/g, ' ').trim().toUpperCase();
+            if (txt.includes('MASTER CHAT') && txt.includes('[LOCK]')) {
+                const row = el.closest('div[style*="dashed"], div[class*="master"], li') || el;
+                row.style.display = 'none';
+            }
+        });
 
         // Detect if the main prompt textarea is locked in read-only Master Chat mode
         const lockedBox = Array.from(document.querySelectorAll('textarea')).find((ta) => {
@@ -381,7 +391,7 @@
         '+ NEW CHAT': {
             title: 'Start New Conversation',
             what: 'Opens an active chat thread where you can type instructions or brainstorm.',
-            why: 'Master Chat is a read-only summary ledger; all live work happens inside sub-chats.'
+            why: 'Keeps each conversation organized cleanly inside its own editable project thread.'
         },
         'SUBMIT': {
             title: 'Send Instruction to AI Team',
