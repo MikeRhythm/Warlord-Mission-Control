@@ -7,11 +7,23 @@
 
         // Hide hardcoded "* MASTER CHAT [LOCK]" placeholder rows from Project Chat Ledgers
         document.querySelectorAll('div, li, button, span').forEach((el) => {
-            if (el.children.length > 3) return;
             const txt = (el.textContent || '').replace(/\s+/g, ' ').trim().toUpperCase();
-            if (txt.includes('MASTER CHAT') && txt.includes('[LOCK]')) {
-                const row = el.closest('div[style*="dashed"], div[class*="master"], li') || el;
-                row.style.display = 'none';
+            if (txt.startsWith('* MASTER CHAT') && txt.includes('[LOCK]') && txt.length < 45) {
+                el.style.display = 'none';
+            }
+        });
+
+        // Clean read-only placeholder text so "Master Chat" never appears
+        document.querySelectorAll('textarea').forEach((ta) => {
+            if ((ta.placeholder || '').toLowerCase().includes('master chat is read-only')) {
+                ta.placeholder = 'Select an existing thread on the left or click [+ NEW] to start chatting.';
+            }
+        });
+
+        // Clean read-only placeholder text so "Master Chat" never appears
+        document.querySelectorAll('textarea').forEach((ta) => {
+            if ((ta.placeholder || '').toLowerCase().includes('master chat is read-only')) {
+                ta.placeholder = 'Select an existing thread on the left or click [+ NEW] to start chatting.';
             }
         });
 

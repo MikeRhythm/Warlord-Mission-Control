@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rhythm Trading Co. // MCNC 16-Director AI Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #07090d;
+      --bg-obsidian: #0d1017;
+      --bg-card: #121620;
+      --border-subtle: rgba(218, 165, 32, 0.24);
+      --border-strong: rgba(218, 165, 32, 0.68);
+      --gold-primary: #daa520;
+      --gold-bright: #f5c84c;
+      --gold-dim: #9a7416;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% -8%, rgba(218, 165, 32, 0.14), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(218, 165, 32, 0.05), transparent 45%),
+        var(--bg-void);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* RAZOR-SHARP SINGLE-ROW NAVIGATION */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 9, 13, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 24px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+    }
+
+    .brand-pill-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      border-left: 1px solid var(--border-subtle);
+      padding-left: 12px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-bright); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      padding: 9px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: rgba(218, 165, 32, 0.06);
+      color: var(--gold-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(218, 165, 32, 0.16);
+      box-shadow: 0 0 20px rgba(218, 165, 32, 0.22);
+    }
+
+    .btn-gold {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f5c84c 0%, #daa520 55%, #b8860b 100%);
+      color: #07090d;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(218, 165, 32, 0.28);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(218, 165, 32, 0.42);
+    }
+
+                /* ORIGIN BRIDGE NOTE & S-CURVE SHOWCASE */
+    .origin-bridge {
+      max-width: 740px;
+      margin: 0 auto 28px;
+      font-size: 1.02rem;
+      color: #cbd5e1;
+      line-height: 1.72;
+      text-align: center;
+    }
+    .origin-bridge strong {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+    .showcase-section {
+      max-width: 1120px;
+      margin: 18px auto 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 68px;
+    }
+    .showcase-row {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+      position: relative;
+    }
+    .showcase-row.reverse {
+      grid-template-columns: 0.75fr 1.25fr;
+    }
+    .shot-frame {
+      position: relative;
+      background: #0b0e14;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(218, 165, 32, 0.12);
+    }
+    /* MAGNIFYING GLASS LOUPE & FULLSCREEN LIGHTBOX */
+    .shot-zoom-badge {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      background: rgba(7, 9, 13, 0.88);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+      z-index: 5;
+    }
+    #mcnc-loupe {
+      position: fixed;
+      display: none !important; visibility: hidden !important; width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      border: 2.5px solid #f5c84c;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.92), inset 0 0 18px rgba(218, 165, 32, 0.25);
+      background-repeat: no-repeat;
+      background-color: #07090d;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+      transform: translate(-50%, -50%);
+    }
+    #mcnc-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 10, 0.94);
+      backdrop-filter: blur(10px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+    #mcnc-lightbox.open { display: flex; }
+    #mcnc-lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 10px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.95);
+    }
+    .shot-frame img.dash-shot {
+      cursor: zoom-in;
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .shot-caption {
+      position: relative;
+      text-align: left;
+      padding: 18px 22px;
+      background: linear-gradient(180deg, rgba(18, 22, 32, 0.92) 0%, rgba(13, 16, 23, 0.96) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+    }
+    .shot-step-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .shot-caption h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.28rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .shot-caption p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    /* Arrow pointing INWARD (Left) toward Left-side Screenshot */
+    .inward-arrow-left {
+      display: block;
+      height: 62px;
+      width: auto;
+      margin: 0 auto 14px 0;
+      transform: scaleX(-1) rotate(-12deg);
+      filter: drop-shadow(0 4px 14px rgba(218, 165, 32, 0.45));
+      pointer-events: none;
+    }
+    /* Arrow pointing INWARD (Right) toward Right-side Screenshot */
+    .inward-arrow-right {
+      display: block;
+      height: 62px;
+      width: auto;
+      margin: 0 0 14px auto;
+      transform: rotate(12deg);
+      filter: drop-shadow(0 4px 14px rgba(218, 165, 32, 0.45));
+      pointer-events: none;
+    }
+    .sales-pitch-banner {
+      text-align: center;
+      padding: 54px 24px 28px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 20px;
+    }
+    @media (max-width: 900px) {
+      .showcase-row, .showcase-row.reverse { grid-template-columns: 1fr; }
+      .inward-arrow-left, .inward-arrow-right { display: none; }
+    }
+    /* ABOVE-THE-FOLD MISSION BRIEF */
+    .mission-brief {
+      max-width: 780px;
+      margin: 0 auto 34px;
+      padding: 24px 30px;
+      background: linear-gradient(180deg, rgba(18, 22, 32, 0.92) 0%, rgba(13, 16, 23, 0.96) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    .mission-brief-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .mission-brief p {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      line-height: 1.72;
+      margin: 0;
+    }
+    .mission-brief p strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+    /* HERO SECTION */
+    .hero {
+      padding: 64px 0 60px;
+      text-align: center;
+    }
+
+    .hero-crest-frame {
+      display: inline-block;
+      padding: 14px 28px;
+      margin: 0 auto 26px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 50%, rgba(218, 165, 32, 0.09), rgba(13, 16, 23, 0.92));
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-crest {
+      max-width: 310px;
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.9));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(18, 22, 32, 0.9);
+      color: var(--gold-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.05rem, 4.1vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: 0.02em;
+      max-width: 900px;
+      margin: 0 auto 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5c84c 68%, #daa520 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 32px;
+      font-weight: 400;
+    }
+
+    .hero p.lead strong { color: var(--text-main); font-weight: 600; }
+
+    /* CURRENCY TOGGLE */
+    .currency-bar {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 34px;
+    }
+
+    .curr-btn {
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .curr-btn.active {
+      background: linear-gradient(135deg, #f5c84c 0%, #daa520 100%);
+      color: #07090d;
+      box-shadow: 0 2px 12px rgba(218, 165, 32, 0.35);
+    }
+
+    /* 80/20 COST ARCHITECTURE STRIP */
+    .economics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 20px 0 72px;
+      text-align: left;
+    }
+
+    .econ-card {
+      background: linear-gradient(180deg, rgba(18, 22, 32, 0.95) 0%, rgba(13, 16, 23, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .econ-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .econ-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-bottom: 10px; }
+    .econ-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* PRICING SECTION */
+    .section-head { text-align: center; margin-bottom: 42px; }
+    .section-head h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      color: var(--gold-bright);
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--text-muted); font-size: 0.96rem; max-width: 640px; margin: 0 auto; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      max-width: 960px;
+      margin: 0 auto 84px;
+    }
+
+    .tier-card {
+      background: linear-gradient(180deg, #131824 0%, #0c0f16 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.75);
+    }
+
+    .tier-card.featured {
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 0 42px rgba(218, 165, 32, 0.14);
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: -13px;
+      right: 24px;
+      background: linear-gradient(135deg, #f5c84c 0%, #daa520 100%);
+      color: #07090d;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .tier-name { font-family: 'Cinzel', serif; font-size: 1.38rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+    .tier-desc { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 22px; }
+
+    .tier-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .price-amount { font-family: 'Cinzel', serif; font-size: 2.75rem; font-weight: 800; color: var(--gold-bright); line-height: 1; }
+    .price-period { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--text-muted); }
+
+    .tier-features { list-style: none; margin-bottom: 30px; display: flex; flex-direction: column; gap: 13px; }
+    .tier-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: #cbd5e1; }
+    .check-gold { color: var(--gold-bright); font-weight: 700; flex-shrink: 0; }
+    .tier-cta { width: 100%; text-align: center; padding: 14px 20px; font-size: 0.86rem; }
+
+    /* 16-DIRECTOR BOARD STRIP */
+    .directors-box {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 36px;
+      margin-bottom: 84px;
+    }
+
+    .directors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .dir-pill {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .dir-pill strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--gold-bright); letter-spacing: 0.05em; }
+    .dir-pill span { font-size: 0.76rem; color: var(--text-muted); }
+
+    /* CLIENT Q&A SHIELD ACCORDION */
+    .qa-section { max-width: 880px; margin: 0 auto 92px; }
+    .qa-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .qa-item[open] { border-color: var(--border-strong); }
+    .qa-item summary {
+      list-style: none;
+      padding: 18px 22px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .qa-item summary::-webkit-details-marker { display: none; }
+    .qa-chevron { color: var(--gold-bright); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; transition: transform 0.2s; }
+    .qa-item[open] .qa-chevron { transform: rotate(180deg); }
+    .qa-body {
+      padding: 14px 22px 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      line-height: 1.65;
+    }
+    .qa-body strong { color: var(--text-main); }
+
+    /* CHECKOUT MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 8, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #10141e;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      max-width: 460px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9);
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-top h3 { font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--gold-bright); }
+    .close-x { background: transparent; border: none; color: var(--text-muted); font-size: 1.3rem; cursor: pointer; }
+    .field-group { margin-bottom: 16px; }
+    .field-group label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .field-group input {
+      width: 100%;
+      padding: 11px 14px;
+      background: #07090d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .field-group input:focus { border-color: var(--gold-primary); }
+    .modal-note { font-size: 0.76rem; color: var(--text-dim); margin-top: 12px; text-align: center; }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .brand-pill-tag { display: none; }
+    }
+    @media (max-width: 860px) {
+      .economics-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .directors-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand-wrap">
+        <img src="assets/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." class="brand-logo-img" />
+        <span class="brand-pill-tag">MCNC // 16-DIRECTOR COMMAND</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#economics">80/20 Engine</a>
+        <a href="#pricing">Deployment Tiers</a>
+        <a href="#directors">Executive Board</a>
+        <a href="#qa-shield">Client Q&amp;A</a>
+      </nav>
+
+            <div class="nav-actions">
+        <button type="button" class="btn-outline" onclick="openInviteModal()">REQUEST INVITE</button>
+        <a href="#pricing" class="btn-gold">DEPLOY BOARD</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-crest-frame">
+        <img src="assets/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co. Crest" class="hero-crest" />
+      </div>
+
+      </section>
+
+    <section class="showcase-section" aria-label="MCNC Visual Walkthrough">
+      <!-- ROW 1: Screenshot on LEFT, Arrow points INWARD (Left) toward screenshot -->
+      <div class="showcase-row">
+        <div class="shot-frame">
+          <img src="assets/Tab01Exec.png" alt="01 EXEC Executive Command Station" class="dash-shot" />
+        </div>
+        <div class="shot-caption">
+          <img src="assets/Arrow.png" alt="" class="inward-arrow-left" />
+          <span class="shot-step-tag">STATION 01 // EXECUTIVE COMMAND</span>
+          <h3>Talk in Plain English. Your Board Handles the Routing.</h3>
+          <p>
+            Start in <strong>01 EXEC</strong> to brainstorm, attach screenshots, or polish rough ideas into crisp instructions. Every control includes built-in goldenrod <strong>[?]</strong> guidance, and Auto-Route sends routine work to your free-tier engines automatically.
+          </p>
+        </div>
+      </div>
+
+      <!-- ROW 2: Caption on LEFT, Screenshot on RIGHT, Arrow points INWARD (Right) toward screenshot -->
+      <div class="showcase-row reverse">
+        <div class="shot-caption">
+          <img src="assets/Arrow.png" alt="" class="inward-arrow-right" />
+          <span class="shot-step-tag">STATION 02 // MULTI-DIRECTOR WAR ROOM</span>
+          <h3>From Rough Idea to Finished Blueprint &amp; Live Build</h3>
+          <p>
+            Push any concept into <strong>02 WAR ROOM</strong> where specialist AI Directors execute in two clean stages: <strong>Stage 1</strong> locks down your structured Project Blueprint, and <strong>Stage 2</strong> builds the working deliverable.
+          </p>
+        </div>
+        <div class="shot-frame">
+          <img src="assets/Tab02WarRoom.png" alt="02 WAR ROOM Production Studio" class="dash-shot" />
+        </div>
+      </div>
+
+      <!-- ROW 3: Screenshot on LEFT, Arrow points INWARD (Left) toward screenshot -->
+      <div class="showcase-row">
+        <div class="shot-frame">
+          <img src="assets/Tab03Projects.png" alt="03 PROJECTS Directory & Comms Triage" class="dash-shot" />
+        </div>
+        <div class="shot-caption">
+          <img src="assets/Arrow.png" alt="" class="inward-arrow-left" />
+          <span class="shot-step-tag">STATION 03 // PROJECT WORKSPACES &amp; COMMS</span>
+          <h3>Isolated Venture Folders &amp; Priority Inbox Triage</h3>
+          <p>
+            Launch new ventures from pre-wired archetypes in one click—automatically scaffolding PRD, landing page, legal, and asset folders on disk while routing incoming emails straight to the right project bucket.
+          </p>
+        </div>
+      </div>
+
+      <!-- ROW 4: Caption on LEFT, Screenshot on RIGHT, Arrow points INWARD (Right) toward screenshot -->
+      <div class="showcase-row reverse">
+        <div class="shot-caption">
+          <img src="assets/Arrow.png" alt="" class="inward-arrow-right" />
+          <span class="shot-step-tag">STATION 04 // 4-FLOOR KANBAN BOARD</span>
+          <h3>Triage, Human Approval Gates &amp; Proof-of-Done</h3>
+          <p>
+            Track every deliverable across four distinct execution floors: <strong>Triage &amp; Plan</strong>, <strong>Human Gate</strong> checkpoints, active <strong>Agent Build</strong> lanes, and <strong>Shipped &amp; Vault</strong> verification.
+          </p>
+        </div>
+        <div class="shot-frame">
+          <img src="assets/Tab04TaskBoard.png" alt="04 TASK BOARD Kanban Pipeline" class="dash-shot" />
+        </div>
+      </div>
+
+      <!-- ROW 5: Screenshot on LEFT, Arrow points INWARD (Left) toward screenshot -->
+      <div class="showcase-row">
+        <div class="shot-frame">
+          <img src="assets/Tab05Calendar.png" alt="05 CALENDAR Automated Cron Matrix" class="dash-shot" />
+        </div>
+        <div class="shot-caption">
+          <img src="assets/Arrow.png" alt="" class="inward-arrow-left" />
+          <span class="shot-step-tag">STATION 05 // AUTOMATED SCHEDULE &amp; CRON MATRIX</span>
+          <h3>Hands-Free Daily Routines Running on Autopilot</h3>
+          <p>
+            View every recurring background daemon across a clean 7-day timeline—from automated model registry syncs and runway audits to scheduled opportunity scouts.
+          </p>
+        </div>
+      </div>
+
+      <!-- ROW 6: Caption on LEFT, Screenshot on RIGHT, Arrow points INWARD (Right) toward screenshot -->
+      <div class="showcase-row reverse">
+        <div class="shot-caption">
+          <img src="assets/Arrow.png" alt="" class="inward-arrow-right" />
+          <span class="shot-step-tag">STATION 06 // COMMERCIAL LAUNCH-PAD</span>
+          <h3>Payment Rails, VPS Playbooks &amp; Unit Economics</h3>
+          <p>
+            Take ventures from staging to live revenue with step-by-step KYC checklists for PayPal, Stripe, and PayFast, Cloudflare tunnel gates, edge SEO deployment, and a built-in break-even calculator.
+          </p>
+        </div>
+        <div class="shot-frame">
+          <img src="assets/Tab06LaunchPad.png" alt="06 LAUNCH-PAD Commercial Deployment" class="dash-shot" />
+        </div>
+      </div>
+
+      <!-- ROW 7: Screenshot on LEFT, Arrow points INWARD (Left) toward screenshot -->
+      <div class="showcase-row">
+        <div class="shot-frame">
+          <img src="assets/Tab07Paperclip.png" alt="07 CEO ENGINE Agent Orchestration" class="dash-shot" />
+        </div>
+        <div class="shot-caption">
+          <img src="assets/Arrow.png" alt="" class="inward-arrow-left" />
+          <span class="shot-step-tag">STATION 07 // CEO ENGINE &amp; GATEKEEPER SIGN-OFF</span>
+          <h3>Autonomous Project CEOs with Closed-Loop Audits</h3>
+          <p>
+            Assign a dedicated AI Project CEO and specialist squad to each venture, issue direct founder overrides, and run automated Gatekeeper verification before sealing any deliverable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+        <section id="readonly-invite" style="max-width:1120px; margin:0 auto 56px; background:linear-gradient(180deg, rgba(22,27,38,0.96) 0%, rgba(11,14,20,0.99) 100%); border:1.5px solid var(--gold-primary); border-radius:16px; padding:34px 36px; box-shadow:0 24px 60px rgba(0,0,0,0.85), 0 0 38px rgba(218,165,32,0.14); text-align:center;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; letter-spacing:0.16em; color:var(--gold-bright); text-transform:uppercase; display:block; margin-bottom:10px;">
+        TEST DRIVE BEFORE YOU DEPLOY // ZERO OBLIGATION
+      </span>
+      <h3 style="font-family:'Cinzel',serif; font-size:clamp(1.45rem,2.6vw,2rem); color:#ffffff; margin-bottom:10px;">
+        REQUEST A READ-ONLY SANDBOX INVITE
+      </h3>
+      <p style="font-size:0.94rem; color:var(--text-muted); max-width:680px; margin:0 auto 24px; line-height:1.65;">
+        Want to click through the live 14-station dashboard yourself before spinning up a seat? Drop your email below and Mike will send you a private <strong style="color:#fff;">Read-Only Access Pass</strong>.
+      </p>
+
+      <form id="inlineInviteForm" onsubmit="submitInviteRequest(event, 'inline')" style="display:grid; grid-template-columns:1fr 1.2fr 1fr auto; gap:12px; max-width:920px; margin:0 auto; align-items:center;">
+        <input type="text" id="inlineInviteName" required placeholder="Your Name" style="width:100%; padding:13px 14px; background:#07090d; border:1px solid rgba(218,165,32,0.35); border-radius:6px; color:#fff; font-size:0.88rem; outline:none;" />
+        <input type="email" id="inlineInviteEmail" required placeholder="Your Email Address" style="width:100%; padding:13px 14px; background:#07090d; border:1px solid rgba(218,165,32,0.35); border-radius:6px; color:#fff; font-size:0.88rem; outline:none;" />
+        <select id="inlineInviteUseCase" style="width:100%; padding:13px 14px; background:#07090d; border:1px solid rgba(218,165,32,0.35); border-radius:6px; color:#cbd5e1; font-size:0.86rem; outline:none;">
+          <option value="General AI Command Center">Focus: General AI Ops</option>
+          <option value="Algorithmic Trading & Quant">Focus: Trading &amp; Quant</option>
+          <option value="Agency & Client Workflows">Focus: Agency / Consulting</option>
+          <option value="Content & Automated Campaigns">Focus: Content &amp; Campaigns</option>
+        </select>
+        <button type="submit" id="inlineInviteBtn" class="btn-gold" style="padding:14px 22px; font-size:0.8rem; white-space:nowrap;">
+          SEND MY INVITE
+        </button>
+      </form>
+
+      <div id="inlineInviteStatus" style="margin-top:14px; font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--emerald); min-height:20px;"></div>
+    </section>
+
+    <section class="sales-pitch-banner">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          MISSION CONTROL NERVE CENTER // PRODUCTION V2
+        </div>
+      </div>
+
+      <h2 style="font-family:'Cinzel',serif; font-size:clamp(1.85rem,3.6vw,2.9rem); font-weight:800; line-height:1.18; max-width:880px; margin:0 auto 18px; background:linear-gradient(180deg,#ffffff 0%,#f5c84c 68%,#daa520 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+        STOP PAYING <span data-usd="$60/MONTH" data-eur="€55/MONTH">$60/MONTH</span> FOR DISCONNECTED CHATBOTS.
+      </h2>
+
+      <p style="font-size:1.02rem; color:var(--text-muted); max-width:720px; margin:0 auto 28px;">
+        Command a synchronized <strong style="color:var(--text-main);">16-Director AI Executive Board</strong> powered by your own
+        <strong style="color:var(--text-main);"><div class="flow-arrow-wrap">
+        <img src="assets/Arrow.png" alt="" class="flow-arrow-1" />
+      </div>
+
+      <div class="mission-brief">
+        
+        <p>
+          Most people know AI can save them hours every week, but figuring out how to wire the right models, prompts, and workflows together takes months of trial and error. <strong>We built the Mission Control Nerve Center (MCNC) Dashboard to hand you that entire capability on day one.</strong> Instead of wrestling with blank chat windows, you step straight into a ready-made command center with a specialized <strong>16-Director AI Board</strong>&mdash;covering strategy, coding, finance, copywriting, SEO, and daily operations&mdash;running under your own control with your own API keys. We charge a straightforward monthly fee to cover the servers, keep the system sharp, and fund ongoing development as AI moves forward.
+        </p>
+      </div>
+
+      
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          MISSION CONTROL NERVE CENTER // PRODUCTION V2
+        </div>
+      </div>
+
+      <h1>
+        STOP PAYING <span data-usd="$60/MONTH" data-eur="€55/MONTH">$60/MONTH</span> FOR DISCONNECTED CHATBOTS.
+      </h1>
+
+      <p class="lead">
+        Command a synchronized <strong>16-Director AI Executive Board</strong> powered by your own
+        <strong>$0 Free-Tier Developer Pools</strong> plus a single prepaid
+        <strong><span data-usd="$20" data-eur="€18">$20</span> OpenRouter API balance</strong>—where your funds never expire or reset at month-end.
+      </p>
+
+      <div class="currency-bar" role="group" aria-label="Display Currency">
+        <button type="button" class="curr-btn active" id="btn-usd" onclick="setCurrency('USD')">$ USD</button>
+        <button type="button" class="curr-btn" id="btn-eur" onclick="setCurrency('EUR')">€ EUR</button>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+        <a href="#pricing" class="btn-gold" style="padding:14px 28px; font-size:0.86rem;">INITIALIZE YOUR 16-DIRECTOR BOARD</a>
+        <a href="#qa-shield" class="btn-outline" style="padding:14px 24px; font-size:0.8rem;">READ CLIENT Q&amp;A SHIELD</a>
+      </div>
+    </section> Free-Tier Developer Pools</strong> plus a single prepaid
+        <strong style="color:var(--text-main);"><span data-usd="$20" data-eur="€18">$20</span> OpenRouter API balance</strong>—where your funds never expire or reset at month-end.
+      </p>
+
+      <div class="currency-bar" role="group" aria-label="Display Currency">
+        <button type="button" class="curr-btn active" id="btn-usd" onclick="setCurrency('USD')">$ USD</button>
+        <button type="button" class="curr-btn" id="btn-eur" onclick="setCurrency('EUR')">€ EUR</button>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:24px;">
+        <a href="#pricing" class="btn-gold" style="padding:14px 28px; font-size:0.86rem;">INITIALIZE YOUR 16-DIRECTOR BOARD</a>
+        <a href="#qa-shield" class="btn-outline" style="padding:14px 24px; font-size:0.8rem;">READ CLIENT Q&amp;A SHIELD</a>
+      </div>
+    </section>
+
+    <section id="economics" class="economics-grid">
+      <div class="econ-card">
+        <span class="econ-tag">01 // THE 80/20 ENGINE RULE</span>
+        <h3>80% Free-Tier Grunt-Work Fleet</h3>
+        <p>
+          Routine research, summaries, drafts, and formatting route automatically through your free NVIDIA NIM, Google AI Studio, and Groq developer keys at <strong>$0.00 cost</strong>.
+        </p>
+      </div>
+
+      
+
+      <div class="econ-card">
+        <span class="econ-tag">02 // NO MONTHLY RESETS</span>
+        <h3>Prepaid OpenRouter (<span data-usd="$20" data-eur="€18">$20</span> Lasts Months)</h3>
+        <p>
+          Cancel "use it or lose it" <span data-usd="$20/mo" data-eur="€18/mo">$20/mo</span> consumer web subscriptions. One prepaid OpenRouter key unlocks Claude, GPT, Grok, and DeepSeek-R1—and unused credit rolls over forever.
+        </p>
+      </div>
+
+      
+
+      <div class="econ-card">
+        <span class="econ-tag">03 // MANAGED INTELLIGENCE</span>
+        <h3>Daily Curated Dossiers in 13 DOCS</h3>
+        <p>
+          Skip raw video scraping and prompt guesswork. Our research desk pushes distilled playbooks across 10 canonical domains straight into your dashboard's audio &amp; text library.
+        </p>
+      </div>
+
+      
+    </section>
+
+    <section id="pricing">
+      <div class="section-head">
+        <h2>CHOOSE YOUR COMMAND ARCHITECTURE</h2>
+        <p>
+          Every seat includes full access to all 14 Mission Control stations, isolated per-tenant key storage, and continuous intelligence updates.
+        </p>
+      </div>
+
+      
+
+      <div class="pricing-grid">
+        <div class="tier-card">
+          <div>
+            <div class="tier-name">BYO-VPS Operator</div>
+            <div class="tier-desc">Self-hosted runtime for technical operators who already manage their own Ubuntu VPS &amp; Cloudflare Tunnel.</div>
+
+            <div class="tier-price">
+              <span class="price-amount" data-usd="$49" data-eur="€45">$49</span>
+              <span class="price-period">/ month</span>
+            </div>
+
+            <ul class="tier-features">
+              <li><span class="check-gold">&#10003;</span> Full 14-Station MCNC Dashboard &amp; 16-Director Board</li>
+              <li><span class="check-gold">&#10003;</span> Multi-Provider LLM Router (NIM, Gemini, Groq, OpenRouter)</li>
+              <li><span class="check-gold">&#10003;</span> Managed Intelligence Dossiers synced to 13 DOCS</li>
+              <li><span class="check-gold">&#10003;</span> Hosted on your own Ubuntu 24.04 VPS &amp; Tunnel</li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn-outline tier-cta" onclick="openCheckout('BYO-VPS Operator', 49, 45, 899)">
+            DEPLOY BYO-VPS SEAT
+          </button>
+        </div>
+
+        <div class="tier-card featured">
+          <div class="tier-badge">RECOMMENDED // TURNKEY</div>
+          <div>
+            <div class="tier-name">Managed Cloud Seat</div>
+            <div class="tier-desc">Zero server maintenance. Log in, connect your free &amp; prepaid API keys in 10 minutes, and execute immediately.</div>
+
+            <div class="tier-price">
+              <span class="price-amount" data-usd="$79" data-eur="€75">$79</span>
+              <span class="price-period">/ month</span>
+            </div>
+
+            <ul class="tier-features">
+              <li><span class="check-gold">&#10003;</span> Dedicated, isolated cloud node—zero Linux or port setup</li>
+              <li><span class="check-gold">&#10003;</span> Full 14-Station MCNC Dashboard &amp; 16-Director Board</li>
+              <li><span class="check-gold">&#10003;</span> Daily Managed Intelligence updates across 10 Knowledge Domains</li>
+              <li><span class="check-gold">&#10003;</span> Automatic dashboard upgrades, SSL &amp; 24/7 uptime monitoring</li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn-gold tier-cta" onclick="openCheckout('Managed Cloud Seat', 79, 75, 1449)">
+            INITIALIZE MANAGED CLOUD
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="directors" class="directors-box">
+      <div class="section-head" style="margin-bottom:12px;">
+        <h2>THE 16-DIRECTOR EXECUTIVE BOARD</h2>
+        <p>Specialized AI agents bound to persistent rule ledgers and canonical project workspaces.</p>
+      </div>
+
+      <div class="directors-grid">
+        <div class="dir-pill"><strong>MONTY</strong><span>Chief of Staff &amp; Triage</span></div>
+        <div class="dir-pill"><strong>CHARLIE</strong><span>Lead Systems &amp; Code</span></div>
+        <div class="dir-pill"><strong>ROXY</strong><span>UI/UX &amp; Creative Director</span></div>
+        <div class="dir-pill"><strong>JACK</strong><span>Backend &amp; API Bridges</span></div>
+        <div class="dir-pill"><strong>TESS</strong><span>Quant &amp; Trigger Analytics</span></div>
+        <div class="dir-pill"><strong>VANCE</strong><span>Treasury &amp; Unit Economics</span></div>
+        <div class="dir-pill"><strong>AMBER</strong><span>Conversion Copy &amp; Funnels</span></div>
+        <div class="dir-pill"><strong>MAVERICK</strong><span>SEO &amp; Search Domination</span></div>
+      </div>
+    </section>
+
+    <section id="qa-shield" class="qa-section">
+      <div class="section-head">
+        <h2>THE CLIENT Q&amp;A SHIELD</h2>
+        <p>Transparent answers on API keys, costs, privacy, and support boundaries before you deploy.</p>
+      </div>
+
+      <details class="qa-item" open>
+        <summary>
+          <span>1. If I am paying for MCNC, why do I connect my own API keys?</span>
+          <span class="qa-chevron">&#9662;</span>
+        </summary>
+        <div class="qa-body">
+          MCNC is a professional orchestration engine, not a marked-up token reseller. Connecting your own keys means you pay <strong>raw wholesale rates</strong> directly to AI providers with zero middleman markup, retain 100% ownership of your workspace data, and never hit artificial message caps.
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>2. Can I plug in my existing $20/month ChatGPT Plus or Claude Pro subscription?</span>
+          <span class="qa-chevron">&#9662;</span>
+        </summary>
+        <div class="qa-body">
+          No—AI labs bill consumer web chat apps separately from developer APIs. <strong>The smarter move:</strong> cancel redundant monthly web subscriptions (which reset "use it or lose it" every 30 days) and load <strong><span data-usd="$20" data-eur="€18">$20</span> into OpenRouter</strong> instead. One OpenRouter key unlocks Claude, GPT, Grok, and DeepSeek-R1 inside MCNC, and your balance never expires at month-end.
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>3. Will I accidentally rack up a large API bill?</span>
+          <span class="qa-chevron">&#9662;</span>
+        </summary>
+        <div class="qa-body">
+          No. First, MCNC's <strong>80/20 Engine Rule</strong> routes everyday drafting and research through your <strong>$0 free-tier developer pools</strong> (NVIDIA NIM, Google AI Studio, Groq) first. Second, OpenRouter is strictly prepaid—if you load <span data-usd="$20" data-eur="€18">$20</span> with auto-top-up off, you cannot spend a cent more, and paired with free pools it typically lasts a normal operator several months.
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>4. Are my API keys and projects isolated from other users?</span>
+          <span class="qa-chevron">&#9662;</span>
+        </summary>
+        <div class="qa-body">
+          Yes. Every subscriber operates inside a <strong>strictly isolated per-tenant vault</strong> and dedicated project directory. Your API keys and project files are accessible only to your authenticated session.
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>5. Why is Tab 12 (REVIEW) locked on client accounts?</span>
+          <span class="qa-chevron">&#9662;</span>
+        </summary>
+        <div class="qa-body">
+          <strong>12 REVIEW</strong> is the raw media scraping and ingestion refinery operated by Rhythm Trading Co.'s research desk as a <strong>Managed Intelligence Service</strong>. Keeping it managed saves you from burning your own API credits on raw video processing—verified, structured briefings are pushed straight into <strong>13 DOCS</strong> for you and your 16 Directors.
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>6. What is covered under support vs. third-party providers?</span>
+          <span class="qa-chevron">&#9662;</span>
+        </summary>
+        <div class="qa-body">
+          Rhythm Trading Co. provides full support for the <strong>MCNC Dashboard</strong>, agent workflows, and <strong>Managed Cloud</strong> infrastructure. Account verification, billing, or rate limits on third-party AI consoles (OpenRouter, NVIDIA, Google, Groq) and self-hosted <strong>BYO-VPS</strong> servers are managed directly by you with those providers.
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Rhythm Trading Co. // Mission Control Nerve Center (MCNC) &mdash; Built for Sovereign Operators.
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="modalTierTitle">Initialize Seat</h3>
+        <button type="button" class="close-x" onclick="closeCheckout()">&times;</button>
+      </div>
+
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:18px;">
+        Selected Plan: <strong id="modalPlanSummary" style="color:var(--gold-bright);">Managed Cloud — $79/mo</strong>
+      </p>
+
+      <form id="checkoutForm" onsubmit="submitCheckout(event)">
+        <div class="field-group">
+          <label for="clientName">Operator / Company Name</label>
+          <input type="text" id="clientName" required placeholder="e.g. Alex Mercer" />
+        </div>
+
+        <div class="field-group">
+          <label for="clientEmail">Login Email Address</label>
+          <input type="email" id="clientEmail" required placeholder="alex@company.com" />
+        </div>
+
+        <button type="submit" class="btn-gold" style="width:100%; padding:13px;" id="checkoutSubmitBtn">
+          PROCEED TO SECURE CHECKOUT
+        </button>
+
+        <p class="modal-note">
+          Instant seat provisioning after payment confirmation. International card / EFT settlement processed securely via PayFast / PayPal.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <div id="mcnc-loupe" aria-hidden="true"></div>
+  <div id="mcnc-lightbox" onclick="this.classList.remove('open')">
+    <img id="mcnc-lightbox-img" src="" alt="Expanded Station View" />
+  </div>
+
+  <script>
+    (function initScreenshotLoupe() {
+      const ZOOM = 1.85;
+      const loupe = document.getElementById('mcnc-loupe');
+      const lightbox = document.getElementById('mcnc-lightbox');
+      const lightboxImg = document.getElementById('mcnc-lightbox-img');
+
+      function bindLoupeToShots() {
+        document.querySelectorAll('.shot-frame').forEach((frame) => {
+          const img = frame.querySelector('img.dash-shot');
+          if (!img || frame.dataset.loupeBound) return;
+          frame.dataset.loupeBound = '1';
+
+          if (!frame.querySelector('.shot-zoom-badge')) {
+            const badge = document.createElement('span');
+            badge.className = 'shot-zoom-badge';
+            badge.textContent = '';
+            frame.appendChild(badge);
+          }
+
+          img.addEventListener('mouseenter', () => {
+            if (window.innerWidth < 900) return;
+            loupe.style.backgroundImage = `url('${img.src}')`;
+            loupe.style.display = 'block';
+          });
+
+          img.addEventListener('mousemove', (e) => {
+            if (loupe.style.display !== 'block') return;
+            const rect = img.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+              loupe.style.display = 'none';
+              return;
+            }
+
+            const bgW = rect.width * ZOOM;
+            const bgH = rect.height * ZOOM;
+            const loupeHalf = 220;
+            const bgX = -(x * ZOOM - loupeHalf);
+            const bgY = -(y * ZOOM - loupeHalf);
+
+            loupe.style.left = `${e.clientX}px`;
+            loupe.style.top = `${e.clientY}px`;
+            loupe.style.backgroundSize = `${bgW}px ${bgH}px`;
+            loupe.style.backgroundPosition = `${bgX}px ${bgY}px`;
+          });
+
+          img.addEventListener('mouseleave', () => {
+            loupe.style.display = 'none';
+          });
+
+          img.addEventListener('click', () => {
+            loupe.style.display = 'none';
+            lightboxImg.src = img.src;
+            lightbox.classList.add('open');
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindLoupeToShots);
+      } else {
+        bindLoupeToShots();
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') lightbox.classList.remove('open');
+      });
+    })();
+    let currentCurrency = 'USD';
+    let selectedPlan = { name: 'Managed Cloud Seat', usd: 79, eur: 75, zar: 1449 };
+
+    function setCurrency(curr) {
+      currentCurrency = curr;
+      document.getElementById('btn-usd').classList.toggle('active', curr === 'USD');
+      document.getElementById('btn-eur').classList.toggle('active', curr === 'EUR');
+      document.querySelectorAll('[data-usd]').forEach(el => {
+        el.textContent = curr === 'USD' ? el.getAttribute('data-usd') : el.getAttribute('data-eur');
+      });
+    }
+
+    function openCheckout(name, usd, eur, zar) {
+      selectedPlan = { name, usd, eur, zar };
+      const displayPrice = currentCurrency === 'USD' ? `$${usd}/mo` : `€${eur}/mo`;
+      document.getElementById('modalTierTitle').textContent = name;
+      document.getElementById('modalPlanSummary').textContent = `${name} — ${displayPrice}`;
+      document.getElementById('checkoutModal').classList.add('open');
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutModal').classList.remove('open');
+    }
+
+    async function submitCheckout(e) {
+      e.preventDefault();
+      const btn = document.getElementById('checkoutSubmitBtn');
+      const name = document.getElementById('clientName').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'CONNECTING TO PAYMENT GATEWAY...';
+
+      try {
+        const res = await fetch('/api/payfast/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tier: selectedPlan.name,
+            currency: currentCurrency,
+            displayAmount: currentCurrency === 'USD' ? selectedPlan.usd : selectedPlan.eur,
+            amount: selectedPlan.zar,
+            name,
+            email
+          })
+        });
+        const data = await res.json();
+        if (data && data.checkoutUrl) {
+          window.location.href = data.checkoutUrl;
+          return;
+        }
+        alert(data.message || 'Seat request logged. Check your email for instant onboarding credentials.');
+        closeCheckout();
+      } catch (err) {
+        alert('Gateway initializing. Please ensure your backend server is online or contact support.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'PROCEED TO SECURE CHECKOUT';
+      }
+    }
+  </script>
+  <div class="modal-backdrop" id="inviteModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>Request Read-Only Invite</h3>
+        <button type="button" class="close-x" onclick="closeInviteModal()">&times;</button>
+      </div>
+
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:18px; line-height:1.55;">
+        Enter your details below to receive a private <strong style="color:var(--gold-bright);">Read-Only MCNC Sandbox Link</strong> directly from Mike.
+      </p>
+
+      <form id="modalInviteForm" onsubmit="submitInviteRequest(event, 'modal')">
+        <div class="field-group">
+          <label for="modalInviteName">Your Name</label>
+          <input type="text" id="modalInviteName" required placeholder="e.g. Sarah Jenkins" />
+        </div>
+
+        <div class="field-group">
+          <label for="modalInviteEmail">Email Address</label>
+          <input type="email" id="modalInviteEmail" required placeholder="sarah@domain.com" />
+        </div>
+
+        <div class="field-group">
+          <label for="modalInviteUseCase">Primary Use Case</label>
+          <input type="text" id="modalInviteUseCase" placeholder="e.g. Trading, Agency Ops, Automation..." />
+        </div>
+
+        <button type="submit" class="btn-gold" style="width:100%; padding:13px;" id="modalInviteBtn">
+          REQUEST READ-ONLY ACCESS
+        </button>
+
+        <p class="modal-note" id="modalInviteStatus">
+          No credit card required. Your email is logged privately on Base 1 solely for issuing your sandbox invite.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openInviteModal() {
+      document.getElementById('inviteModal').classList.add('open');
+    }
+
+    function closeInviteModal() {
+      document.getElementById('inviteModal').classList.remove('open');
+    }
+
+    async function submitInviteRequest(e, source) {
+      e.preventDefault();
+      const isModal = source === 'modal';
+      const nameEl = document.getElementById(isModal ? 'modalInviteName' : 'inlineInviteName');
+      const emailEl = document.getElementById(isModal ? 'modalInviteEmail' : 'inlineInviteEmail');
+      const useCaseEl = document.getElementById(isModal ? 'modalInviteUseCase' : 'inlineInviteUseCase');
+      const btn = document.getElementById(isModal ? 'modalInviteBtn' : 'inlineInviteBtn');
+      const statusEl = document.getElementById(isModal ? 'modalInviteStatus' : 'inlineInviteStatus');
+
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'LOGGING INVITE...';
+
+      try {
+        const res = await fetch('/api/invites/request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: nameEl.value.trim(),
+            email: emailEl.value.trim(),
+            useCase: useCaseEl.value.trim()
+          })
+        });
+        const data = await res.json();
+        if (data && data.success) {
+          statusEl.style.color = '#10b981';
+          statusEl.textContent = data.message;
+          nameEl.value = '';
+          emailEl.value = '';
+          if (isModal) useCaseEl.value = '';
+        } else {
+          statusEl.style.color = '#ef4444';
+          statusEl.textContent = (data && data.error) || 'Unable to submit invite request.';
+        }
+      } catch (err) {
+        statusEl.style.color = '#ef4444';
+        statusEl.textContent = 'Connection error—please ensure the MCNC server is reachable.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+  </script>
+  <style>
+    .shot-frame { cursor: zoom-in; }
+    .enlarge-caption {
+      display: block;
+      width: 100%;
+      text-align: center;
+      color: #8b949e;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      padding: 8px 0 4px;
+      cursor: zoom-in;
+      user-select: none;
+      transition: color 0.18s ease;
+    }
+    .shot-frame:hover .enlarge-caption {
+      color: #b1bac4;
+    }
+  </style>
+  <script>
+    document.querySelectorAll('.shot-frame').forEach((frame) => {
+      if (!frame.querySelector('.enlarge-caption')) {
+        const cap = document.createElement('span');
+        cap.className = 'enlarge-caption';
+        cap.textContent = 'Click image to enlarge';
+        frame.appendChild(cap);
+      }
+    });
+  </script>
+</body>
+</html>
