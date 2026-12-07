@@ -21,10 +21,21 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
 
   const inputRef = useRef(null);
   const recognitionRef = useRef(null);
+  const shouldKeepListeningRef = useRef(false);
 
   const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 2600);
+  };
+
+  const stopVoiceCapture = () => {
+    shouldKeepListeningRef.current = false;
+    setIsListening(false);
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch (e) {}
+    }
   };
 
   const fetchTodos = async () => {
@@ -42,6 +53,9 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
 
   useEffect(() => {
     fetchTodos();
+    return () => {
+      stopVoiceCapture();
+    };
   }, []);
 
   useEffect(() => {
@@ -50,6 +64,8 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
       setTimeout(() => {
         if (inputRef.current) inputRef.current.focus();
       }, 120);
+    } else {
+      stopVoiceCapture();
     }
   }, [isOpen]);
 
@@ -58,6 +74,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
     const trimmed = inputText.trim();
     if (!trimmed || loading) return;
 
+    stopVoiceCapture();
     setLoading(true);
     try {
       const hasExplicitPrio = /(?:^|\s)!p[1-4]\b/i.test(trimmed);
@@ -147,30 +164,64 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
       return;
     }
 
-    if (isListening && recognitionRef.current) {
-      recognitionRef.current.stop();
-      setIsListening(false);
+    if (isListening || shouldKeepListeningRef.current) {
+      stopVoiceCapture();
       return;
     }
 
     const recognition = new SpeechRecognition();
     recognition.lang = 'en-US';
+    recognition.continuous = true;
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
 
+    shouldKeepListeningRef.current = true;
+    setIsListening(true);
+
     recognition.onstart = () => setIsListening(true);
-    recognition.onend = () => setIsListening(false);
-    recognition.onerror = () => setIsListening(false);
+
+    recognition.onerror = (event) => {
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        shouldKeepListeningRef.current = false;
+        setIsListening(false);
+        showToast('MIC PERMISSION DENIED');
+      }
+    };
+
+    recognition.onend = () => {
+      if (shouldKeepListeningRef.current) {
+        try {
+          recognition.start();
+        } catch (e) {
+          shouldKeepListeningRef.current = false;
+          setIsListening(false);
+        }
+      } else {
+        setIsListening(false);
+      }
+    };
+
     recognition.onresult = (event) => {
-      const transcript = event.results?.[0]?.[0]?.transcript || '';
-      if (transcript) {
-        setInputText((prev) => (prev ? `${prev} ${transcript}` : transcript));
+      let appended = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (event.results[i].isFinal) {
+          const piece = event.results[i][0]?.transcript?.trim();
+          if (piece) appended = appended ? `${appended} ${piece}` : piece;
+        }
+      }
+      if (appended) {
+        setInputText((prev) => (prev ? `${prev} ${appended}` : appended));
         if (inputRef.current) inputRef.current.focus();
       }
     };
 
     recognitionRef.current = recognition;
-    recognition.start();
+    try {
+      recognition.start();
+    } catch (e) {
+      shouldKeepListeningRef.current = false;
+      setIsListening(false);
+    }
   };
 
   if (!isOpen) return null;
@@ -196,10 +247,13 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
         zIndex: 9999,
         display: 'flex',
         justifyContent: 'flex-end',
-        background: 'rgba(2, 4, 10, 0.68)',
+        background: 'rgba(2, 6, 12, 0.68)',
         backdropFilter: 'blur(5px)'
       }}
-      onClick={onClose}
+      onClick={() => {
+        stopVoiceCapture();
+        onClose();
+      }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -207,32 +261,32 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
           width: '450px',
           maxWidth: '95vw',
           height: '100vh',
-          background: 'linear-gradient(180deg, #090e1a 0%, #050810 55%, #070b14 100%)',
-          borderLeft: '1px solid rgba(218, 165, 32, 0.42)',
-          boxShadow: '-18px 0 55px rgba(0, 0, 0, 0.88), inset 1px 0 0 rgba(251, 191, 36, 0.14)',
+          background: 'linear-gradient(180deg, #071318 0%, #050a10 55%, #060d12 100%)',
+          borderLeft: '1px solid rgba(16, 185, 129, 0.48)',
+          boxShadow: '-18px 0 55px rgba(0, 0, 0, 0.88), inset 1px 0 0 rgba(52, 211, 153, 0.18)',
           display: 'flex',
           flexDirection: 'column',
           fontFamily: "'JetBrains Mono', monospace",
           color: '#e2e8f0'
         }}
       >
-        {/* TOP GOLD HAIRLINE ACCENT */}
+        {/* TOP EMERALD HAIRLINE ACCENT */}
         <div
           style={{
             height: '2px',
-            background: 'linear-gradient(90deg, rgba(218,165,32,0.15) 0%, #DAA520 50%, rgba(251,191,36,0.9) 100%)'
+            background: 'linear-gradient(90deg, rgba(16,185,129,0.2) 0%, #10b981 50%, #34d399 100%)'
           }}
         />
 
-        {/* HIGH-FINANCE EXECUTIVE HEADER */}
+        {/* HIGH-FINANCE EMERALD HEADER */}
         <div
           style={{
             padding: '15px 18px 13px',
-            borderBottom: '1px solid rgba(218, 165, 32, 0.18)',
+            borderBottom: '1px solid rgba(16, 185, 129, 0.22)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: 'linear-gradient(135deg, rgba(16, 24, 42, 0.95) 0%, rgba(8, 12, 22, 0.98) 100%)'
+            background: 'linear-gradient(135deg, rgba(8, 28, 30, 0.95) 0%, rgba(6, 13, 18, 0.98) 100%)'
           }}
         >
           <div>
@@ -242,17 +296,17 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
                   width: '24px',
                   height: '24px',
                   borderRadius: '4px',
-                  background: 'linear-gradient(135deg, rgba(218, 165, 32, 0.22) 0%, rgba(218, 165, 32, 0.05) 100%)',
-                  border: '1px solid rgba(218, 165, 32, 0.55)',
+                  background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(16, 185, 129, 0.06) 100%)',
+                  border: '1px solid rgba(52, 211, 153, 0.55)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 0 12px rgba(218, 165, 32, 0.18)'
+                  boxShadow: '0 0 12px rgba(16, 185, 129, 0.24)'
                 }}
               >
-                <CheckSquare size={13} color="#fbbf24" />
+                <CheckSquare size={13} color="#34d399" />
               </div>
-              <span style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '1.6px', color: '#fbbf24' }}>
+              <span style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '1.6px', color: '#34d399' }}>
                 COMMAND LEDGER // TODO
               </span>
               <button
@@ -261,7 +315,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
                 title="Quick Capture Syntax Guide"
                 style={{
                   background: showHelp ? 'rgba(218, 165, 32, 0.18)' : 'transparent',
-                  border: '1px solid rgba(218, 165, 32, 0.4)',
+                  border: '1px solid rgba(218, 165, 32, 0.45)',
                   borderRadius: '50%',
                   width: '18px',
                   height: '18px',
@@ -279,16 +333,19 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
             <div style={{ fontSize: '9.5px', color: '#8fa0b5', marginTop: '5px', letterSpacing: '0.6px' }}>
               CONTEXT: <span style={{ color: '#1E90FF', fontWeight: 700 }}>{activeTabId || '01 EXEC'}</span>
               <span style={{ margin: '0 6px', color: '#334155' }}>|</span>
-              HOTKEY: <span style={{ color: '#DAA520', fontWeight: 700 }}>ALT + T</span>
+              HOTKEY: <span style={{ color: '#34d399', fontWeight: 700 }}>ALT + T</span>
             </div>
           </div>
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => {
+              stopVoiceCapture();
+              onClose();
+            }}
             style={{
               background: 'rgba(15, 23, 42, 0.9)',
-              border: '1px solid rgba(148, 163, 184, 0.22)',
+              border: '1px solid rgba(16, 185, 129, 0.28)',
               color: '#94a3b8',
               borderRadius: '4px',
               padding: '6px',
@@ -305,30 +362,30 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
           <div
             style={{
               padding: '11px 18px',
-              background: 'linear-gradient(90deg, rgba(218, 165, 32, 0.10) 0%, rgba(15, 23, 42, 0.95) 100%)',
-              borderBottom: '1px solid rgba(218, 165, 32, 0.25)',
+              background: 'linear-gradient(90deg, rgba(16, 185, 129, 0.12) 0%, rgba(10, 20, 26, 0.95) 100%)',
+              borderBottom: '1px solid rgba(16, 185, 129, 0.28)',
               fontSize: '10px',
               lineHeight: '1.65',
               color: '#cbd5e1'
             }}
           >
-            <div style={{ color: '#fbbf24', fontWeight: 700, letterSpacing: '1px', marginBottom: '4px' }}>
+            <div style={{ color: '#34d399', fontWeight: 700, letterSpacing: '1px', marginBottom: '4px' }}>
               INLINE COMMAND SYNTAX:
             </div>
             <div>&bull; <strong style={{ color: '#FF4500' }}>!p1</strong> (Critical) &bull; <strong style={{ color: '#DAA520' }}>!p2</strong> (High) &bull; <strong style={{ color: '#1E90FF' }}>!p3</strong> (Normal)</div>
             <div>&bull; <strong style={{ color: '#1E90FF' }}>#tag</strong> attaches domain labels (e.g. <code>#vps #bounty</code>)</div>
             <div>&bull; <strong style={{ color: '#c084fc' }}>@director</strong> assigns an agent (e.g. <code>@charlie @roxy</code>)</div>
-            <div>&bull; Click <strong style={{ color: '#fbbf24' }}>&uarr; 13 DOCS</strong> on any card to commit it straight to your Tab 13 Roadmap</div>
+            <div>&bull; <strong>Continuous Mic:</strong> Stays open through pauses until you click Mic again or hit <strong>LOG</strong></div>
           </div>
         )}
 
-        {/* RECESSED HIGH-FINANCE CAPTURE WELL */}
+        {/* RECESSED EMERALD CAPTURE WELL */}
         <form
           onSubmit={handleAdd}
           style={{
             padding: '14px 18px',
-            borderBottom: '1px solid rgba(148, 163, 184, 0.12)',
-            background: 'rgba(6, 10, 19, 0.92)'
+            borderBottom: '1px solid rgba(16, 185, 129, 0.14)',
+            background: 'rgba(5, 11, 15, 0.92)'
           }}
         >
           <div
@@ -337,13 +394,17 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
               gap: '6px',
               marginBottom: '10px',
               padding: '4px',
-              background: '#04070d',
+              background: '#03080b',
               borderRadius: '6px',
-              border: inputFocused
-                ? '1px solid rgba(218, 165, 32, 0.78)'
-                : '1px solid rgba(148, 163, 184, 0.20)',
-              boxShadow: inputFocused
-                ? '0 0 16px rgba(218, 165, 32, 0.16), inset 0 1px 3px rgba(0,0,0,0.85)'
+              border: isListening
+                ? '1px solid #FF4500'
+                : inputFocused
+                ? '1px solid rgba(16, 185, 129, 0.85)'
+                : '1px solid rgba(16, 185, 129, 0.25)',
+              boxShadow: isListening
+                ? '0 0 16px rgba(255, 69, 0, 0.28), inset 0 1px 3px rgba(0,0,0,0.85)'
+                : inputFocused
+                ? '0 0 16px rgba(16, 185, 129, 0.20), inset 0 1px 3px rgba(0,0,0,0.85)'
                 : 'inset 0 1px 3px rgba(0,0,0,0.85)',
               transition: 'all 0.18s ease'
             }}
@@ -355,7 +416,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
               onFocus={() => setInputFocused(true)}
               onBlur={() => setInputFocused(false)}
               onChange={(e) => setInputText(e.target.value)}
-              placeholder="Capture directive... (!p1 #tag @director)"
+              placeholder={isListening ? 'Listening continuously... pause anytime' : 'Capture directive... (!p1 #tag @director)'}
               style={{
                 flex: 1,
                 background: 'transparent',
@@ -370,27 +431,31 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
             <button
               type="button"
               onClick={toggleVoiceCapture}
-              title={isListening ? 'Stop Dictation' : 'Voice Dictate Note'}
+              title={isListening ? 'Mic Live (Click to Stop)' : 'Start Continuous Voice Dictation'}
               style={{
-                background: isListening ? 'rgba(255, 69, 0, 0.22)' : 'rgba(15, 23, 42, 0.9)',
-                border: isListening ? '1px solid #FF4500' : '1px solid rgba(218, 165, 32, 0.30)',
-                color: isListening ? '#FF4500' : '#DAA520',
+                background: isListening ? 'rgba(255, 69, 0, 0.22)' : 'rgba(10, 26, 28, 0.95)',
+                border: isListening ? '1px solid #FF4500' : '1px solid rgba(16, 185, 129, 0.42)',
+                color: isListening ? '#FF4500' : '#34d399',
                 borderRadius: '4px',
                 padding: '0 9px',
                 cursor: 'pointer',
                 display: 'inline-flex',
-                alignItems: 'center'
+                alignItems: 'center',
+                gap: '4px',
+                fontSize: '9px',
+                fontWeight: 800,
+                fontFamily: 'inherit'
               }}
             >
-              {isListening ? <MicOff size={13} /> : <Mic size={13} />}
+              {isListening ? <><MicOff size={13} /> LIVE</> : <Mic size={13} />}
             </button>
             <button
               type="submit"
               disabled={loading || !inputText.trim()}
               style={{
-                background: 'linear-gradient(135deg, #b8860b 0%, #DAA520 55%, #fbbf24 100%)',
+                background: 'linear-gradient(135deg, #059669 0%, #10b981 55%, #34d399 100%)',
                 border: 'none',
-                color: '#050810',
+                color: '#03100c',
                 fontWeight: 800,
                 fontSize: '10.5px',
                 letterSpacing: '0.8px',
@@ -401,7 +466,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '4px',
-                boxShadow: '0 2px 10px rgba(218, 165, 32, 0.25)'
+                boxShadow: '0 2px 10px rgba(16, 185, 129, 0.32)'
               }}
             >
               <Plus size={13} strokeWidth={3} /> LOG
@@ -440,22 +505,22 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
               })}
             </div>
             {toast && (
-              <span style={{ fontSize: '9px', color: '#10b981', fontWeight: 700, letterSpacing: '0.8px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ fontSize: '9px', color: '#34d399', fontWeight: 700, letterSpacing: '0.8px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                 <Sparkles size={10} /> {toast}
               </span>
             )}
           </div>
         </form>
 
-        {/* SEGMENTED FILTER RAIL */}
+        {/* SEGMENTED EMERALD FILTER RAIL */}
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(4, 1fr)',
             gap: '6px',
             padding: '10px 18px',
-            borderBottom: '1px solid rgba(148, 163, 184, 0.12)',
-            background: '#060a13'
+            borderBottom: '1px solid rgba(16, 185, 129, 0.14)',
+            background: '#050b10'
           }}
         >
           {[
@@ -472,10 +537,10 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
                 onClick={() => setFilterMode(tab.id)}
                 style={{
                   background: active
-                    ? 'linear-gradient(135deg, rgba(218, 165, 32, 0.18) 0%, rgba(15, 23, 42, 0.95) 100%)'
-                    : 'rgba(12, 18, 32, 0.7)',
-                  border: active ? '1px solid rgba(218, 165, 32, 0.60)' : '1px solid rgba(148, 163, 184, 0.14)',
-                  color: active ? '#fbbf24' : '#8fa0b5',
+                    ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(10, 24, 28, 0.95) 100%)'
+                    : 'rgba(10, 18, 26, 0.7)',
+                  border: active ? '1px solid rgba(52, 211, 153, 0.65)' : '1px solid rgba(148, 163, 184, 0.14)',
+                  color: active ? '#34d399' : '#8fa0b5',
                   fontSize: '9.5px',
                   fontWeight: 700,
                   letterSpacing: '0.5px',
@@ -483,7 +548,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
                   borderRadius: '4px',
                   cursor: 'pointer',
                   fontFamily: 'inherit',
-                  boxShadow: active ? 'inset 0 1px 0 rgba(251, 191, 36, 0.2)' : 'none'
+                  boxShadow: active ? 'inset 0 1px 0 rgba(52, 211, 153, 0.25)' : 'none'
                 }}
               >
                 {tab.label}
@@ -501,9 +566,9 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
                 padding: '42px 16px',
                 color: '#64748b',
                 fontSize: '11px',
-                border: '1px dashed rgba(148, 163, 184, 0.18)',
+                border: '1px dashed rgba(16, 185, 129, 0.22)',
                 borderRadius: '6px',
-                background: 'rgba(10, 15, 28, 0.45)'
+                background: 'rgba(7, 18, 22, 0.45)'
               }}
             >
               {filterMode === 'DONE'
@@ -518,9 +583,9 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
                   key={item.id}
                   style={{
                     background: item.completed
-                      ? 'rgba(10, 15, 28, 0.45)'
-                      : 'linear-gradient(145deg, rgba(15, 23, 42, 0.92) 0%, rgba(8, 12, 22, 0.96) 100%)',
-                    border: `1px solid ${item.completed ? 'rgba(148,163,184,0.10)' : 'rgba(148,163,184,0.18)'}`,
+                      ? 'rgba(10, 18, 24, 0.45)'
+                      : 'linear-gradient(145deg, rgba(10, 24, 30, 0.92) 0%, rgba(6, 12, 18, 0.96) 100%)',
+                    border: `1px solid ${item.completed ? 'rgba(148,163,184,0.10)' : 'rgba(16,185,129,0.22)'}`,
                     borderLeft: `3px solid ${item.completed ? '#10b981' : pMeta.color}`,
                     borderRadius: '6px',
                     padding: '11px 12px',
@@ -637,9 +702,9 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
                         onClick={() => promoteToDocs(item.id)}
                         title="Commit straight to Tab 13 Active Task Register"
                         style={{
-                          background: item.promotedToDocs ? 'rgba(16, 185, 129, 0.12)' : 'rgba(218, 165, 32, 0.10)',
-                          border: `1px solid ${item.promotedToDocs ? 'rgba(16, 185, 129, 0.42)' : 'rgba(218, 165, 32, 0.42)'}`,
-                          color: item.promotedToDocs ? '#10b981' : '#fbbf24',
+                          background: item.promotedToDocs ? 'rgba(16, 185, 129, 0.22)' : 'rgba(16, 185, 129, 0.10)',
+                          border: `1px solid ${item.promotedToDocs ? 'rgba(52, 211, 153, 0.65)' : 'rgba(16, 185, 129, 0.42)'}`,
+                          color: '#34d399',
                           fontSize: '8.5px',
                           fontWeight: 700,
                           letterSpacing: '0.5px',
@@ -677,12 +742,12 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
           )}
         </div>
 
-        {/* HIGH-FINANCE TELEMETRY FOOTER */}
+        {/* HIGH-FINANCE EMERALD TELEMETRY FOOTER */}
         <div
           style={{
             padding: '11px 18px',
-            borderTop: '1px solid rgba(218, 165, 32, 0.18)',
-            background: 'linear-gradient(180deg, #080d18 0%, #050810 100%)',
+            borderTop: '1px solid rgba(16, 185, 129, 0.22)',
+            background: 'linear-gradient(180deg, #071318 0%, #04090d 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -692,7 +757,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
           }}
         >
           <span>
-            <strong style={{ color: '#fbbf24' }}>{openCount}</strong> OPEN
+            <strong style={{ color: '#34d399' }}>{openCount}</strong> OPEN
             <span style={{ margin: '0 7px', color: '#334155' }}>&bull;</span>
             <strong style={{ color: '#FF4500' }}>{p1Count}</strong> CRIT
             <span style={{ margin: '0 7px', color: '#334155' }}>&bull;</span>

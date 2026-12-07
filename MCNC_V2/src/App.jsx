@@ -341,33 +341,37 @@ export default function App() {
             <span>ONBOARDING</span>
           </button>
 
-          {/* 4. HIGH-FINANCE QUICK CAPTURE TODO TRIGGER (ALT+T) */}
+          {/* 4. HIGH-FINANCE METALLIC EMERALD QUICK CAPTURE TODO TRIGGER (ALT+T) */}
           <button
             onClick={() => setShowQuickTodoDrawer(true)}
             style={{
-              background: 'linear-gradient(135deg, #121a2d 0%, #090e1a 55%, #162036 100%)',
-              border: '1px solid rgba(218, 165, 32, 0.65)',
-              color: '#fbbf24',
+              background: 'linear-gradient(135deg, #064e3b 0%, #042f2e 48%, #065f46 100%)',
+              border: '1px solid rgba(52, 211, 153, 0.78)',
+              color: '#34d399',
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: '11px',
-              fontWeight: 700,
-              padding: '5px 10px',
+              fontWeight: 800,
+              padding: '5px 11px',
               borderRadius: '4px',
               cursor: 'pointer',
-              letterSpacing: '1px',
-              boxShadow: '0 0 12px rgba(218, 165, 32, 0.22), inset 0 1px 0 rgba(251, 191, 36, 0.22)',
+              letterSpacing: '1.1px',
+              boxShadow: '0 0 14px rgba(16, 185, 129, 0.30), inset 0 1px 0 rgba(167, 243, 208, 0.32)',
               transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px'
             }}
             onMouseOver={(e) => {
-              e.currentTarget.style.borderColor = '#fbbf24';
-              e.currentTarget.style.boxShadow = '0 0 16px rgba(251, 191, 36, 0.38), inset 0 1px 0 rgba(251, 191, 36, 0.35)';
+              e.currentTarget.style.background = 'linear-gradient(135deg, #047857 0%, #064e3b 50%, #059669 100%)';
+              e.currentTarget.style.borderColor = '#6ee7b7';
+              e.currentTarget.style.color = '#ecfdf5';
+              e.currentTarget.style.boxShadow = '0 0 18px rgba(52, 211, 153, 0.48), inset 0 1px 0 rgba(209, 250, 229, 0.45)';
             }}
             onMouseOut={(e) => {
-              e.currentTarget.style.borderColor = 'rgba(218, 165, 32, 0.65)';
-              e.currentTarget.style.boxShadow = '0 0 12px rgba(218, 165, 32, 0.22), inset 0 1px 0 rgba(251, 191, 36, 0.22)';
+              e.currentTarget.style.background = 'linear-gradient(135deg, #064e3b 0%, #042f2e 48%, #065f46 100%)';
+              e.currentTarget.style.borderColor = 'rgba(52, 211, 153, 0.78)';
+              e.currentTarget.style.color = '#34d399';
+              e.currentTarget.style.boxShadow = '0 0 14px rgba(16, 185, 129, 0.30), inset 0 1px 0 rgba(167, 243, 208, 0.32)';
             }}
             title="Quick Capture To-Do Ledger (Shortcut: Alt + T)"
           >
@@ -375,9 +379,9 @@ export default function App() {
             {quickTodoCount > 0 && (
               <span
                 style={{
-                  background: 'rgba(218, 165, 32, 0.22)',
-                  border: '1px solid rgba(251, 191, 36, 0.55)',
-                  color: '#fbbf24',
+                  background: 'rgba(16, 185, 129, 0.25)',
+                  border: '1px solid rgba(110, 231, 183, 0.65)',
+                  color: '#a7f3d0',
                   fontSize: '9.5px',
                   fontWeight: 800,
                   padding: '0 5px',
