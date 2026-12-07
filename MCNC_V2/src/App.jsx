@@ -19,6 +19,7 @@ import Tab13Docs from './components/Tab13Docs';
 import Tab14PipeLine from './components/Tab14PipeLine';
 import TabBriefModal from './components/TabBriefModal';
 import OnboardingDrawer, { evaluateOnboardingUrgency } from './components/OnboardingDrawer';
+import QuickTodoDrawer from './components/QuickTodoDrawer';
 
 // Initialize global network listener once across entire runtime
 initGlobalInterceptor();
@@ -63,6 +64,8 @@ export default function App() {
   const [showHeartbeatModal, setShowHeartbeatModal] = useState(false);
   const [showTabBriefModal, setShowTabBriefModal] = useState(false);
   const [showOnboardingDrawer, setShowOnboardingDrawer] = useState(false);
+  const [showQuickTodoDrawer, setShowQuickTodoDrawer] = useState(false);
+  const [quickTodoCount, setQuickTodoCount] = useState(0);
   const [onboardingState, setOnboardingState] = useState(() => evaluateOnboardingUrgency('01 EXEC'));
   const [showOverviewModal, setShowOverviewModal] = useState(false);
   const [overviewChapterIdx, setOverviewChapterIdx] = useState(0);
@@ -89,9 +92,14 @@ export default function App() {
         e.preventDefault();
         setShowTabBriefModal(prev => !prev);
       }
+      if (e.altKey && e.key.toLowerCase() === 't') {
+        e.preventDefault();
+        setShowQuickTodoDrawer((prev) => !prev);
+      }
       if (e.key === 'Escape') {
         setShowOverviewModal(false);
         setShowOnboardingDrawer(false);
+        setShowQuickTodoDrawer(false);
       }
     };
     window.addEventListener('keydown', handleShortcut);
@@ -332,6 +340,55 @@ export default function App() {
             )}
             <span>ONBOARDING</span>
           </button>
+
+          {/* 4. HIGH-FINANCE QUICK CAPTURE TODO TRIGGER (ALT+T) */}
+          <button
+            onClick={() => setShowQuickTodoDrawer(true)}
+            style={{
+              background: 'linear-gradient(135deg, #121a2d 0%, #090e1a 55%, #162036 100%)',
+              border: '1px solid rgba(218, 165, 32, 0.65)',
+              color: '#fbbf24',
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: '11px',
+              fontWeight: 700,
+              padding: '5px 10px',
+              borderRadius: '4px',
+              cursor: 'pointer',
+              letterSpacing: '1px',
+              boxShadow: '0 0 12px rgba(218, 165, 32, 0.22), inset 0 1px 0 rgba(251, 191, 36, 0.22)',
+              transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.borderColor = '#fbbf24';
+              e.currentTarget.style.boxShadow = '0 0 16px rgba(251, 191, 36, 0.38), inset 0 1px 0 rgba(251, 191, 36, 0.35)';
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.borderColor = 'rgba(218, 165, 32, 0.65)';
+              e.currentTarget.style.boxShadow = '0 0 12px rgba(218, 165, 32, 0.22), inset 0 1px 0 rgba(251, 191, 36, 0.22)';
+            }}
+            title="Quick Capture To-Do Ledger (Shortcut: Alt + T)"
+          >
+            <span>✓ TODO</span>
+            {quickTodoCount > 0 && (
+              <span
+                style={{
+                  background: 'rgba(218, 165, 32, 0.22)',
+                  border: '1px solid rgba(251, 191, 36, 0.55)',
+                  color: '#fbbf24',
+                  fontSize: '9.5px',
+                  fontWeight: 800,
+                  padding: '0 5px',
+                  borderRadius: '3px',
+                  lineHeight: '15px'
+                }}
+              >
+                {quickTodoCount}
+              </span>
+            )}
+          </button>
         </div>
 
         <div className="system-status" style={{ display: 'flex', alignItems: 'center', gap: '14px', fontFamily: "'JetBrains Mono', monospace", fontSize: 'var(--fs-meta)', color: 'var(--text-mist)' }}>
@@ -532,6 +589,13 @@ export default function App() {
         onClose={() => setShowOnboardingDrawer(false)}
         activeTabId={activeTab}
         onNavigateTab={setActiveTab}
+      />
+
+      <QuickTodoDrawer
+        isOpen={showQuickTodoDrawer}
+        onClose={() => setShowQuickTodoDrawer(false)}
+        activeTabId={activeTab}
+        onCountChange={setQuickTodoCount}
       />
 
       {/* FULL MCNC MASTER ARCHITECTURE OVERVIEW & GUEST ORIENTATION MODAL */}

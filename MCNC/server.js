@@ -2319,6 +2319,7 @@ require('./Auth_Middleware')(app, DATA_PATH);
 require('./Comms_Triage')(app, DATA_PATH);
 require('./Invite_Capture')(app, DATA_PATH);
 require('./Stripe_Billing')(app, DATA_PATH);
+require('./Quick_Todos')(app, DATA_PATH, DOCS_PATH, broadcast);
 
 // Dynamic Multi-Provider LLM Router & Discipline Auto-Selector
 const { createLLMRouter } = require('./LLM_Router');
