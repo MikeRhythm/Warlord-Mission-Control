@@ -1,3 +1,4 @@
+﻿// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC\server.js
 const { creditMeterMiddleware } = require('./Credit_Meter');
 require('dotenv').config();
 const express = require('express');
@@ -2314,6 +2315,7 @@ function requireExecAdmin(req, res) {
 }
 const PORT = process.env.PORT || 8081;
 
+require('./Owner_HQ')(app, DATA_PATH, requireExecAdmin, broadcast);
 require('./PayFast_Billing')(app, DATA_PATH);
 require('./Auth_Middleware')(app, DATA_PATH);
 require('./Comms_Triage')(app, DATA_PATH);
@@ -2371,7 +2373,7 @@ server.listen(PORT, () => {
     console.log(`[QUALIFICATION ENGINE]   : /api/qualify/artifact ACTIVE`);
     console.log(`[UNIVERSAL DISK WRITER]  : ACTIVE (16K Code Tokens + Syntax Gate)`);
     console.log(`[CAMPAIGN ENGINE]        : SELF-GOVERNING BOUNTY + LIVE RECONCILIATION ACTIVE`);
+    console.log(`[OWNER HQ COCKPIT]       : /api/owner-hq/* + SENTINEL ONLINE`);
     console.log(`[STATUS]                 : 100% OPERATIONAL // UNIVERSAL FAILOVER ACTIVE`);
     console.log(`====================================================`);
 });
-

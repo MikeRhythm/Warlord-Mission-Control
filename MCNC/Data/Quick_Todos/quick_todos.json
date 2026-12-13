@@ -1,3 +1,47 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "qt_1796678773863_b81r",
+      "title": "Design modular Client Toolbox (Email Cleanup, SEO Audit, Content Repurposer, Social Media Studio + plug-in slots)",
+      "priority": "p2",
+      "tags": [
+        "client-tools",
+        "retention"
+      ],
+      "assignee": "ROXY",
+      "sourceTab": "14 PIPE-LINE",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-07T21:26:13.863Z"
+    },
+    {
+      "id": "qt_1796677103725_k29b",
+      "title": "Wire autonomous HQ Sentinel Agent to monitor Contabo France capacity & unpaid accounts with exception-only alerts + auto-staged cutoffs",
+      "priority": "p1",
+      "tags": [
+        "owner-hq",
+        "automation"
+      ],
+      "assignee": "MONTY",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-07T20:58:23.725Z"
+    },
+    {
+      "id": "qt_1796677040436_j5u1",
+      "title": "Build Owner HQ Cockpit (client roster, PayFast arrears, 1-click suspend, Contabo France VPS gauge)",
+      "priority": "p1",
+      "tags": [
+        "owner-hq",
+        "billing",
+        "vps"
+      ],
+      "assignee": "JACK",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-07T20:57:20.436Z"
+    }
+  ]
 }

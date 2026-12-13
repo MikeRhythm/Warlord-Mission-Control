@@ -1206,9 +1206,10 @@
         }
 
         hud.innerHTML = `
-            <span id="mcnc-usage-trigger" class="mcnc-hud-badge ${isOverride ? 'admin-override' : ''}" style="cursor:pointer;" title="Click to open Usage & Billing HUD">
-                ${isOverride ? 'ADMIN OVERRIDE: ' + activeTenant : 'OPERATOR: ' + user.username}
-            </span>
+            ${user.role === "EXEC_ADMIN"
+                ? `<span id="mcnc-owner-hq-trigger" class="mcnc-hud-badge ${isOverride ? 'admin-override' : ''}" style="cursor:pointer;border-color:#DAA520;color:#FFE082;background:linear-gradient(135deg,#3a2810 0%,#1c1306 100%);font-weight:900;letter-spacing:0.8px;" title="HQ // MIKE ? Client Billing, Kill-Switch & Contabo France Cockpit (Alt+H)">${isOverride ? 'HQ // ' + activeTenant.toUpperCase() : 'HQ // MIKE'}</span>`
+                : `<span id="mcnc-usage-trigger" class="mcnc-hud-badge" style="cursor:pointer;" title="Click to open Usage & Billing HUD">OPERATOR: ${user.username}</span>`
+            }
             ${switcherHtml}
             ${user.role === "EXEC_ADMIN" ? `<button id="mcnc-invite-open-btn" class="mcnc-hud-btn" type="button" style="border-color:#DAA520;color:#ffb800;">+ INVITE</button>` : ""}<button id="mcnc-pwd-open-btn" class="mcnc-hud-btn" type="button">PASSWORD</button>
             <button id="mcnc-logout-btn" class="mcnc-hud-btn" type="button">LOGOUT</button>
@@ -1236,7 +1237,13 @@
                 document.getElementById('mcnc-invite-modal').style.display = 'flex';
             });
         }
-                const usageTrigger = document.getElementById('mcnc-usage-trigger');
+                const ownerHqTrigger = document.getElementById('mcnc-owner-hq-trigger');
+        if (ownerHqTrigger) {
+            ownerHqTrigger.addEventListener('click', () => {
+                window.dispatchEvent(new CustomEvent('mcnc-open-owner-hq'));
+            });
+        }
+        const usageTrigger = document.getElementById('mcnc-usage-trigger');
         if (usageTrigger) {
             usageTrigger.addEventListener('click', () => openUsageDrawer(user));
         }

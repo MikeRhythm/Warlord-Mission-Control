@@ -1,3 +1,4 @@
+// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC_V2\src\App.jsx
 import React, { useState, useEffect } from 'react';
 import './index.css';
 import './high_finance_master.css';
@@ -20,6 +21,7 @@ import Tab14PipeLine from './components/Tab14PipeLine';
 import TabBriefModal from './components/TabBriefModal';
 import OnboardingDrawer, { evaluateOnboardingUrgency } from './components/OnboardingDrawer';
 import QuickTodoDrawer from './components/QuickTodoDrawer';
+import OwnerHQModal from './components/OwnerHQModal';
 
 // Initialize global network listener once across entire runtime
 initGlobalInterceptor();
@@ -29,29 +31,6 @@ const TABS = [
   '05 CALENDAR', '06 LAUNCH-PAD', '07 CEO ENGINE', '08 PALETTES',
   '09 PREVIEWS', '10 TOKENS', '11 CAMPAIGNS', '12 REVIEW',
   '13 DOCS', '14 PIPE-LINE'
-];
-
-const OVERVIEW_PILLARS = [
-  {
-    code: 'STAGE 01 // COMMAND & STRATEGY',
-    tabs: '01 EXEC • 02 WAR ROOM • 03 PROJECTS',
-    summary: 'Chat directly with Chief of Staff Monty on Tab 01 to scope objectives, assemble multi-model Director councils in Tab 02 War Room, and track isolated project directories in Tab 03.'
-  },
-  {
-    code: 'STAGE 02 // OPERATIONS & COMMERCIALIZATION',
-    tabs: '04 TASK BOARD • 05 CALENDAR • 06 LAUNCH-PAD',
-    summary: 'Manage deterministic task queues, automated cron schedules, and the Tab 06 Launch-Pad commercial cockpit (PayPal, Stripe, PayFast onboarding, VPS provisioning, and break-even telemetry).'
-  },
-  {
-    code: 'STAGE 03 // AUTONOMOUS ORCHESTRATION & STUDIO',
-    tabs: '07 CEO ENGINE • 08 PALETTES • 09 PREVIEWS • 10 TOKENS',
-    summary: 'Coordinate the 16-Director matrix in CEO Engine, craft 3D woven/metallic UI suites in Palettes, inspect live builds in Previews, and monitor model compute budgets in Tokens.'
-  },
-  {
-    code: 'STAGE 04 // CAMPAIGNS, INTELLIGENCE & PIPELINE',
-    tabs: '11 CAMPAIGNS • 12 REVIEW • 13 DOCS • 14 PIPE-LINE',
-    summary: 'Run automated multi-channel campaigns, distill external media into structured knowledge veins, edit live SOP/ROE markdown doctrines, and monitor audio/data conduits in Pipe-Line.'
-  }
 ];
 
 export default function App() {
@@ -69,6 +48,8 @@ export default function App() {
   const [onboardingState, setOnboardingState] = useState(() => evaluateOnboardingUrgency('01 EXEC'));
   const [showOverviewModal, setShowOverviewModal] = useState(false);
   const [overviewChapterIdx, setOverviewChapterIdx] = useState(0);
+  const [showOwnerHQModal, setShowOwnerHQModal] = useState(false);
+  const [hqAlertCount, setHqAlertCount] = useState(0);
 
   // Universal Busy State
   const [isSystemBusy, setIsSystemBusy] = useState(false);
@@ -83,7 +64,22 @@ export default function App() {
     setTimeout(() => setHeartbeatActive(false), 800);
   };
 
-  // Keyboard shortcut: Shift + ? opens Tab Briefing Modal (when not typing in inputs)
+  // Listen for Auth_Gate.js HQ // MIKE badge click
+  useEffect(() => {
+    const handleOpenOwnerHQ = () => setShowOwnerHQModal(true);
+    window.addEventListener('mcnc-open-owner-hq', handleOpenOwnerHQ);
+    return () => window.removeEventListener('mcnc-open-owner-hq', handleOpenOwnerHQ);
+  }, []);
+
+  // Sync critical Sentinel alert badge directly onto Auth_Gate.js HQ // MIKE pill
+  useEffect(() => {
+    const triggerEl = document.getElementById('mcnc-owner-hq-trigger');
+    if (!triggerEl) return;
+    const baseText = triggerEl.textContent.replace(/\s*\[\d+\]$/, '');
+    triggerEl.textContent = hqAlertCount > 0 ? `${baseText} [${hqAlertCount}]` : baseText;
+  }, [hqAlertCount]);
+
+  // Keyboard shortcuts: Shift+? (Brief), Alt+T (To-Do), Alt+H (HQ // MIKE), Esc (Close)
   useEffect(() => {
     const handleShortcut = (e) => {
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
@@ -96,10 +92,17 @@ export default function App() {
         e.preventDefault();
         setShowQuickTodoDrawer((prev) => !prev);
       }
+      if (e.altKey && e.key.toLowerCase() === 'h') {
+        if (document.getElementById('mcnc-owner-hq-trigger')) {
+          e.preventDefault();
+          setShowOwnerHQModal((prev) => !prev);
+        }
+      }
       if (e.key === 'Escape') {
         setShowOverviewModal(false);
         setShowOnboardingDrawer(false);
         setShowQuickTodoDrawer(false);
+        setShowOwnerHQModal(false);
       }
     };
     window.addEventListener('keydown', handleShortcut);
@@ -145,7 +148,7 @@ export default function App() {
     };
   }, [activeTab]);
 
-  // WebSocket Connection Lifecycle
+  // WebSocket Connection Lifecycle + HQ Sentinel Live Alerts
   useEffect(() => {
     let ws;
     const connectWS = () => {
@@ -155,6 +158,15 @@ export default function App() {
         setWsStatus('ACTIVE');
         setMcncSocket(ws);
         window.mcncSocket = ws;
+      };
+
+      ws.onmessage = (evt) => {
+        try {
+          const msg = JSON.parse(evt.data);
+          if (msg && msg.type === 'HQ_SENTINEL_ALERT' && msg.msg) {
+            setHqAlertCount(Number(msg.msg.criticalCount || 0));
+          }
+        } catch (_) {}
       };
 
       ws.onclose = () => {
@@ -201,7 +213,7 @@ export default function App() {
         <div className="brand-title" style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--gold-core)', fontFamily: "'JetBrains Mono', monospace", fontWeight: 'bold', letterSpacing: '1px', fontSize: 'var(--fs-title)' }}>
           <span>MISSION CONTROL // MCNC MASTER</span>
 
-          {/* 1. PRIMARY GOLDENROD OVERVIEW TRIGGER (IMMEDIATELY NEXT TO TITLE) */}
+          {/* 1. PRIMARY GOLDENROD OVERVIEW TRIGGER */}
           <button
             onClick={() => setShowOverviewModal(true)}
             style={{
@@ -600,6 +612,12 @@ export default function App() {
         onClose={() => setShowQuickTodoDrawer(false)}
         activeTabId={activeTab}
         onCountChange={setQuickTodoCount}
+      />
+
+      <OwnerHQModal
+        isOpen={showOwnerHQModal}
+        onClose={() => setShowOwnerHQModal(false)}
+        onAlertCountChange={setHqAlertCount}
       />
 
       {/* FULL MCNC MASTER ARCHITECTURE OVERVIEW & GUEST ORIENTATION MODAL */}

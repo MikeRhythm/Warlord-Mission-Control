@@ -1,9 +1,31 @@
-﻿// MCNC_AUTO_SUBCHAT_V1_START
+// MCNC_AUTO_SUBCHAT_V1_START
 (function initMcncAutoSubchat() {
     let attemptedAutoOpen = false;
     setInterval(() => {
         const overlay = document.getElementById('mcnc-login-overlay');
         if (overlay && overlay.offsetParent !== null) return;
+
+        // Hide hardcoded "* MASTER CHAT [LOCK]" placeholder rows from Project Chat Ledgers
+        document.querySelectorAll('div, li, button, span').forEach((el) => {
+            const txt = (el.textContent || '').replace(/\s+/g, ' ').trim().toUpperCase();
+            if (txt.startsWith('* MASTER CHAT') && txt.includes('[LOCK]') && txt.length < 45) {
+                el.style.display = 'none';
+            }
+        });
+
+        // Clean read-only placeholder text so "Master Chat" never appears
+        document.querySelectorAll('textarea').forEach((ta) => {
+            if ((ta.placeholder || '').toLowerCase().includes('master chat is read-only')) {
+                ta.placeholder = 'Select an existing thread on the left or click [+ NEW] to start chatting.';
+            }
+        });
+
+        // Clean read-only placeholder text so "Master Chat" never appears
+        document.querySelectorAll('textarea').forEach((ta) => {
+            if ((ta.placeholder || '').toLowerCase().includes('master chat is read-only')) {
+                ta.placeholder = 'Select an existing thread on the left or click [+ NEW] to start chatting.';
+            }
+        });
 
         // Detect if the main prompt textarea is locked in read-only Master Chat mode
         const lockedBox = Array.from(document.querySelectorAll('textarea')).find((ta) => {
@@ -381,7 +403,7 @@
         '+ NEW CHAT': {
             title: 'Start New Conversation',
             what: 'Opens an active chat thread where you can type instructions or brainstorm.',
-            why: 'Master Chat is a read-only summary ledger; all live work happens inside sub-chats.'
+            why: 'Keeps each conversation organized cleanly inside its own editable project thread.'
         },
         'SUBMIT': {
             title: 'Send Instruction to AI Team',
@@ -1184,9 +1206,10 @@
         }
 
         hud.innerHTML = `
-            <span id="mcnc-usage-trigger" class="mcnc-hud-badge ${isOverride ? 'admin-override' : ''}" style="cursor:pointer;" title="Click to open Usage & Billing HUD">
-                ${isOverride ? 'ADMIN OVERRIDE: ' + activeTenant : 'OPERATOR: ' + user.username}
-            </span>
+            ${user.role === "EXEC_ADMIN"
+                ? `<span id="mcnc-owner-hq-trigger" class="mcnc-hud-badge ${isOverride ? 'admin-override' : ''}" style="cursor:pointer;border-color:#DAA520;color:#FFE082;background:linear-gradient(135deg,#3a2810 0%,#1c1306 100%);font-weight:900;letter-spacing:0.8px;" title="HQ // MIKE ? Client Billing, Kill-Switch & Contabo France Cockpit (Alt+H)">${isOverride ? 'HQ // ' + activeTenant.toUpperCase() : 'HQ // MIKE'}</span>`
+                : `<span id="mcnc-usage-trigger" class="mcnc-hud-badge" style="cursor:pointer;" title="Click to open Usage & Billing HUD">OPERATOR: ${user.username}</span>`
+            }
             ${switcherHtml}
             ${user.role === "EXEC_ADMIN" ? `<button id="mcnc-invite-open-btn" class="mcnc-hud-btn" type="button" style="border-color:#DAA520;color:#ffb800;">+ INVITE</button>` : ""}<button id="mcnc-pwd-open-btn" class="mcnc-hud-btn" type="button">PASSWORD</button>
             <button id="mcnc-logout-btn" class="mcnc-hud-btn" type="button">LOGOUT</button>
@@ -1214,7 +1237,13 @@
                 document.getElementById('mcnc-invite-modal').style.display = 'flex';
             });
         }
-                const usageTrigger = document.getElementById('mcnc-usage-trigger');
+                const ownerHqTrigger = document.getElementById('mcnc-owner-hq-trigger');
+        if (ownerHqTrigger) {
+            ownerHqTrigger.addEventListener('click', () => {
+                window.dispatchEvent(new CustomEvent('mcnc-open-owner-hq'));
+            });
+        }
+        const usageTrigger = document.getElementById('mcnc-usage-trigger');
         if (usageTrigger) {
             usageTrigger.addEventListener('click', () => openUsageDrawer(user));
         }
