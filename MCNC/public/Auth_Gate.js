@@ -1,4 +1,4 @@
-// MCNC_AUTO_SUBCHAT_V1_START
+﻿// MCNC_AUTO_SUBCHAT_V1_START
 (function initMcncAutoSubchat() {
     let attemptedAutoOpen = false;
     setInterval(() => {
@@ -10,13 +10,6 @@
             const txt = (el.textContent || '').replace(/\s+/g, ' ').trim().toUpperCase();
             if (txt.startsWith('* MASTER CHAT') && txt.includes('[LOCK]') && txt.length < 45) {
                 el.style.display = 'none';
-            }
-        });
-
-        // Clean read-only placeholder text so "Master Chat" never appears
-        document.querySelectorAll('textarea').forEach((ta) => {
-            if ((ta.placeholder || '').toLowerCase().includes('master chat is read-only')) {
-                ta.placeholder = 'Select an existing thread on the left or click [+ NEW] to start chatting.';
             }
         });
 
@@ -66,6 +59,7 @@
     }, 600);
 })();
 // MCNC_AUTO_SUBCHAT_V1_END
+
 // MCNC_TAB_PROPORTION_V2_START
 (function initMcncTabProportionV2() {
     const applyProportion = () => {
@@ -101,20 +95,23 @@
             }
         `;
 
-        // Ensure 14 PIPE-LINE gets its Goldenrod [?] badge too
+        // Ensure 14 PIPE-LINE gets its Goldenrod [?] badge wired to the popover card
         document.querySelectorAll('button').forEach((btn) => {
             const txt = (btn.textContent || '').trim().toUpperCase();
             if (txt.includes('14') && txt.includes('PIPE') && !btn.querySelector('.mcnc-tab-info-badge')) {
                 const badge = document.createElement('span');
                 badge.className = 'mcnc-tab-info-badge';
                 badge.textContent = '?';
-                badge.title = '14 PIPE-LINE: Live automated content & execution pipeline monitor (Port 8082). Tracks queued jobs, FFmpeg renders, and worker status.';
-                badge.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid #DAA520;color:#DAA520;background:rgba(218,165,32,0.12);cursor:help;font-weight:700;';
-                badge.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    alert('14 PIPE-LINE\n\nLive automated execution & rendering pipeline monitor (Port 8082).\nTracks queued jobs, media/FFmpeg renders, and active background workers.');
-                });
+                badge.title = 'Click for overview of 14 PIPE-LINE';
+                badge._mcncHelpPayload = {
+                    isTabOverview: true,
+                    info: {
+                        title: '14 PIPE-LINE // Provider Key Pools, Failover & Voice Studio',
+                        what: 'Manages multi-key API provider pools, automatic RPM rollover/failover, and ElevenLabs voice synthesis profiles.',
+                        when: 'Open this station to audit API pool health, configure key rollover rules, or test agent voice profiles.',
+                        next: 'Click [AUDIT POOL] on any provider card to verify live endpoint readiness.'
+                    }
+                };
                 btn.appendChild(badge);
             }
         });
@@ -128,6 +125,7 @@
     setInterval(applyProportion, 800);
 })();
 // MCNC_TAB_PROPORTION_V2_END
+
 // MCNC_UNIFIED_GOLD_Q_V1: Universal Goldenrod [?] badges + Spacing & Overflow Fix
 (function initMcncUnifiedGoldQ() {
     const applyUnifiedStyle = () => {
@@ -146,13 +144,16 @@
                     line-height: 10px !important;
                     color: #DAA520 !important;
                     border-color: #DAA520 !important;
-                    background: rgba(218, 165, 32, 0.12) !important;
+                    background: rgba(218, 165, 32, 0.14) !important;
                     flex-shrink: 0 !important;
+                    position: relative !important;
+                    z-index: 5 !important;
                 }
                 .mcnc-tab-info-badge:hover,
                 .mcnc-q-badge:hover {
-                    color: #0b0e14 !important;
-                    background: #DAA520 !important;
+                    color: #080a0c !important;
+                    background: #ffb800 !important;
+                    border-color: #ffb800 !important;
                 }
 
                 /* 2. Tighten top navigation tabs so all 14 tabs + [?] icons fit cleanly */
@@ -195,9 +196,9 @@
             document.head.appendChild(style);
         }
 
-        // Convert every tab "i" badge character to "?"
+        // Convert every tab badge character to "?"
         document.querySelectorAll('.mcnc-tab-info-badge').forEach((el) => {
-            if (el.textContent.trim().toLowerCase() !== '?') {
+            if (el.textContent.trim() !== '?') {
                 el.textContent = '?';
             }
         });
@@ -210,69 +211,7 @@
     }
     setInterval(applyUnifiedStyle, 500);
 })();
-    // MCNC_SPACING_FIX_V1: Compact badges, prevent tab/toolbar clipping, clear [HEARTBEAT] overlap
-    (function injectMcncSpacingFix() {
-        const applyFix = () => {
-            if (document.getElementById('mcnc-spacing-fix-v1')) return;
-            const style = document.createElement('style');
-            style.id = 'mcnc-spacing-fix-v1';
-            style.textContent = `
-                /* 1. Compact [i] and [?] badges so they don't bloat button widths */
-                .mcnc-tab-info-badge {
-                    width: 12px !important; height: 12px !important; min-width: 12px !important;
-                    margin-left: 3px !important; font-size: 8px !important;
-                    flex-shrink: 0 !important;
-                }
-                .mcnc-q-badge {
-                    width: 12px !important; height: 12px !important; min-width: 12px !important;
-                    margin-left: 3px !important; font-size: 8px !important;
-                    flex-shrink: 0 !important;
-                }
 
-                /* 2. Tighten top navigation tabs so all 14 tabs + [i] icons fit with breathing room */
-                button:has(.mcnc-tab-info-badge) {
-                    padding-left: 5px !important;
-                    padding-right: 5px !important;
-                    font-size: 10px !important;
-                    letter-spacing: 0.2px !important;
-                    display: inline-flex !important;
-                    align-items: center !important;
-                    justify-content: center !important;
-                    gap: 2px !important;
-                    white-space: nowrap !important;
-                }
-
-                /* 3. Tighten action buttons with [?] badges & allow bottom bar to wrap cleanly if narrow */
-                button:has(.mcnc-q-badge) {
-                    padding-left: 6px !important;
-                    padding-right: 6px !important;
-                    gap: 2px !important;
-                }
-                div:has(> button > .mcnc-q-badge) {
-                    flex-wrap: wrap !important;
-                    row-gap: 4px !important;
-                }
-
-                /* 4. Shift top-bar floating HUD left into the empty gap so it never overlaps [HEARTBEAT] */
-                #mcnc-floating-hud {
-                    right: 365px !important;
-                    gap: 5px !important;
-                }
-                #mcnc-floating-hud button, #mcnc-floating-hud select, #mcnc-floating-hud span {
-                    font-size: 10px !important;
-                    padding-left: 6px !important;
-                    padding-right: 6px !important;
-                }
-            `;
-            document.head.appendChild(style);
-        };
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', applyFix);
-        } else {
-            applyFix();
-        }
-        setInterval(applyFix, 1000);
-    })();
 // MCNC_PWD_EYE_V2: Guaranteed SHOW/HIDE toggle on all password inputs
 (function initMcncPasswordEye() {
     setInterval(() => {
@@ -300,100 +239,131 @@
         });
     }, 300);
 })();
+
 (function () {
     'use strict';
 
     const TOKEN_KEY = 'mcnc_jwt_token';
     const USER_KEY = 'mcnc_user_profile';
     const TARGET_TENANT_KEY = 'mcnc_target_tenant';
-
-    // Resolve API base: localhost:8081 when running on Vite dev port 5173, otherwise same origin
     const API_BASE = '';
 
-    // Allowed tab labels for Collaborators (Adine & Claire)
-        // MCNC_CONTEXT_HELP_V3: Top-Bar Tab [i] Info Overviews + Exhaustive [?] Control Micro-Tooltips
+    // MCNC_CONTEXT_HELP_V5: Verified Ground-Truth Tab & Control Dictionary
     const TAB_OVERVIEW_DICTIONARY = {
         '01': {
-            title: '01 EXEC // Executive Command & Brainstorming',
-            what: 'Your main conversation hub with Monty (your AI Chief of Staff) and your specialist AI Directors.',
-            when: 'Start here whenever you have a new idea, want to ask questions, polish a prompt, or plan a strategy.',
-            next: 'Once your idea is clear, click "PUSH TO WAR ROOM" to turn it into a structured project asset.'
+            title: '01 EXEC // Executive Command & Chief of Staff Chat',
+            what: 'Your daily command desk to brainstorm, plan, and give instructions to Monty (Chief of Staff) and specialist AI Directors.',
+            when: 'Start here whenever you have a new idea, want to polish a prompt, or plan a strategy.',
+            next: 'Once your idea is clear, click "PUSH TO WAR ROOM" to turn it into a structured project blueprint.'
         },
         '02': {
-            title: '02 WAR ROOM // Multi-Director Production Studio',
-            what: 'An assembly line where your AI Directors collaborate in stages to build blueprints, copy, layouts, and code.',
+            title: '02 WAR ROOM // Multi-Director Strategy & Code Synthesis',
+            what: 'An assembly line where your AI Directors collaborate in stages to build blueprints (Stage 1 PRD) and working code/deliverables (Stage 2).',
             when: 'Use this tab after brainstorming in 01 EXEC when you are ready to generate real deliverables.',
-            next: 'Run Stage 1 (Blueprint/PRD) first, then Stage 2 (Deliverable Build), and inspect results in 09 PREVIEWS or 12 REVIEW.'
+            next: 'Run Stage 1 (PRD) first, then Stage 2 (Build), and inspect results in 09 PREVIEWS or 12 REVIEW.'
         },
         '03': {
-            title: '03 PROJECTS // Isolated Project Workspaces',
-            what: 'Your master filing cabinet holding every separate venture, business idea, or client initiative.',
-            when: 'Come here to create a new project folder (+ NEW PROJECT INTAKE) or inspect existing project files and pillars.',
-            next: 'Select any project to see its organized subfolders, blueprints, and generated assets.'
+            title: '03 PROJECTS // Disk-Truth Project Workspaces',
+            what: 'Shows every active venture workspace stored on Base 1 along with its live folder tree, pillars, and file counts.',
+            when: 'Come here to create a new project folder (+ NEW PROJECT INTAKE) or inspect existing project files and daemons.',
+            next: 'Select any project to view its subfolders, blueprints, and generated assets.'
         },
         '04': {
-            title: '04 TASK BOARD // Action Tracker & Milestones',
-            what: 'A visual task board tracking what is queued, in progress, and completed across your projects.',
-            when: 'Use this to break big goals into step-by-step action items and track execution progress.',
-            next: 'Add tasks or review items assigned by your AI Directors.'
+            title: '04 TASK BOARD // 5-Floor Kanban & Human Approval Gate',
+            what: 'Tracks work from Floor 1 Capture through mandatory Floor 3 Human Sign-Off before anything deploys.',
+            when: 'Use this to break goals into action items and approve or reject pending agent deliverables.',
+            next: 'Review items waiting in Floor 03 Human Gate or add new tasks at the top.'
         },
         '05': {
-            title: '05 CALENDAR // Schedules & Automated Runs',
-            what: 'Shows upcoming deadlines, scheduled content drops, and recurring automated workflows.',
-            when: 'Check here to see what is scheduled today or plan upcoming project milestones.',
-            next: 'Schedule a reminder or review automated timeline events.'
+            title: '05 CALENDAR // Automated Cron Daemons & Schedules',
+            what: 'Displays all recurring background routines, model registry syncs, and timed campaign dispatches (SAST).',
+            when: 'Check here to confirm scheduled background workers are armed and review daily execution blocks.',
+            next: 'Verify active cron daemons or inspect scheduled SAST timeline events.'
         },
         '06': {
-            title: '06 MEMORY // Persistent Project Knowledge',
-            what: 'Stores key facts, brand rules, preferences, and decisions your AI team should always remember.',
-            when: 'Use this so you never have to repeat your background, brand voice, or core rules in new chats.',
-            next: 'Add or review saved memory notes so every AI Director stays aligned with your vision.'
+            title: '06 LAUNCH-PAD // Go-Live, Payments, Member Gate & Edge SEO',
+            what: 'Your commercial launch playbook—connects your live domain, PayFast/PayPal/Stripe links, member access gate, and Cloudflare Edge SEO.',
+            when: 'Use this when preparing a site or offer for public checkout and search engine indexing.',
+            next: 'Verify your 4 pre-flight release gates and run an Edge SEO Dry Run or Live Deploy.'
         },
         '07': {
-            title: '07 HARVESTERS // Data & Lead Scanners',
-            what: 'Automated research tools that gather market intelligence, trends, and source opportunities.',
-            when: 'Admin / Operations tool for scanning external feeds and populating research data.',
-            next: 'Review harvested findings before pushing insights into a project.'
+            title: '07 CEO ENGINE // Autonomous Project CEOs & Founder Override',
+            what: 'Assigns a dedicated AI Project CEO to manage deliverables and accept direct Founder override directives.',
+            when: 'Use this to dispatch priority instructions to a project lead and sign off on completed work.',
+            next: 'Select a target project, issue a directive, or review completed items in the ledger.'
         },
         '08': {
-            title: '08 SYSTEM // Infrastructure & Engine Health',
-            what: 'System diagnostics, background services, and core node health controls.',
-            when: 'Admin control room for monitoring server status and connections.',
-            next: 'Verify all engines and bridges show healthy status.'
+            title: '08 PALETTES // High-Finance Visual & Material Studio',
+            what: 'Standardizes brand colors, metallic gradients, and woven textures across dashboards and client websites.',
+            when: 'Use this to configure visual themes, blend custom textures, and bind colors to UI slots.',
+            next: 'Select a metallic suite or map swatches to headers, cards, borders, and CTA buttons.'
         },
         '09': {
-            title: '09 PREVIEWS // Live Visual Output Viewer',
-            what: 'Renders generated web pages, dashboards, mockups, and visual deliverables right in your browser.',
-            when: 'Open this after running a Stage 2 build in 02 WAR ROOM to see how your asset looks live.',
-            next: 'Inspect the layout, then approve it in 12 REVIEW or request refinements.'
+            title: '09 PREVIEWS // Live Multi-Device Artifact Approval Cockpit',
+            what: 'Renders generated web pages and visual deliverables across Desktop (1920), Tablet (768), and Mobile (375).',
+            when: 'Open this after running a Stage 2 build in 02 WAR ROOM to inspect how your asset looks live.',
+            next: 'Click [ACCEPT & STAGE] to lock a clean build or [RED-LINE / REVISE] to request changes.'
         },
         '10': {
-            title: '10 VAULT // Secure Credentials & Keys',
-            what: 'Encrypted storage for system API keys and protected configuration tokens.',
-            when: 'Admin-only vault—collaborators never need to touch or configure API keys here.',
-            next: 'Manage master platform keys safely.'
+            title: '10 TOKENS // AI Compute Telemetry & Cost Guardian',
+            what: 'Tracks real-time AI usage, free-tier credits (NVIDIA NIM, Gemini, Groq, Kaggle), and routing guardrails.',
+            when: 'Check here to monitor credit balances and verify heavy workloads offload to free/local tiers first.',
+            next: 'Confirm Engine Routing Guardrails are active to prevent unnecessary API spend.'
         },
         '11': {
-            title: '11 CAMPAIGNS // Automated Clipping & Monetization Studio',
-            what: 'Finds funded content-reward campaigns, locates viral hooks in long videos, and formats vertical Shorts.',
-            when: 'Use this when you want to turn long-form videos into monetizable short-form clips.',
-            next: 'Click DISCOVER to view active campaigns, paste a source link, and run FIND HOOKS or AUTO-EXECUTE.'
+            title: '11 CAMPAIGNS // Universal Automated Campaign Action Station',
+            what: 'Runs multi-channel automated campaigns, creator clipping bounties, and fund outreach from one central desk.',
+            when: 'Use this to discover funded campaigns, extract viral hooks, and run automated clipping pipelines.',
+            next: 'Click DISCOVER to scan live campaigns or run EXTRACT VIRAL HOOKS on a source video.'
         },
         '12': {
-            title: '12 REVIEW // Quality Control & Sign-Off Gate',
-            what: 'Your final inspection desk where generated drafts, pages, and clips wait for your approval.',
-            when: 'Check here before publishing or sharing any AI-generated deliverable externally.',
-            next: 'Click APPROVE to finalize clean work or REJECT to send it back for revision.'
+            title: '12 REVIEW // Research & Intelligence Refinery',
+            what: 'Distills long videos, transcripts, or raw notes into clean, duplicate-free knowledge dossiers.',
+            when: 'Use this to strip fluff from external research and save structured nuggets into your library.',
+            next: 'Paste a URL or transcript, click [HARVEST PURE NUGGET], and push verified notes to 13 DOCS.'
         },
         '13': {
-            title: '13 DOCS // Knowledge Base & Project Blueprints',
-            what: 'Houses all written guides, Stage 1 blueprints, SOPs, and reference documents for your workspace.',
-            when: 'Open this anytime you want to read, download, or reference your structured project documents.',
-            next: 'Click any document on the left to read its full formatted contents.'
+            title: '13 DOCS // Knowledge Vault & Standard Operating Procedures',
+            what: 'Your searchable library of system manuals, agent protocols, Stage 1 blueprints, and business playbooks.',
+            when: 'Open this anytime you want to read, search, copy, or edit your structured Markdown documents.',
+            next: 'Filter by domain on the left or click any dossier to inspect its full contents.'
+        },
+        '14': {
+            title: '14 PIPE-LINE // Provider Key Pools, Failover & Voice Studio',
+            what: 'Manages multi-key API provider pools, automatic RPM rollover/failover, and ElevenLabs voice synthesis profiles.',
+            when: 'Open this station to audit API pool health, configure key rollover rules, or test agent voice profiles.',
+            next: 'Click [AUDIT POOL] on any provider card to verify live endpoint readiness.'
         }
     };
 
     const HELP_DICTIONARY = {
+        // --- GLOBAL TOP HEADER CONTROLS ---
+        'OVERVIEW': {
+            title: 'MCNC Client Orientation & 14-Tab Field Manual',
+            what: 'Opens the illustrated 14-chapter interactive walkthrough showing live screenshots and step-by-step guides for every station.',
+            why: 'Gives new operators and clients a visual map of how ideas move from 01 EXEC to live commercial launch.'
+        },
+        'TAB BRIEF': {
+            title: 'Executive Station Briefing (Shortcut: Shift + ?)',
+            what: 'Opens a focused summary card explaining the exact purpose, inputs, and workflow of whichever tab you are currently viewing.',
+            why: 'Lets you orient yourself on any station in seconds without leaving your current screen.'
+        },
+        'ONBOARDING': {
+            title: 'Contextual Setup & Readiness Checklist',
+            what: 'Opens the workspace readiness drawer showing missing API keys, VPS/payment gates, and setup steps for the active tab.',
+            why: 'Highlights urgent setup blockers in Goldenrod so you know immediately what needs configuration.'
+        },
+        'TODO': {
+            title: 'Quick Capture To-Do Ledger (Shortcut: Alt + T)',
+            what: 'Opens your persistent side-drawer checklist to capture quick action items, voice notes, or tasks and promote them to 13 DOCS.',
+            why: 'Prevents great ideas or follow-ups from getting lost while you are mid-build on another tab.'
+        },
+        'HEARTBEAT': {
+            title: 'Warlord WASP // Infrastructure & Conduit Pulse',
+            what: 'Opens live port & service health diagnostics for OpenClaw Bridge (8081), Pipeline Server (8082), Vite UI (5173), CEO Ingestion Pipe, Hermes/Ollama (11434), and Mail Gateway (8085).',
+            why: 'Confirms every local daemon, neural engine, and mail conduit on Base 1 is [OPEN] and responsive.'
+        },
+
         // --- 01 EXEC ---
         '+ NEW': {
             title: 'Create New Workspace Thread',
@@ -566,6 +536,11 @@
             what: 'Scans a long video or topic to pinpoint the highest-attention 30–60 second moments.',
             why: 'Finds the exact clips most likely to hit minimum view payouts.'
         },
+        'EXTRACT VIRAL HOOKS': {
+            title: 'AI Viral Hook Extractor',
+            what: 'Analyzes the source video transcript to pinpoint high-retention 30–60 second short-form hooks.',
+            why: 'Identifies the strongest moments most likely to generate views and campaign payouts.'
+        },
         'AUTO-EXECUTE': {
             title: 'Automated Clipping Pipeline',
             what: 'Runs the end-to-end clipping workflow (hook detection, vertical crop, and captions).',
@@ -585,6 +560,11 @@
             title: 'Request Revision',
             what: 'Flags the item as needing changes so it is not published prematurely.',
             why: 'Keeps quality control tight before anything goes live.'
+        },
+        'AUDIT POOL': {
+            title: 'Audit Provider Key Pool',
+            what: 'Tests live API key latency, rate-limit headroom, and automatic failover status for this provider.',
+            why: 'Ensures uninterrupted inference and instant rollover if a single API key hits its quota.'
         }
     };
 
@@ -663,13 +643,18 @@
     function describeGenericButton(btn) {
         const tabCode = getActiveTabPrefix();
         const tabInfo = TAB_OVERVIEW_DICTIONARY[tabCode];
-        const rawLabel = (btn.textContent || btn.getAttribute('aria-label') || btn.title || '').replace(/[?i]/g, '').trim();
+        const clone = btn.cloneNode(true);
+        clone.querySelectorAll('.mcnc-q-badge, .mcnc-tab-info-badge').forEach((n) => n.remove());
+        const rawLabel = (clone.textContent || btn.getAttribute('aria-label') || btn.title || '').replace(/\s+/g, ' ').trim();
+        const btnTitle = (btn.title || '').trim();
         const label = rawLabel || 'Workspace Control';
         return {
             title: 'Control: ' + label,
-            what: `Activates "${label}" inside ${tabInfo ? tabInfo.title.split('//')[0].trim() : 'your current workspace'}.`,
+            what: btnTitle
+                ? `${btnTitle}.`
+                : `Activates "${label}" inside ${tabInfo ? tabInfo.title.split('//')[0].trim() : 'your current workspace'}.`,
             why: tabInfo
-                ? `Helps you complete tasks in this section (${tabInfo.when.replace(/^Use this\s*/i, '').replace(/\.$/, '')}).`
+                ? `Supports your workflow in ${tabInfo.title.split('//')[0].trim()} (${tabInfo.when.replace(/^Use this\s*/i, '').replace(/\.$/, '')}).`
                 : 'Executes this step immediately using your active project and selected settings.'
         };
     }
@@ -681,17 +666,17 @@
         s.textContent = `
             .mcnc-tab-info-badge {
                 display: inline-flex; align-items: center; justify-content: center;
-                width: 15px; height: 15px; min-width: 15px; margin-left: 6px;
-                border-radius: 50%; border: 1px solid #38bdf8;
-                background: rgba(56, 189, 248, 0.16); color: #38bdf8;
+                width: 14px; height: 14px; min-width: 14px; margin-left: 5px;
+                border-radius: 50%; border: 1px solid #DAA520;
+                background: rgba(218, 165, 32, 0.16); color: #ffb800;
                 font-family: 'JetBrains Mono', 'Consolas', monospace;
-                font-size: 10px; font-weight: 800; line-height: 1;
+                font-size: 9px; font-weight: 800; line-height: 1;
                 cursor: pointer; vertical-align: middle;
                 transition: all 0.15s ease;
                 user-select: none;
             }
             .mcnc-tab-info-badge:hover {
-                background: #38bdf8; color: #080a0c; transform: scale(1.15);
+                background: #ffb800; color: #080a0c; transform: scale(1.15);
             }
             .mcnc-q-badge {
                 display: inline-flex; align-items: center; justify-content: center;
@@ -708,25 +693,28 @@
                 background: #ffb800; color: #080a0c; transform: scale(1.15);
             }
             #mcnc-q-popover {
-                position: fixed; z-index: 99999; width: 345px; padding: 15px;
-                background: rgba(13, 15, 18, 0.98);
-                backdrop-filter: blur(12px);
-                border: 1px solid #DAA520; border-radius: 6px;
-                box-shadow: 0 16px 40px rgba(0,0,0,0.94);
+                position: fixed; z-index: 2147483647; width: 355px; padding: 15px 16px;
+                background: linear-gradient(180deg, rgba(20, 23, 28, 0.99) 0%, rgba(10, 12, 16, 0.99) 100%);
+                backdrop-filter: blur(14px);
+                border: 1px solid #DAA520;
+                border-top: 3px solid #ffb800;
+                border-radius: 6px;
+                box-shadow: 0 18px 44px rgba(0,0,0,0.95), 0 0 18px rgba(218, 165, 32, 0.18);
                 font-family: 'JetBrains Mono', 'Consolas', monospace;
                 display: none;
             }
             .mcnc-q-pop-title {
                 color: #ffb800; font-size: 11px; font-weight: 800;
-                text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 9px;
+                text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 10px;
                 display: flex; justify-content: space-between; align-items: center; gap: 8px;
-                border-bottom: 1px solid #1f242d; padding-bottom: 6px;
+                border-bottom: 1px solid #1f242d; padding-bottom: 7px;
             }
             .mcnc-q-pop-row {
-                font-size: 11px; color: #E2E8F0; line-height: 1.48; margin-bottom: 8px;
+                font-size: 11px; color: #E2E8F0; line-height: 1.5; margin-bottom: 9px;
             }
             .mcnc-q-pop-tag {
-                color: #38bdf8; font-weight: 700; text-transform: uppercase; font-size: 10px;
+                color: #DAA520; font-weight: 800; text-transform: uppercase; font-size: 9.5px;
+                letter-spacing: 0.5px; display: block; margin-bottom: 2px;
             }
             #mcnc-quickstart-bar {
                 position: fixed; bottom: 10px; right: 14px; z-index: 99985;
@@ -744,16 +732,51 @@
         document.head.appendChild(s);
     }
 
+    // Global capture-phase interceptor: blocks React & native button activation when clicking any (?) badge
+    let captureShieldInstalled = false;
+    function installHelpCaptureShield() {
+        if (captureShieldInstalled) return;
+        captureShieldInstalled = true;
+
+        const blockUnderlyingEvent = (e) => {
+            const badge = e.target && e.target.closest ? e.target.closest('.mcnc-q-badge, .mcnc-tab-info-badge') : null;
+            if (!badge) return;
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof e.stopImmediatePropagation === 'function') {
+                e.stopImmediatePropagation();
+            }
+            if (e.type === 'click') {
+                const payload = badge._mcncHelpPayload;
+                if (payload && payload.info) {
+                    showHelpPopover(badge, payload.info, !!payload.isTabOverview);
+                } else if (typeof badge._mcncGetInfo === 'function') {
+                    showHelpPopover(badge, badge._mcncGetInfo(), !!badge._mcncIsTabOverview);
+                }
+            }
+        };
+
+        ['pointerdown', 'mousedown', 'mouseup', 'touchstart', 'click'].forEach((evtName) => {
+            document.addEventListener(evtName, blockUnderlyingEvent, true);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const pop = document.getElementById('mcnc-q-popover');
+                if (pop) pop.style.display = 'none';
+            }
+        }, true);
+    }
+
     function createQBadge(getInfoFn) {
         const q = document.createElement('span');
         q.className = 'mcnc-q-badge';
         q.textContent = '?';
-        q.title = 'Click to see what this control does and why it matters';
-        q.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            showHelpPopover(q, getInfoFn(), false);
-        });
+        q.setAttribute('role', 'button');
+        q.setAttribute('tabindex', '-1');
+        q.title = 'Click for Goldenrod tactical guide';
+        q._mcncGetInfo = getInfoFn;
+        q._mcncIsTabOverview = false;
         return q;
     }
 
@@ -762,13 +785,11 @@
         if (!info) return null;
         const badge = document.createElement('span');
         badge.className = 'mcnc-tab-info-badge';
-        badge.textContent = 'i';
+        badge.textContent = '?';
+        badge.setAttribute('role', 'button');
+        badge.setAttribute('tabindex', '-1');
         badge.title = 'Click for overview of what this tab does';
-        badge.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            showHelpPopover(badge, info, true);
-        });
+        badge._mcncHelpPayload = { isTabOverview: true, info };
         return badge;
     }
 
@@ -778,50 +799,65 @@
             pop = document.createElement('div');
             pop.id = 'mcnc-q-popover';
             document.body.appendChild(pop);
-            document.addEventListener('click', (e) => {
-                if (!pop.contains(e.target) && !e.target.classList.contains('mcnc-q-badge') && !e.target.classList.contains('mcnc-tab-info-badge')) {
+            document.addEventListener('pointerdown', (e) => {
+                if (!pop.contains(e.target) && !(e.target.closest && e.target.closest('.mcnc-q-badge, .mcnc-tab-info-badge'))) {
                     pop.style.display = 'none';
                 }
-            });
+            }, true);
         }
-        pop.style.borderColor = isTabOverview ? '#38bdf8' : '#DAA520';
+        pop.style.borderColor = '#DAA520';
+        pop.style.borderTopColor = '#ffb800';
+
         if (isTabOverview) {
             pop.innerHTML = `
-                <div class="mcnc-q-pop-title" style="color:#38bdf8;">
+                <div class="mcnc-q-pop-title">
                     <span>${info.title}</span>
-                    <span style="cursor:pointer;color:#94A3B8;" onclick="document.getElementById('mcnc-q-popover').style.display='none'">[X]</span>
+                    <span id="mcnc-q-pop-close" style="cursor:pointer;color:#94A3B8;padding:0 4px;">[X]</span>
                 </div>
-                <div class="mcnc-q-pop-row"><span class="mcnc-q-pop-tag">What this tab is:</span> ${info.what}</div>
-                <div class="mcnc-q-pop-row"><span class="mcnc-q-pop-tag">When to use it:</span> ${info.when}</div>
-                <div class="mcnc-q-pop-row" style="margin-bottom:0;"><span class="mcnc-q-pop-tag" style="color:#ffb800;">Recommended next step:</span> ${info.next}</div>
+                <div class="mcnc-q-pop-row"><span class="mcnc-q-pop-tag">What This Station Is</span>${info.what}</div>
+                <div class="mcnc-q-pop-row"><span class="mcnc-q-pop-tag">When To Use It</span>${info.when}</div>
+                <div class="mcnc-q-pop-row" style="margin-bottom:0;"><span class="mcnc-q-pop-tag" style="color:#10b981;">Recommended Next Step</span>${info.next}</div>
             `;
         } else {
             pop.innerHTML = `
                 <div class="mcnc-q-pop-title">
                     <span>${info.title}</span>
-                    <span style="cursor:pointer;color:#94A3B8;" onclick="document.getElementById('mcnc-q-popover').style.display='none'">[X]</span>
+                    <span id="mcnc-q-pop-close" style="cursor:pointer;color:#94A3B8;padding:0 4px;">[X]</span>
                 </div>
-                <div class="mcnc-q-pop-row"><span class="mcnc-q-pop-tag">What happens / What to enter:</span> ${info.what}</div>
-                <div class="mcnc-q-pop-row" style="margin-bottom:0;"><span class="mcnc-q-pop-tag">Why it matters:</span> ${info.why}</div>
+                <div class="mcnc-q-pop-row"><span class="mcnc-q-pop-tag">Action / Input</span>${info.what}</div>
+                <div class="mcnc-q-pop-row" style="margin-bottom:0;"><span class="mcnc-q-pop-tag" style="color:#10b981;">Tactical Purpose</span>${info.why}</div>
             `;
         }
+
+        const closeBtn = document.getElementById('mcnc-q-pop-close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                pop.style.display = 'none';
+            });
+        }
+
+        pop.style.display = 'block';
         const rect = anchorEl.getBoundingClientRect();
-        const left = Math.min(window.innerWidth - 360, Math.max(12, rect.left));
-        const top = (rect.bottom + 185 > window.innerHeight) ? Math.max(12, rect.top - 180) : (rect.bottom + 8);
+        const popHeight = pop.offsetHeight || 195;
+        const left = Math.min(window.innerWidth - 372, Math.max(12, rect.left));
+        const top = (rect.bottom + popHeight + 14 > window.innerHeight)
+            ? Math.max(12, rect.top - popHeight - 8)
+            : (rect.bottom + 8);
         pop.style.left = left + 'px';
         pop.style.top = top + 'px';
-        pop.style.display = 'block';
     }
 
     function applyContextualHelpAndClientLabels(user) {
         injectHelpStyles();
+        installHelpCaptureShield();
         const activeTenant = getTargetTenant();
         const isClientView = (user && (user.role !== 'EXEC_ADMIN' || activeTenant !== 'Mike'));
 
-        // 1. Attach [i] Tab Overview Icons to Top Navigation Bar Tabs + [?] Badges to ALL Action Buttons
+        // 1. Attach Goldenrod [?] badges to Top Navigation Tabs & ALL Action Buttons
         document.querySelectorAll('button, [role="button"]').forEach((btn) => {
+            if (btn.classList.contains('mcnc-q-badge') || btn.classList.contains('mcnc-tab-info-badge')) return;
             if (btn.dataset.mcncHelpBound) return;
-            if (btn.closest('#mcnc-floating-hud') || btn.closest('#mcnc-login-overlay') || btn.closest('#mcnc-usage-drawer') || btn.closest('#mcnc-invite-modal') || btn.closest('#mcnc-pwd-modal')) return;
+            if (btn.closest('#mcnc-floating-hud') || btn.closest('#mcnc-login-overlay') || btn.closest('#mcnc-usage-drawer') || btn.closest('#mcnc-invite-modal') || btn.closest('#mcnc-pwd-modal') || btn.closest('#mcnc-q-popover')) return;
             if (btn.offsetParent === null) return;
 
             const rawText = (btn.textContent || '').trim().toUpperCase();
@@ -831,7 +867,7 @@
 
             btn.dataset.mcncHelpBound = '1';
 
-            // Top-bar numbered tabs (e.g., "01 EXEC", "02 WAR ROOM", "11 CAMPAIGNS") get a cyan [i] tab overview badge
+            // Top-bar numbered tabs (e.g., "01 EXEC", "02 WAR ROOM", "14 PIPE-LINE")
             const tabMatch = rawText.match(/^(\d{2})\s+/);
             if (tabMatch) {
                 const infoBadge = createTabInfoBadge(tabMatch[1]);
@@ -839,17 +875,17 @@
                 return;
             }
 
-            // Every other button gets a gold [?] micro-help badge
+            // Every other button gets a Goldenrod [?] micro-help badge
             const matchedKey = Object.keys(HELP_DICTIONARY).find((k) => searchKey === k || searchKey.includes(k));
             const q = createQBadge(() => matchedKey ? HELP_DICTIONARY[matchedKey] : describeGenericButton(btn));
             btn.appendChild(q);
         });
 
-        // 2. Attach [?] micro-help badges to ALL visible form inputs, textareas, dropdowns & checkboxes
+        // 2. Attach Goldenrod [?] micro-help badges to ALL visible form inputs, textareas, dropdowns & checkboxes
         document.querySelectorAll('input, textarea, select').forEach((field) => {
             if (field.dataset.mcncHelpBound) return;
             if (field.type === 'hidden' || field.type === 'file') return;
-            if (field.closest('#mcnc-floating-hud') || field.closest('#mcnc-login-overlay') || field.closest('#mcnc-usage-drawer') || field.closest('#mcnc-invite-modal') || field.closest('#mcnc-pwd-modal')) return;
+            if (field.closest('#mcnc-floating-hud') || field.closest('#mcnc-login-overlay') || field.closest('#mcnc-usage-drawer') || field.closest('#mcnc-invite-modal') || field.closest('#mcnc-pwd-modal') || field.closest('#mcnc-q-popover')) return;
             if (field.offsetParent === null) return;
 
             field.dataset.mcncHelpBound = '1';
@@ -877,9 +913,7 @@
                 const bar = document.createElement('div');
                 bar.id = 'mcnc-quickstart-bar';
                 bar.innerHTML = `
-                    <span class="mcnc-qs-step">Click any tab's <b style="color:#38bdf8;">[i]</b> for what it does</span>
-                    <span>•</span>
-                    <span class="mcnc-qs-step">Click any <b style="color:#ffb800;">[?]</b> next to a button or box for instant help</span>
+                    <span class="mcnc-qs-step">Click any <b style="color:#ffb800;">[?]</b> next to a tab, button, or box for instant help</span>
                     <button type="button" id="mcnc-qs-close" class="mcnc-hud-btn" style="padding:2px 6px;">HIDE</button>
                 `;
                 document.body.appendChild(bar);
@@ -891,7 +925,7 @@
         }
     }
 
-    const COLLABORATOR_ALLOWED_TABS = ['01 EXEC', '02 WAR ROOM', '03 PROJECTS', '04 TASK BOARD', '05 CALENDAR', '06 MEMORY', '11 CAMPAIGNS', '12 REVIEW'];
+    const COLLABORATOR_ALLOWED_TABS = ['01 EXEC', '02 WAR ROOM', '03 PROJECTS', '04 TASK BOARD', '05 CALENDAR', '06 LAUNCH-PAD', '11 CAMPAIGNS', '12 REVIEW'];
 
     function getToken() {
         return sessionStorage.getItem(TOKEN_KEY) || '';
@@ -1175,7 +1209,6 @@
                 }
             }
         });
-        // Auto-click 11 CAMPAIGNS if currently viewing restricted 01 EXEC
         if (campaignsBtn && !sessionStorage.getItem('mcnc_collab_routed')) {
             sessionStorage.setItem('mcnc_collab_routed', '1');
             campaignsBtn.click();
@@ -1183,6 +1216,7 @@
     }
 
     function applyAuthenticatedState(user) {
+        installHelpCaptureShield();
         enforceCollaboratorTabs(user);
         setTimeout(() => { enforceCollaboratorTabs(user); applyContextualHelpAndClientLabels(user); }, 400);
         setInterval(() => applyContextualHelpAndClientLabels(user), 900);
@@ -1206,12 +1240,12 @@
         }
 
         hud.innerHTML = `
-            ${user.role === "EXEC_ADMIN"
-                ? `<span id="mcnc-owner-hq-trigger" class="mcnc-hud-badge ${isOverride ? 'admin-override' : ''}" style="cursor:pointer;border-color:#DAA520;color:#FFE082;background:linear-gradient(135deg,#3a2810 0%,#1c1306 100%);font-weight:900;letter-spacing:0.8px;" title="HQ // MIKE ? Client Billing, Kill-Switch & Contabo France Cockpit (Alt+H)">${isOverride ? 'HQ // ' + activeTenant.toUpperCase() : 'HQ // MIKE'}</span>`
-                : `<span id="mcnc-usage-trigger" class="mcnc-hud-badge" style="cursor:pointer;" title="Click to open Usage & Billing HUD">OPERATOR: ${user.username}</span>`
+            ${user.role === 'EXEC_ADMIN'
+                ? `<span id="mcnc-owner-hq-trigger" class="mcnc-hud-badge ${isOverride ? 'admin-override' : ''}" style="cursor:pointer;border-color:#DAA520;color:#FFE082;background:linear-gradient(135deg,#3a2810 0%,#1c1306 100%);font-weight:900;letter-spacing:0.8px;" title="HQ // MIKE — Client Billing, Kill-Switch & Contabo France Cockpit (Alt+H)">${isOverride ? 'HQ // ' + activeTenant.toUpperCase() : 'HQ // MIKE'}</span>`
+                : `<span id="mcnc-usage-trigger" class="mcnc-hud-badge" style="cursor:pointer;" title="Click to open Account, Usage & Support HUD">OPERATOR: ${user.username}</span>`
             }
             ${switcherHtml}
-            ${user.role === "EXEC_ADMIN" ? `<button id="mcnc-invite-open-btn" class="mcnc-hud-btn" type="button" style="border-color:#DAA520;color:#ffb800;">+ INVITE</button>` : ""}<button id="mcnc-pwd-open-btn" class="mcnc-hud-btn" type="button">PASSWORD</button>
+            ${user.role === 'EXEC_ADMIN' ? `<button id="mcnc-invite-open-btn" class="mcnc-hud-btn" type="button" style="border-color:#DAA520;color:#ffb800;">+ INVITE</button>` : ''}<button id="mcnc-pwd-open-btn" class="mcnc-hud-btn" type="button">PASSWORD</button>
             <button id="mcnc-logout-btn" class="mcnc-hud-btn" type="button">LOGOUT</button>
         `;
 
@@ -1230,14 +1264,14 @@
             window.location.reload();
         });
 
-                const invBtn = document.getElementById('mcnc-invite-open-btn');
+        const invBtn = document.getElementById('mcnc-invite-open-btn');
         if (invBtn) {
             ensureInviteModal();
             invBtn.addEventListener('click', () => {
                 document.getElementById('mcnc-invite-modal').style.display = 'flex';
             });
         }
-                const ownerHqTrigger = document.getElementById('mcnc-owner-hq-trigger');
+        const ownerHqTrigger = document.getElementById('mcnc-owner-hq-trigger');
         if (ownerHqTrigger) {
             ownerHqTrigger.addEventListener('click', () => {
                 window.dispatchEvent(new CustomEvent('mcnc-open-owner-hq'));
@@ -1253,7 +1287,7 @@
         });
     }
 
-        async function openUsageDrawer(user) {
+    async function openUsageDrawer(user) {
         let drawer = document.getElementById('mcnc-usage-drawer');
         if (!drawer) {
             drawer = document.createElement('div');
@@ -1422,7 +1456,7 @@
         });
     }
 
-        function ensureInviteModal() {
+    function ensureInviteModal() {
         if (document.getElementById('mcnc-invite-modal')) return;
         const modal = document.createElement('div');
         modal.id = 'mcnc-invite-modal';
@@ -1541,10 +1575,10 @@
 
     async function bootAuthGate() {
         injectStyles();
+        installHelpCaptureShield();
         const params = new URLSearchParams(window.location.search);
         const inviteParam = params.get('invite');
         if (inviteParam) { renderInviteClaimOverlay(inviteParam); return; }
-        injectStyles();
         const token = getToken();
         const user = getUser();
         if (!token || !user) {
@@ -1570,20 +1604,3 @@
         bootAuthGate();
     }
 })();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
