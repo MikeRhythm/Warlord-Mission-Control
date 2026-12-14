@@ -643,6 +643,97 @@
     @media (max-width: 920px) {
       .stages-grid, .gallery-grid, .early-bird-box, .footer-grid { grid-template-columns: 1fr; }
     }
+
+    /* HIGH-FINANCE x AFRICAN GEOMETRIC DIVIDERS & GENEROUS BREATHING ROOM */
+    .afro-finance-divider {
+      max-width: 820px;
+      margin: 64px auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.92;
+    }
+    main > section {
+      margin-bottom: 44px;
+    }
+    .section-head {
+      margin-bottom: 44px !important;
+    }
+    .section-head h2 {
+      margin-bottom: 14px !important;
+      letter-spacing: 0.04em;
+    }
+    .pillars-grid, .strategies-grid, .economics-grid, .stations-grid, .pricing-grid, .stages-grid, .gallery-grid, .packs-grid, .support-grid {
+      gap: 28px !important;
+    }
+    .pillar-card, .strategy-card, .econ-card, .tier-card, .stage-card, .pack-card, .support-card {
+      padding: 32px 28px !important;
+      gap: 20px !important;
+    }
+    .pillar-card h3, .strategy-card h3, .econ-card h3, .stage-card h3, .pack-card h3 {
+      margin-bottom: 12px !important;
+    }
+
+    /* FLOATING TOP / PREV SECTION / NEXT SECTION / BOTTOM DOCK */
+    .page-flow-dock {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(10, 13, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(218, 165, 32, 0.55);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88);
+    }
+    .flow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(218, 165, 32, 0.28);
+      background: rgba(18, 22, 32, 0.92);
+      color: #f5c84c;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    }
+    .flow-btn:hover {
+      background: rgba(218, 165, 32, 0.2);
+      border-color: #f5c84c;
+      transform: translateY(-1px);
+    }
+    @media (max-width: 640px) {
+      .page-flow-dock {
+        right: 12px;
+        bottom: 12px;
+        flex-direction: row;
+        padding: 6px;
+        gap: 5px;
+      }
+      .flow-btn {
+        padding: 7px 9px;
+        font-size: 0.64rem;
+      }
+    }
+    .flow-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
+      border-color: rgba(218, 165, 32, 0.14);
+      transform: none;
+    }
   </style>
 </head>
 <body>
@@ -663,15 +754,15 @@
             Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
           </button>
           <div class="nav-dropdown-menu">
-            <a href="Rhythm_AI.html#mcnc-dashboard">
+            <a href="Rhythm_AI.html">
               <strong>The MCNC Dashboard</strong>
               <span>14-Station AI Command Center &amp; Plans</span>
             </a>
-            <a href="Rhythm_AI.html#ai-trading-ideas">
+            <a href="Rhythm_AI.html">
               <strong>AI Trading Ideas</strong>
               <span>Curated AI Strategies &amp; Discussion Forum</span>
             </a>
-            <a href="Rhythm_AI.html#sports-betting">
+            <a href="Rhythm_AI.html">
               <strong>Sports Betting Analytics</strong>
               <span>Matched Betting &amp; Price-Discovery Logic</span>
             </a>
@@ -695,8 +786,8 @@
       <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
       <a href="Rhythm_AI.html">Rhythm AI (All)</a>
-      <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
-      <a href="Rhythm_AI.html#ai-trading-ideas" class="sub-link">&rarr; AI Trading Ideas &amp; Forum</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; AI Trading Ideas &amp; Forum</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
@@ -720,14 +811,12 @@
     <!-- HOW THE ROXY ALGO WORKS -->
     <section id="roxy-mechanics">
       <div class="section-head">
-        <span class="section-kicker">ADAPTIVE ENGINE // FOUR CORE CAPABILITIES</span>
         <h2>HOW THE ROXY ALGO WORKS</h2>
         <p>Designed around real-time volatility regime detection so trade timing adjusts automatically when markets transition from compression to expansion.</p>
       </div>
 
       <div class="stages-grid">
         <div class="stage-card">
-          <span class="stage-num">01 // VOLATILITY REGIME CLASSIFICATION</span>
           <h3>Dynamic Adaptation to Market Pace</h3>
           <p>
             Static parameters break when liquidity shifts between Asian range, London open, and New York overlap. The Roxy Algo continuously measures real-time volatility expansion to scale entry sensitivity and stop structure proportionally.
@@ -735,7 +824,6 @@
         </div>
 
         <div class="stage-card">
-          <span class="stage-num">02 // CONSOLIDATION &amp; CHOP FILTERING</span>
           <h3>Preserving Capital in Sideways Ranges</h3>
           <p>
             Most drawdowns happen when trend-following models keep firing inside tight, directionless ranges. Roxy enforces strict regime gating so low-energy chop is bypassed until directional structure re-asserts.
@@ -743,7 +831,6 @@
         </div>
 
         <div class="stage-card">
-          <span class="stage-num">03 // CLEAN SOLID-LINE CHART GEOMETRY</span>
           <h3>Zero Visual Clutter on MetaTrader</h3>
           <p>
             Built to the exact same visual discipline as the Rhythm Trading Platform—rendering crisp, solid structural lines on chart with zero repainting histograms or distracting cloud overlays.
@@ -756,7 +843,6 @@
         </div>
 
         <div class="stage-card">
-          <span class="stage-num">04 // DUAL-ENGINE SYNERGY</span>
           <h3>Built to Pair With Rhythm Trading Platform</h3>
           <p>
             Deploy The Roxy Algo independently on your preferred FX pairs or run it alongside the <a href="Overview.html">Overview</a>
@@ -769,7 +855,6 @@
     <!-- SCREENSHOT SHOWCASE (READY FOR MIKE'S CAPTURES) -->
     <section class="gallery-section" aria-label="Roxy Algo Chart Captures">
       <div class="section-head">
-        <span class="section-kicker">ROXY ALGO CAPTURES // STAGED ROLLOUT</span>
         <h2>LIVE REGIME &amp; EXECUTION PREVIEWS</h2>
         <p>Verified chart captures and volatility-regime walkthroughs are published directly into the slots below as each release stage is locked.</p>
       </div>
@@ -779,7 +864,6 @@
           <div class="shot-slot" id="slot-roxy-1">
             <img src="assets/Roxy_Overview_01.png" alt="Roxy Algo Overview" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <div style="display:none;">
-              <span class="slot-badge">CAPTURE 01 // VOLATILITY REGIME</span>
               <div class="slot-desc">Drop <code>Roxy_Overview_01.png</code> into <code>assets/</code> to display Roxy&rsquo;s volatility envelope and directional lines.</div>
             </div>
           </div>
@@ -793,7 +877,6 @@
           <div class="shot-slot" id="slot-roxy-2">
             <img src="assets/Roxy_Volatility_02.png" alt="Roxy Algo Chop Filter" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <div style="display:none;">
-              <span class="slot-badge">CAPTURE 02 // CHOP SUPPRESSION</span>
               <div class="slot-desc">Drop <code>Roxy_Volatility_02.png</code> into <code>assets/</code> to display sideways range filtering in action.</div>
             </div>
           </div>
@@ -807,7 +890,6 @@
           <div class="shot-slot" id="slot-roxy-3">
             <img src="assets/Roxy_Execution_03.png" alt="Roxy Algo Trade Execution" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <div style="display:none;">
-              <span class="slot-badge">CAPTURE 03 // EXECUTION &amp; EXIT</span>
               <div class="slot-desc">Drop <code>Roxy_Execution_03.png</code> into <code>assets/</code> to display entry confirmation and trailing protection.</div>
             </div>
           </div>
@@ -822,7 +904,6 @@
     <!-- FOUNDING EARLY BIRD SPECIAL -->
     <section id="early-bird" class="early-bird-box">
       <div>
-        <span class="eb-pill">EARLY BIRD COHORT // INITIAL ORDERS &amp; INTEREST</span>
         <h2>Interested in Early Access to The Roxy Algo?</h2>
         <p>
           Now that we have explained how Roxy adapts to shifting volatility regimes, we are taking initial early-bird orders and onboarding requests for traders who want early access. Leave your details below if you are interested—no upfront payment is required today, and Mike T&rsquo;s desk will follow up with next steps.
@@ -965,6 +1046,109 @@
       } finally {
         btn.disabled = false;
         btn.textContent = origText;
+      }
+    }
+  </script>
+
+  <!-- FLOATING SECTION & TOP/BOTTOM NAVIGATOR -->
+  <nav class="page-flow-dock" aria-label="Page Section Navigator">
+    <button type="button" class="flow-btn" id="flowBtnTop" onclick="flowGoTop()" title="Jump to Top of Page">&#9650; TOP</button>
+    <button type="button" class="flow-btn" id="flowBtnPrev" onclick="flowStepSection(-1)" title="Previous Section">&#8593; PREV</button>
+    <button type="button" class="flow-btn" id="flowBtnNext" onclick="flowStepSection(1)" title="Next Section">&#8595; NEXT</button>
+    <button type="button" class="flow-btn" id="flowBtnEnd" onclick="flowGoBottom()" title="Jump to Bottom of Page">&#9660; END</button>
+  </nav>
+
+  <script>
+    function updateFlowDockState() {
+      const btnTop  = document.getElementById('flowBtnTop');
+      const btnPrev = document.getElementById('flowBtnPrev');
+      const btnNext = document.getElementById('flowBtnNext');
+      const btnEnd  = document.getElementById('flowBtnEnd');
+      if (!btnTop || !btnPrev || !btnNext || !btnEnd) return;
+
+      const scrollY   = window.scrollY || window.pageYOffset || 0;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      const atTop    = scrollY <= 24;
+      const atBottom = maxScroll <= 24 || scrollY >= (maxScroll - 24);
+
+      btnTop.disabled  = atTop;
+      btnPrev.disabled = atTop;
+      btnNext.disabled = atBottom;
+      btnEnd.disabled  = atBottom;
+    }
+
+    (function enforceTopOnLoad() {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+      updateFlowDockState();
+      window.addEventListener('load', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('pageshow', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('scroll', updateFlowDockState, { passive: true });
+      window.addEventListener('resize', updateFlowDockState, { passive: true });
+    })();
+
+    function flowGoTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function flowGoBottom() {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }
+
+    function flowGetTargets() {
+      const nodes = Array.from(document.querySelectorAll('main > section, main section[id]'));
+      const seen = new Set();
+      return nodes.filter((el) => {
+        if (seen.has(el) || el.offsetParent === null) return false;
+        seen.add(el);
+        return true;
+      });
+    }
+
+    function flowStepSection(direction) {
+      const sections = flowGetTargets();
+      if (!sections.length) {
+        direction > 0 ? flowGoBottom() : flowGoTop();
+        return;
+      }
+      const headerOffset = 92;
+      const currentY = window.scrollY + headerOffset;
+
+      if (direction > 0) {
+        const next = sections.find((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top > currentY + 18;
+        });
+        if (next) {
+          const targetTop = Math.max(0, next.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoBottom();
+        }
+      } else {
+        const prevList = sections.filter((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top < currentY - 24;
+        });
+        const prev = prevList.length ? prevList[prevList.length - 1] : null;
+        if (prev) {
+          const targetTop = Math.max(0, prev.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoTop();
+        }
       }
     }
   </script>

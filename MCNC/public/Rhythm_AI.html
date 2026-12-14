@@ -950,6 +950,97 @@
       .inward-arrow-left, .inward-arrow-right { display: none; }
       .economics-grid, .pricing-grid, .strategies-grid, .stations-grid { grid-template-columns: 1fr; }
     }
+
+    /* HIGH-FINANCE x AFRICAN GEOMETRIC DIVIDERS & GENEROUS BREATHING ROOM */
+    .afro-finance-divider {
+      max-width: 820px;
+      margin: 64px auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.92;
+    }
+    main > section {
+      margin-bottom: 44px;
+    }
+    .section-head {
+      margin-bottom: 44px !important;
+    }
+    .section-head h2 {
+      margin-bottom: 14px !important;
+      letter-spacing: 0.04em;
+    }
+    .pillars-grid, .strategies-grid, .economics-grid, .stations-grid, .pricing-grid, .stages-grid, .gallery-grid, .packs-grid, .support-grid {
+      gap: 28px !important;
+    }
+    .pillar-card, .strategy-card, .econ-card, .tier-card, .stage-card, .pack-card, .support-card {
+      padding: 32px 28px !important;
+      gap: 20px !important;
+    }
+    .pillar-card h3, .strategy-card h3, .econ-card h3, .stage-card h3, .pack-card h3 {
+      margin-bottom: 12px !important;
+    }
+
+    /* FLOATING TOP / PREV SECTION / NEXT SECTION / BOTTOM DOCK */
+    .page-flow-dock {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(10, 13, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(218, 165, 32, 0.55);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88);
+    }
+    .flow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(218, 165, 32, 0.28);
+      background: rgba(18, 22, 32, 0.92);
+      color: #f5c84c;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    }
+    .flow-btn:hover {
+      background: rgba(218, 165, 32, 0.2);
+      border-color: #f5c84c;
+      transform: translateY(-1px);
+    }
+    @media (max-width: 640px) {
+      .page-flow-dock {
+        right: 12px;
+        bottom: 12px;
+        flex-direction: row;
+        padding: 6px;
+        gap: 5px;
+      }
+      .flow-btn {
+        padding: 7px 9px;
+        font-size: 0.64rem;
+      }
+    }
+    .flow-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
+      border-color: rgba(218, 165, 32, 0.14);
+      transform: none;
+    }
   </style>
 </head>
 <body>
@@ -1032,24 +1123,20 @@
     <!-- ===================================================================== -->
     <section id="mcnc-dashboard">
       <div class="section-head" style="margin-bottom:24px;">
-        <span class="section-kicker">DIVISION 01 // MISSION CONTROL NERVE CENTER</span>
         <h2>THE MCNC DASHBOARD</h2>
         <p>Sixteen specialist AI Directors orchestrated across 14 live stations—running on your own $0 free-tier developer pools or prepaid OpenRouter keys with zero token markup.</p>
       </div>
 
       <div class="economics-grid">
         <div class="econ-card">
-          <span class="econ-tag">01 // 80/20 COST ARCHITECTURE</span>
           <h3>Zero Middleman Token Markup</h3>
           <p>MCNC routes routine drafting and research through your official free-tier pools (Gemini, NVIDIA NIM, Groq) first, reserving prepaid frontier models strictly for heavy builds.</p>
         </div>
         <div class="econ-card">
-          <span class="econ-tag">02 // ISOLATED TENANT VAULTS</span>
           <h3>Your Keys. Your Projects. Your Disk.</h3>
           <p>Every operator runs inside a strictly isolated tenant workspace with encrypted key slots in Station 14 and dedicated project directories—never shared with other seats.</p>
         </div>
         <div class="econ-card">
-          <span class="econ-tag">03 // BUILT-IN GOLDENROD [?] GUIDANCE</span>
           <h3>Operate in Plain English</h3>
           <p>No coding background required. Every station and control ships with instant goldenrod <strong>[?]</strong> help popovers, and Chief of Staff Monty routes every directive automatically.</p>
         </div>
@@ -1063,7 +1150,6 @@
           </div>
           <div class="shot-caption">
             <img src="assets/Arrow.png" alt="" class="inward-arrow-left" />
-            <span class="shot-step-tag">STATION 01 // EXECUTIVE COMMAND</span>
             <h3>Talk in Plain English. Your Board Handles the Routing.</h3>
             <p>Start in <strong>01 EXEC</strong> to brainstorm, attach screenshots, or polish rough ideas into crisp instructions. Auto-Route sends routine work to your free-tier engines automatically.</p>
           </div>
@@ -1072,7 +1158,6 @@
         <div class="showcase-row reverse">
           <div class="shot-caption">
             <img src="assets/Arrow.png" alt="" class="inward-arrow-right" />
-            <span class="shot-step-tag">STATION 02 // MULTI-DIRECTOR WAR ROOM</span>
             <h3>From Rough Idea to Finished Blueprint &amp; Live Build</h3>
             <p>Push any concept into <strong>02 WAR ROOM</strong> where specialist AI Directors execute in two clean stages: <strong>Stage 1</strong> locks down your structured Project Blueprint, and <strong>Stage 2</strong> builds the working deliverable.</p>
           </div>
@@ -1089,7 +1174,6 @@
           </div>
           <div class="shot-caption">
             <img src="assets/Arrow.png" alt="" class="inward-arrow-left" />
-            <span class="shot-step-tag">STATION 03 // PROJECT WORKSPACES &amp; COMMS</span>
             <h3>Isolated Venture Folders &amp; Priority Inbox Triage</h3>
             <p>Launch new ventures from pre-wired archetypes in one click—automatically scaffolding PRD, web, legal, and asset folders on disk while routing incoming emails straight to the right project bucket.</p>
           </div>
@@ -1098,7 +1182,6 @@
         <div class="showcase-row reverse">
           <div class="shot-caption">
             <img src="assets/Arrow.png" alt="" class="inward-arrow-right" />
-            <span class="shot-step-tag">STATION 04 // 4-FLOOR KANBAN BOARD</span>
             <h3>Triage, Human Approval Gates &amp; Proof-of-Done</h3>
             <p>Track every deliverable across four distinct execution floors: <strong>Triage &amp; Plan</strong>, <strong>Human Gate</strong> checkpoints, active <strong>Agent Build</strong> lanes, and <strong>Shipped &amp; Vault</strong> verification.</p>
           </div>
@@ -1115,7 +1198,6 @@
           </div>
           <div class="shot-caption">
             <img src="assets/Arrow.png" alt="" class="inward-arrow-left" />
-            <span class="shot-step-tag">STATION 05 // AUTOMATED SCHEDULE &amp; CRON MATRIX</span>
             <h3>Hands-Free Daily Routines Running on Autopilot</h3>
             <p>View every recurring background daemon across a clean 7-day timeline—from automated model registry syncs and runway audits to scheduled opportunity scouts.</p>
           </div>
@@ -1124,7 +1206,6 @@
         <div class="showcase-row reverse">
           <div class="shot-caption">
             <img src="assets/Arrow.png" alt="" class="inward-arrow-right" />
-            <span class="shot-step-tag">STATION 06 // COMMERCIAL LAUNCH-PAD</span>
             <h3>Payment Rails, VPS Playbooks &amp; Unit Economics</h3>
             <p>Take ventures from staging to live revenue with step-by-step KYC checklists for PayFast, PayPal, and Stripe, tunnel gates, SEO deployment, and a built-in break-even calculator.</p>
           </div>
@@ -1141,7 +1222,6 @@
           </div>
           <div class="shot-caption">
             <img src="assets/Arrow.png" alt="" class="inward-arrow-left" />
-            <span class="shot-step-tag">STATION 07 // CEO ENGINE &amp; GATEKEEPER SIGN-OFF</span>
             <h3>Autonomous Project CEOs with Closed-Loop Audits</h3>
             <p>Assign a dedicated AI Project CEO and specialist squad to each venture, issue direct founder overrides, and run automated Gatekeeper verification before sealing any deliverable.</p>
           </div>
@@ -1150,7 +1230,6 @@
 
       <!-- STATIONS 08-14 -->
       <div class="section-head">
-        <span class="section-kicker">FULL ENGINE ROOM // STATIONS 08 TO 14</span>
         <h2>DESIGN, CAMPAIGNS, INTELLIGENCE &amp; PIPELINE CONTROL</h2>
         <p>Every remaining station inside The MCNC Dashboard—click any screenshot to inspect full-screen.</p>
       </div>
@@ -1162,7 +1241,6 @@
             <span class="enlarge-caption">Click to enlarge</span>
           </div>
           <div>
-            <span class="shot-step-tag">08 // PALETTES</span>
             <h4>Visual &amp; Brand Tokens</h4>
             <p>Lock metallic obsidian, champagne, and custom client color tokens across every generated page and asset.</p>
           </div>
@@ -1174,7 +1252,6 @@
             <span class="enlarge-caption">Click to enlarge</span>
           </div>
           <div>
-            <span class="shot-step-tag">09 // PREVIEWS</span>
             <h4>Live Artifact Sandbox</h4>
             <p>Inspect rendered HTML, landing pages, and visual deliverables live before shipping to production.</p>
           </div>
@@ -1186,7 +1263,6 @@
             <span class="enlarge-caption">Click to enlarge</span>
           </div>
           <div>
-            <span class="shot-step-tag">10 // TOKENS</span>
             <h4>API Pool &amp; Balance Telemetry</h4>
             <p>Monitor free-tier NIM, Groq, and Gemini clusters alongside prepaid OpenRouter balances in real time.</p>
           </div>
@@ -1198,7 +1274,6 @@
             <span class="enlarge-caption">Click to enlarge</span>
           </div>
           <div>
-            <span class="shot-step-tag">11 // CAMPAIGNS</span>
             <h4>Automated Campaign &amp; Video Hub</h4>
             <p>Orchestrate automated outreach, 9:16 short-form video pipelines, and multi-project traffic campaigns.</p>
           </div>
@@ -1210,7 +1285,6 @@
             <span class="enlarge-caption">Click to enlarge</span>
           </div>
           <div>
-            <span class="shot-step-tag">12 // REVIEW</span>
             <h4>Managed Intelligence Refinery</h4>
             <p>Our research desk distills cutting-edge AI workflows and technical updates straight into your Station 13 vault.</p>
           </div>
@@ -1222,7 +1296,6 @@
             <span class="enlarge-caption">Click to enlarge</span>
           </div>
           <div>
-            <span class="shot-step-tag">13 // DOCS</span>
             <h4>Live Knowledge &amp; SOP Vault</h4>
             <p>Centralized rules, PRDs, and director playbooks that re-anchor every AI Director on every run.</p>
           </div>
@@ -1234,7 +1307,6 @@
             <span class="enlarge-caption">Click to enlarge</span>
           </div>
           <div>
-            <span class="shot-step-tag">14 // PIPELINE</span>
             <h4>Vault, Keys &amp; Execution Bridge</h4>
             <p>Encrypted per-tenant API key slots, self-hosted VPS bridges, and direct pipeline controls.</p>
           </div>
@@ -1244,7 +1316,6 @@
       <!-- PRICING FOR THE MCNC DASHBOARD -->
       <section id="pricing">
         <div class="section-head">
-          <span class="section-kicker">THE MCNC DASHBOARD // DEPLOYMENT SEATS</span>
           <h2>CHOOSE YOUR MCNC DEPLOYMENT PLAN</h2>
           <p>Transparent monthly plans billed securely via PayFast in South African Rand (ZAR)—or request a Free Read-Only Pass to explore all 14 stations first.</p>
         </div>
@@ -1281,7 +1352,6 @@
           </div>
 
           <div class="tier-card featured">
-            <span class="tier-badge">RECOMMENDED // ZERO SETUP</span>
             <div>
               <div class="tier-name">Managed Contabo Cloud</div>
               <div class="tier-desc">Turnkey European NVMe hosting managed by Rhythm Trading Co. — log in and execute immediately.</div>
@@ -1310,7 +1380,6 @@
     <!-- ===================================================================== -->
     <section id="ai-trading-ideas" class="ideas-divider">
       <div class="section-head">
-        <span class="section-kicker">DIVISION 02 // QUANTITATIVE RESEARCH &amp; STRATEGY LAB</span>
         <h2>AI TRADING IDEAS</h2>
         <p>Practical ways to pair AI orchestration with disciplined trading workflows—plus an open community forum to share setups, test hypotheses, and discuss strategy design.</p>
       </div>
@@ -1319,7 +1388,6 @@
         <div class="strategy-card">
           <div>
             <div class="strat-meta">
-              <span class="strat-tag">STRATEGY BLUEPRINT 01 // REGIME FILTERING</span>
               <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">MT4 / MT5 + AI</span>
             </div>
             <h3>Pre-Session Volatility &amp; News-Regime Gating</h3>
@@ -1331,7 +1399,6 @@
         <div class="strategy-card">
           <div>
             <div class="strat-meta">
-              <span class="strat-tag">STRATEGY BLUEPRINT 02 // PARAMETER SWEEPS</span>
               <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">QUANT OPTIMIZATION</span>
             </div>
             <h3>Fractional Slope Multiplier Sweeps (0.0 &ndash; 1.0)</h3>
@@ -1343,7 +1410,6 @@
         <div class="strategy-card">
           <div>
             <div class="strat-meta">
-              <span class="strat-tag">STRATEGY BLUEPRINT 03 // EXECUTION JOURNAL</span>
               <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">POST-TRADE AUDIT</span>
             </div>
             <h3>Automated Trade-Log &amp; Drawdown Anomaly Auditing</h3>
@@ -1355,7 +1421,6 @@
         <div class="strategy-card">
           <div>
             <div class="strat-meta">
-              <span class="strat-tag">STRATEGY BLUEPRINT 04 // CORRELATION BASKET</span>
               <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">PORTFOLIO RISK</span>
             </div>
             <h3>Cross-Pair USD &amp; Gold Correlation Exposure Cap</h3>
@@ -1369,7 +1434,6 @@
       <div class="forum-shell" id="strategyForum">
         <div class="forum-header-row">
           <div>
-            <span class="section-kicker" style="margin-bottom:4px;">COMMUNITY STRATEGY LAB // OPEN DISCUSSION</span>
             <h3>AI Trading Ideas &amp; Strategy Forum</h3>
           </div>
           <div class="forum-filter-bar" id="forumFilters">
@@ -1384,8 +1448,6 @@
           <div class="forum-threads" id="forumThreadsList">
             <div class="thread-card" data-cat="ALGO LOGIC">
               <div class="thread-top">
-                <span class="thread-cat">ALGO LOGIC // PINNED BY MIKE</span>
-                <span class="thread-author">Mike T // Rhythm Trading Co.</span>
               </div>
               <h4>Why Zero-State Initialization Matters More Than Fancy Entry Signals</h4>
               <p>A lot of traders wonder why an indicator looks great on historical bars but misfires after a weekend gap or timeframe switch. Uninitialized buffer memory is usually the culprit. Drop your thoughts or questions on clean buffer design below.</p>
@@ -1393,8 +1455,6 @@
 
             <div class="thread-card" data-cat="AI WORKFLOWS">
               <div class="thread-top">
-                <span class="thread-cat">AI WORKFLOWS // TESS QUANT DESK</span>
-                <span class="thread-author">Tess // Quant Analytics</span>
               </div>
               <h4>Using Free-Tier LLMs to Summarize Pre-London Macro &amp; Session Levels</h4>
               <p>How are you structuring your pre-market routine? We run a lightweight daily brief summarizing overnight Asian range highs/lows and high-impact calendar events before London opens.</p>
@@ -1402,7 +1462,6 @@
 
             <div class="thread-card" data-cat="RISK & EXECUTION">
               <div class="thread-top">
-                <span class="thread-cat">RISK &amp; EXECUTION // COMMUNITY</span>
                 <span class="thread-author">Operator Desk</span>
               </div>
               <h4>Combining Rhythm Directional Bias with Roxy Volatility Triggers</h4>
@@ -1455,7 +1514,6 @@
     <!-- ===================================================================== -->
     <section id="sports-betting" class="ideas-divider">
       <div class="section-head">
-        <span class="section-kicker">DIVISION 03 // RHYTHM AI QUANTITATIVE PROBABILITY</span>
         <h2>SPORTS BETTING ANALYTICS</h2>
         <p>
           An analytical approach to sports markets rooted in mathematical price comparison rather than guesswork—pairing traditional bookmaker odds with peer-to-peer betting exchanges to neutralize directional match risk.
@@ -1466,7 +1524,6 @@
         <div class="strategy-card">
           <div>
             <div class="strat-meta">
-              <span class="strat-tag">CORE MECHANIC 01 // TWO-SIDED HEDGING</span>
               <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">BACK VS. LAY</span>
             </div>
             <h3>Neutralizing Match Outcome Risk</h3>
@@ -1479,7 +1536,6 @@
         <div class="strategy-card">
           <div>
             <div class="strat-meta">
-              <span class="strat-tag">CORE MECHANIC 02 // PRICE DISCOVERY</span>
               <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">ODDS COMPARISON</span>
             </div>
             <h3>Real-Time Bookmaker vs. Exchange Scanning</h3>
@@ -1492,7 +1548,6 @@
         <div class="strategy-card">
           <div>
             <div class="strat-meta">
-              <span class="strat-tag">CORE MECHANIC 03 // PROMOTIONAL EXTRACTION</span>
               <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">QUALIFYING &amp; BONUS</span>
             </div>
             <h3>Converting Free-Bet Incentives Methodically</h3>
@@ -1505,7 +1560,6 @@
         <div class="strategy-card">
           <div>
             <div class="strat-meta">
-              <span class="strat-tag">CORE MECHANIC 04 // LIABILITY BALANCING</span>
               <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">STAKE PRECISION</span>
             </div>
             <h3>Exact Exchange Liability Calculation</h3>
@@ -1527,7 +1581,6 @@
     <section id="early-bird" class="ideas-divider" style="margin-bottom: 48px;">
       <div class="forum-shell" style="border-color: var(--border-subtle);">
         <div class="section-head" style="margin-bottom: 24px;">
-          <span class="section-kicker">RHYTHM AI // EARLY BIRD ALLOCATION</span>
           <h2 style="font-size: clamp(1.45rem, 2.5vw, 1.95rem);">Ready to Reserve an Early Bird Seat?</h2>
           <p>
             Now that you have seen how The MCNC Dashboard, AI Trading Ideas, and our Sports Betting analytics fit together, you can either deploy a live seat above or register early-bird interest below—no pressure, no obligation.
@@ -1856,7 +1909,6 @@
       card.setAttribute('data-cat', category);
       card.innerHTML = `
         <div class="thread-top">
-          <span class="thread-cat">${escapeHtml(category)} // NEW POST</span>
           <span class="thread-author">${escapeHtml(author)} &bull; Just now</span>
         </div>
         <h4>${escapeHtml(title)}</h4>
@@ -1883,6 +1935,109 @@
       document.getElementById('forumBody').value = '';
       btn.disabled = false;
       btn.textContent = origText;
+    }
+  </script>
+
+  <!-- FLOATING SECTION & TOP/BOTTOM NAVIGATOR -->
+  <nav class="page-flow-dock" aria-label="Page Section Navigator">
+    <button type="button" class="flow-btn" id="flowBtnTop" onclick="flowGoTop()" title="Jump to Top of Page">&#9650; TOP</button>
+    <button type="button" class="flow-btn" id="flowBtnPrev" onclick="flowStepSection(-1)" title="Previous Section">&#8593; PREV</button>
+    <button type="button" class="flow-btn" id="flowBtnNext" onclick="flowStepSection(1)" title="Next Section">&#8595; NEXT</button>
+    <button type="button" class="flow-btn" id="flowBtnEnd" onclick="flowGoBottom()" title="Jump to Bottom of Page">&#9660; END</button>
+  </nav>
+
+  <script>
+    function updateFlowDockState() {
+      const btnTop  = document.getElementById('flowBtnTop');
+      const btnPrev = document.getElementById('flowBtnPrev');
+      const btnNext = document.getElementById('flowBtnNext');
+      const btnEnd  = document.getElementById('flowBtnEnd');
+      if (!btnTop || !btnPrev || !btnNext || !btnEnd) return;
+
+      const scrollY   = window.scrollY || window.pageYOffset || 0;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      const atTop    = scrollY <= 24;
+      const atBottom = maxScroll <= 24 || scrollY >= (maxScroll - 24);
+
+      btnTop.disabled  = atTop;
+      btnPrev.disabled = atTop;
+      btnNext.disabled = atBottom;
+      btnEnd.disabled  = atBottom;
+    }
+
+    (function enforceTopOnLoad() {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+      updateFlowDockState();
+      window.addEventListener('load', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('pageshow', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('scroll', updateFlowDockState, { passive: true });
+      window.addEventListener('resize', updateFlowDockState, { passive: true });
+    })();
+
+    function flowGoTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function flowGoBottom() {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }
+
+    function flowGetTargets() {
+      const nodes = Array.from(document.querySelectorAll('main > section, main section[id]'));
+      const seen = new Set();
+      return nodes.filter((el) => {
+        if (seen.has(el) || el.offsetParent === null) return false;
+        seen.add(el);
+        return true;
+      });
+    }
+
+    function flowStepSection(direction) {
+      const sections = flowGetTargets();
+      if (!sections.length) {
+        direction > 0 ? flowGoBottom() : flowGoTop();
+        return;
+      }
+      const headerOffset = 92;
+      const currentY = window.scrollY + headerOffset;
+
+      if (direction > 0) {
+        const next = sections.find((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top > currentY + 18;
+        });
+        if (next) {
+          const targetTop = Math.max(0, next.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoBottom();
+        }
+      } else {
+        const prevList = sections.filter((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top < currentY - 24;
+        });
+        const prev = prevList.length ? prevList[prevList.length - 1] : null;
+        if (prev) {
+          const targetTop = Math.max(0, prev.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoTop();
+        }
+      }
     }
   </script>
 </body>

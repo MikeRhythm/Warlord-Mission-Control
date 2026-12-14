@@ -697,6 +697,97 @@
     @media (max-width: 640px) {
       .pillars-grid { grid-template-columns: 1fr; }
     }
+
+    /* HIGH-FINANCE x AFRICAN GEOMETRIC DIVIDERS & GENEROUS BREATHING ROOM */
+    .afro-finance-divider {
+      max-width: 820px;
+      margin: 64px auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.92;
+    }
+    main > section {
+      margin-bottom: 44px;
+    }
+    .section-head {
+      margin-bottom: 44px !important;
+    }
+    .section-head h2 {
+      margin-bottom: 14px !important;
+      letter-spacing: 0.04em;
+    }
+    .pillars-grid, .strategies-grid, .economics-grid, .stations-grid, .pricing-grid, .stages-grid, .gallery-grid, .packs-grid, .support-grid {
+      gap: 28px !important;
+    }
+    .pillar-card, .strategy-card, .econ-card, .tier-card, .stage-card, .pack-card, .support-card {
+      padding: 32px 28px !important;
+      gap: 20px !important;
+    }
+    .pillar-card h3, .strategy-card h3, .econ-card h3, .stage-card h3, .pack-card h3 {
+      margin-bottom: 12px !important;
+    }
+
+    /* FLOATING TOP / PREV SECTION / NEXT SECTION / BOTTOM DOCK */
+    .page-flow-dock {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(10, 13, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(218, 165, 32, 0.55);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88);
+    }
+    .flow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(218, 165, 32, 0.28);
+      background: rgba(18, 22, 32, 0.92);
+      color: #f5c84c;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    }
+    .flow-btn:hover {
+      background: rgba(218, 165, 32, 0.2);
+      border-color: #f5c84c;
+      transform: translateY(-1px);
+    }
+    @media (max-width: 640px) {
+      .page-flow-dock {
+        right: 12px;
+        bottom: 12px;
+        flex-direction: row;
+        padding: 6px;
+        gap: 5px;
+      }
+      .flow-btn {
+        padding: 7px 9px;
+        font-size: 0.64rem;
+      }
+    }
+    .flow-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
+      border-color: rgba(218, 165, 32, 0.14);
+      transform: none;
+    }
   </style>
 </head>
 <body>
@@ -719,15 +810,15 @@
             Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
           </button>
           <div class="nav-dropdown-menu">
-            <a href="Rhythm_AI.html#mcnc-dashboard">
+            <a href="Rhythm_AI.html">
               <strong>The MCNC Dashboard</strong>
               <span>14-Station AI Command Center &amp; Plans</span>
             </a>
-            <a href="Rhythm_AI.html#ai-trading-ideas">
+            <a href="Rhythm_AI.html">
               <strong>AI Trading Ideas</strong>
               <span>Curated AI Strategies &amp; Discussion Forum</span>
             </a>
-            <a href="Rhythm_AI.html#sports-betting">
+            <a href="Rhythm_AI.html">
               <strong>Sports Betting Analytics</strong>
               <span>Matched Betting &amp; Price-Discovery Logic</span>
             </a>
@@ -749,9 +840,9 @@
       <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
       <a href="Rhythm_AI.html">Rhythm AI (All)</a>
-      <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
-      <a href="Rhythm_AI.html#ai-trading-ideas" class="sub-link">&rarr; AI Trading Ideas &amp; Forum</a>
-      <a href="Rhythm_AI.html#sports-betting" class="sub-link">&rarr; Sports Betting Analytics</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; AI Trading Ideas &amp; Forum</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; Sports Betting Analytics</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
@@ -774,7 +865,6 @@
           <!-- SLIDE 1: RHYTHM TRADING PLATFORM -->
           <a href="Rhythm_Trading_Platform.html" class="slide-card">
             <div>
-              <span class="slide-badge">01 // ALGORITHMIC EXECUTION ENGINE</span>
               <h2>Rhythm Trading Platform</h2>
               <p>Our flagship algorithmic trading platform built on deterministic slope multipliers, zero-state initialization, and clean solid-line chart geometry without indicator clutter.</p>
               <span class="slide-cta-inline">HOW THE PLATFORM WORKS &rarr;</span>
@@ -789,10 +879,9 @@
           <!-- SLIDE 2: ROXY ALGO -->
           <a href="Roxy_Algo.html" class="slide-card">
             <div>
-              <span class="slide-badge">02 // VOLATILITY-ADAPTIVE ENGINE</span>
               <h2>The Roxy Algo</h2>
               <p>Volatility-adaptive market structure and execution logic engineered to complement the Rhythm Trading Platform across quiet ranges and expanding session breakouts.</p>
-              <span class="slide-cta-inline">EXPLORE ROXY ALGO &rarr;</span>
+              <span class="btn-outline">EXPLORE ROXY ALGO &rarr;</span>
             </div>
             <div class="slide-visual-box">
               <span class="slide-metric-label">ADAPTIVE EXECUTION</span>
@@ -804,10 +893,9 @@
           <!-- SLIDE 3: RHYTHM AI -->
           <a href="Rhythm_AI.html" class="slide-card">
             <div>
-              <span class="slide-badge">03 // MCNC DASHBOARD, IDEAS &amp; ANALYTICS</span>
               <h2>Rhythm AI</h2>
               <p>Explore <strong>The MCNC Dashboard</strong> (our 14-station command center with 16 specialist AI Directors), <strong>AI Trading Ideas</strong> (curated strategies &amp; forum), and <strong>Sports Betting Analytics</strong>.</p>
-              <span class="slide-cta-inline">ENTER RHYTHM AI &rarr;</span>
+              <span class="btn-outline">ENTER RHYTHM AI &rarr;</span>
             </div>
             <div class="slide-visual-box">
               <img src="assets/Tab01Exec.png" alt="The MCNC Dashboard Preview" />
@@ -817,10 +905,9 @@
           <!-- SLIDE 4: TRADING / AI TOOLS -->
           <a href="Trading_AI_Tools.html" class="slide-card">
             <div>
-              <span class="slide-badge">04 // MODULAR UTILITIES</span>
               <h2>Trading / AI Tools</h2>
               <p>Visit our dedicated tools page split cleanly into <strong>Trading Tools</strong> (plug-and-play MT4/MT5 indicator utilities) and <strong>AI Tools</strong> (pre-built AI agent workflows).</p>
-              <span class="slide-cta-inline">OPEN TRADING / AI TOOLS &rarr;</span>
+              <span class="btn-outline">OPEN TRADING / AI TOOLS &rarr;</span>
             </div>
             <div class="slide-visual-box">
               <span class="slide-metric-label">TWO SPECIALIZED SECTIONS</span>
@@ -832,7 +919,6 @@
           <!-- SLIDE 5: PHILANTHROPY -->
           <a href="Philanthropy.html" class="slide-card">
             <div>
-              <span class="slide-badge green">05 // COMMUNITY &amp; IMPACT</span>
               <h2>Philanthropy: Chief Madothi Fund &amp; Soccer Academy</h2>
               <p>Every project under Rhythm Trading Co. helps sustain <strong>The Chief Madothi Children's School &amp; Feeding Fund</strong> and our grassroots youth <strong>Soccer Academy</strong>. Click to see the work and support directly.</p>
               <span class="slide-cta-inline">VIEW PHILANTHROPY &amp; IMPACT &rarr;</span>
@@ -862,7 +948,6 @@
     <section class="orientation-section" aria-label="About Rhythm Trading Co. and Site Guide">
       <div class="orientation-grid">
         <div class="orientation-story">
-          <span class="section-kicker">WELCOME TO RHYTHM TRADING CO. // ORIENTATION</span>
           <h2>What Rhythm Trading Co. Is All About</h2>
           <p>
             <strong>Rhythm Trading Co.</strong> is an independent algorithmic trading and AI systems studio founded by Mike T. Instead of selling overnight hype or black-box promises, we build deterministic trading engines, multi-agent AI command centers, and practical software tools tested on our own desk first.
@@ -893,7 +978,6 @@
     <!-- 6-DIVISION DIRECTORY -->
     <section id="ecosystem">
       <div class="section-head">
-        <span class="section-kicker">DIRECT ACCESS // CHOOSE YOUR STATION</span>
         <h2>EXPLORE EVERY DIVISION</h2>
         <p>Read how each system works in detail—early access options are located at the bottom of each individual division page.</p>
       </div>
@@ -901,7 +985,6 @@
       <div class="pillars-grid">
         <div class="pillar-card">
           <div>
-            <span class="pillar-num">01 // FLAGSHIP PLATFORM</span>
             <h3>Rhythm Trading Platform</h3>
             <p>Full breakdown of how the platform works, deterministic slope logic, and visual architecture.</p>
           </div>
@@ -910,7 +993,6 @@
 
         <div class="pillar-card">
           <div>
-            <span class="pillar-num">02 // ADAPTIVE ALGORITHM</span>
             <h3>Roxy Algo</h3>
             <p>Explore volatility-adaptive trade execution, regime filtering, and architecture notes.</p>
           </div>
@@ -919,19 +1001,17 @@
 
         <div class="pillar-card">
           <div>
-            <span class="pillar-num">03 // DASHBOARD, IDEAS &amp; ANALYTICS</span>
             <h3>Rhythm AI</h3>
             <p>Houses <strong>The MCNC Dashboard</strong> (14-station command center), <strong>AI Trading Ideas</strong>, and <strong>Sports Betting Analytics</strong>.</p>
           </div>
           <div class="split-btn-row">
-            <a href="Rhythm_AI.html#mcnc-dashboard" class="btn-outline">MCNC DASHBOARD</a>
-            <a href="Rhythm_AI.html#ai-trading-ideas" class="btn-outline">IDEAS &amp; ANALYTICS</a>
+            <a href="Rhythm_AI.html" class="btn-outline">MCNC DASHBOARD</a>
+            <a href="Rhythm_AI.html" class="btn-outline">IDEAS &amp; ANALYTICS</a>
           </div>
         </div>
 
         <div class="pillar-card">
           <div>
-            <span class="pillar-num">04 // DEDICATED SPLIT STOREFRONT</span>
             <h3>Trading / AI Tools</h3>
             <p>Visit our dedicated page split into <strong>Trading Tools</strong> (MT4/MT5 indicator packs) and <strong>AI Tools</strong> (pre-built AI agent bundles).</p>
           </div>
@@ -940,7 +1020,6 @@
 
         <div class="pillar-card">
           <div>
-            <span class="pillar-num">05 // FOUNDER STORY</span>
             <h3>About</h3>
             <p>How Mike T built Rhythm Trading Co., why everything is rolled out transparently, and our core principles.</p>
           </div>
@@ -949,7 +1028,6 @@
 
         <div class="pillar-card">
           <div>
-            <span class="pillar-num">06 // COMMUNITY &amp; FUNDRAISING</span>
             <h3>Philanthropy</h3>
             <p>Support <strong>The Chief Madothi Children's School &amp; Feeding Fund</strong> and our youth <strong>Soccer Academy</strong>.</p>
           </div>
@@ -1056,6 +1134,109 @@
     function toggleMobileDrawer() {
       const drawer = document.getElementById('mobileDrawer');
       if (drawer) drawer.classList.toggle('open');
+    }
+  </script>
+
+  <!-- FLOATING SECTION & TOP/BOTTOM NAVIGATOR -->
+  <nav class="page-flow-dock" aria-label="Page Section Navigator">
+    <button type="button" class="flow-btn" id="flowBtnTop" onclick="flowGoTop()" title="Jump to Top of Page">&#9650; TOP</button>
+    <button type="button" class="flow-btn" id="flowBtnPrev" onclick="flowStepSection(-1)" title="Previous Section">&#8593; PREV</button>
+    <button type="button" class="flow-btn" id="flowBtnNext" onclick="flowStepSection(1)" title="Next Section">&#8595; NEXT</button>
+    <button type="button" class="flow-btn" id="flowBtnEnd" onclick="flowGoBottom()" title="Jump to Bottom of Page">&#9660; END</button>
+  </nav>
+
+  <script>
+    function updateFlowDockState() {
+      const btnTop  = document.getElementById('flowBtnTop');
+      const btnPrev = document.getElementById('flowBtnPrev');
+      const btnNext = document.getElementById('flowBtnNext');
+      const btnEnd  = document.getElementById('flowBtnEnd');
+      if (!btnTop || !btnPrev || !btnNext || !btnEnd) return;
+
+      const scrollY   = window.scrollY || window.pageYOffset || 0;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      const atTop    = scrollY <= 24;
+      const atBottom = maxScroll <= 24 || scrollY >= (maxScroll - 24);
+
+      btnTop.disabled  = atTop;
+      btnPrev.disabled = atTop;
+      btnNext.disabled = atBottom;
+      btnEnd.disabled  = atBottom;
+    }
+
+    (function enforceTopOnLoad() {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+      updateFlowDockState();
+      window.addEventListener('load', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('pageshow', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('scroll', updateFlowDockState, { passive: true });
+      window.addEventListener('resize', updateFlowDockState, { passive: true });
+    })();
+
+    function flowGoTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function flowGoBottom() {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }
+
+    function flowGetTargets() {
+      const nodes = Array.from(document.querySelectorAll('main > section, main section[id]'));
+      const seen = new Set();
+      return nodes.filter((el) => {
+        if (seen.has(el) || el.offsetParent === null) return false;
+        seen.add(el);
+        return true;
+      });
+    }
+
+    function flowStepSection(direction) {
+      const sections = flowGetTargets();
+      if (!sections.length) {
+        direction > 0 ? flowGoBottom() : flowGoTop();
+        return;
+      }
+      const headerOffset = 92;
+      const currentY = window.scrollY + headerOffset;
+
+      if (direction > 0) {
+        const next = sections.find((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top > currentY + 18;
+        });
+        if (next) {
+          const targetTop = Math.max(0, next.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoBottom();
+        }
+      } else {
+        const prevList = sections.filter((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top < currentY - 24;
+        });
+        const prev = prevList.length ? prevList[prevList.length - 1] : null;
+        if (prev) {
+          const targetTop = Math.max(0, prev.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoTop();
+        }
+      }
     }
   </script>
 </body>

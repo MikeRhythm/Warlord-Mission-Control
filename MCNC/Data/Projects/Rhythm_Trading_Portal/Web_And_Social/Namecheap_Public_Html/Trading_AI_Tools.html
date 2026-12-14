@@ -615,6 +615,97 @@
     @media (max-width: 920px) {
       .packs-grid, .custom-pack-box, .footer-grid { grid-template-columns: 1fr; }
     }
+
+    /* HIGH-FINANCE x AFRICAN GEOMETRIC DIVIDERS & GENEROUS BREATHING ROOM */
+    .afro-finance-divider {
+      max-width: 820px;
+      margin: 64px auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.92;
+    }
+    main > section {
+      margin-bottom: 44px;
+    }
+    .section-head {
+      margin-bottom: 44px !important;
+    }
+    .section-head h2 {
+      margin-bottom: 14px !important;
+      letter-spacing: 0.04em;
+    }
+    .pillars-grid, .strategies-grid, .economics-grid, .stations-grid, .pricing-grid, .stages-grid, .gallery-grid, .packs-grid, .support-grid {
+      gap: 28px !important;
+    }
+    .pillar-card, .strategy-card, .econ-card, .tier-card, .stage-card, .pack-card, .support-card {
+      padding: 32px 28px !important;
+      gap: 20px !important;
+    }
+    .pillar-card h3, .strategy-card h3, .econ-card h3, .stage-card h3, .pack-card h3 {
+      margin-bottom: 12px !important;
+    }
+
+    /* FLOATING TOP / PREV SECTION / NEXT SECTION / BOTTOM DOCK */
+    .page-flow-dock {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(10, 13, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(218, 165, 32, 0.55);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88);
+    }
+    .flow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(218, 165, 32, 0.28);
+      background: rgba(18, 22, 32, 0.92);
+      color: #f5c84c;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    }
+    .flow-btn:hover {
+      background: rgba(218, 165, 32, 0.2);
+      border-color: #f5c84c;
+      transform: translateY(-1px);
+    }
+    @media (max-width: 640px) {
+      .page-flow-dock {
+        right: 12px;
+        bottom: 12px;
+        flex-direction: row;
+        padding: 6px;
+        gap: 5px;
+      }
+      .flow-btn {
+        padding: 7px 9px;
+        font-size: 0.64rem;
+      }
+    }
+    .flow-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
+      border-color: rgba(218, 165, 32, 0.14);
+      transform: none;
+    }
   </style>
 </head>
 <body>
@@ -635,15 +726,15 @@
             Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
           </button>
           <div class="nav-dropdown-menu">
-            <a href="Rhythm_AI.html#mcnc-dashboard">
+            <a href="Rhythm_AI.html">
               <strong>The MCNC Dashboard</strong>
               <span>14-Station AI Command Center &amp; Plans</span>
             </a>
-            <a href="Rhythm_AI.html#ai-trading-ideas">
+            <a href="Rhythm_AI.html">
               <strong>AI Trading Ideas</strong>
               <span>Curated AI Strategies &amp; Discussion Forum</span>
             </a>
-            <a href="Rhythm_AI.html#sports-betting">
+            <a href="Rhythm_AI.html">
               <strong>Sports Betting Analytics</strong>
               <span>Matched Betting &amp; Price-Discovery Logic</span>
             </a>
@@ -666,8 +757,8 @@
       <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
       <a href="Rhythm_AI.html">Rhythm AI (All)</a>
-      <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
-      <a href="Rhythm_AI.html#ai-trading-ideas" class="sub-link">&rarr; AI Trading Ideas &amp; Forum</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; AI Trading Ideas &amp; Forum</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
@@ -677,7 +768,7 @@
   <main class="container">
     <section class="page-hero">
       <div>
-        <span class="eyebrow"><span class="eyebrow-dot"></span> MODULAR TOOLKITS // PLUG-AND-PLAY BUNDLES</span>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> MODULAR TOOLKITS</span>
       </div>
       <h1>Trading / AI Tools</h1>
       <p class="lead">
@@ -685,8 +776,8 @@
       </p>
       <div class="split-switcher" role="group" aria-label="Filter Tool Division">
         <button type="button" class="split-btn active" id="filter-all" onclick="setDivisionFilter('ALL')">ALL TOOLS</button>
-        <button type="button" class="split-btn" id="filter-trading" onclick="setDivisionFilter('TRADING')">01 // TRADING TOOLS (INDICATORS)</button>
-        <button type="button" class="split-btn" id="filter-ai" onclick="setDivisionFilter('AI')">02 // AI TOOLS (AGENT BUNDLES)</button>
+        <button type="button" class="split-btn" id="filter-trading" onclick="setDivisionFilter('TRADING')">TRADING TOOLS (INDICATORS)</button>
+        <button type="button" class="split-btn" id="filter-ai" onclick="setDivisionFilter('AI')">AI TOOLS (AGENT BUNDLES)</button>
       </div>
     </section>
 
@@ -696,7 +787,6 @@
     <section id="trading-tools" class="tool-division" data-division="TRADING">
       <div class="division-banner">
         <div>
-          <span class="section-kicker">DIVISION 01 // METATRADER 4 &amp; 5 UTILITIES</span>
           <h2>Trading Tools</h2>
         </div>
         <p>Built to Warlord visual discipline—solid DodgerBlue, OrangeRed, and Goldenrod chart lines with zero histogram clutter or repainting noise.</p>
@@ -705,7 +795,6 @@
       <div class="packs-grid">
         <div class="pack-card featured">
           <div>
-            <span class="pack-badge">STARTER BUNDLE // EARLY RELEASE</span>
             <h3>5-Indicator Essentials Pack</h3>
             <div class="pack-price-row">
               <span class="pack-price">~$5</span>
@@ -727,7 +816,6 @@
 
         <div class="pack-card">
           <div>
-            <span class="pack-badge">SCANNER SUITE // IN DEVELOPMENT</span>
             <h3>Forex Forecaster &amp; Bias Scanner</h3>
             <div class="pack-price-row">
               <span class="pack-price">Early Access</span>
@@ -747,7 +835,6 @@
 
         <div class="pack-card">
           <div>
-            <span class="pack-badge">RISK &amp; EXECUTION // UTILITY PACK</span>
             <h3>Position Sizing &amp; Guardrail Suite</h3>
             <div class="pack-price-row">
               <span class="pack-price">~$10</span>
@@ -773,7 +860,6 @@
     <section id="ai-tools" class="tool-division" data-division="AI">
       <div class="division-banner">
         <div>
-          <span class="section-kicker" style="color:#7dd3fc;">DIVISION 02 // READY-TO-RUN AGENT PACKS</span>
           <h2>AI Tools</h2>
         </div>
         <p>Pre-configured specialist AI agents, prompt ledgers, and automation blueprints you can drop straight into your workflow—built to run on free-tier LLMs or OpenRouter.</p>
@@ -782,7 +868,6 @@
       <div class="packs-grid">
         <div class="pack-card featured">
           <div>
-            <span class="pack-badge sky">FLAGSHIP AGENT PACK // EARLY RELEASE</span>
             <h3>5-Agent Operator Productivity Pack</h3>
             <div class="pack-price-row">
               <span class="pack-price">~$20</span>
@@ -804,7 +889,6 @@
 
         <div class="pack-card">
           <div>
-            <span class="pack-badge sky">QUANT DESK // AGENT BUNDLE</span>
             <h3>AI Trading Research &amp; Journal Pack</h3>
             <div class="pack-price-row">
               <span class="pack-price">~$15</span>
@@ -824,7 +908,6 @@
 
         <div class="pack-card">
           <div>
-            <span class="pack-badge sky">GROWTH ENGINE // CONTENT BUNDLE</span>
             <h3>Short-Video &amp; Funnel Automation Pack</h3>
             <div class="pack-price-row">
               <span class="pack-price">~$15</span>
@@ -847,7 +930,6 @@
     <!-- GROWING CATALOG NOTICE -->
     <section class="custom-pack-box">
       <div>
-        <span class="section-kicker">EXPANDING CATALOG // REQUEST A TOOL PACK</span>
         <h3>Early Bird Tool Orders &amp; Custom Pack Requests</h3>
         <p>
           As we refine new indicators and autonomous workflows on our desk, we package the best performers here as affordable, standalone bundles. Have a specific MetaTrader utility or AI agent workflow you want built? Let Mike T&rsquo;s desk know.
@@ -857,7 +939,7 @@
         <button type="button" class="btn-gold" style="width:100%; padding:13px;" onclick="openBundleModal('Custom Tool / Indicator / Agent Pack Request')">
           REQUEST A CUSTOM PACK &rarr;
         </button>
-        <a href="Rhythm_AI.html#mcnc-dashboard" class="btn-outline" style="width:100%;">
+        <a href="Rhythm_AI.html" class="btn-outline" style="width:100%;">
           OR EXPLORE FULL MCNC DASHBOARD
         </a>
       </div>
@@ -1011,6 +1093,109 @@
       } finally {
         btn.disabled = false;
         btn.textContent = origText;
+      }
+    }
+  </script>
+
+  <!-- FLOATING SECTION & TOP/BOTTOM NAVIGATOR -->
+  <nav class="page-flow-dock" aria-label="Page Section Navigator">
+    <button type="button" class="flow-btn" id="flowBtnTop" onclick="flowGoTop()" title="Jump to Top of Page">&#9650; TOP</button>
+    <button type="button" class="flow-btn" id="flowBtnPrev" onclick="flowStepSection(-1)" title="Previous Section">&#8593; PREV</button>
+    <button type="button" class="flow-btn" id="flowBtnNext" onclick="flowStepSection(1)" title="Next Section">&#8595; NEXT</button>
+    <button type="button" class="flow-btn" id="flowBtnEnd" onclick="flowGoBottom()" title="Jump to Bottom of Page">&#9660; END</button>
+  </nav>
+
+  <script>
+    function updateFlowDockState() {
+      const btnTop  = document.getElementById('flowBtnTop');
+      const btnPrev = document.getElementById('flowBtnPrev');
+      const btnNext = document.getElementById('flowBtnNext');
+      const btnEnd  = document.getElementById('flowBtnEnd');
+      if (!btnTop || !btnPrev || !btnNext || !btnEnd) return;
+
+      const scrollY   = window.scrollY || window.pageYOffset || 0;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      const atTop    = scrollY <= 24;
+      const atBottom = maxScroll <= 24 || scrollY >= (maxScroll - 24);
+
+      btnTop.disabled  = atTop;
+      btnPrev.disabled = atTop;
+      btnNext.disabled = atBottom;
+      btnEnd.disabled  = atBottom;
+    }
+
+    (function enforceTopOnLoad() {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+      updateFlowDockState();
+      window.addEventListener('load', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('pageshow', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('scroll', updateFlowDockState, { passive: true });
+      window.addEventListener('resize', updateFlowDockState, { passive: true });
+    })();
+
+    function flowGoTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function flowGoBottom() {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }
+
+    function flowGetTargets() {
+      const nodes = Array.from(document.querySelectorAll('main > section, main section[id]'));
+      const seen = new Set();
+      return nodes.filter((el) => {
+        if (seen.has(el) || el.offsetParent === null) return false;
+        seen.add(el);
+        return true;
+      });
+    }
+
+    function flowStepSection(direction) {
+      const sections = flowGetTargets();
+      if (!sections.length) {
+        direction > 0 ? flowGoBottom() : flowGoTop();
+        return;
+      }
+      const headerOffset = 92;
+      const currentY = window.scrollY + headerOffset;
+
+      if (direction > 0) {
+        const next = sections.find((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top > currentY + 18;
+        });
+        if (next) {
+          const targetTop = Math.max(0, next.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoBottom();
+        }
+      } else {
+        const prevList = sections.filter((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top < currentY - 24;
+        });
+        const prev = prevList.length ? prevList[prevList.length - 1] : null;
+        if (prev) {
+          const targetTop = Math.max(0, prev.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoTop();
+        }
       }
     }
   </script>
