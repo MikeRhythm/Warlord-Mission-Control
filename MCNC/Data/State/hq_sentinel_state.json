@@ -2,9 +2,44 @@
   "enabled": true,
   "autoSuspendAfterDays": 38,
   "autoSuspendEnabled": false,
-  "lastRunAt": "2026-12-14T17:42:21.265Z",
+  "lastRunAt": "2026-12-14T18:57:21.241Z",
   "lastAlertsCount": 0,
   "history": [
+    {
+      "ts": "2026-12-14T18:57:21.241Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-14T18:42:21.305Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-14T18:27:21.240Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-14T18:12:21.240Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-14T17:57:21.230Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
     {
       "ts": "2026-12-14T17:42:21.265Z",
       "trigger": "CRON_15M",
@@ -105,41 +140,6 @@
     },
     {
       "ts": "2026-12-14T14:12:21.234Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-14T13:57:21.234Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-14T13:42:21.218Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-14T13:27:21.193Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-14T13:12:21.178Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-14T12:57:21.192Z",
       "trigger": "CRON_15M",
       "criticalCount": 0,
       "summary": "Nominal — no critical exceptions",

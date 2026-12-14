@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rhythm Trading Co. // Algorithmic Trading, Rhythm AI &amp; Sovereign Infrastructure</title>
-  <meta name="description" content="Rhythm Trading Co. — Home of the Rhythm Trading Platform, Roxy Algo, Rhythm AI (The MCNC Dashboard & AI Trading Ideas), Trading / AI Tools, and the Chief Madothi Children's School & Feeding Fund." />
+  <meta name="description" content="Rhythm Trading Co. — Home of the Rhythm Trading Platform, Roxy Algo, Rhythm AI (The MCNC Dashboard, AI Trading Ideas & Sports Betting Analytics), Trading / AI Tools, and the Chief Madothi Children's School & Feeding Fund." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -156,7 +156,7 @@
       position: absolute;
       top: calc(100% + 2px);
       left: 0;
-      min-width: 245px;
+      min-width: 255px;
       background: #0d1017;
       border: 1px solid var(--border-strong);
       border-radius: 10px;
@@ -227,32 +227,6 @@
     .btn-outline:hover {
       background: rgba(218, 165, 32, 0.16);
       box-shadow: 0 0 20px rgba(218, 165, 32, 0.22);
-    }
-
-    .btn-gold {
-      padding: 10px 18px;
-      border: none;
-      border-radius: 6px;
-      background: linear-gradient(135deg, #f5c84c 0%, #daa520 55%, #b8860b 100%);
-      color: #07090d;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      text-decoration: none;
-      white-space: nowrap;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 24px rgba(218, 165, 32, 0.28);
-      transition: transform 0.18s, box-shadow 0.18s;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 30px rgba(218, 165, 32, 0.42);
     }
 
     .mobile-menu-btn {
@@ -407,9 +381,10 @@
       font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: #07090d;
-      background: linear-gradient(135deg, #f5c84c 0%, #daa520 100%);
-      padding: 11px 20px;
+      color: var(--gold-bright);
+      background: rgba(218, 165, 32, 0.1);
+      border: 1px solid var(--border-strong);
+      padding: 10px 18px;
       border-radius: 6px;
       text-transform: uppercase;
     }
@@ -659,90 +634,6 @@
       gap: 8px;
     }
 
-    /* PRIORITY EARLY BIRD CAPTURE */
-    .invite-box {
-      margin: 0 auto 80px;
-      background: linear-gradient(180deg, rgba(18, 22, 32, 0.96) 0%, rgba(11, 14, 20, 0.99) 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 36px;
-      text-align: center;
-    }
-
-    .invite-form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr 1.2fr auto;
-      gap: 12px;
-      max-width: 960px;
-      margin: 0 auto;
-      align-items: center;
-    }
-
-    .invite-form-grid input,
-    .invite-form-grid select {
-      width: 100%;
-      padding: 13px 14px;
-      background: #07090d;
-      border: 1px solid rgba(218, 165, 32, 0.35);
-      border-radius: 6px;
-      color: #fff;
-      font-size: 0.88rem;
-      outline: none;
-    }
-
-    .invite-form-grid input:focus,
-    .invite-form-grid select:focus {
-      border-color: var(--gold-bright);
-    }
-
-    /* MODAL */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 5, 8, 0.86);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 20px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: #10141e;
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      max-width: 470px;
-      width: 100%;
-      padding: 32px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9);
-    }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .modal-top h3 { font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--gold-bright); }
-    .close-x { background: transparent; border: none; color: var(--text-muted); font-size: 1.4rem; cursor: pointer; }
-    .field-group { margin-bottom: 16px; }
-    .field-group label {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .field-group input {
-      width: 100%;
-      padding: 11px 14px;
-      background: #07090d;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 6px;
-      color: #fff;
-      font-size: 0.9rem;
-      outline: none;
-    }
-    .field-group input:focus { border-color: var(--gold-primary); }
-    .modal-note { font-size: 0.76rem; color: var(--text-dim); margin-top: 12px; text-align: center; line-height: 1.5; }
-
     /* FOOTER */
     footer {
       border-top: 1px solid var(--border-subtle);
@@ -802,7 +693,6 @@
       .slide-card { padding: 28px 24px; }
       .slider-arrow { display: none; }
       .pillars-grid { grid-template-columns: repeat(2, 1fr); }
-      .invite-form-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .pillars-grid { grid-template-columns: 1fr; }
@@ -820,6 +710,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="Overview.html">Overview</a>
         <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
         <a href="Roxy_Algo.html">Roxy Algo</a>
 
@@ -836,6 +727,10 @@
               <strong>AI Trading Ideas</strong>
               <span>Curated AI Strategies &amp; Discussion Forum</span>
             </a>
+            <a href="Rhythm_AI.html#sports-betting">
+              <strong>Sports Betting Analytics</strong>
+              <span>Matched Betting &amp; Price-Discovery Logic</span>
+            </a>
           </div>
         </div>
 
@@ -845,17 +740,18 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn-gold" onclick="openInviteModal('Early Bird Founder Access')">EARLY BIRD ACCESS</button>
         <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()">MENU &#9776;</button>
       </div>
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
+      <a href="Overview.html">Overview</a>
       <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
       <a href="Rhythm_AI.html">Rhythm AI (All)</a>
       <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
       <a href="Rhythm_AI.html#ai-trading-ideas" class="sub-link">&rarr; AI Trading Ideas &amp; Forum</a>
+      <a href="Rhythm_AI.html#sports-betting" class="sub-link">&rarr; Sports Betting Analytics</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
@@ -867,7 +763,7 @@
     <section class="hero-banner-wrap" aria-label="Featured Rhythm Trading Co. Highlights">
       <div class="hero-top-strip">
         <img src="assets/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." class="hero-crest-mini" />
-        <span class="eyebrow"><span class="eyebrow-dot"></span> RHYTHM TRADING CO. // CLICK ANY SLIDE TO EXPLORE</span>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> RHYTHM TRADING CO. // ALGORITHMIC TRADING &amp; AI SYSTEMS</span>
       </div>
 
       <div class="slider-shell" id="heroSlider">
@@ -878,39 +774,39 @@
           <!-- SLIDE 1: RHYTHM TRADING PLATFORM -->
           <a href="Rhythm_Trading_Platform.html" class="slide-card">
             <div>
-              <span class="slide-badge">01 // EARLY BIRD SPECIAL OPEN</span>
+              <span class="slide-badge">01 // ALGORITHMIC EXECUTION ENGINE</span>
               <h2>Rhythm Trading Platform</h2>
-              <p>Our flagship algorithmic trading platform built on deterministic slope multipliers, zero-state initialization, and clean solid-line structure. Click to see how the platform works and lock in your Founding Early Bird allocation.</p>
-              <span class="slide-cta-inline">EXPLORE RHYTHM PLATFORM &rarr;</span>
+              <p>Our flagship algorithmic trading platform built on deterministic slope multipliers, zero-state initialization, and clean solid-line chart geometry without indicator clutter.</p>
+              <span class="slide-cta-inline">HOW THE PLATFORM WORKS &rarr;</span>
             </div>
             <div class="slide-visual-box">
               <span class="slide-metric-label">CORE ARCHITECTURE</span>
               <div class="slide-metric-val">Zero-State Signal Discipline</div>
-              <div class="slide-metric-sub">Pure DodgerBlue, OrangeRed &amp; Goldenrod signal geometry with zero histogram clutter. Early Bird seats open now.</div>
+              <div class="slide-metric-sub">Pure DodgerBlue, OrangeRed &amp; Goldenrod signal lines engineered for structural repeatability across Forex and Options workflows.</div>
             </div>
           </a>
 
           <!-- SLIDE 2: ROXY ALGO -->
           <a href="Roxy_Algo.html" class="slide-card">
             <div>
-              <span class="slide-badge">02 // EARLY BIRD SPECIAL OPEN</span>
+              <span class="slide-badge">02 // VOLATILITY-ADAPTIVE ENGINE</span>
               <h2>The Roxy Algo</h2>
-              <p>Volatility-adaptive market structure and execution logic engineered to complement the Rhythm Trading Platform across shifting market regimes. Click to inspect Roxy Algo mechanics and claim Early Bird priority access.</p>
+              <p>Volatility-adaptive market structure and execution logic engineered to complement the Rhythm Trading Platform across quiet ranges and expanding session breakouts.</p>
               <span class="slide-cta-inline">EXPLORE ROXY ALGO &rarr;</span>
             </div>
             <div class="slide-visual-box">
               <span class="slide-metric-label">ADAPTIVE EXECUTION</span>
-              <div class="slide-metric-val">Multi-Regime Volatility Engine</div>
-              <div class="slide-metric-sub">Built to filter sideways chop and align with dynamic session volatility. Founding Early Bird access open.</div>
+              <div class="slide-metric-val">Multi-Regime Volatility Filter</div>
+              <div class="slide-metric-sub">Built to filter low-liquidity sideways chop and align entries with active session momentum.</div>
             </div>
           </a>
 
-          <!-- SLIDE 3: RHYTHM AI (THE MCNC DASHBOARD & AI TRADING IDEAS) -->
+          <!-- SLIDE 3: RHYTHM AI -->
           <a href="Rhythm_AI.html" class="slide-card">
             <div>
-              <span class="slide-badge">03 // THE MCNC DASHBOARD &amp; AI TRADING IDEAS</span>
+              <span class="slide-badge">03 // MCNC DASHBOARD, IDEAS &amp; ANALYTICS</span>
               <h2>Rhythm AI</h2>
-              <p>Explore <strong>The MCNC Dashboard</strong>—our 14-station command center with 16 specialist AI Directors and 80/20 free-tier LLM routing—plus <strong>AI Trading Ideas</strong> featuring curated strategies and a community discussion forum.</p>
+              <p>Explore <strong>The MCNC Dashboard</strong> (our 14-station command center with 16 specialist AI Directors), <strong>AI Trading Ideas</strong> (curated strategies &amp; forum), and <strong>Sports Betting Analytics</strong>.</p>
               <span class="slide-cta-inline">ENTER RHYTHM AI &rarr;</span>
             </div>
             <div class="slide-visual-box">
@@ -921,15 +817,15 @@
           <!-- SLIDE 4: TRADING / AI TOOLS -->
           <a href="Trading_AI_Tools.html" class="slide-card">
             <div>
-              <span class="slide-badge">04 // SPLIT INTO TRADING &amp; AI TOOLS</span>
+              <span class="slide-badge">04 // MODULAR UTILITIES</span>
               <h2>Trading / AI Tools</h2>
-              <p>Visit our dedicated tools page split cleanly into <strong>Trading Tools</strong> (plug-and-play MT4/MT5 indicator bundles) and <strong>AI Tools</strong> (pre-built AI agent packs ready to deploy in minutes).</p>
+              <p>Visit our dedicated tools page split cleanly into <strong>Trading Tools</strong> (plug-and-play MT4/MT5 indicator utilities) and <strong>AI Tools</strong> (pre-built AI agent workflows).</p>
               <span class="slide-cta-inline">OPEN TRADING / AI TOOLS &rarr;</span>
             </div>
             <div class="slide-visual-box">
               <span class="slide-metric-label">TWO SPECIALIZED SECTIONS</span>
               <div class="slide-metric-val">Trading Tools &amp; AI Tools</div>
-              <div class="slide-metric-sub">Compact, accessible tool packages built from our in-house trading and automation stack.</div>
+              <div class="slide-metric-sub">Focused standalone tools distilled from our in-house trading and automation stack.</div>
             </div>
           </a>
 
@@ -939,7 +835,7 @@
               <span class="slide-badge green">05 // COMMUNITY &amp; IMPACT</span>
               <h2>Philanthropy: Chief Madothi Fund &amp; Soccer Academy</h2>
               <p>Every project under Rhythm Trading Co. helps sustain <strong>The Chief Madothi Children's School &amp; Feeding Fund</strong> and our grassroots youth <strong>Soccer Academy</strong>. Click to see the work and support directly.</p>
-              <span class="slide-cta-inline">VIEW PHILANTHROPY &amp; DONATE &rarr;</span>
+              <span class="slide-cta-inline">VIEW PHILANTHROPY &amp; IMPACT &rarr;</span>
             </div>
             <div class="slide-visual-box">
               <span class="slide-metric-label">HUMANITARIAN CORNERSTONE</span>
@@ -972,23 +868,23 @@
             <strong>Rhythm Trading Co.</strong> is an independent algorithmic trading and AI systems studio founded by Mike T. Instead of selling overnight hype or black-box promises, we build deterministic trading engines, multi-agent AI command centers, and practical software tools tested on our own desk first.
           </p>
           <p>
-            Because we are rolling out each division deliberately—attaching verified screenshots, documentation, and transparent Early Bird offers as each module clears testing—this site is organized into <strong>six clear stations</strong> so you can jump straight to what matters to you.
+            Start with our <strong>Overview</strong> page to see how the company is structured and how spot Forex differs from Options markets—then explore any division below. On each individual product page, after everything is explained in plain English, you will find a dedicated Early Bird section if you wish to place an order or reserve a spot.
           </p>
           <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
-            <a href="About.html" class="btn-outline">READ THE FULL FOUNDER STORY &rarr;</a>
-            <button type="button" class="btn-gold" onclick="openInviteModal('Early Bird Founder Access')">JOIN EARLY BIRD LIST</button>
+            <a href="Overview.html" class="btn-outline">START WITH THE OVERVIEW &rarr;</a>
+            <a href="About.html" class="btn-outline">READ THE FOUNDER STORY &rarr;</a>
           </div>
         </div>
 
         <div class="nav-guide-box">
           <h3>How to Navigate This Website</h3>
           <ul class="nav-guide-list">
-            <li><a href="Rhythm_Trading_Platform.html">1. Rhythm Trading Platform &rarr;</a> How our flagship trading system works, live captures, and Founding Early Bird access.</li>
-            <li><a href="Roxy_Algo.html">2. Roxy Algo &rarr;</a> Our volatility-adaptive execution algorithm, architecture notes, and Early Bird special.</li>
-            <li><a href="Rhythm_AI.html">3. Rhythm AI &rarr;</a> Split into <strong>The MCNC Dashboard</strong> (14-station AI command center) and <strong>AI Trading Ideas</strong> (strategies + discussion forum).</li>
-            <li><a href="Trading_AI_Tools.html">4. Trading / AI Tools &rarr;</a> Dedicated page split cleanly into <strong>Trading Tools</strong> (indicators) and <strong>AI Tools</strong> (agent packs).</li>
-            <li><a href="About.html">5. About &rarr;</a> How we got here, why we ship transparently in staged phases, and our engineering rules.</li>
-            <li><a href="Philanthropy.html">6. Philanthropy &rarr;</a> The <strong>Chief Madothi Children's School &amp; Feeding Fund</strong> and <strong>Soccer Academy</strong> fundraising hub.</li>
+            <li><a href="Overview.html">1. Overview &rarr;</a> Company structure, plus a clear breakdown of Forex vs. Options market mechanics.</li>
+            <li><a href="Rhythm_Trading_Platform.html">2. Rhythm Trading Platform &rarr;</a> How our flagship algorithmic trading system works, with Early Bird details at the bottom.</li>
+            <li><a href="Roxy_Algo.html">3. Roxy Algo &rarr;</a> Our volatility-adaptive execution algorithm, architecture notes, and Early Bird section at the bottom.</li>
+            <li><a href="Rhythm_AI.html">4. Rhythm AI &rarr;</a> Houses <strong>The MCNC Dashboard</strong>, <strong>AI Trading Ideas</strong>, and <strong>Sports Betting Analytics</strong>.</li>
+            <li><a href="Trading_AI_Tools.html">5. Trading / AI Tools &rarr;</a> Dedicated page split cleanly into <strong>Trading Tools</strong> (indicators) and <strong>AI Tools</strong> (agent packs).</li>
+            <li><a href="About.html">6. About &amp; Philanthropy &rarr;</a> Founder story and the <strong>Chief Madothi Children's School &amp; Feeding Fund</strong>.</li>
           </ul>
         </div>
       </div>
@@ -999,7 +895,7 @@
       <div class="section-head">
         <span class="section-kicker">DIRECT ACCESS // CHOOSE YOUR STATION</span>
         <h2>EXPLORE EVERY DIVISION</h2>
-        <p>Jump directly into any product page, tool catalog, or community initiative below.</p>
+        <p>Read how each system works in detail—early access options are located at the bottom of each individual division page.</p>
       </div>
 
       <div class="pillars-grid">
@@ -1007,7 +903,7 @@
           <div>
             <span class="pillar-num">01 // FLAGSHIP PLATFORM</span>
             <h3>Rhythm Trading Platform</h3>
-            <p>Full breakdown of how the platform works, visual captures, and our Founding Early Bird offer.</p>
+            <p>Full breakdown of how the platform works, deterministic slope logic, and visual architecture.</p>
           </div>
           <a href="Rhythm_Trading_Platform.html" class="btn-outline" style="width:100%;">OPEN RHYTHM PLATFORM &rarr;</a>
         </div>
@@ -1016,20 +912,20 @@
           <div>
             <span class="pillar-num">02 // ADAPTIVE ALGORITHM</span>
             <h3>Roxy Algo</h3>
-            <p>Explore volatility-adaptive trade execution, real screenshots, and Early Bird priority access.</p>
+            <p>Explore volatility-adaptive trade execution, regime filtering, and architecture notes.</p>
           </div>
           <a href="Roxy_Algo.html" class="btn-outline" style="width:100%;">OPEN ROXY ALGO &rarr;</a>
         </div>
 
         <div class="pillar-card">
           <div>
-            <span class="pillar-num">03 // DASHBOARD &amp; STRATEGY FORUM</span>
+            <span class="pillar-num">03 // DASHBOARD, IDEAS &amp; ANALYTICS</span>
             <h3>Rhythm AI</h3>
-            <p>Split into <strong>The MCNC Dashboard</strong> (14-station AI command center) and <strong>AI Trading Ideas</strong> (strategies &amp; discussion forum).</p>
+            <p>Houses <strong>The MCNC Dashboard</strong> (14-station command center), <strong>AI Trading Ideas</strong>, and <strong>Sports Betting Analytics</strong>.</p>
           </div>
           <div class="split-btn-row">
             <a href="Rhythm_AI.html#mcnc-dashboard" class="btn-outline">MCNC DASHBOARD</a>
-            <a href="Rhythm_AI.html#ai-trading-ideas" class="btn-outline">AI TRADING IDEAS</a>
+            <a href="Rhythm_AI.html#ai-trading-ideas" class="btn-outline">IDEAS &amp; ANALYTICS</a>
           </div>
         </div>
 
@@ -1061,36 +957,6 @@
         </div>
       </div>
     </section>
-
-    <!-- PRIORITY EARLY BIRD & UPDATES CAPTURE -->
-    <section id="early-bird-capture" class="invite-box">
-      <span class="section-kicker">EARLY BIRD &amp; PRIORITY UPDATES // ZERO SPAM</span>
-      <h3 style="font-family:'Cinzel',serif; font-size:clamp(1.45rem,2.6vw,2rem); color:#ffffff; margin-bottom:10px;">
-        LOCK IN YOUR EARLY BIRD SPOT
-      </h3>
-      <p style="font-size:0.94rem; color:var(--text-muted); max-width:680px; margin:0 auto 24px; line-height:1.65;">
-        Select the division you want priority access to—and Mike T&rsquo;s desk will send your Early Bird details or sandbox pass directly to your inbox.
-      </p>
-
-      <form id="inlineInviteForm" class="invite-form-grid" onsubmit="submitInviteRequest(event, 'inline')">
-        <input type="text" id="inlineInviteName" required placeholder="Your Name" />
-        <input type="email" id="inlineInviteEmail" required placeholder="Your Email Address" />
-        <select id="inlineInviteUseCase">
-          <option value="Early Bird Special: Rhythm Trading Platform">Interest: Rhythm Trading Platform (Early Bird)</option>
-          <option value="Early Bird Special: Roxy Algo">Interest: Roxy Algo (Early Bird)</option>
-          <option value="The MCNC Dashboard Read-Only Walkthrough">Interest: The MCNC Dashboard (Free Read-Only Pass)</option>
-          <option value="AI Trading Ideas & Strategy Forum Access">Interest: AI Trading Ideas &amp; Forum</option>
-          <option value="Waitlist: Trading Tools & Indicator Packs">Interest: Trading Tools (Indicators)</option>
-          <option value="Waitlist: AI Tools & Agent Bundles">Interest: AI Tools (Agent Packs)</option>
-          <option value="Philanthropy Partner: Chief Madothi Fund & Soccer Academy">Interest: Philanthropy &amp; Fundraising</option>
-        </select>
-        <button type="submit" id="inlineInviteBtn" class="btn-gold" style="padding:14px 22px; font-size:0.8rem;">
-          LOCK IN ACCESS
-        </button>
-      </form>
-
-      <div id="inlineInviteStatus" style="margin-top:14px; font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--emerald); min-height:20px;"></div>
-    </section>
   </main>
 
   <footer>
@@ -1099,7 +965,7 @@
         <div class="footer-brand">
           <strong>Rhythm Trading Co.</strong>
           <p style="margin-bottom:10px; line-height:1.6;">
-            Algorithmic trading systems, Rhythm AI (The MCNC Dashboard &amp; AI Trading Ideas), modular trading &amp; AI tools, and the Chief Madothi Children's School &amp; Feeding Fund.
+            Algorithmic trading systems, Rhythm AI (The MCNC Dashboard, AI Trading Ideas &amp; Sports Betting Analytics), modular trading &amp; AI tools, and the Chief Madothi Children's School &amp; Feeding Fund.
           </p>
           <a href="mailto:support@rhythmtradingco.com">support@rhythmtradingco.com</a>
         </div>
@@ -1114,50 +980,7 @@
     </div>
   </footer>
 
-  <!-- EARLY BIRD / READ-ONLY INVITE MODAL -->
-  <div class="modal-backdrop" id="inviteModal">
-    <div class="modal-card">
-      <div class="modal-top">
-        <h3 id="inviteModalTitle">Reserve Early Bird Access</h3>
-        <button type="button" class="close-x" onclick="closeInviteModal()">&times;</button>
-      </div>
-
-      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:18px; line-height:1.55;">
-        Enter your details below and Mike T&rsquo;s desk will dispatch your <strong style="color:var(--gold-bright);">Early Bird confirmation or sandbox pass</strong> directly to your inbox.
-      </p>
-
-      <form id="modalInviteForm" onsubmit="submitInviteRequest(event, 'modal')">
-        <div class="field-group">
-          <label for="modalInviteName">Your Name</label>
-          <input type="text" id="modalInviteName" required placeholder="e.g. Sarah Jenkins" />
-        </div>
-
-        <div class="field-group">
-          <label for="modalInviteEmail">Email Address</label>
-          <input type="email" id="modalInviteEmail" required placeholder="sarah@domain.com" />
-        </div>
-
-        <div class="field-group">
-          <label for="modalInviteUseCase">Selected Track</label>
-          <input type="text" id="modalInviteUseCase" placeholder="e.g. Early Bird Special: Rhythm Trading Platform" />
-        </div>
-
-        <button type="submit" class="btn-gold" style="width:100%; padding:13px;" id="modalInviteBtn">
-          CONFIRM RESERVATION
-        </button>
-
-        <p class="modal-note" id="modalInviteStatus">
-          No credit card required. Logged privately for Early Bird onboarding &amp; release updates.
-        </p>
-      </form>
-    </div>
-  </div>
-
   <script>
-    const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-      ? ''
-      : 'https://api.rhythmtradingco.com';
-
     (function checkPayFastReturn() {
       const params = new URLSearchParams(window.location.search);
       const status = params.get('checkout');
@@ -1233,65 +1056,6 @@
     function toggleMobileDrawer() {
       const drawer = document.getElementById('mobileDrawer');
       if (drawer) drawer.classList.toggle('open');
-    }
-
-    function openInviteModal(defaultUseCase) {
-      const useCaseInput = document.getElementById('modalInviteUseCase');
-      const titleEl = document.getElementById('inviteModalTitle');
-      if (defaultUseCase) {
-        useCaseInput.value = defaultUseCase;
-        titleEl.textContent = defaultUseCase.toLowerCase().includes('read-only')
-          ? 'Request Free Read-Only Pass'
-          : 'Reserve Early Bird Access';
-      }
-      document.getElementById('inviteModal').classList.add('open');
-    }
-
-    function closeInviteModal() {
-      document.getElementById('inviteModal').classList.remove('open');
-    }
-
-    async function submitInviteRequest(e, source) {
-      e.preventDefault();
-      const isModal = source === 'modal';
-      const nameEl = document.getElementById(isModal ? 'modalInviteName' : 'inlineInviteName');
-      const emailEl = document.getElementById(isModal ? 'modalInviteEmail' : 'inlineInviteEmail');
-      const useCaseEl = document.getElementById(isModal ? 'modalInviteUseCase' : 'inlineInviteUseCase');
-      const btn = document.getElementById(isModal ? 'modalInviteBtn' : 'inlineInviteBtn');
-      const statusEl = document.getElementById(isModal ? 'modalInviteStatus' : 'inlineInviteStatus');
-
-      const origText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'SUBMITTING...';
-
-      try {
-        const res = await fetch(`${API_BASE}/api/invites/request`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: nameEl.value.trim(),
-            email: emailEl.value.trim(),
-            useCase: useCaseEl.value.trim()
-          })
-        });
-        const data = await res.json();
-        if (data && data.success) {
-          statusEl.style.color = '#10b981';
-          statusEl.textContent = data.message;
-          nameEl.value = '';
-          emailEl.value = '';
-          if (isModal) useCaseEl.value = '';
-        } else {
-          statusEl.style.color = '#ef4444';
-          statusEl.textContent = (data && data.error) || 'Unable to submit request right now.';
-        }
-      } catch (err) {
-        statusEl.style.color = '#ef4444';
-        statusEl.textContent = 'Connection error — please ensure api.rhythmtradingco.com is reachable or email support@rhythmtradingco.com.';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = origText;
-      }
     }
   </script>
 </body>

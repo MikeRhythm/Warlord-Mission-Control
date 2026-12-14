@@ -646,7 +646,8 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="Rhythm_Trading_Platform.html" class="active">Rhythm Trading Platform</a>
+        <a href="Overview.html">Overview</a>
+      <a href="Rhythm_Trading_Platform.html" class="active">Rhythm Trading Platform</a>
         <a href="Roxy_Algo.html">Roxy Algo</a>
 
         <div class="nav-dropdown" id="rhythmAiDropdown">
@@ -662,6 +663,10 @@
               <strong>AI Trading Ideas</strong>
               <span>Curated AI Strategies &amp; Discussion Forum</span>
             </a>
+            <a href="Rhythm_AI.html#sports-betting">
+              <strong>Sports Betting Analytics</strong>
+              <span>Matched Betting &amp; Price-Discovery Logic</span>
+            </a>
           </div>
         </div>
 
@@ -671,13 +676,14 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#early-bird" class="btn-gold">EARLY BIRD SPECIAL</a>
+        
         <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()">MENU &#9776;</button>
       </div>
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
       <a href="index.html">Home</a>
+      <a href="Overview.html">Overview</a>
       <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
       <a href="Rhythm_AI.html">Rhythm AI (All)</a>
@@ -692,14 +698,13 @@
   <main class="container">
     <section class="page-hero">
       <div>
-        <span class="eyebrow"><span class="eyebrow-dot"></span> FLAGSHIP ALGORITHMIC ENGINE // EARLY BIRD OPEN</span>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> FLAGSHIP ALGORITHMIC ENGINE // DETERMINISTIC EXECUTION</span>
       </div>
       <h1>Rhythm Trading Platform</h1>
       <p class="lead">
         Engineered from decades of live options and MetaTrader 4/5 algorithmic research—combining deterministic slope multipliers, strict zero-state initialization, and clean solid-line signal geometry without chart clutter.
       </p>
       <div class="hero-cta-row">
-        <a href="#early-bird" class="btn-gold" style="padding:13px 26px; font-size:0.82rem;">CLAIM EARLY BIRD ALLOCATION</a>
         <a href="#how-it-works" class="btn-outline" style="padding:12px 22px; font-size:0.76rem;">SEE HOW THE PLATFORM WORKS</a>
       </div>
     </section>
@@ -805,10 +810,10 @@
 
     <section id="early-bird" class="early-bird-box">
       <div>
-        <span class="eb-pill">FOUNDING EARLY BIRD SPECIAL // LIMITED WAVE</span>
-        <h2>Lock In Early Bird Access to the Rhythm Trading Platform</h2>
+        <span class="eb-pill">EARLY BIRD COHORT // INITIAL ORDERS &amp; INTEREST</span>
+        <h2>Interested in Early Access to the Rhythm Trading Platform?</h2>
         <p>
-          We are onboarding our first wave of Founding Traders directly while we complete final documentation and live walkthrough videos. Early Bird registrants receive priority onboarding, Founding Member pricing locked before general release, and direct input into upcoming platform modules.
+          Now that we have outlined how the engine is structured, we are opening initial early-bird orders and onboarding requests for traders who want to work with the platform early. Leave your details below if you are interested—no payment is required today, and Mike T&rsquo;s desk will follow up with next steps.
         </p>
         <ul class="eb-perks">
           <li><span class="check-gold">&#10003;</span> Founding Member Early Bird Rate locked ahead of public launch</li>
@@ -819,9 +824,9 @@
       </div>
 
       <div class="eb-form-panel">
-        <h3>Reserve Your Early Bird Spot</h3>
+        <h3>Register Early Bird Interest</h3>
         <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:16px;">
-          Enter your name and email below to lock in Founding Early Bird priority.
+          Leave your name, email, and primary market focus below if you would like to place an early-bird order or request onboarding details.
         </p>
         <form id="platformEbForm" onsubmit="submitPlatformEarlyBird(event)">
           <div class="field-group">
@@ -837,7 +842,7 @@
             <input type="text" id="ebBroker" placeholder="e.g. MT4 / MT5 Forex, Indices, Options..." />
           </div>
           <button type="submit" id="ebSubmitBtn" class="btn-gold" style="width:100%; padding:13px;">
-            RESERVE EARLY BIRD ACCESS &rarr;
+            SUBMIT EARLY BIRD INTEREST &rarr;
           </button>
           <div id="ebStatus" style="margin-top:12px; font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--emerald); min-height:20px;"></div>
         </form>

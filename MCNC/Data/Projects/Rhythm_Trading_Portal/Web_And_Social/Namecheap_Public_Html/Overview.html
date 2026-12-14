@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview | Rhythm Trading Co. — Structure, Forex vs. Options &amp; AI Infrastructure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #080a0c;
+      --bg-card: #0d1015;
+      --bg-elevated: #12161d;
+      --border-subtle: #1f242d;
+      --gold-primary: #DAA520;
+      --gold-bright: #ffb800;
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent-blue: #1E90FF;
+      --accent-green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.65;
+    }
+    /* TOP NAVIGATION */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8, 10, 12, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold-primary);
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold-bright);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 72px 24px 56px;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(218, 165, 32, 0.12), transparent 65%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      background: rgba(218, 165, 32, 0.08);
+      border: 1px solid rgba(218, 165, 32, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(28px, 4.2vw, 46px);
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 1.2px;
+      max-width: 900px;
+      margin: 0 auto 18px;
+      line-height: 1.2;
+    }
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* CONTAINER & SECTIONS */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+    .section-header {
+      margin-bottom: 32px;
+    }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--gold-primary);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(22px, 3vw, 32px);
+      color: #F8FAFC;
+      margin-bottom: 10px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 780px;
+      font-size: 15px;
+    }
+
+    /* STRUCTURE GRID */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+    .card:hover {
+      border-color: rgba(218, 165, 32, 0.55);
+    }
+    .card-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      color: #F8FAFC;
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .card ul {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+    .card ul li {
+      font-size: 13px;
+      color: #CBD5E1;
+      padding: 5px 0 5px 16px;
+      position: relative;
+    }
+    .card ul li::before {
+      content: "•";
+      color: var(--gold-primary);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    .card-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* FOREX VS OPTIONS COMPARISON */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .market-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 28px;
+    }
+    .market-box.forex { border-top: 3px solid var(--accent-blue); }
+    .market-box.options { border-top: 3px solid var(--gold-primary); }
+    .market-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 21px;
+      margin-bottom: 10px;
+      color: #F8FAFC;
+    }
+    .market-box .lead {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    .spec-row {
+      border-top: 1px solid var(--border-subtle);
+      padding: 11px 0;
+      font-size: 13.5px;
+    }
+    .spec-row strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 3px;
+    }
+    .market-box.forex .spec-row strong { color: #60A5FA; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold-primary);
+      background: var(--bg-elevated);
+    }
+    td:first-child {
+      font-weight: 600;
+      color: #F8FAFC;
+      width: 22%;
+    }
+    td { color: #CBD5E1; }
+
+    /* HOW TO EXPLORE */
+    .guide-banner {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--gold-primary);
+      border-radius: 8px;
+      padding: 26px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .guide-banner h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: #F8FAFC;
+      margin-bottom: 6px;
+    }
+    .guide-banner p {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 720px;
+    }
+    .btn-outline {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover {
+      background: var(--gold-primary);
+      color: #080a0c;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    footer a { color: var(--gold-primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="index.html" class="brand-link">RHYTHM TRADING CO.</a>
+    <div class="nav-links">
+      <a href="Overview.html" class="active">Overview</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_AI.html">Rhythm AI</a>
+      <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+      <a href="About.html">About</a>
+      <a href="Philanthropy.html">Philanthropy</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow">ECOSYSTEM ARCHITECTURE // ORIENTATION GUIDE</span>
+    <h1>HOW RHYTHM TRADING CO. IS STRUCTURED</h1>
+    <p>
+      A clear, plain-English map of our quantitative trading engines, our AI command infrastructure, and the structural difference between trading spot Forex markets and defined-risk Options.
+    </p>
+  </header>
+
+  <main class="container">
+
+    <!-- SECTION 1: COMPANY STRUCTURE -->
+    <section class="section-header">
+      <span class="section-tag">01 // THREE CONNECTED DIVISIONS</span>
+      <h2>The Structure of Rhythm Trading Co.</h2>
+      <p>
+        Founded by Mike T, Rhythm Trading Co. separates market execution engines from AI operational command and community impact—so every tool has a clear job and zero overlap.
+      </p>
+    </section>
+
+    <div class="grid-3" style="margin-bottom: 64px;">
+      <div class="card">
+        <div>
+          <span class="card-code">DIVISION 01 // ALGORITHMIC EXECUTION</span>
+          <h3>Rhythm Trading Platform &amp; Roxy Algo</h3>
+          <p>
+            Deterministic MetaTrader 4/5 algorithmic engines built from decades of live options and currency research. Designed around zero-state initialization, slope multipliers, and clean solid-line chart geometry.
+          </p>
+          <ul>
+            <li><strong>Rhythm Trading Platform:</strong> Core multi-timeframe slope and structure engine.</li>
+            <li><strong>Roxy Algo:</strong> Volatility-adaptive execution module built to adjust across quiet and expanding market regimes.</li>
+          </ul>
+        </div>
+        <a href="Rhythm_Trading_Platform.html" class="card-link">EXPLORE TRADING ENGINES &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-code">DIVISION 02 // AI COMMAND &amp; ANALYTICS</span>
+          <h3>Rhythm AI (MCNC Dashboard &amp; Sub-Modules)</h3>
+          <p>
+            The Mission Control Nerve Center (MCNC)—a 14-station operational workspace and 16-Director AI board built for traders, founders, and quantitative researchers.
+          </p>
+          <ul>
+            <li><strong>The MCNC Dashboard:</strong> 14 stations for research, strategy, builds, and multi-key AI routing.</li>
+            <li><strong>AI Trading Ideas &amp; Forum:</strong> Structured peer review of systematic setups.</li>
+            <li><strong>Sports Betting Analytics:</strong> Quantitative probability and edge modeling housed directly under Rhythm AI.</li>
+          </ul>
+        </div>
+        <a href="Rhythm_AI.html" class="card-link">EXPLORE RHYTHM AI &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-code">DIVISION 03 // UTILITIES &amp; IMPACT</span>
+          <h3>Trading Tools &amp; Chief Madothi Fund</h3>
+          <p>
+            Standalone desktop and terminal utilities for disciplined risk management, alongside our direct philanthropic commitment in Southern Africa.
+          </p>
+          <ul>
+            <li><strong>Trading / AI Tools:</strong> Position sizing, volatility scanners, and workflow automation utilities.</li>
+            <li><strong>Philanthropy:</strong> Direct support for the Chief Madothi Children's School &amp; Feeding Fund.</li>
+          </ul>
+        </div>
+        <a href="Philanthropy.html" class="card-link">VIEW IMPACT &amp; MISSION &rarr;</a>
+      </div>
+    </div>
+
+    <!-- SECTION 2: FOREX VS OPTIONS -->
+    <section class="section-header">
+      <span class="section-tag">02 // MARKET MECHANICS EXPLAINED</span>
+      <h2>Forex Markets vs. Options Markets</h2>
+      <p>
+        Both markets can be traded systematically, but they reward completely different mechanics. Understanding how spot currency pairs differ from options contracts explains why our engines treat them differently.
+      </p>
+    </section>
+
+    <div class="compare-grid">
+      <div class="market-box forex">
+        <h3>Spot Forex Markets (Currencies)</h3>
+        <p class="lead">
+          Trading the relative strength of one currency against another (such as EUR/USD or GBP/JPY) in a continuous 24-hour, 5-day global market.
+        </p>
+        <div class="spec-row">
+          <strong>How Profit &amp; Loss Work</strong>
+          Linear movement measured in pips. You profit when price moves in your chosen direction beyond the spread, and risk is controlled strictly through stop-loss placement and lot sizing.
+        </div>
+        <div class="spec-row">
+          <strong>Time Horizon</strong>
+          No contract expiration date. A position can stay open for minutes or weeks as long as account margin supports it.
+        </div>
+        <div class="spec-row">
+          <strong>What Matters Most Algorithmically</strong>
+          Session liquidity (London/New York overlap), directional slope momentum, spread stability, and filtering out low-volatility sideways chop.
+        </div>
+      </div>
+
+      <div class="market-box options">
+        <h3>Options Markets (Derivatives)</h3>
+        <p class="lead">
+          Contracts giving the right (not the obligation) to buy or sell an underlying index, equity, or futures asset at a set strike price before a fixed expiration date.
+        </p>
+        <div class="spec-row">
+          <strong>How Profit &amp; Loss Work</strong>
+          Asymmetric and non-linear. Buyers have strictly capped upfront risk (the premium paid) with convex upside, while spreads allow targeting specific price ranges or volatility shifts.
+        </div>
+        <div class="spec-row">
+          <strong>Time Horizon</strong>
+          Every contract has an expiration date. Time decay (Theta) works against option buyers every day, meaning timing and speed of move matter just as much as direction.
+        </div>
+        <div class="spec-row">
+          <strong>What Matters Most Algorithmically</strong>
+          Implied Volatility (IV) expansion vs. contraction, strike selection, defined maximum drawdown per trade, and trigger confirmation before time decay erodes value.
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom: 56px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Spot Forex Markets</th>
+            <th>Options Markets</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Primary Instrument</td>
+            <td>Currency pairs (spot exchange rate)</td>
+            <td>Call &amp; Put contracts with fixed strike &amp; expiry</td>
+          </tr>
+          <tr>
+            <td>Risk Profile</td>
+            <td>Linear; requires active stop-loss discipline</td>
+            <td>Structurally defined max loss on long contracts/spreads</td>
+          </tr>
+          <tr>
+            <td>Role of Time</td>
+            <td>No expiry; swap/rollover applies overnight</td>
+            <td>Critical; daily time decay (Theta) affects contract value</td>
+          </tr>
+          <tr>
+            <td>Role of Volatility</td>
+            <td>Drives pip range and breakout follow-through</td>
+            <td>Directly priced into contract premiums (Implied Volatility)</td>
+          </tr>
+          <tr>
+            <td>Trading Hours</td>
+            <td>24 hours / 5 days a week globally</td>
+            <td>Exchange session hours (or ~23/5 on major index options)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 3: HOW EARLY BIRD WORKS -->
+    <div class="guide-banner">
+      <div>
+        <h3>How Early Access &amp; Orders Work Across This Site</h3>
+        <p>
+          We do not push sales banners in the main menu. Browse any division page—<strong>Rhythm Trading Platform</strong>, <strong>Roxy Algo</strong>, <strong>Rhythm AI</strong>, or <strong>Trading / AI Tools</strong>—to read exactly what the software does first. If a specific system fits how you operate, you will find a dedicated Early Bird order and interest section at the bottom of that page.
+        </p>
+      </div>
+      <a href="Rhythm_AI.html" class="btn-outline">START WITH RHYTHM AI &rarr;</a>
+    </div>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Rhythm Trading Co. &bull; Engineered by Mike T &bull;
+    <a href="Overview.html">Overview</a> &bull;
+    <a href="About.html">About</a> &bull;
+    <a href="Philanthropy.html">Philanthropy</a>
+  </footer>
+
+</body>
+</html>

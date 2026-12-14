@@ -961,7 +961,8 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+        <a href="Overview.html">Overview</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
         <a href="Roxy_Algo.html">Roxy Algo</a>
 
         <div class="nav-dropdown" id="rhythmAiDropdown">
@@ -977,6 +978,10 @@
               <strong>AI Trading Ideas</strong>
               <span>Curated AI Strategies &amp; Discussion Forum</span>
             </a>
+            <a href="#sports-betting">
+              <strong>Sports Betting Analytics</strong>
+              <span>Matched Betting &amp; Price-Discovery Logic</span>
+            </a>
           </div>
         </div>
 
@@ -987,17 +992,19 @@
 
       <div class="nav-actions">
         <button type="button" class="btn-outline" onclick="openInviteModal('The MCNC Dashboard Read-Only Walkthrough')">FREE READ-ONLY PASS</button>
-        <a href="#pricing" class="btn-gold">DEPLOY SEAT</a>
+        
         <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()">MENU &#9776;</button>
       </div>
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
       <a href="index.html">Home</a>
+      <a href="Overview.html">Overview</a>
       <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
       <a href="#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
       <a href="#ai-trading-ideas" class="sub-link">&rarr; AI Trading Ideas &amp; Forum</a>
+      <a href="#sports-betting" class="sub-link">&rarr; Sports Betting Analytics</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
@@ -1011,11 +1018,12 @@
       </div>
       <h1>Rhythm AI</h1>
       <p class="lead">
-        Two interconnected divisions under one roof: <strong>The MCNC Dashboard</strong> (our 14-station, 16-Director AI command center) and <strong>AI Trading Ideas</strong> (curated AI-assisted strategies paired with an open community discussion forum).
+        Three specialized divisions under one roof: <strong>The MCNC Dashboard</strong> (our 14-station, 16-Director AI command center), <strong>AI Trading Ideas</strong> (curated quantitative strategies and community discussion), and <strong>Sports Betting Analytics</strong> (mathematical price-discovery and matched-betting mechanics).
       </p>
       <div class="division-switcher">
         <a href="#mcnc-dashboard" class="div-tab-btn primary">01 // THE MCNC DASHBOARD</a>
         <a href="#ai-trading-ideas" class="div-tab-btn">02 // AI TRADING IDEAS &amp; FORUM</a>
+        <a href="#sports-betting" class="div-tab-btn">03 // SPORTS BETTING ANALYTICS</a>
       </div>
     </section>
 
@@ -1439,6 +1447,125 @@
             </form>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIVISION 3: SPORTS BETTING ANALYTICS (MATCHED BETTING MECHANICS)      -->
+    <!-- ===================================================================== -->
+    <section id="sports-betting" class="ideas-divider">
+      <div class="section-head">
+        <span class="section-kicker">DIVISION 03 // RHYTHM AI QUANTITATIVE PROBABILITY</span>
+        <h2>SPORTS BETTING ANALYTICS</h2>
+        <p>
+          An analytical approach to sports markets rooted in mathematical price comparison rather than guesswork—pairing traditional bookmaker odds with peer-to-peer betting exchanges to neutralize directional match risk.
+        </p>
+      </div>
+
+      <div class="strategies-grid" style="margin-bottom: 36px;">
+        <div class="strategy-card">
+          <div>
+            <div class="strat-meta">
+              <span class="strat-tag">CORE MECHANIC 01 // TWO-SIDED HEDGING</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">BACK VS. LAY</span>
+            </div>
+            <h3>Neutralizing Match Outcome Risk</h3>
+            <p>
+              Instead of predicting who wins a fixture, matched betting pairs two opposing positions on the same event: a <strong>Back bet</strong> at a traditional bookmaker (for a specific outcome) and an opposing <strong>Lay bet</strong> on a betting exchange (against that exact outcome). Because all outcomes are covered across the two platforms, the final score becomes mathematically neutral.
+            </p>
+          </div>
+        </div>
+
+        <div class="strategy-card">
+          <div>
+            <div class="strat-meta">
+              <span class="strat-tag">CORE MECHANIC 02 // PRICE DISCOVERY</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">ODDS COMPARISON</span>
+            </div>
+            <h3>Real-Time Bookmaker vs. Exchange Scanning</h3>
+            <p>
+              Bookmakers and peer-to-peer exchanges price events independently. An OddsMatcher engine continuously scans both sides across live fixtures to isolate markets where the Back price and Lay price sit closely aligned—minimizing spread friction before any position is placed.
+            </p>
+          </div>
+        </div>
+
+        <div class="strategy-card">
+          <div>
+            <div class="strat-meta">
+              <span class="strat-tag">CORE MECHANIC 03 // PROMOTIONAL EXTRACTION</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">QUALIFYING &amp; BONUS</span>
+            </div>
+            <h3>Converting Free-Bet Incentives Methodically</h3>
+            <p>
+              Tightly matched odds allow operators to satisfy qualifying bet requirements at a small, predictable friction cost to unlock bookmaker sign-up credits, free bets, and price boosts—then repeat the two-sided pairing to extract a deterministic portion of the promotional credit.
+            </p>
+          </div>
+        </div>
+
+        <div class="strategy-card">
+          <div>
+            <div class="strat-meta">
+              <span class="strat-tag">CORE MECHANIC 04 // LIABILITY BALANCING</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">STAKE PRECISION</span>
+            </div>
+            <h3>Exact Exchange Liability Calculation</h3>
+            <p>
+              Because exchange Lay wagers require covering another participant&rsquo;s potential payout (liability), stake sizing calculators compute the exact Lay stake required so the net position remains balanced whether the bookmaker side or the exchange side settles as the winner.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: rgba(18, 22, 32, 0.9); border: 1px solid var(--border-subtle); border-left: 3px solid var(--gold-primary); border-radius: 10px; padding: 20px 24px; font-size: 0.86rem; color: var(--text-muted); line-height: 1.65;">
+        <strong style="color: var(--gold-bright);">Module Status:</strong> Our internal matched-betting &amp; odds-comparison tooling under Rhythm AI is currently undergoing structured evaluation by Mike T&rsquo;s desk. Additional implementation details will be published here once testing is complete.
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CALM BOTTOM EARLY BIRD INTEREST & ORDER SECTION                       -->
+    <!-- ===================================================================== -->
+    <section id="early-bird" class="ideas-divider" style="margin-bottom: 48px;">
+      <div class="forum-shell" style="border-color: var(--border-subtle);">
+        <div class="section-head" style="margin-bottom: 24px;">
+          <span class="section-kicker">RHYTHM AI // EARLY BIRD ALLOCATION</span>
+          <h2 style="font-size: clamp(1.45rem, 2.5vw, 1.95rem);">Ready to Reserve an Early Bird Seat?</h2>
+          <p>
+            Now that you have seen how The MCNC Dashboard, AI Trading Ideas, and our Sports Betting analytics fit together, you can either deploy a live seat above or register early-bird interest below—no pressure, no obligation.
+          </p>
+        </div>
+
+        <form id="rhythmAiEarlyBirdForm" onsubmit="submitRhythmAiEarlyBird(event)" style="max-width: 680px; margin: 0 auto;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="field-group">
+              <label for="ebName">Your Name</label>
+              <input type="text" id="ebName" required placeholder="e.g. Jordan Taylor" />
+            </div>
+            <div class="field-group">
+              <label for="ebEmail">Email Address</label>
+              <input type="email" id="ebEmail" required placeholder="jordan@domain.com" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="ebDivision">Which Rhythm AI Area Interests You Most?</label>
+            <select id="ebDivision">
+              <option value="MCNC Dashboard (BYO-VPS $49/mo)">The MCNC Dashboard — BYO-VPS License ($49/mo)</option>
+              <option value="MCNC Dashboard (Managed Cloud $79/mo)">The MCNC Dashboard — Managed Contabo Cloud ($79/mo)</option>
+              <option value="AI Trading Ideas & Strategy Lab">AI Trading Ideas &amp; Strategy Lab</option>
+              <option value="Sports Betting Analytics (Notify When Ready)">Sports Betting Analytics (Notify Me When Ready)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="ebNotes">Optional Notes or Questions for Mike T&rsquo;s Desk</label>
+            <textarea id="ebNotes" rows="3" placeholder="Let us know how you plan to use Rhythm AI or any questions you have..."></textarea>
+          </div>
+
+          <button type="submit" id="ebSubmitBtn" class="btn-outline" style="width: 100%; padding: 13px; font-size: 0.8rem;">
+            REGISTER EARLY BIRD INTEREST / ORDER REQUEST &rarr;
+          </button>
+          <div id="ebStatus" style="margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--emerald); text-align: center; min-height: 18px;"></div>
+        </form>
       </div>
     </section>
   </main>
