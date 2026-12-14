@@ -1243,8 +1243,8 @@
 
         <div class="currency-wrap">
           <div class="currency-bar" role="group" aria-label="Display Currency">
-            <button type="button" id="btn-zar" class="curr-btn active" onclick="setCurrency('ZAR')">ZAR (R)</button>
-            <button type="button" id="btn-usd" class="curr-btn" onclick="setCurrency('USD')">USD (~$)</button>
+            <button type="button" id="btn-zar" class="curr-btn" onclick="setCurrency('ZAR')">ZAR (R)</button>
+            <button type="button" id="btn-usd" class="curr-btn active" onclick="setCurrency('USD')">USD ($)</button>
             <button type="button" id="btn-eur" class="curr-btn" onclick="setCurrency('EUR')">EUR (~&euro;)</button>
           </div>
           <div class="zar-note">All PayFast checkouts settle in South African Rand (ZAR). USD/EUR figures are approximate display references.</div>
@@ -1256,7 +1256,7 @@
               <div class="tier-name">BYO-VPS License</div>
               <div class="tier-desc">Full 14-station MCNC Dashboard connected to your own VPS node and AI API keys.</div>
               <div class="tier-price">
-                <span class="price-amount" data-zar="R899" data-usd="$49" data-eur="&euro;45">R899</span>
+                <span class="price-amount" data-zar="R899" data-usd="$49" data-eur="&euro;45">$49</span>
                 <span class="price-period">/ month</span>
               </div>
               <ul class="tier-features">
@@ -1278,7 +1278,7 @@
               <div class="tier-name">Managed Contabo Cloud</div>
               <div class="tier-desc">Turnkey European NVMe hosting managed by Rhythm Trading Co. — log in and execute immediately.</div>
               <div class="tier-price">
-                <span class="price-amount" data-zar="R1,449" data-usd="$79" data-eur="&euro;75">R1,449</span>
+                <span class="price-amount" data-zar="R1,449" data-usd="$79" data-eur="&euro;75">$79</span>
                 <span class="price-period">/ month</span>
               </div>
               <ul class="tier-features">
@@ -1377,7 +1377,7 @@
             <div class="thread-card" data-cat="ALGO LOGIC">
               <div class="thread-top">
                 <span class="thread-cat">ALGO LOGIC // PINNED BY MIKE</span>
-                <span class="thread-author">Mike // Rhythm Trading Co.</span>
+                <span class="thread-author">Mike T // Rhythm Trading Co.</span>
               </div>
               <h4>Why Zero-State Initialization Matters More Than Fancy Entry Signals</h4>
               <p>A lot of traders wonder why an indicator looks great on historical bars but misfires after a weekend gap or timeframe switch. Uninitialized buffer memory is usually the culprit. Drop your thoughts or questions on clean buffer design below.</p>
@@ -1405,7 +1405,7 @@
           <div class="forum-composer">
             <h4>Post an Idea or Strategy Note</h4>
             <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">
-              Share an AI trading idea, ask a strategy question, or propose a topic for Mike &amp; Tess to review.
+              Share an AI trading idea, ask a strategy question, or propose a topic for Mike T &amp; Tess to review.
             </p>
             <form id="forumPostForm" onsubmit="submitForumIdea(event)">
               <div class="field-group">
@@ -1507,7 +1507,7 @@
       </div>
 
       <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:18px; line-height:1.55;">
-        Enter your details below and Mike&rsquo;s desk will dispatch your <strong style="color:var(--gold-bright);">private Read-Only MCNC Dashboard link</strong> directly to your inbox.
+        Enter your details below and Mike T&rsquo;s desk will dispatch your <strong style="color:var(--gold-bright);">private Read-Only MCNC Dashboard link</strong> directly to your inbox.
       </p>
 
       <form id="modalInviteForm" onsubmit="submitInviteRequest(event)">
@@ -1580,7 +1580,7 @@
     })();
 
     // Currency & PayFast Checkout
-    let currentCurrency = 'ZAR';
+    let currentCurrency = 'USD';
     let selectedPlan = { id: 'MANAGED_79', name: 'Managed Contabo Cloud', zar: 1449, usd: 79, eur: 75 };
 
     function setCurrency(curr) {

@@ -1,4 +1,4 @@
-﻿// MCNC_AUTO_SUBCHAT_V1_START
+// MCNC_AUTO_SUBCHAT_V1_START
 (function initMcncAutoSubchat() {
     let attemptedAutoOpen = false;
     setInterval(() => {
@@ -94,27 +94,6 @@
                 right: 410px !important;
             }
         `;
-
-        // Ensure 14 PIPE-LINE gets its Goldenrod [?] badge wired to the popover card
-        document.querySelectorAll('button').forEach((btn) => {
-            const txt = (btn.textContent || '').trim().toUpperCase();
-            if (txt.includes('14') && txt.includes('PIPE') && !btn.querySelector('.mcnc-tab-info-badge')) {
-                const badge = document.createElement('span');
-                badge.className = 'mcnc-tab-info-badge';
-                badge.textContent = '?';
-                badge.title = 'Click for overview of 14 PIPE-LINE';
-                badge._mcncHelpPayload = {
-                    isTabOverview: true,
-                    info: {
-                        title: '14 PIPE-LINE // Provider Key Pools, Failover & Voice Studio',
-                        what: 'Manages multi-key API provider pools, automatic RPM rollover/failover, and ElevenLabs voice synthesis profiles.',
-                        when: 'Open this station to audit API pool health, configure key rollover rules, or test agent voice profiles.',
-                        next: 'Click [AUDIT POOL] on any provider card to verify live endpoint readiness.'
-                    }
-                };
-                btn.appendChild(badge);
-            }
-        });
     };
 
     if (document.readyState === 'loading') {
@@ -196,7 +175,30 @@
             document.head.appendChild(style);
         }
 
-        // Convert every tab badge character to "?"
+                // Strip our injected badge if a button ALREADY renders its own native React '?' circle
+        document.querySelectorAll('button').forEach((btn) => {
+            const injected = btn.querySelectorAll('.mcnc-tab-info-badge, .mcnc-q-badge');
+            if (injected.length > 0) {
+                const clone = btn.cloneNode(true);
+                clone.querySelectorAll('.mcnc-tab-info-badge, .mcnc-q-badge').forEach((n) => n.remove());
+                if ((clone.textContent || '').includes('?')) {
+                    injected.forEach((n) => n.remove());
+                }
+            }
+        });
+        // Convert every tab badge character to "?" and strip any duplicate '?' badge on the same button
+        document.querySelectorAll('button').forEach((btn) => {
+            const badges = btn.querySelectorAll('.mcnc-tab-info-badge, .mcnc-q-badge');
+            if (badges.length > 1) {
+                for (let i = 1; i < badges.length; i++) badges[i].remove();
+            }
+            // Also strip any raw trailing '?' text node if a badge already exists
+            if (badges.length >= 1) {
+                btn.childNodes.forEach((n) => {
+                    if (n.nodeType === 3 && n.textContent.trim() === '?') n.remove();
+                });
+            }
+        });
         document.querySelectorAll('.mcnc-tab-info-badge').forEach((el) => {
             if (el.textContent.trim() !== '?') {
                 el.textContent = '?';
@@ -959,6 +961,8 @@
         // 1. Attach Goldenrod [?] badges to Top Navigation Tabs & ALL Action Buttons
         document.querySelectorAll('button, [role="button"]').forEach((btn) => {
             if (btn.classList.contains('mcnc-q-badge') || btn.classList.contains('mcnc-tab-info-badge')) return;
+            if ((btn.textContent || '').includes('?')) { btn.dataset.mcncHelpBound = '1'; return; }
+            if (btn.querySelector('.mcnc-tab-info-badge, .mcnc-q-badge') || (btn.textContent || '').includes('?')) { btn.dataset.mcncHelpBound = '1'; return; }
             if (btn.dataset.mcncHelpBound) return;
             if (btn.closest('#mcnc-floating-hud') || btn.closest('#mcnc-login-overlay') || btn.closest('#mcnc-usage-drawer') || btn.closest('#mcnc-invite-modal') || btn.closest('#mcnc-pwd-modal') || btn.closest('#mcnc-q-popover')) return;
             if (btn.offsetParent === null) return;
@@ -2146,4 +2150,32 @@
     } else {
         bootAuthGate();
     }
+})();
+
+// MCNC_DEDUPE_TAB14_Q_FINAL
+(function dedupeTab14Q() {
+    const fix = () => {
+        document.querySelectorAll('button').forEach((btn) => {
+            const txt = (btn.textContent || '').toUpperCase();
+            if (!txt.includes('PIPE-LINE')) return;
+
+            // Remove any .mcnc-tab-info-badge or .mcnc-q-badge injected by Auth_Gate if the button already has another '?' or SVG icon
+            const injected = btn.querySelectorAll('.mcnc-tab-info-badge, .mcnc-q-badge');
+            const svgs = btn.querySelectorAll('svg');
+            if (injected.length > 0 && svgs.length > 0) {
+                injected.forEach((el) => el.remove());
+            } else if (injected.length > 1) {
+                for (let i = 1; i < injected.length; i++) injected[i].remove();
+            }
+
+            // Also remove any trailing sibling element after the first '?' badge
+            const firstBadge = btn.querySelector('.mcnc-tab-info-badge, .mcnc-q-badge, svg');
+            if (firstBadge && firstBadge.nextElementSibling) {
+                firstBadge.nextElementSibling.remove();
+            }
+        });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+    else fix();
+    setInterval(fix, 200);
 })();
