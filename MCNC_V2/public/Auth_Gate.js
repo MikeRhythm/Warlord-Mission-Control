@@ -248,6 +248,14 @@
     const TARGET_TENANT_KEY = 'mcnc_target_tenant';
     const API_BASE = '';
 
+    function escHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
     // MCNC_CONTEXT_HELP_V5: Verified Ground-Truth Tab & Control Dictionary
     const TAB_OVERVIEW_DICTIONARY = {
         '01': {
@@ -337,7 +345,6 @@
     };
 
     const HELP_DICTIONARY = {
-        // --- GLOBAL TOP HEADER CONTROLS ---
         'OVERVIEW': {
             title: 'MCNC Client Orientation & 14-Tab Field Manual',
             what: 'Opens the illustrated 14-chapter interactive walkthrough showing live screenshots and step-by-step guides for every station.',
@@ -363,8 +370,6 @@
             what: 'Opens live port & service health diagnostics for OpenClaw Bridge (8081), Pipeline Server (8082), Vite UI (5173), CEO Ingestion Pipe, Hermes/Ollama (11434), and Mail Gateway (8085).',
             why: 'Confirms every local daemon, neural engine, and mail conduit on Base 1 is [OPEN] and responsive.'
         },
-
-        // --- 01 EXEC ---
         '+ NEW': {
             title: 'Create New Workspace Thread',
             what: 'Starts a fresh, blank conversation thread under your selected project.',
@@ -465,8 +470,6 @@
             what: 'Connects to flagship frontier models using your metered credit balance.',
             why: 'Maximum reasoning power for mission-critical blueprints and complex builds.'
         },
-
-        // --- 02 WAR ROOM ---
         'STAGE 1': {
             title: 'Stage 1: Project Blueprint (PRD)',
             what: 'Switches the War Room to planning and strategy mode.',
@@ -497,8 +500,6 @@
             what: 'Confirms your workspace is authorized and has sufficient credits/storage to run.',
             why: 'Prevents half-finished runs or unexpected account limits.'
         },
-
-        // --- 03 PROJECTS ---
         '+ NEW PROJECT': {
             title: 'Create New Private Project',
             what: 'Creates a brand-new, isolated project workspace with organized subfolders.',
@@ -524,8 +525,6 @@
             what: 'Shows completed or paused projects stored safely out of the way.',
             why: 'Declutters your main screen without permanently deleting past work.'
         },
-
-        // --- 11 CAMPAIGNS & 12 REVIEW ---
         'DISCOVER': {
             title: 'Scan Live Bounty Campaigns',
             what: 'Searches supported clipping platforms for open, funded campaigns.',
@@ -867,7 +866,6 @@
 
             btn.dataset.mcncHelpBound = '1';
 
-            // Top-bar numbered tabs (e.g., "01 EXEC", "02 WAR ROOM", "14 PIPE-LINE")
             const tabMatch = rawText.match(/^(\d{2})\s+/);
             if (tabMatch) {
                 const infoBadge = createTabInfoBadge(tabMatch[1]);
@@ -875,7 +873,6 @@
                 return;
             }
 
-            // Every other button gets a Goldenrod [?] micro-help badge
             const matchedKey = Object.keys(HELP_DICTIONARY).find((k) => searchKey === k || searchKey.includes(k));
             const q = createQBadge(() => matchedKey ? HELP_DICTIONARY[matchedKey] : describeGenericButton(btn));
             btn.appendChild(q);
@@ -1242,7 +1239,7 @@
         hud.innerHTML = `
             ${user.role === 'EXEC_ADMIN'
                 ? `<span id="mcnc-owner-hq-trigger" class="mcnc-hud-badge ${isOverride ? 'admin-override' : ''}" style="cursor:pointer;border-color:#DAA520;color:#FFE082;background:linear-gradient(135deg,#3a2810 0%,#1c1306 100%);font-weight:900;letter-spacing:0.8px;" title="HQ // MIKE — Client Billing, Kill-Switch & Contabo France Cockpit (Alt+H)">${isOverride ? 'HQ // ' + activeTenant.toUpperCase() : 'HQ // MIKE'}</span>`
-                : `<span id="mcnc-usage-trigger" class="mcnc-hud-badge" style="cursor:pointer;" title="Click to open Account, Usage & Support HUD">OPERATOR: ${user.username}</span>`
+                : `<span id="mcnc-usage-trigger" class="mcnc-hud-badge" style="cursor:pointer;border-color:#DAA520;color:#FFE082;" title="Click to open Account, Billing & Support Portal">ACCOUNT // ${escHtml(user.username)}</span>`
             }
             ${switcherHtml}
             ${user.role === 'EXEC_ADMIN' ? `<button id="mcnc-invite-open-btn" class="mcnc-hud-btn" type="button" style="border-color:#DAA520;color:#ffb800;">+ INVITE</button>` : ''}<button id="mcnc-pwd-open-btn" class="mcnc-hud-btn" type="button">PASSWORD</button>
@@ -1279,7 +1276,7 @@
         }
         const usageTrigger = document.getElementById('mcnc-usage-trigger');
         if (usageTrigger) {
-            usageTrigger.addEventListener('click', () => openUsageDrawer(user));
+            usageTrigger.addEventListener('click', () => openClientAccountPortal(user));
         }
         ensurePasswordModal();
         document.getElementById('mcnc-pwd-open-btn').addEventListener('click', () => {
@@ -1287,53 +1284,70 @@
         });
     }
 
-    async function openUsageDrawer(user) {
+    async function openClientAccountPortal(user) {
         let drawer = document.getElementById('mcnc-usage-drawer');
         if (!drawer) {
             drawer = document.createElement('div');
             drawer.id = 'mcnc-usage-drawer';
-            drawer.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(8,10,12,0.88);display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",Consolas,monospace;';
+            drawer.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(8,10,12,0.90);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"JetBrains Mono",Consolas,monospace;';
             document.body.appendChild(drawer);
         }
         drawer.style.display = 'flex';
-        drawer.innerHTML = '<div class="mcnc-auth-card"><div class="mcnc-auth-title">LOADING TELEMETRY...</div></div>';
+        drawer.innerHTML = '<div class="mcnc-auth-card" style="max-width:560px;"><div class="mcnc-auth-title">LOADING ACCOUNT &amp; SUPPORT PORTAL...</div></div>';
 
         try {
-            const res = await window.fetch(API_BASE + '/api/auth/usage');
+            const res = await window.fetch(API_BASE + '/api/support/account');
             const data = await res.json();
-            if (!res.ok || !data.success) throw new Error(data.error || 'Failed to load usage');
-            const u = data.usage;
+            if (!res.ok || !data.success) throw new Error(data.error || 'Failed to load account telemetry');
+            const u = data.account;
+            const tickets = Array.isArray(data.tickets) ? data.tickets : [];
 
             const diskPct = Math.min(100, Math.round((u.diskUsedMb / Math.max(1, u.diskQuotaMb)) * 100));
             const diskColor = diskPct >= 95 ? '#ef4444' : (diskPct >= 80 ? '#f59e0b' : '#10b981');
             const renderPct = Math.min(100, Math.round((u.rendersUsed / Math.max(1, u.rendersLimit)) * 100));
-            const creditDisplay = u.role === 'EXEC_ADMIN' && u.tenantId === 'Mike' ? 'UNLIMITED (ADMIN)' : '$' + u.creditBalanceUsd.toFixed(2);
+            const creditDisplay = '$' + Number(u.creditBalanceUsd || 0).toFixed(2);
+            const billingBadgeColor = u.billingStatus === 'PAID' ? '#10b981' : (u.billingStatus === 'OVERDUE' ? '#ef4444' : '#ffb800');
+            const nextCycleLabel = u.nextBillingDate
+                ? `${u.nextBillingDate} (R${Number(u.monthlyZar || 0).toFixed(0)}/mo via PayFast)`
+                : (u.monthlyZar > 0 ? `R${Number(u.monthlyZar).toFixed(0)}/mo via PayFast` : 'Comp / Active Workspace');
 
-            const adminTopUpHtml = user.role === 'EXEC_ADMIN' ? `
-                <div style="margin-top:16px;padding-top:14px;border-top:1px solid #1f242d;">
-                    <div class="mcnc-auth-label" style="color:#38bdf8;">ADMIN QUICK TOP-UP (${u.tenantId.toUpperCase()})</div>
-                    <div style="display:flex;gap:6px;margin-bottom:8px;">
-                        <input id="mcnc-topup-usd" class="mcnc-auth-input" type="number" step="5" value="20" style="margin-bottom:0;" placeholder="Add $" />
-                        <input id="mcnc-topup-mb" class="mcnc-auth-input" type="number" step="500" value="${u.diskQuotaMb}" style="margin-bottom:0;" placeholder="Quota MB" />
-                    </div>
-                    <button id="mcnc-topup-submit" type="button" class="mcnc-auth-btn" style="background:#38bdf8;">APPLY TOP-UP</button>
-                    <div id="mcnc-topup-msg" class="mcnc-auth-err"></div>
-                </div>
-            ` : `
-                <div style="margin-top:16px;padding-top:14px;border-top:1px solid #1f242d;">
-                    <div style="color:#94A3B8;font-size:11px;margin-bottom:10px;">Need more storage, renders, or premium Claude/Grok compute credits?</div>
-                    <button type="button" class="mcnc-auth-btn" onclick="alert('Contact Mike to top up your MCNC Credits or upgrade to Pro Tier.');">REQUEST CREDIT TOP-UP</button>
-                </div>
-            `;
+            const ticketRowsHtml = tickets.length === 0
+                ? '<div style="font-size:10px;color:#64748b;padding:8px;background:#080a0c;border:1px solid #1f242d;border-radius:4px;">No support tickets logged yet.</div>'
+                : tickets.slice(0, 4).map((t) => {
+                    const stColor = t.Status === 'RESOLVED' ? '#10b981' : (t.Status === 'IN_PROGRESS' ? '#38bdf8' : '#ffb800');
+                    return `
+                        <div style="padding:7px 9px;background:#080a0c;border:1px solid #1f242d;border-radius:4px;margin-bottom:6px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;">
+                                <span style="color:#E2E8F0;font-weight:700;">${escHtml(t.Ticket_ID)} — ${escHtml(t.Subject)}</span>
+                                <span style="color:${stColor};font-weight:700;">[${escHtml(t.Status)}]</span>
+                            </div>
+                            <div style="font-size:9.5px;color:#94A3B8;margin-top:2px;">${escHtml(t.Category)} | ${escHtml((t.Created_At || '').slice(0, 10))}</div>
+                        </div>
+                    `;
+                }).join('');
 
             drawer.innerHTML = `
-                <div class="mcnc-auth-card" style="max-width:430px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                        <div class="mcnc-auth-title" style="margin:0;">USAGE & BILLING // ${u.tenantId.toUpperCase()}</div>
-                        <span class="mcnc-hud-badge" style="color:#ffb800;border-color:#DAA520;">${u.planTier}</span>
+                <div class="mcnc-auth-card" style="max-width:560px;max-height:92vh;overflow-y:auto;border-color:#DAA520;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #1f242d;padding-bottom:10px;">
+                        <div>
+                            <div class="mcnc-auth-title" style="margin:0;">CLIENT ACCOUNT &amp; SUPPORT // ${escHtml(u.tenantId).toUpperCase()}</div>
+                            <div style="font-size:10px;color:#94A3B8;margin-top:2px;">Host: ${escHtml(u.hostingMode)} | Support: support@rhythmtradingco.com</div>
+                        </div>
+                        <span class="mcnc-hud-badge" style="color:#ffb800;border-color:#DAA520;">${escHtml(u.planTier)}</span>
                     </div>
 
-                    <div style="margin-bottom:14px;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+                        <div style="background:#080a0c;border:1px solid #1f242d;border-radius:4px;padding:9px;">
+                            <div style="font-size:9.5px;color:#94A3B8;text-transform:uppercase;">Billing Status</div>
+                            <div style="font-size:12px;font-weight:800;color:${billingBadgeColor};margin-top:2px;">${escHtml(u.billingStatus)}</div>
+                        </div>
+                        <div style="background:#080a0c;border:1px solid #1f242d;border-radius:4px;padding:9px;">
+                            <div style="font-size:9.5px;color:#94A3B8;text-transform:uppercase;">Next PayFast Cycle</div>
+                            <div style="font-size:11px;font-weight:700;color:#E2E8F0;margin-top:2px;">${escHtml(nextCycleLabel)}</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:12px;">
                         <div style="display:flex;justify-content:space-between;font-size:11px;color:#C5BD9F;margin-bottom:4px;">
                             <span>DISK STORAGE</span>
                             <span>${u.diskUsedMb} MB / ${u.diskQuotaMb} MB (${diskPct}%)</span>
@@ -1343,15 +1357,15 @@
                         </div>
                     </div>
 
-                    <div style="margin-bottom:14px;">
+                    <div style="margin-bottom:12px;">
                         <div style="display:flex;justify-content:space-between;font-size:11px;color:#C5BD9F;margin-bottom:4px;">
                             <span>AI COMPUTE CREDITS</span>
                             <span style="color:#10b981;font-weight:700;">${creditDisplay}</span>
                         </div>
-                        <div style="font-size:10px;color:#94A3B8;">Spent this cycle: $${u.creditsUsedUsd.toFixed(4)} | Tokens metered: ${u.totalTokensUsed.toLocaleString()}</div>
+                        <div style="font-size:10px;color:#94A3B8;">Spent this cycle: $${Number(u.creditsUsedUsd || 0).toFixed(4)} | Tokens metered: ${Number(u.totalTokensUsed || 0).toLocaleString()}</div>
                     </div>
 
-                    <div style="margin-bottom:14px;">
+                    <div style="margin-bottom:16px;">
                         <div style="display:flex;justify-content:space-between;font-size:11px;color:#C5BD9F;margin-bottom:4px;">
                             <span>MEDIA RENDER QUOTA</span>
                             <span>${u.rendersUsed} / ${u.rendersLimit} CLIPS</span>
@@ -1361,9 +1375,39 @@
                         </div>
                     </div>
 
-                    ${adminTopUpHtml}
+                    <div style="border-top:1px solid #1f242d;padding-top:14px;margin-bottom:14px;">
+                        <div class="mcnc-auth-title" style="font-size:11px;margin-bottom:8px;">CONTACT SUPPORT (support@rhythmtradingco.com)</div>
+                        <form id="mcnc-support-form">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                                <div>
+                                    <label class="mcnc-auth-label" for="mcnc-sup-cat">Category</label>
+                                    <select id="mcnc-sup-cat" class="mcnc-auth-input" style="margin-bottom:10px;">
+                                        <option value="BILLING">Billing / PayFast</option>
+                                        <option value="CREDITS">Credit Top-Up / Quota</option>
+                                        <option value="TECHNICAL">Technical Support</option>
+                                        <option value="GENERAL">General Inquiry</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="mcnc-auth-label" for="mcnc-sup-email">Your Reply Email</label>
+                                    <input id="mcnc-sup-email" class="mcnc-auth-input" type="email" value="${escHtml(u.customerEmail || '')}" placeholder="you@example.com" style="margin-bottom:10px;" />
+                                </div>
+                            </div>
+                            <label class="mcnc-auth-label" for="mcnc-sup-subj">Subject</label>
+                            <input id="mcnc-sup-subj" class="mcnc-auth-input" type="text" placeholder="e.g. Request storage upgrade or help with Tab 11" required style="margin-bottom:10px;" />
+                            <label class="mcnc-auth-label" for="mcnc-sup-msg">Message</label>
+                            <textarea id="mcnc-sup-msg" class="mcnc-auth-input" rows="3" placeholder="Describe how we can help..." required style="margin-bottom:10px;resize:vertical;"></textarea>
+                            <button id="mcnc-sup-submit" type="submit" class="mcnc-auth-btn">SUBMIT SUPPORT TICKET</button>
+                            <div id="mcnc-sup-status" class="mcnc-auth-err"></div>
+                        </form>
+                    </div>
 
-                    <button id="mcnc-usage-close" type="button" class="mcnc-hud-btn" style="width:100%;margin-top:12px;padding:8px;">CLOSE</button>
+                    <div style="margin-bottom:12px;">
+                        <div class="mcnc-auth-label" style="margin-bottom:6px;">YOUR RECENT TICKETS (${tickets.length})</div>
+                        ${ticketRowsHtml}
+                    </div>
+
+                    <button id="mcnc-usage-close" type="button" class="mcnc-hud-btn" style="width:100%;padding:8px;">CLOSE</button>
                 </div>
             `;
 
@@ -1371,29 +1415,45 @@
                 drawer.style.display = 'none';
             });
 
-            const topUpBtn = document.getElementById('mcnc-topup-submit');
-            if (topUpBtn) {
-                topUpBtn.addEventListener('click', async () => {
-                    const msgEl = document.getElementById('mcnc-topup-msg');
-                    const addUsd = Number(document.getElementById('mcnc-topup-usd').value || 0);
-                    const newQuotaMb = Number(document.getElementById('mcnc-topup-mb').value || u.diskQuotaMb);
-                    const r = await window.fetch(API_BASE + '/api/auth/topup', {
+            document.getElementById('mcnc-support-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('mcnc-sup-submit');
+                const statusEl = document.getElementById('mcnc-sup-status');
+                statusEl.style.color = '#ef4444';
+                statusEl.textContent = '';
+                btn.disabled = true;
+                btn.textContent = 'DISPATCHING...';
+
+                try {
+                    const payload = {
+                        category: document.getElementById('mcnc-sup-cat').value,
+                        email: document.getElementById('mcnc-sup-email').value.trim(),
+                        subject: document.getElementById('mcnc-sup-subj').value.trim(),
+                        message: document.getElementById('mcnc-sup-msg').value.trim()
+                    };
+                    const r = await window.fetch(API_BASE + '/api/support/tickets', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ tenantId: u.tenantId, addUsd, newQuotaMb })
+                        body: JSON.stringify(payload)
                     });
                     const d = await r.json();
-                    if (r.ok && d.success) {
-                        msgEl.style.color = '#10b981';
-                        msgEl.textContent = 'Updated! Refreshing telemetry...';
-                        setTimeout(() => openUsageDrawer(user), 700);
-                    } else {
-                        msgEl.textContent = d.error || 'Top-up failed';
+                    if (!r.ok || !d.success) {
+                        statusEl.textContent = d.error || 'Could not submit ticket.';
+                        btn.disabled = false;
+                        btn.textContent = 'SUBMIT SUPPORT TICKET';
+                        return;
                     }
-                });
-            }
+                    statusEl.style.color = '#10b981';
+                    statusEl.textContent = `Ticket ${d.ticketId} logged! (${d.emailNote})`;
+                    setTimeout(() => openClientAccountPortal(user), 1100);
+                } catch (err) {
+                    statusEl.textContent = 'Error: ' + err.message;
+                    btn.disabled = false;
+                    btn.textContent = 'SUBMIT SUPPORT TICKET';
+                }
+            });
         } catch (err) {
-            drawer.innerHTML = `<div class="mcnc-auth-card"><div class="mcnc-auth-err">${err.message}</div><button type="button" class="mcnc-hud-btn" style="margin-top:10px;" onclick="document.getElementById('mcnc-usage-drawer').style.display='none'">CLOSE</button></div>`;
+            drawer.innerHTML = `<div class="mcnc-auth-card"><div class="mcnc-auth-err">${escHtml(err.message)}</div><button type="button" class="mcnc-hud-btn" style="margin-top:10px;" onclick="document.getElementById('mcnc-usage-drawer').style.display='none'">CLOSE</button></div>`;
         }
     }
 

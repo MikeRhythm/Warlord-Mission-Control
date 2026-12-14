@@ -1,8 +1,9 @@
-// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC\Owner_HQ.js
+﻿// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC\Owner_HQ.js
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
+const nodemailer = require('nodemailer');
 const { DatabaseSync } = require('node:sqlite');
 
 function getDirectorySizeBytes(dirPath) {
@@ -43,13 +44,29 @@ function decodeJwtPayloadUnsafe(token) {
     }
 }
 
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function computeNextBillingDate(lastPaidAt) {
+    if (!lastPaidAt) return null;
+    const d = new Date(lastPaidAt);
+    if (Number.isNaN(d.getTime())) return null;
+    d.setUTCDate(d.getUTCDate() + 30);
+    return d.toISOString().slice(0, 10);
+}
+
 module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadcast) {
     const AUTH_DB_PATH = path.join(DATA_PATH, 'MCNC_Auth.db');
     const BILLING_DB_PATH = path.join(DATA_PATH, 'MCNC_Billing.db');
     const TENANTS_ROOT = path.join(DATA_PATH, 'Tenants');
     const SENTINEL_STATE_FILE = path.join(DATA_PATH, 'State', 'hq_sentinel_state.json');
 
-    // Ensure Account_Status & Billing_Notes columns exist on Users (Zero-State Migration)
+    // Ensure Account_Status, Billing_Notes & Support_Tickets schema exist (Zero-State Migration)
     function ensureOwnerHqSchema() {
         if (!fs.existsSync(AUTH_DB_PATH)) return;
         let db;
@@ -68,6 +85,21 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
             if (!cols.includes('Hosting_Mode')) {
                 db.exec("ALTER TABLE Users ADD COLUMN Hosting_Mode TEXT NOT NULL DEFAULT ''");
             }
+            db.exec(`
+                CREATE TABLE IF NOT EXISTS Support_Tickets (
+                    Ticket_ID TEXT PRIMARY KEY,
+                    Tenant_ID TEXT NOT NULL,
+                    Username TEXT NOT NULL,
+                    Email TEXT NOT NULL DEFAULT '',
+                    Category TEXT NOT NULL DEFAULT 'GENERAL',
+                    Subject TEXT NOT NULL,
+                    Message TEXT NOT NULL,
+                    Status TEXT NOT NULL DEFAULT 'OPEN',
+                    Email_Dispatched INTEGER NOT NULL DEFAULT 0,
+                    Created_At TEXT NOT NULL,
+                    Resolved_At TEXT NOT NULL DEFAULT ''
+                );
+            `);
         } catch (err) {
             console.error('[OWNER_HQ SCHEMA INIT]', err.message);
         } finally {
@@ -76,6 +108,52 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
     }
 
     ensureOwnerHqSchema();
+
+    async function dispatchSupportEmail({ ticketId, tenantId, username, replyEmail, category, subject, message }) {
+        const host = process.env.SMTP_SUPPORT_HOST || process.env.SMTP_RHYTHM_HOST || 'server706.web-hosting.com';
+        const port = Number(process.env.SMTP_SUPPORT_PORT || process.env.SMTP_RHYTHM_PORT || 465);
+        const secure = String(process.env.SMTP_SUPPORT_SECURE || process.env.SMTP_RHYTHM_SECURE || 'true').toLowerCase() !== 'false';
+        const user = process.env.SMTP_SUPPORT_USER || process.env.SMTP_RHYTHM_USER;
+        const pass = process.env.SMTP_SUPPORT_PASS || process.env.SMTP_RHYTHM_PASS;
+        const toAddress = process.env.SUPPORT_INBOX_EMAIL || 'support@rhythmtradingco.com';
+
+        if (!host || !user || !pass) {
+            return { sent: false, reason: 'SMTP_CREDENTIALS_NOT_CONFIGURED' };
+        }
+
+        const transporter = nodemailer.createTransport({
+            host,
+            port,
+            secure,
+            auth: { user, pass }
+        });
+
+        await transporter.sendMail({
+            from: `"MCNC Support Portal" <${user}>`,
+            to: toAddress,
+            replyTo: replyEmail || undefined,
+            subject: `[MCNC TICKET ${ticketId}] [${category}] ${subject} — ${tenantId}`,
+            text: `Ticket ID: ${ticketId}\nTenant: ${tenantId}\nUser: ${username}\nReply Email: ${replyEmail || 'N/A'}\nCategory: ${category}\nSubject: ${subject}\n\nMessage:\n${message}\n`,
+            html: `
+                <div style="background:#080a0c;color:#e2e8f0;font-family:'Segoe UI',Arial,sans-serif;padding:24px;border:1px solid #DAA520;border-radius:6px;max-width:600px;">
+                    <div style="color:#ffb800;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px;">
+                        MCNC CLIENT SUPPORT TICKET // ${escapeHtml(ticketId)}
+                    </div>
+                    <div style="font-size:13px;margin-bottom:14px;color:#cbd5e1;">
+                        <strong>Tenant:</strong> ${escapeHtml(tenantId)} &nbsp;|&nbsp;
+                        <strong>User:</strong> ${escapeHtml(username)} &nbsp;|&nbsp;
+                        <strong>Category:</strong> ${escapeHtml(category)}<br/>
+                        <strong>Reply-To:</strong> ${escapeHtml(replyEmail || 'Not provided')}
+                    </div>
+                    <div style="background:#0d1016;border:1px solid #1f242d;border-radius:4px;padding:14px;margin-bottom:12px;">
+                        <div style="color:#ffb800;font-weight:700;margin-bottom:6px;">${escapeHtml(subject)}</div>
+                        <div style="white-space:pre-wrap;line-height:1.55;font-size:13px;color:#f8fafc;">${escapeHtml(message)}</div>
+                    </div>
+                </div>
+            `
+        });
+        return { sent: true };
+    }
 
     function isAccountSuspended(identifier) {
         if (!identifier || !fs.existsSync(AUTH_DB_PATH)) return null;
@@ -98,7 +176,7 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
 
     // Real-Time Kill-Switch Interceptor (blocks suspended users on login AND active API sessions)
     app.use('/api', (req, res, next) => {
-        if (req.path.startsWith('/owner-hq')) return next();
+        if (req.path.startsWith('/owner-hq') || req.path.startsWith('/support')) return next();
 
         if (req.path === '/auth/login' && req.method === 'POST') {
             const loginUser = req.body && req.body.username;
@@ -209,6 +287,7 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
         let users = [];
         let pfOrders = [];
         let recentLogins = [];
+        let supportTickets = [];
 
         if (fs.existsSync(AUTH_DB_PATH)) {
             const authDb = new DatabaseSync(AUTH_DB_PATH);
@@ -233,6 +312,14 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
                     FROM Audit_Log
                     WHERE Action IN ('LOGIN_SUCCESS', 'GUEST_LOGIN')
                     GROUP BY Target_Tenant
+                `).all();
+
+                supportTickets = authDb.prepare(`
+                    SELECT Ticket_ID, Tenant_ID, Username, Email, Category, Subject, Message,
+                           Status, Email_Dispatched, Created_At, Resolved_At
+                    FROM Support_Tickets
+                    ORDER BY Created_At DESC
+                    LIMIT 100
                 `).all();
             } finally {
                 authDb.close();
@@ -262,7 +349,6 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
             const tenantKey = String(u.Tenant_ID || u.Username || '').toLowerCase();
             const isExec = u.Role === 'EXEC_ADMIN';
 
-            // Match billing records by tenant name or username
             const matchingPfSub = pfSubs.find(s => String(s.Tenant_ID || '').toLowerCase() === tenantKey);
             const matchingStripeSub = stripeSubs.find(s => String(s.Tenant_ID || '').toLowerCase() === tenantKey);
             const matchingOrders = pfOrders.filter(o => String(o.tenant_name || '').toLowerCase() === tenantKey);
@@ -275,7 +361,6 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
                 || u.Plan_Tier
                 || (isExec ? 'MASTER_EXEC' : 'STARTER');
 
-            // Infer hosting mode: BYO_49 or explicit Proxy_URL => BYO-VPS; MANAGED_79 => CONTABO-FR
             let hostingMode = (u.Hosting_Mode || '').trim().toUpperCase();
             if (!hostingMode) {
                 if (isExec) hostingMode = 'BASE-1-MASTER';
@@ -288,6 +373,8 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
                 || matchingPfSub?.Created_At
                 || matchingStripeSub?.Created_At
                 || null;
+
+            const nextBillingDate = computeNextBillingDate(lastPaidAt);
 
             const daysSincePayment = lastPaidAt
                 ? Math.floor((nowMs - new Date(lastPaidAt).getTime()) / 86400000)
@@ -337,6 +424,7 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
                 customerEmail: matchingPfSub?.Customer_Email || matchingStripeSub?.Customer_Email || latestPaidOrder?.email || latestPendingOrder?.email || '',
                 monthlyZar,
                 lastPaidAt,
+                nextBillingDate,
                 daysSincePayment,
                 lastLogin: loginByTenant.get(tenantKey) || null,
                 diskUsedMb,
@@ -357,8 +445,8 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
 
         const mrrZar = activePaying.reduce((sum, c) => sum + c.monthlyZar, 0);
         const atRiskZar = overdueOrUnpaid.reduce((sum, c) => sum + c.monthlyZar, 0);
+        const openTicketsCount = supportTickets.filter(t => String(t.Status || '').toUpperCase() !== 'RESOLVED').length;
 
-        // Orphaned pending checkouts (initiated PayFast checkout but never completed or registered)
         const registeredTenants = new Set(users.map(u => String(u.Tenant_ID || '').toLowerCase()));
         const abandonedCheckouts = pfOrders.filter(
             o => String(o.status || '').toUpperCase() === 'PENDING' && !registeredTenants.has(String(o.tenant_name || '').toLowerCase())
@@ -374,10 +462,12 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
                 byoVpsCount: byoVpsClients.length,
                 mrrZar,
                 atRiskZar,
-                abandonedCheckoutsCount: abandonedCheckouts.length
+                abandonedCheckoutsCount: abandonedCheckouts.length,
+                openTicketsCount
             },
             clients,
-            abandonedCheckouts
+            abandonedCheckouts,
+            supportTickets
         };
     }
 
@@ -386,7 +476,6 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
         const maxTenants = contabo.maxTenants || 10;
         const slotPct = Math.round((snapshot.summary.contaboHostedCount / Math.max(1, maxTenants)) * 100);
 
-        // 1. Contabo France Capacity & Upgrade Triggers
         if (!contabo.configured) {
             alerts.push({
                 id: 'contabo-unlinked',
@@ -428,7 +517,6 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
             }
         }
 
-        // 2. Billing Arrears & Cutoff Triggers
         for (const c of snapshot.clients) {
             if (c.role === 'EXEC_ADMIN' || c.accountStatus === 'SUSPENDED') continue;
             if (c.billingStatus === 'OVERDUE') {
@@ -468,6 +556,17 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
                     actionLabel: 'SUSPEND / FOLLOW UP'
                 });
             }
+        }
+
+        if (snapshot.summary.openTicketsCount > 0) {
+            alerts.push({
+                id: 'support-tickets-open',
+                severity: 'WARN',
+                category: 'SUPPORT',
+                title: `${snapshot.summary.openTicketsCount} Open Client Support Ticket(s)`,
+                detail: 'Review client tickets in HQ // MIKE or reply via support@rhythmtradingco.com.',
+                actionLabel: 'VIEW TICKETS'
+            });
         }
 
         if (alerts.length === 0) {
@@ -540,7 +639,6 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
         const contabo = await fetchContaboTelemetry();
         const alerts = evaluateSentinelRecommendations(snapshot, contabo);
 
-        // Optional autonomous cutoff if Mike explicitly enables autoSuspendEnabled in Sentinel settings
         const autoCutoffs = [];
         if (state.autoSuspendEnabled) {
             const cutoffDays = Number(state.autoSuspendAfterDays || 38);
@@ -580,10 +678,133 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
         return { state, snapshot, contabo, alerts };
     }
 
-    // Autonomous HQ Sentinel background sweep every 15 minutes
     setInterval(() => {
         runHqSentinelCycle('CRON_15M').catch(() => {});
     }, 15 * 60 * 1000);
+
+    // ==========================================
+    // CLIENT SELF-SERVICE ACCOUNT & SUPPORT API
+    // ==========================================
+    function getRequestClaims(req) {
+        const authHeader = req.headers['authorization'] || '';
+        const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+        if (!token) return null;
+        return decodeJwtPayloadUnsafe(token);
+    }
+
+    app.get('/api/support/account', (req, res) => {
+        try {
+            const claims = getRequestClaims(req);
+            if (!claims || !claims.tenantId) {
+                return res.status(401).json({ success: false, error: 'Authentication required.' });
+            }
+            const snapshot = buildOwnerHqSnapshot();
+            const targetTenant = (claims.role === 'EXEC_ADMIN' && req.headers['x-target-tenant'])
+                ? String(req.headers['x-target-tenant']).trim()
+                : String(claims.tenantId).trim();
+
+            const client = snapshot.clients.find(
+                c => String(c.tenantId || '').toLowerCase() === targetTenant.toLowerCase()
+                    || String(c.username || '').toLowerCase() === String(claims.username || '').toLowerCase()
+            );
+            if (!client) {
+                return res.status(404).json({ success: false, error: 'Account record not found.' });
+            }
+
+            const myTickets = snapshot.supportTickets.filter(
+                t => String(t.Tenant_ID || '').toLowerCase() === String(client.tenantId || '').toLowerCase()
+            );
+
+            res.json({
+                success: true,
+                account: {
+                    tenantId: client.tenantId,
+                    username: client.username,
+                    role: client.role,
+                    planTier: client.planTier,
+                    hostingMode: client.hostingMode,
+                    billingStatus: client.billingStatus,
+                    monthlyZar: client.monthlyZar,
+                    lastPaidAt: client.lastPaidAt,
+                    nextBillingDate: client.nextBillingDate,
+                    customerEmail: client.customerEmail,
+                    diskUsedMb: client.diskUsedMb,
+                    diskQuotaMb: client.storageQuotaMb,
+                    creditBalanceUsd: client.creditBalanceUsd,
+                    creditsUsedUsd: client.creditsUsedUsd,
+                    totalTokensUsed: client.totalTokensUsed,
+                    rendersUsed: 0,
+                    rendersLimit: 100
+                },
+                tickets: myTickets
+            });
+        } catch (err) {
+            res.status(500).json({ success: false, error: err.message });
+        }
+    });
+
+    app.post('/api/support/tickets', async (req, res) => {
+        try {
+            const claims = getRequestClaims(req);
+            if (!claims || !claims.tenantId) {
+                return res.status(401).json({ success: false, error: 'Authentication required.' });
+            }
+            const { category = 'GENERAL', subject, message, email = '' } = req.body || {};
+            if (!subject || !String(subject).trim() || !message || !String(message).trim()) {
+                return res.status(400).json({ success: false, error: 'Subject and message are required.' });
+            }
+
+            ensureOwnerHqSchema();
+            const ticketId = `TKT-${Date.now().toString(36).toUpperCase()}`;
+            const createdAt = new Date().toISOString();
+            const cleanTenant = String(claims.tenantId).trim();
+            const cleanUser = String(claims.username || claims.tenantId).trim();
+            const cleanCat = String(category).trim().toUpperCase().slice(0, 32);
+            const cleanSubj = String(subject).trim().slice(0, 140);
+            const cleanMsg = String(message).trim().slice(0, 4000);
+            const cleanEmail = String(email || '').trim();
+
+            let emailResult = { sent: false };
+            try {
+                emailResult = await dispatchSupportEmail({
+                    ticketId,
+                    tenantId: cleanTenant,
+                    username: cleanUser,
+                    replyEmail: cleanEmail,
+                    category: cleanCat,
+                    subject: cleanSubj,
+                    message: cleanMsg
+                });
+            } catch (mailErr) {
+                console.error('[SUPPORT SMTP ERROR]', mailErr.message);
+                emailResult = { sent: false, reason: mailErr.message };
+            }
+
+            const db = new DatabaseSync(AUTH_DB_PATH);
+            try {
+                db.prepare(`
+                    INSERT INTO Support_Tickets
+                        (Ticket_ID, Tenant_ID, Username, Email, Category, Subject, Message, Status, Email_Dispatched, Created_At, Resolved_At)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, 'OPEN', ?, ?, '')
+                `).run(ticketId, cleanTenant, cleanUser, cleanEmail, cleanCat, cleanSubj, cleanMsg, emailResult.sent ? 1 : 0, createdAt);
+            } finally {
+                db.close();
+            }
+
+            if (typeof broadcast === 'function') {
+                broadcast('HQ_SUPPORT_TICKET', { ticketId, tenantId: cleanTenant, subject: cleanSubj, category: cleanCat });
+            }
+
+            res.json({
+                success: true,
+                ticketId,
+                emailDispatched: Boolean(emailResult.sent),
+                emailNote: emailResult.sent ? 'Dispatched to support@rhythmtradingco.com' : (emailResult.reason || 'Logged locally in MCNC')
+            });
+        } catch (err) {
+            res.status(500).json({ success: false, error: err.message });
+        }
+    });
 
     // ==========================================
     // EXEC_ADMIN ONLY API ROUTES (/api/owner-hq/*)
@@ -603,6 +824,29 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
                 alerts,
                 sentinel
             });
+        } catch (err) {
+            res.status(500).json({ success: false, error: err.message });
+        }
+    });
+
+    app.post('/api/owner-hq/tickets/status', (req, res) => {
+        if (!requireExecAdmin(req, res)) return;
+        try {
+            const { ticketId, status } = req.body || {};
+            const normalized = String(status || '').toUpperCase();
+            if (!ticketId || !['OPEN', 'IN_PROGRESS', 'RESOLVED'].includes(normalized)) {
+                return res.status(400).json({ success: false, error: 'ticketId and valid status (OPEN | IN_PROGRESS | RESOLVED) required' });
+            }
+            ensureOwnerHqSchema();
+            const resolvedAt = normalized === 'RESOLVED' ? new Date().toISOString() : '';
+            const db = new DatabaseSync(AUTH_DB_PATH);
+            try {
+                db.prepare('UPDATE Support_Tickets SET Status = ?, Resolved_At = ? WHERE Ticket_ID = ?')
+                    .run(normalized, resolvedAt, String(ticketId).trim());
+            } finally {
+                db.close();
+            }
+            res.json({ success: true, ticketId, status: normalized });
         } catch (err) {
             res.status(500).json({ success: false, error: err.message });
         }
