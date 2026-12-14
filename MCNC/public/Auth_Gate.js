@@ -246,6 +246,7 @@
     const TOKEN_KEY = 'mcnc_jwt_token';
     const USER_KEY = 'mcnc_user_profile';
     const TARGET_TENANT_KEY = 'mcnc_target_tenant';
+    const LAST_LOGIN_USER_KEY = 'mcnc_last_login_user';
     const API_BASE = '';
 
     function escHtml(str) {
@@ -254,6 +255,14 @@
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;');
+    }
+
+    function getMonogram(name) {
+        const clean = String(name || '').trim();
+        if (!clean) return 'MC';
+        const parts = clean.split(/[\s._-]+/).filter(Boolean);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return clean.slice(0, 2).toUpperCase();
     }
 
     // MCNC_CONTEXT_HELP_V6: Verified Ground-Truth Tab, Control & HQ // MIKE Dictionary
@@ -1086,6 +1095,22 @@
                 border-radius: 6px;
                 box-shadow: 0 20px 50px rgba(0,0,0,0.9);
             }
+            .mcnc-login-avatar-wrap {
+                display: flex; flex-direction: column; align-items: center;
+                margin-bottom: 16px;
+            }
+            .mcnc-login-avatar-ring {
+                width: 66px; height: 66px; border-radius: 50%;
+                border: 2px solid #DAA520;
+                background: linear-gradient(135deg, #271b0b 0%, #0d1016 100%);
+                box-shadow: 0 0 18px rgba(218, 165, 32, 0.25);
+                display: flex; align-items: center; justify-content: center;
+                overflow: hidden; color: #ffb800;
+                font-size: 20px; font-weight: 900; letter-spacing: 1px;
+            }
+            .mcnc-login-avatar-ring img {
+                width: 100%; height: 100%; object-fit: cover; display: block;
+            }
             .mcnc-auth-title {
                 color: #ffb800; font-size: 13px; font-weight: 700;
                 letter-spacing: 1.2px; margin-bottom: 6px; text-transform: uppercase;
@@ -1142,23 +1167,57 @@
                 display: none; align-items: center; justify-content: center;
                 font-family: 'JetBrains Mono', 'Consolas', monospace;
             }
+            .mcnc-portal-tabs {
+                display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+                margin-bottom: 14px;
+            }
+            .mcnc-portal-tab {
+                padding: 7px 6px; background: #080a0c; border: 1px solid #1f242d;
+                border-radius: 4px; color: #94A3B8; font-family: inherit;
+                font-size: 10px; font-weight: 800; cursor: pointer; text-align: center;
+                text-transform: uppercase; letter-spacing: 0.4px;
+            }
+            .mcnc-portal-tab.active {
+                background: rgba(218, 165, 32, 0.18);
+                border-color: #DAA520; color: #FFE082;
+            }
         `;
         document.head.appendChild(style);
     }
 
+    // Loads user's avatar STRICTLY inside the login popup (never rendered anywhere in the dashboard)
+    async function refreshLoginPopupAvatar(username) {
+        const ring = document.getElementById('mcnc-login-avatar-ring');
+        if (!ring) return;
+        const cleanUser = String(username || '').trim();
+        ring.innerHTML = escHtml(getMonogram(cleanUser));
+        if (!cleanUser) return;
+        try {
+            const res = await originalFetch(API_BASE + '/api/support/login-avatar?username=' + encodeURIComponent(cleanUser));
+            const data = await res.json();
+            if (res.ok && data.success && data.hasAvatar && data.avatarUrl) {
+                ring.innerHTML = `<img src="${escHtml(data.avatarUrl)}" alt="${escHtml(cleanUser)}" />`;
+            }
+        } catch (_) {}
+    }
+
     function renderLoginOverlay(errorMsg = '') {
         let overlay = document.getElementById('mcnc-login-overlay');
+        const rememberedUser = localStorage.getItem(LAST_LOGIN_USER_KEY) || '';
         if (!overlay) {
             overlay = document.createElement('div');
             overlay.id = 'mcnc-login-overlay';
             overlay.innerHTML = `
                 <div class="mcnc-auth-card">
-                    <div class="mcnc-auth-title">MCNC // SOVEREIGN ACCESS GATE</div>
-                    <div class="mcnc-auth-sub">Authenticate to initialize isolated tenant workspace.</div>
+                    <div class="mcnc-login-avatar-wrap">
+                        <div id="mcnc-login-avatar-ring" class="mcnc-login-avatar-ring">${escHtml(getMonogram(rememberedUser))}</div>
+                    </div>
+                    <div class="mcnc-auth-title" style="text-align:center;">MCNC // SOVEREIGN ACCESS GATE</div>
+                    <div class="mcnc-auth-sub" style="text-align:center;">Authenticate to initialize isolated tenant workspace.</div>
 
                     <form id="mcnc-login-form" name="mcnc_login" action="#" method="post" autocomplete="on">
                         <label class="mcnc-auth-label" for="mcnc-user-in">Operator Username</label>
-                        <input id="mcnc-user-in" name="username" class="mcnc-auth-input" type="text" autocomplete="username" required />
+                        <input id="mcnc-user-in" name="username" class="mcnc-auth-input" type="text" autocomplete="username" value="${escHtml(rememberedUser)}" required />
                         <label class="mcnc-auth-label" for="mcnc-pass-in">Access Key / Password</label>
                         <input id="mcnc-pass-in" name="password" class="mcnc-auth-input" type="password" autocomplete="current-password" required />
                         <button type="submit" class="mcnc-auth-btn">AUTHENTICATE</button>
@@ -1190,6 +1249,13 @@
                 </div>
             `;
             document.body.appendChild(overlay);
+
+            const userInput = document.getElementById('mcnc-user-in');
+            if (rememberedUser) {
+                refreshLoginPopupAvatar(rememberedUser);
+            }
+            userInput.addEventListener('blur', () => refreshLoginPopupAvatar(userInput.value));
+            userInput.addEventListener('change', () => refreshLoginPopupAvatar(userInput.value));
 
             document.getElementById('mcnc-forgot-toggle').addEventListener('click', () => {
                 const rf = document.getElementById('mcnc-reset-form');
@@ -1275,6 +1341,7 @@
                         errEl.textContent = data.error || 'Authentication denied.';
                         return;
                     }
+                    localStorage.setItem(LAST_LOGIN_USER_KEY, data.user.username || username);
                     sessionStorage.setItem(TOKEN_KEY, data.token);
                     sessionStorage.setItem(USER_KEY, JSON.stringify(data.user));
                     sessionStorage.setItem(TARGET_TENANT_KEY, data.user.tenantId);
@@ -1335,10 +1402,11 @@
             switcherHtml = `<select id="mcnc-tenant-switcher" class="mcnc-hud-select" title="Switch Active Tenant Workspace">${options}</select>`;
         }
 
+        // Note: NO avatar is ever rendered in the dashboard HUD or navigation
         hud.innerHTML = `
             ${user.role === 'EXEC_ADMIN'
                 ? `<span id="mcnc-owner-hq-trigger" class="mcnc-hud-badge ${isOverride ? 'admin-override' : ''}" style="cursor:pointer;border-color:#DAA520;color:#FFE082;background:linear-gradient(135deg,#3a2810 0%,#1c1306 100%);font-weight:900;letter-spacing:0.8px;" title="HQ // MIKE — Client Billing, Kill-Switch & Contabo France Cockpit (Alt+H)">${isOverride ? 'HQ // ' + activeTenant.toUpperCase() : 'HQ // MIKE'}</span>`
-                : `<span id="mcnc-usage-trigger" class="mcnc-hud-badge" style="cursor:pointer;border-color:#DAA520;color:#FFE082;" title="Click to open Account, Billing & Support Portal">ACCOUNT // ${escHtml(user.username)}</span>`
+                : `<span id="mcnc-usage-trigger" class="mcnc-hud-badge" style="cursor:pointer;border-color:#DAA520;color:#FFE082;background:linear-gradient(135deg,#2a1e0c 0%,#14171c 100%);font-weight:800;" title="Click to open your Account, Subscription, Storage & Support Portal">ACCOUNT // ${escHtml(user.username)}</span>`
             }
             ${switcherHtml}
             ${user.role === 'EXEC_ADMIN' ? `<button id="mcnc-invite-open-btn" class="mcnc-hud-btn" type="button" style="border-color:#DAA520;color:#ffb800;">+ INVITE</button>` : ''}<button id="mcnc-pwd-open-btn" class="mcnc-hud-btn" type="button">PASSWORD</button>
@@ -1375,7 +1443,7 @@
         }
         const usageTrigger = document.getElementById('mcnc-usage-trigger');
         if (usageTrigger) {
-            usageTrigger.addEventListener('click', () => openClientAccountPortal(user));
+            usageTrigger.addEventListener('click', () => openClientAccountPortal(user, 'PROFILE'));
         }
         ensurePasswordModal();
         document.getElementById('mcnc-pwd-open-btn').addEventListener('click', () => {
@@ -1383,16 +1451,17 @@
         });
     }
 
-    async function openClientAccountPortal(user) {
+    // 4-Tab Client Back-Office Portal (NO avatar image rendered anywhere in dashboard)
+    async function openClientAccountPortal(user, activeTab = 'PROFILE') {
         let drawer = document.getElementById('mcnc-usage-drawer');
         if (!drawer) {
             drawer = document.createElement('div');
             drawer.id = 'mcnc-usage-drawer';
-            drawer.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(8,10,12,0.90);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"JetBrains Mono",Consolas,monospace;';
+            drawer.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(8,10,12,0.92);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"JetBrains Mono",Consolas,monospace;';
             document.body.appendChild(drawer);
         }
         drawer.style.display = 'flex';
-        drawer.innerHTML = '<div class="mcnc-auth-card" style="max-width:560px;"><div class="mcnc-auth-title">LOADING ACCOUNT &amp; SUPPORT PORTAL...</div></div>';
+        drawer.innerHTML = '<div class="mcnc-auth-card" style="max-width:650px;"><div class="mcnc-auth-title">LOADING CLIENT BACK-OFFICE...</div></div>';
 
         try {
             const res = await window.fetch(API_BASE + '/api/support/account');
@@ -1400,6 +1469,7 @@
             if (!res.ok || !data.success) throw new Error(data.error || 'Failed to load account telemetry');
             const u = data.account;
             const tickets = Array.isArray(data.tickets) ? data.tickets : [];
+            const catalog = data.catalog || { plans: [], addons: [] };
 
             const diskPct = Math.min(100, Math.round((u.diskUsedMb / Math.max(1, u.diskQuotaMb)) * 100));
             const diskColor = diskPct >= 95 ? '#ef4444' : (diskPct >= 80 ? '#f59e0b' : '#10b981');
@@ -1407,12 +1477,164 @@
             const creditDisplay = '$' + Number(u.creditBalanceUsd || 0).toFixed(2);
             const billingBadgeColor = u.billingStatus === 'PAID' ? '#10b981' : (u.billingStatus === 'OVERDUE' ? '#ef4444' : '#ffb800');
             const nextCycleLabel = u.nextBillingDate
-                ? `${u.nextBillingDate} (R${Number(u.monthlyZar || 0).toFixed(0)}/mo via PayFast)`
-                : (u.monthlyZar > 0 ? `R${Number(u.monthlyZar).toFixed(0)}/mo via PayFast` : 'Comp / Active Workspace');
+                ? `${u.nextBillingDate} (R${Number(u.monthlyZar || 0).toFixed(0)}/mo)`
+                : (u.monthlyZar > 0 ? `R${Number(u.monthlyZar).toFixed(0)}/mo via PayFast` : 'Comp / Active Seat');
+
+            const tzOptions = ['Africa/Johannesburg', 'UTC', 'Europe/London', 'Europe/Paris', 'America/New_York', 'Australia/Sydney']
+                .map((tz) => `<option value="${tz}" ${u.timezone === tz ? 'selected' : ''}>${tz}</option>`)
+                .join('');
+
+            const tab01Html = `
+                <form id="mcnc-profile-form">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <div>
+                            <label class="mcnc-auth-label" for="mcnc-prof-display">Display Name</label>
+                            <input id="mcnc-prof-display" class="mcnc-auth-input" type="text" value="${escHtml(u.displayName || u.username)}" placeholder="Your Name" style="margin-bottom:10px;" />
+                        </div>
+                        <div>
+                            <label class="mcnc-auth-label" for="mcnc-prof-biz">Business / Brand Name</label>
+                            <input id="mcnc-prof-biz" class="mcnc-auth-input" type="text" value="${escHtml(u.businessName || '')}" placeholder="e.g. Studio / Brand" style="margin-bottom:10px;" />
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <div>
+                            <label class="mcnc-auth-label" for="mcnc-prof-email">Contact &amp; Billing Email</label>
+                            <input id="mcnc-prof-email" class="mcnc-auth-input" type="email" value="${escHtml(u.contactEmail || u.customerEmail || '')}" placeholder="you@example.com" style="margin-bottom:10px;" />
+                        </div>
+                        <div>
+                            <label class="mcnc-auth-label" for="mcnc-prof-phone">Phone / WhatsApp</label>
+                            <input id="mcnc-prof-phone" class="mcnc-auth-input" type="text" value="${escHtml(u.phoneNumber || '')}" placeholder="+27 82 000 0000" style="margin-bottom:10px;" />
+                        </div>
+                    </div>
+                    <label class="mcnc-auth-label" for="mcnc-prof-tz">Timezone</label>
+                    <select id="mcnc-prof-tz" class="mcnc-auth-input" style="margin-bottom:10px;">${tzOptions}</select>
+
+                    <div style="display:flex;gap:8px;margin-bottom:12px;">
+                        <button id="mcnc-prof-save" type="submit" class="mcnc-auth-btn" style="flex:1;">SAVE PROFILE DETAILS</button>
+                        <button id="mcnc-prof-pwd-btn" type="button" class="mcnc-hud-btn" style="padding:10px 12px;border-color:#DAA520;color:#FFE082;">CHANGE PASSWORD</button>
+                    </div>
+                    <div id="mcnc-prof-msg" class="mcnc-auth-err" style="margin-top:0;margin-bottom:10px;"></div>
+                </form>
+
+                <div style="border-top:1px solid #1f242d;padding-top:12px;">
+                    <div class="mcnc-auth-label" style="color:#DAA520;">LOGIN SCREEN AVATAR (SHOWN ONLY ON SIGN-IN POPUP)</div>
+                    <div style="font-size:10px;color:#94A3B8;margin-bottom:8px;">
+                        Status: <strong style="color:${u.hasAvatar ? '#10b981' : '#C5BD9F'};">${u.hasAvatar ? 'Custom Sign-In Photo Active' : 'Default Monogram (' + escHtml(getMonogram(u.displayName || u.username)) + ')'}</strong> • Max 512 KB (PNG, JPG, WEBP)
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <input id="mcnc-avatar-file" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:10px;color:#cbd5e1;flex:1;" />
+                        <button id="mcnc-avatar-upload-btn" type="button" class="mcnc-hud-btn" style="border-color:#38bdf8;color:#7dd3fc;">UPLOAD PHOTO</button>
+                        ${u.hasAvatar ? `<button id="mcnc-avatar-del-btn" type="button" class="mcnc-hud-btn" style="border-color:#ef4444;color:#fca5a5;">REMOVE</button>` : ''}
+                    </div>
+                    <div id="mcnc-avatar-msg" class="mcnc-auth-err" style="margin-top:6px;"></div>
+                </div>
+            `;
+
+            const planCardsHtml = (catalog.plans || []).map((pl) => {
+                const isCurrent = String(u.planTier || '').toUpperCase() === String(pl.id).toUpperCase();
+                return `
+                    <div style="background:#080a0c;border:1px solid ${isCurrent ? '#10b981' : '#1f242d'};border-radius:5px;padding:10px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                            <span style="color:#FFE082;font-size:11px;font-weight:800;">${escHtml(pl.name)}</span>
+                            <span style="color:#10b981;font-size:11px;font-weight:900;">R ${Number(pl.amountZar).toLocaleString()}/mo</span>
+                        </div>
+                        <div style="font-size:9.5px;color:#94A3B8;line-height:1.4;margin-bottom:8px;">${escHtml(pl.summary)}</div>
+                        ${isCurrent
+                            ? `<div style="font-size:9.5px;color:#10b981;font-weight:800;">[ ACTIVE PLAN ]</div>`
+                            : `<button type="button" class="mcnc-auth-btn mcnc-checkout-trigger" data-kind="PLAN" data-id="${escHtml(pl.id)}" style="padding:7px;font-size:10px;">SWITCH TO ${escHtml(pl.id)} VIA PAYFAST</button>`
+                        }
+                    </div>
+                `;
+            }).join('');
+
+            const tab02Html = `
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+                    <div style="background:#080a0c;border:1px solid #1f242d;border-radius:4px;padding:9px;">
+                        <div style="font-size:9.5px;color:#94A3B8;">BILLING STATUS</div>
+                        <div style="font-size:12px;font-weight:800;color:${billingBadgeColor};margin-top:2px;">${escHtml(u.billingStatus)}</div>
+                    </div>
+                    <div style="background:#080a0c;border:1px solid #1f242d;border-radius:4px;padding:9px;">
+                        <div style="font-size:9.5px;color:#94A3B8;">NEXT PAYFAST RENEWAL</div>
+                        <div style="font-size:11px;font-weight:700;color:#E2E8F0;margin-top:2px;">${escHtml(nextCycleLabel)}</div>
+                    </div>
+                </div>
+
+                <div class="mcnc-auth-label" style="color:#DAA520;margin-bottom:6px;">SUBSCRIPTION TIERS (PAYFAST)</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+                    ${planCardsHtml}
+                </div>
+
+                <div style="border-top:1px solid #1f242d;padding-top:12px;">
+                    <div class="mcnc-auth-label" style="color:#38bdf8;">INFRASTRUCTURE &amp; VPS MIGRATION (${escHtml(u.hostingMode)})</div>
+                    <div style="font-size:10px;color:#94A3B8;margin-bottom:8px;">
+                        Move between Managed Contabo France hosting and your own Pay-As-You-Go VPS anytime.
+                    </div>
+                    <form id="mcnc-hosting-form">
+                        <label class="mcnc-auth-label" for="mcnc-host-mode">Active Hosting Node</label>
+                        <select id="mcnc-host-mode" class="mcnc-auth-input" style="margin-bottom:8px;">
+                            <option value="CONTABO-FR" ${u.hostingMode === 'CONTABO-FR' ? 'selected' : ''}>CONTABO-FR (Managed Contabo France NVMe)</option>
+                            <option value="BYO-VPS" ${u.hostingMode === 'BYO-VPS' ? 'selected' : ''}>BYO-VPS (My Own Pay-As-You-Go VPS)</option>
+                        </select>
+                        <label class="mcnc-auth-label" for="mcnc-host-proxy">BYO-VPS Endpoint URL (Optional / When Self-Hosted)</label>
+                        <input id="mcnc-host-proxy" class="mcnc-auth-input" type="url" value="${escHtml(u.proxyUrl || '')}" placeholder="https://your-vps.rhythmtradingco.com" style="margin-bottom:8px;" />
+                        <button id="mcnc-host-save" type="submit" class="mcnc-auth-btn" style="background:#38bdf8;">SAVE HOSTING CONFIGURATION</button>
+                        <div id="mcnc-host-msg" class="mcnc-auth-err" style="margin-top:6px;"></div>
+                    </form>
+                </div>
+            `;
+
+            const addonCardsHtml = (catalog.addons || []).map((ad) => `
+                <div style="background:#080a0c;border:1px solid #1f242d;border-radius:4px;padding:9px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
+                    <div>
+                        <div style="color:#E2E8F0;font-size:10.5px;font-weight:800;">${escHtml(ad.name)}</div>
+                        <div style="color:#ffb800;font-size:11px;font-weight:900;margin-top:2px;">R ${Number(ad.amountZar).toLocaleString()} (One-Time)</div>
+                    </div>
+                    <button type="button" class="mcnc-hud-btn mcnc-checkout-trigger" data-kind="ADDON" data-id="${escHtml(ad.id)}" style="border-color:#DAA520;color:#FFE082;width:100%;padding:6px;">
+                        BUY VIA PAYFAST
+                    </button>
+                </div>
+            `).join('');
+
+            const tab03Html = `
+                <div style="margin-bottom:12px;">
+                    <div style="display:flex;justify-content:space-between;font-size:11px;color:#C5BD9F;margin-bottom:4px;">
+                        <span>CONTABO NVME DISK STORAGE</span>
+                        <span>${u.diskUsedMb} MB / ${u.diskQuotaMb} MB (${diskPct}%)</span>
+                    </div>
+                    <div style="height:7px;background:#14171c;border-radius:3px;overflow:hidden;">
+                        <div style="height:100%;width:${diskPct}%;background:${diskColor};"></div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <div style="display:flex;justify-content:space-between;font-size:11px;color:#C5BD9F;margin-bottom:4px;">
+                        <span>AI COMPUTE CREDITS (ELITE PRO)</span>
+                        <span style="color:#10b981;font-weight:700;">${creditDisplay}</span>
+                    </div>
+                    <div style="font-size:10px;color:#94A3B8;">Spent this cycle: $${Number(u.creditsUsedUsd || 0).toFixed(4)} | Tokens metered: ${Number(u.totalTokensUsed || 0).toLocaleString()}</div>
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <div style="display:flex;justify-content:space-between;font-size:11px;color:#C5BD9F;margin-bottom:4px;">
+                        <span>MEDIA RENDER QUOTA</span>
+                        <span>${u.rendersUsed} / ${u.rendersLimit} CLIPS</span>
+                    </div>
+                    <div style="height:7px;background:#14171c;border-radius:3px;overflow:hidden;">
+                        <div style="height:100%;width:${renderPct}%;background:#ffb800;"></div>
+                    </div>
+                </div>
+
+                <div style="border-top:1px solid #1f242d;padding-top:12px;">
+                    <div class="mcnc-auth-label" style="color:#DAA520;margin-bottom:8px;">EXPAND CONTABO STORAGE OR TOP UP AI CREDITS</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        ${addonCardsHtml}
+                    </div>
+                </div>
+            `;
 
             const ticketRowsHtml = tickets.length === 0
                 ? '<div style="font-size:10px;color:#64748b;padding:8px;background:#080a0c;border:1px solid #1f242d;border-radius:4px;">No support tickets logged yet.</div>'
-                : tickets.slice(0, 4).map((t) => {
+                : tickets.slice(0, 6).map((t) => {
                     const stColor = t.Status === 'RESOLVED' ? '#10b981' : (t.Status === 'IN_PROGRESS' ? '#38bdf8' : '#ffb800');
                     return `
                         <div style="padding:7px 9px;background:#080a0c;border:1px solid #1f242d;border-radius:4px;margin-bottom:6px;">
@@ -1425,88 +1647,69 @@
                     `;
                 }).join('');
 
-            drawer.innerHTML = `
-                <div class="mcnc-auth-card" style="max-width:560px;max-height:92vh;overflow-y:auto;border-color:#DAA520;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #1f242d;padding-bottom:10px;">
+            const tab04Html = `
+                <form id="mcnc-support-form" style="margin-bottom:14px;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                         <div>
-                            <div class="mcnc-auth-title" style="margin:0;">CLIENT ACCOUNT &amp; SUPPORT // ${escHtml(u.tenantId).toUpperCase()}</div>
-                            <div style="font-size:10px;color:#94A3B8;margin-top:2px;">Host: ${escHtml(u.hostingMode)} | Support: support@rhythmtradingco.com</div>
+                            <label class="mcnc-auth-label" for="mcnc-sup-cat">Category</label>
+                            <select id="mcnc-sup-cat" class="mcnc-auth-input" style="margin-bottom:8px;">
+                                <option value="BILLING">Billing / PayFast</option>
+                                <option value="STORAGE_CREDITS">Storage / Compute Credits</option>
+                                <option value="VPS_MIGRATION">VPS Migration / Hosting</option>
+                                <option value="TECHNICAL">Technical Support</option>
+                                <option value="GENERAL">General Inquiry</option>
+                            </select>
                         </div>
-                        <span class="mcnc-hud-badge" style="color:#ffb800;border-color:#DAA520;">${escHtml(u.planTier)}</span>
-                    </div>
-
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
-                        <div style="background:#080a0c;border:1px solid #1f242d;border-radius:4px;padding:9px;">
-                            <div style="font-size:9.5px;color:#94A3B8;text-transform:uppercase;">Billing Status</div>
-                            <div style="font-size:12px;font-weight:800;color:${billingBadgeColor};margin-top:2px;">${escHtml(u.billingStatus)}</div>
-                        </div>
-                        <div style="background:#080a0c;border:1px solid #1f242d;border-radius:4px;padding:9px;">
-                            <div style="font-size:9.5px;color:#94A3B8;text-transform:uppercase;">Next PayFast Cycle</div>
-                            <div style="font-size:11px;font-weight:700;color:#E2E8F0;margin-top:2px;">${escHtml(nextCycleLabel)}</div>
+                        <div>
+                            <label class="mcnc-auth-label" for="mcnc-sup-email">Your Reply Email</label>
+                            <input id="mcnc-sup-email" class="mcnc-auth-input" type="email" value="${escHtml(u.contactEmail || u.customerEmail || '')}" placeholder="you@example.com" style="margin-bottom:8px;" />
                         </div>
                     </div>
+                    <label class="mcnc-auth-label" for="mcnc-sup-subj">Subject</label>
+                    <input id="mcnc-sup-subj" class="mcnc-auth-input" type="text" placeholder="How can we assist you?" required style="margin-bottom:8px;" />
+                    <label class="mcnc-auth-label" for="mcnc-sup-msg">Message (Dispatched to support@rhythmtradingco.com)</label>
+                    <textarea id="mcnc-sup-msg" class="mcnc-auth-input" rows="3" placeholder="Describe your request..." required style="margin-bottom:8px;resize:vertical;"></textarea>
+                    <button id="mcnc-sup-submit" type="submit" class="mcnc-auth-btn">DISPATCH SUPPORT TICKET</button>
+                    <div id="mcnc-sup-status" class="mcnc-auth-err" style="margin-top:6px;"></div>
+                </form>
 
-                    <div style="margin-bottom:12px;">
-                        <div style="display:flex;justify-content:space-between;font-size:11px;color:#C5BD9F;margin-bottom:4px;">
-                            <span>DISK STORAGE</span>
-                            <span>${u.diskUsedMb} MB / ${u.diskQuotaMb} MB (${diskPct}%)</span>
+                <div>
+                    <div class="mcnc-auth-label" style="margin-bottom:6px;">YOUR SUPPORT TICKET LEDGER (${tickets.length})</div>
+                    <div style="max-height:150px;overflow-y:auto;">${ticketRowsHtml}</div>
+                </div>
+            `;
+
+            const activePanelHtml = activeTab === 'BILLING'
+                ? tab02Html
+                : activeTab === 'STORAGE'
+                    ? tab03Html
+                    : activeTab === 'SUPPORT'
+                        ? tab04Html
+                        : tab01Html;
+
+            drawer.innerHTML = `
+                <div class="mcnc-auth-card" style="max-width:650px;max-height:92vh;overflow-y:auto;border-color:#DAA520;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid #1f242d;padding-bottom:10px;">
+                        <div>
+                            <div class="mcnc-auth-title" style="margin:0;">CLIENT BACK-OFFICE // ${escHtml(u.displayName || u.tenantId).toUpperCase()}</div>
+                            <div style="font-size:10px;color:#94A3B8;margin-top:2px;">Workspace: ${escHtml(u.tenantId)} • Node: ${escHtml(u.hostingMode)} • Plan: ${escHtml(u.planTier)}</div>
                         </div>
-                        <div style="height:6px;background:#14171c;border-radius:3px;overflow:hidden;">
-                            <div style="height:100%;width:${diskPct}%;background:${diskColor};"></div>
-                        </div>
+                        <span class="mcnc-hud-badge" style="color:${billingBadgeColor};border-color:${billingBadgeColor};">${escHtml(u.billingStatus)}</span>
                     </div>
 
-                    <div style="margin-bottom:12px;">
-                        <div style="display:flex;justify-content:space-between;font-size:11px;color:#C5BD9F;margin-bottom:4px;">
-                            <span>AI COMPUTE CREDITS</span>
-                            <span style="color:#10b981;font-weight:700;">${creditDisplay}</span>
-                        </div>
-                        <div style="font-size:10px;color:#94A3B8;">Spent this cycle: $${Number(u.creditsUsedUsd || 0).toFixed(4)} | Tokens metered: ${Number(u.totalTokensUsed || 0).toLocaleString()}</div>
+                    <div class="mcnc-portal-tabs">
+                        <button type="button" class="mcnc-portal-tab ${activeTab === 'PROFILE' ? 'active' : ''}" data-ptab="PROFILE">01 PROFILE</button>
+                        <button type="button" class="mcnc-portal-tab ${activeTab === 'BILLING' ? 'active' : ''}" data-ptab="BILLING">02 PLAN &amp; VPS</button>
+                        <button type="button" class="mcnc-portal-tab ${activeTab === 'STORAGE' ? 'active' : ''}" data-ptab="STORAGE">03 STORAGE &amp; AI</button>
+                        <button type="button" class="mcnc-portal-tab ${activeTab === 'SUPPORT' ? 'active' : ''}" data-ptab="SUPPORT">04 SUPPORT (${tickets.length})</button>
                     </div>
 
-                    <div style="margin-bottom:16px;">
-                        <div style="display:flex;justify-content:space-between;font-size:11px;color:#C5BD9F;margin-bottom:4px;">
-                            <span>MEDIA RENDER QUOTA</span>
-                            <span>${u.rendersUsed} / ${u.rendersLimit} CLIPS</span>
-                        </div>
-                        <div style="height:6px;background:#14171c;border-radius:3px;overflow:hidden;">
-                            <div style="height:100%;width:${renderPct}%;background:#ffb800;"></div>
-                        </div>
+                    <div id="mcnc-portal-body">
+                        ${activePanelHtml}
                     </div>
 
-                    <div style="border-top:1px solid #1f242d;padding-top:14px;margin-bottom:14px;">
-                        <div class="mcnc-auth-title" style="font-size:11px;margin-bottom:8px;">CONTACT SUPPORT (support@rhythmtradingco.com)</div>
-                        <form id="mcnc-support-form">
-                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                                <div>
-                                    <label class="mcnc-auth-label" for="mcnc-sup-cat">Category</label>
-                                    <select id="mcnc-sup-cat" class="mcnc-auth-input" style="margin-bottom:10px;">
-                                        <option value="BILLING">Billing / PayFast</option>
-                                        <option value="CREDITS">Credit Top-Up / Quota</option>
-                                        <option value="TECHNICAL">Technical Support</option>
-                                        <option value="GENERAL">General Inquiry</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="mcnc-auth-label" for="mcnc-sup-email">Your Reply Email</label>
-                                    <input id="mcnc-sup-email" class="mcnc-auth-input" type="email" value="${escHtml(u.customerEmail || '')}" placeholder="you@example.com" style="margin-bottom:10px;" />
-                                </div>
-                            </div>
-                            <label class="mcnc-auth-label" for="mcnc-sup-subj">Subject</label>
-                            <input id="mcnc-sup-subj" class="mcnc-auth-input" type="text" placeholder="e.g. Request storage upgrade or help with Tab 11" required style="margin-bottom:10px;" />
-                            <label class="mcnc-auth-label" for="mcnc-sup-msg">Message</label>
-                            <textarea id="mcnc-sup-msg" class="mcnc-auth-input" rows="3" placeholder="Describe how we can help..." required style="margin-bottom:10px;resize:vertical;"></textarea>
-                            <button id="mcnc-sup-submit" type="submit" class="mcnc-auth-btn">SUBMIT SUPPORT TICKET</button>
-                            <div id="mcnc-sup-status" class="mcnc-auth-err"></div>
-                        </form>
-                    </div>
-
-                    <div style="margin-bottom:12px;">
-                        <div class="mcnc-auth-label" style="margin-bottom:6px;">YOUR RECENT TICKETS (${tickets.length})</div>
-                        ${ticketRowsHtml}
-                    </div>
-
-                    <button id="mcnc-usage-close" type="button" class="mcnc-hud-btn" style="width:100%;padding:8px;">CLOSE</button>
+                    <div id="mcnc-checkout-feedback" class="mcnc-auth-err" style="margin-top:8px;"></div>
+                    <button id="mcnc-usage-close" type="button" class="mcnc-hud-btn" style="width:100%;margin-top:10px;padding:8px;">CLOSE BACK-OFFICE</button>
                 </div>
             `;
 
@@ -1514,43 +1717,223 @@
                 drawer.style.display = 'none';
             });
 
-            document.getElementById('mcnc-support-form').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const btn = document.getElementById('mcnc-sup-submit');
-                const statusEl = document.getElementById('mcnc-sup-status');
-                statusEl.style.color = '#ef4444';
-                statusEl.textContent = '';
-                btn.disabled = true;
-                btn.textContent = 'DISPATCHING...';
-
-                try {
-                    const payload = {
-                        category: document.getElementById('mcnc-sup-cat').value,
-                        email: document.getElementById('mcnc-sup-email').value.trim(),
-                        subject: document.getElementById('mcnc-sup-subj').value.trim(),
-                        message: document.getElementById('mcnc-sup-msg').value.trim()
-                    };
-                    const r = await window.fetch(API_BASE + '/api/support/tickets', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    const d = await r.json();
-                    if (!r.ok || !d.success) {
-                        statusEl.textContent = d.error || 'Could not submit ticket.';
-                        btn.disabled = false;
-                        btn.textContent = 'SUBMIT SUPPORT TICKET';
-                        return;
-                    }
-                    statusEl.style.color = '#10b981';
-                    statusEl.textContent = `Ticket ${d.ticketId} logged! (${d.emailNote})`;
-                    setTimeout(() => openClientAccountPortal(user), 1100);
-                } catch (err) {
-                    statusEl.textContent = 'Error: ' + err.message;
-                    btn.disabled = false;
-                    btn.textContent = 'SUBMIT SUPPORT TICKET';
-                }
+            drawer.querySelectorAll('.mcnc-portal-tab').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    openClientAccountPortal(user, btn.getAttribute('data-ptab'));
+                });
             });
+
+            // PayFast checkout triggers (plans & storage/credit add-ons)
+            drawer.querySelectorAll('.mcnc-checkout-trigger').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const fb = document.getElementById('mcnc-checkout-feedback');
+                    fb.style.color = '#38bdf8';
+                    fb.textContent = 'Generating signed PayFast checkout link...';
+                    try {
+                        const r = await window.fetch(API_BASE + '/api/support/checkout-link', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                kind: btn.getAttribute('data-kind'),
+                                itemId: btn.getAttribute('data-id')
+                            })
+                        });
+                        const d = await r.json();
+                        if (!r.ok || !d.success || !d.checkoutUrl) {
+                            fb.style.color = '#ef4444';
+                            fb.textContent = d.error || 'Could not generate PayFast checkout link.';
+                            return;
+                        }
+                        fb.style.color = '#10b981';
+                        fb.textContent = 'Opening PayFast Secure Checkout in a new tab...';
+                        window.open(d.checkoutUrl, '_blank', 'noopener');
+                    } catch (err) {
+                        fb.style.color = '#ef4444';
+                        fb.textContent = 'Error: ' + err.message;
+                    }
+                });
+            });
+
+            // Tab 01: Profile save & Login-only Avatar handlers
+            const profForm = document.getElementById('mcnc-profile-form');
+            if (profForm) {
+                profForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const msgEl = document.getElementById('mcnc-prof-msg');
+                    msgEl.style.color = '#38bdf8';
+                    msgEl.textContent = 'Saving profile...';
+                    try {
+                        const r = await window.fetch(API_BASE + '/api/support/profile', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                displayName: document.getElementById('mcnc-prof-display').value.trim(),
+                                businessName: document.getElementById('mcnc-prof-biz').value.trim(),
+                                contactEmail: document.getElementById('mcnc-prof-email').value.trim(),
+                                phoneNumber: document.getElementById('mcnc-prof-phone').value.trim(),
+                                timezone: document.getElementById('mcnc-prof-tz').value
+                            })
+                        });
+                        const d = await r.json();
+                        if (!r.ok || !d.success) {
+                            msgEl.style.color = '#ef4444';
+                            msgEl.textContent = d.error || 'Failed to save profile.';
+                            return;
+                        }
+                        msgEl.style.color = '#10b981';
+                        msgEl.textContent = 'Profile saved cleanly.';
+                    } catch (err) {
+                        msgEl.style.color = '#ef4444';
+                        msgEl.textContent = 'Error: ' + err.message;
+                    }
+                });
+
+                const pwdBtn = document.getElementById('mcnc-prof-pwd-btn');
+                if (pwdBtn) {
+                    pwdBtn.addEventListener('click', () => {
+                        drawer.style.display = 'none';
+                        document.getElementById('mcnc-pwd-modal').style.display = 'flex';
+                    });
+                }
+
+                const avUploadBtn = document.getElementById('mcnc-avatar-upload-btn');
+                if (avUploadBtn) {
+                    avUploadBtn.addEventListener('click', () => {
+                        const fileInp = document.getElementById('mcnc-avatar-file');
+                        const avMsg = document.getElementById('mcnc-avatar-msg');
+                        const file = fileInp && fileInp.files && fileInp.files[0];
+                        if (!file) {
+                            avMsg.style.color = '#ef4444';
+                            avMsg.textContent = 'Choose a PNG, JPG, or WEBP image first.';
+                            return;
+                        }
+                        if (file.size > 512 * 1024) {
+                            avMsg.style.color = '#ef4444';
+                            avMsg.textContent = 'Image exceeds 512 KB limit.';
+                            return;
+                        }
+                        const reader = new FileReader();
+                        reader.onload = async () => {
+                            try {
+                                avMsg.style.color = '#38bdf8';
+                                avMsg.textContent = 'Uploading login-screen avatar...';
+                                const r = await window.fetch(API_BASE + '/api/support/avatar', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ dataUrl: reader.result })
+                                });
+                                const d = await r.json();
+                                if (!r.ok || !d.success) {
+                                    avMsg.style.color = '#ef4444';
+                                    avMsg.textContent = d.error || 'Upload failed.';
+                                    return;
+                                }
+                                avMsg.style.color = '#10b981';
+                                avMsg.textContent = 'Login-screen avatar updated!';
+                                setTimeout(() => openClientAccountPortal(user, 'PROFILE'), 700);
+                            } catch (err) {
+                                avMsg.style.color = '#ef4444';
+                                avMsg.textContent = 'Error: ' + err.message;
+                            }
+                        };
+                        reader.readAsDataURL(file);
+                    });
+                }
+
+                const avDelBtn = document.getElementById('mcnc-avatar-del-btn');
+                if (avDelBtn) {
+                    avDelBtn.addEventListener('click', async () => {
+                        const avMsg = document.getElementById('mcnc-avatar-msg');
+                        try {
+                            const r = await window.fetch(API_BASE + '/api/support/avatar', { method: 'DELETE' });
+                            const d = await r.json();
+                            if (r.ok && d.success) {
+                                avMsg.style.color = '#10b981';
+                                avMsg.textContent = 'Login-screen avatar removed.';
+                                setTimeout(() => openClientAccountPortal(user, 'PROFILE'), 600);
+                            }
+                        } catch (err) {
+                            avMsg.style.color = '#ef4444';
+                            avMsg.textContent = 'Error: ' + err.message;
+                        }
+                    });
+                }
+            }
+
+            // Tab 02: Self-service Hosting / BYO-VPS form
+            const hostForm = document.getElementById('mcnc-hosting-form');
+            if (hostForm) {
+                hostForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const msgEl = document.getElementById('mcnc-host-msg');
+                    msgEl.style.color = '#38bdf8';
+                    msgEl.textContent = 'Updating hosting node...';
+                    try {
+                        const r = await window.fetch(API_BASE + '/api/support/hosting-mode', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                hostingMode: document.getElementById('mcnc-host-mode').value,
+                                proxyUrl: document.getElementById('mcnc-host-proxy').value.trim()
+                            })
+                        });
+                        const d = await r.json();
+                        if (!r.ok || !d.success) {
+                            msgEl.style.color = '#ef4444';
+                            msgEl.textContent = d.error || 'Could not update hosting mode.';
+                            return;
+                        }
+                        msgEl.style.color = '#10b981';
+                        msgEl.textContent = `Hosting switched to ${d.hostingMode}!`;
+                        setTimeout(() => openClientAccountPortal(user, 'BILLING'), 800);
+                    } catch (err) {
+                        msgEl.style.color = '#ef4444';
+                        msgEl.textContent = 'Error: ' + err.message;
+                    }
+                });
+            }
+
+            // Tab 04: Support ticket submission
+            const supForm = document.getElementById('mcnc-support-form');
+            if (supForm) {
+                supForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const btn = document.getElementById('mcnc-sup-submit');
+                    const statusEl = document.getElementById('mcnc-sup-status');
+                    statusEl.style.color = '#ef4444';
+                    statusEl.textContent = '';
+                    btn.disabled = true;
+                    btn.textContent = 'DISPATCHING...';
+
+                    try {
+                        const payload = {
+                            category: document.getElementById('mcnc-sup-cat').value,
+                            email: document.getElementById('mcnc-sup-email').value.trim(),
+                            subject: document.getElementById('mcnc-sup-subj').value.trim(),
+                            message: document.getElementById('mcnc-sup-msg').value.trim()
+                        };
+                        const r = await window.fetch(API_BASE + '/api/support/tickets', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        const d = await r.json();
+                        if (!r.ok || !d.success) {
+                            statusEl.textContent = d.error || 'Could not submit ticket.';
+                            btn.disabled = false;
+                            btn.textContent = 'DISPATCH SUPPORT TICKET';
+                            return;
+                        }
+                        statusEl.style.color = '#10b981';
+                        statusEl.textContent = `Ticket ${d.ticketId} logged! (${d.emailNote})`;
+                        setTimeout(() => openClientAccountPortal(user, 'SUPPORT'), 1000);
+                    } catch (err) {
+                        statusEl.textContent = 'Error: ' + err.message;
+                        btn.disabled = false;
+                        btn.textContent = 'DISPATCH SUPPORT TICKET';
+                    }
+                });
+            }
         } catch (err) {
             drawer.innerHTML = `<div class="mcnc-auth-card"><div class="mcnc-auth-err">${escHtml(err.message)}</div><button type="button" class="mcnc-hud-btn" style="margin-top:10px;" onclick="document.getElementById('mcnc-usage-drawer').style.display='none'">CLOSE</button></div>`;
         }
@@ -1721,6 +2104,7 @@
                     return;
                 }
                 window.history.replaceState({}, document.title, '/');
+                localStorage.setItem(LAST_LOGIN_USER_KEY, data.user.username || username);
                 sessionStorage.setItem(TOKEN_KEY, data.token);
                 sessionStorage.setItem(USER_KEY, JSON.stringify(data.user));
                 sessionStorage.setItem(TARGET_TENANT_KEY, data.user.tenantId);

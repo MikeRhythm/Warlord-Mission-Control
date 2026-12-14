@@ -1,4 +1,4 @@
-// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC_V2\src\components\OwnerHQModal.jsx
+﻿// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC_V2\src\components\OwnerHQModal.jsx
 import React, { useState, useEffect, useCallback } from 'react';
 
 function getAuthHeaders() {
@@ -39,6 +39,7 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [busyUserId, setBusyUserId] = useState('');
+  const [busyTicketId, setBusyTicketId] = useState('');
   const [sentinelRunning, setSentinelRunning] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [filterMode, setFilterMode] = useState('ALL');
@@ -125,6 +126,27 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
     }
   };
 
+  const handleTicketStatus = async (ticketId, status) => {
+    setBusyTicketId(ticketId);
+    try {
+      const res = await fetch('/api/owner-hq/tickets/status', {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ ticketId, status })
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        await fetchOverview();
+      } else {
+        setErrorMsg(json.error || 'Failed to update ticket status');
+      }
+    } catch (err) {
+      setErrorMsg(err.message);
+    } finally {
+      setBusyTicketId('');
+    }
+  };
+
   const handleRunSentinel = async () => {
     setSentinelRunning(true);
     try {
@@ -174,12 +196,14 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
     byoVpsCount: 0,
     mrrZar: 0,
     atRiskZar: 0,
-    abandonedCheckoutsCount: 0
+    abandonedCheckoutsCount: 0,
+    openTicketsCount: 0
   };
   const contabo = data?.contabo || { configured: false, online: false, maxTenants: 10 };
   const alerts = data?.alerts || [];
   const sentinel = data?.sentinel || {};
   const allClients = data?.clients || [];
+  const allTickets = data?.supportTickets || [];
 
   const focusedClient = focusedTenant
     ? allClients.find(
@@ -188,6 +212,12 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
           (c.username || '').toLowerCase() === focusedTenant.toLowerCase()
       )
     : null;
+
+  const focusedClientTickets = focusedClient
+    ? allTickets.filter(
+        (t) => String(t.Tenant_ID || '').toLowerCase() === String(focusedClient.tenantId || '').toLowerCase()
+      )
+    : [];
 
   const clients = allClients.filter((c) => {
     if (filterMode === 'ALL') return true;
@@ -219,6 +249,115 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
       default:
         return { bg: 'rgba(148,163,184,0.14)', border: '#475569', color: '#cbd5e1' };
     }
+  };
+
+  const renderTicketList = (ticketsList, emptyText) => {
+    if (!ticketsList || ticketsList.length === 0) {
+      return (
+        <div style={{ color: '#64748b', fontSize: '10px', padding: '10px', backgroundColor: '#0b1019', border: '1px solid #182232', borderRadius: '4px' }}>
+          {emptyText}
+        </div>
+      );
+    }
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', maxHeight: '230px', overflowY: 'auto' }}>
+        {ticketsList.map((t) => {
+          const st = String(t.Status || 'OPEN').toUpperCase();
+          const stColor = st === 'RESOLVED' ? '#10b981' : st === 'IN_PROGRESS' ? '#38bdf8' : '#ffb800';
+          return (
+            <div
+              key={t.Ticket_ID}
+              style={{
+                backgroundColor: '#0b1019',
+                border: `1px solid ${stColor}55`,
+                borderRadius: '4px',
+                padding: '9px 11px',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'flex-start',
+                gap: '12px',
+                flexWrap: 'wrap'
+              }}
+            >
+              <div style={{ flex: 1, minWidth: '240px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <span style={{ color: stColor, fontSize: '10px', fontWeight: 800 }}>[{st}]</span>
+                  <span style={{ color: '#FFE082', fontSize: '10.5px', fontWeight: 800 }}>{t.Ticket_ID}</span>
+                  <span style={{ color: '#F8FAFC', fontSize: '10.5px', fontWeight: 700 }}>{t.Subject}</span>
+                </div>
+                <div style={{ color: '#94a3b8', fontSize: '9.5px', marginTop: '3px' }}>
+                  Tenant: <strong style={{ color: '#cbd5e1' }}>{t.Tenant_ID}</strong> ({t.Username}) • Category: {t.Category} •{' '}
+                  {t.Email ? `Reply: ${t.Email} • ` : ''}
+                  {t.Email_Dispatched ? 'SMTP Dispatched' : 'Local Only'} • {t.Created_At ? new Date(t.Created_At).toLocaleString() : ''}
+                </div>
+                <div style={{ color: '#cbd5e1', fontSize: '10px', marginTop: '5px', whiteSpace: 'pre-wrap', lineHeight: 1.45 }}>
+                  {t.Message}
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                {st !== 'IN_PROGRESS' && st !== 'RESOLVED' && (
+                  <button
+                    type="button"
+                    disabled={busyTicketId === t.Ticket_ID}
+                    onClick={() => handleTicketStatus(t.Ticket_ID, 'IN_PROGRESS')}
+                    style={{
+                      padding: '4px 8px',
+                      borderRadius: '3px',
+                      border: '1px solid #38bdf8',
+                      backgroundColor: 'rgba(56,189,248,0.16)',
+                      color: '#7dd3fc',
+                      fontSize: '9px',
+                      fontWeight: 800,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    IN PROGRESS
+                  </button>
+                )}
+                {st !== 'RESOLVED' ? (
+                  <button
+                    type="button"
+                    disabled={busyTicketId === t.Ticket_ID}
+                    onClick={() => handleTicketStatus(t.Ticket_ID, 'RESOLVED')}
+                    style={{
+                      padding: '4px 8px',
+                      borderRadius: '3px',
+                      border: '1px solid #10b981',
+                      backgroundColor: 'rgba(16,185,129,0.20)',
+                      color: '#6ee7b7',
+                      fontSize: '9px',
+                      fontWeight: 800,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    RESOLVE
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={busyTicketId === t.Ticket_ID}
+                    onClick={() => handleTicketStatus(t.Ticket_ID, 'OPEN')}
+                    style={{
+                      padding: '4px 8px',
+                      borderRadius: '3px',
+                      border: '1px solid #f59e0b',
+                      backgroundColor: 'rgba(245,158,11,0.16)',
+                      color: '#fcd34d',
+                      fontSize: '9px',
+                      fontWeight: 800,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    REOPEN
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
   };
 
   return (
@@ -472,6 +611,13 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
                 </button>
               </div>
             </div>
+
+            <div style={{ backgroundColor: '#06090f', border: '1px solid #1e293b', borderRadius: '5px', padding: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{ color: '#FFE082', fontSize: '11px', fontWeight: 800, letterSpacing: '0.8px' }}>
+                CLIENT SUPPORT TICKETS ({focusedClientTickets.length})
+              </div>
+              {renderTicketList(focusedClientTickets, 'No support tickets logged for this client.')}
+            </div>
           </div>
         ) : (
           <>
@@ -503,9 +649,9 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
                   color: summary.overdueOrUnpaidCount > 0 ? '#ef4444' : '#94a3b8'
                 },
                 {
-                  label: 'HOSTING SPLIT',
+                  label: 'HOSTING / TICKETS',
                   value: `${summary.contaboHostedCount} FR / ${summary.byoVpsCount} BYO`,
-                  sub: 'Contabo France vs BYO-VPS',
+                  sub: `${summary.openTicketsCount || 0} open support ticket(s)`,
                   color: '#C5BD9F'
                 }
               ].map((kpi, idx) => (
@@ -952,6 +1098,26 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
                   </tbody>
                 </table>
               </div>
+            </div>
+
+            {/* CLIENT SUPPORT TICKETS LEDGER */}
+            <div
+              style={{
+                backgroundColor: '#06090f',
+                border: '1px solid #1e293b',
+                borderRadius: '5px',
+                padding: '13px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px'
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ color: '#FFE082', fontSize: '11px', fontWeight: 800, letterSpacing: '0.8px' }}>
+                  CLIENT SUPPORT TICKETS // support@rhythmtradingco.com ({summary.openTicketsCount || 0} OPEN / {allTickets.length} TOTAL)
+                </div>
+              </div>
+              {renderTicketList(allTickets, 'No client support tickets logged yet.')}
             </div>
           </>
         )}

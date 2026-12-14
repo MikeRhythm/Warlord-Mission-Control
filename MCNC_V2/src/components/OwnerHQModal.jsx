@@ -380,7 +380,7 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
         onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%',
-          maxWidth: focusedClient ? '920px' : '1380px',
+          maxWidth: focusedClient ? '940px' : '1380px',
           maxHeight: '93vh',
           overflowY: 'auto',
           backgroundColor: '#090d14',
@@ -419,7 +419,7 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
                   letterSpacing: '1.2px'
                 }}
               >
-                {focusedClient ? `CLIENT DOSSIER // ${focusedClient.username.toUpperCase()}` : 'EXEC_ADMIN // SOVEREIGN COMMAND'}
+                {focusedClient ? `CLIENT DOSSIER // ${(focusedClient.displayName || focusedClient.username).toUpperCase()}` : 'EXEC_ADMIN // SOVEREIGN COMMAND'}
               </span>
               <span style={{ color: '#64748b', fontSize: '10.5px' }}>
                 {data?.generatedAt ? `SYNCED: ${new Date(data.generatedAt).toLocaleTimeString()}` : 'CONNECTING...'}
@@ -427,7 +427,7 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
             </div>
             <div style={{ color: '#F8FAFC', fontSize: '1.15rem', fontWeight: 800, marginTop: '4px', letterSpacing: '0.6px' }}>
               {focusedClient
-                ? `HQ // ${focusedClient.username.toUpperCase()} — Focused Client Account & Support View`
+                ? `HQ // ${(focusedClient.displayName || focusedClient.username).toUpperCase()} — Focused Client Account & Support View`
                 : 'HQ // MIKE — Client Billing, Kill-Switch & Contabo France Cockpit'}
             </div>
           </div>
@@ -533,14 +533,33 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px' }}>
               {[
                 { label: 'PLAN TIER', value: focusedClient.planTier, sub: `R ${focusedClient.monthlyZar}/mo`, color: '#DAA520' },
-                { label: 'BILLING STATUS', value: focusedClient.billingStatus, sub: focusedClient.daysSincePayment !== null ? `Paid ${focusedClient.daysSincePayment}d ago` : 'No PayFast cycle yet', color: badgeStyle(focusedClient.billingStatus).color },
-                { label: 'HOSTING NODE', value: focusedClient.hostingMode, sub: 'Toggle below to reassign', color: '#38bdf8' },
-                { label: 'DISK USAGE', value: `${focusedClient.diskUsedMb} MB`, sub: `of ${focusedClient.storageQuotaMb} MB quota`, color: '#10b981' }
+                {
+                  label: 'BILLING STATUS',
+                  value: focusedClient.billingStatus,
+                  sub: focusedClient.nextBillingDate
+                    ? `Next cycle: ${focusedClient.nextBillingDate}`
+                    : focusedClient.daysSincePayment !== null
+                    ? `Paid ${focusedClient.daysSincePayment}d ago`
+                    : 'No PayFast cycle yet',
+                  color: badgeStyle(focusedClient.billingStatus).color
+                },
+                {
+                  label: 'HOSTING NODE',
+                  value: focusedClient.hostingMode,
+                  sub: focusedClient.proxyUrl ? focusedClient.proxyUrl : 'Toggle below to reassign',
+                  color: '#38bdf8'
+                },
+                {
+                  label: 'DISK & CREDITS',
+                  value: `${focusedClient.diskUsedMb} / ${focusedClient.storageQuotaMb} MB`,
+                  sub: `AI Credits: $${Number(focusedClient.creditBalanceUsd || 0).toFixed(2)}`,
+                  color: '#10b981'
+                }
               ].map((card, i) => (
                 <div key={i} style={{ backgroundColor: '#06090f', border: `1px solid ${card.color}55`, borderRadius: '5px', padding: '12px' }}>
                   <div style={{ fontSize: '9.5px', color: '#94a3b8', fontWeight: 700 }}>{card.label}</div>
                   <div style={{ fontSize: '1.08rem', color: card.color, fontWeight: 900, marginTop: '4px' }}>{card.value}</div>
-                  <div style={{ fontSize: '9.5px', color: '#64748b', marginTop: '3px' }}>{card.sub}</div>
+                  <div style={{ fontSize: '9.5px', color: '#64748b', marginTop: '3px', wordBreak: 'break-all' }}>{card.sub}</div>
                 </div>
               ))}
             </div>
@@ -548,10 +567,14 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
             <div style={{ backgroundColor: '#06090f', border: '1px solid #1e293b', borderRadius: '5px', padding: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
               <div>
                 <div style={{ color: '#F8FAFC', fontSize: '11.5px', fontWeight: 800 }}>
-                  ACCOUNT DETAILS // {focusedClient.username} ({focusedClient.tenantId})
+                  ACCOUNT DETAILS // {focusedClient.displayName || focusedClient.username} ({focusedClient.tenantId})
+                  {focusedClient.businessName ? ` • ${focusedClient.businessName}` : ''}
                 </div>
                 <div style={{ color: '#94a3b8', fontSize: '10.5px', marginTop: '4px' }}>
-                  Email: {focusedClient.customerEmail || 'Not recorded'} • Last Seen: {focusedClient.lastLogin ? new Date(focusedClient.lastLogin).toLocaleString() : 'Never'}
+                  Email: {focusedClient.customerEmail || 'Not recorded'}
+                  {focusedClient.phoneNumber ? ` • Phone: ${focusedClient.phoneNumber}` : ''}
+                  {focusedClient.timezone ? ` • TZ: ${focusedClient.timezone}` : ''}
+                  {' '}• Last Seen: {focusedClient.lastLogin ? new Date(focusedClient.lastLogin).toLocaleString() : 'Never'}
                 </div>
               </div>
 
@@ -957,11 +980,11 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '10.5px', textAlign: 'left' }}>
                   <thead>
                     <tr style={{ borderBottom: '1px solid #1e293b', color: '#94a3b8', fontSize: '9.5px' }}>
-                      <th style={{ padding: '8px' }}>CLIENT / TENANT</th>
+                      <th style={{ padding: '8px' }}>CLIENT / CONTACT</th>
                       <th style={{ padding: '8px' }}>PLAN &amp; MRR</th>
                       <th style={{ padding: '8px' }}>HOSTING NODE</th>
                       <th style={{ padding: '8px' }}>BILLING STATUS</th>
-                      <th style={{ padding: '8px' }}>DISK / QUOTA</th>
+                      <th style={{ padding: '8px' }}>DISK / CREDITS</th>
                       <th style={{ padding: '8px' }}>LAST SEEN</th>
                       <th style={{ padding: '8px', textAlign: 'right' }}>ACCESS CONTROL</th>
                     </tr>
@@ -985,11 +1008,16 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
                               style={{ color: '#F8FAFC', fontWeight: 800, cursor: isExec ? 'default' : 'pointer', textDecoration: isExec ? 'none' : 'underline dotted #475569' }}
                               title={isExec ? '' : 'Click to open focused client dossier'}
                             >
-                              {c.username}{' '}
+                              {c.displayName || c.username}{' '}
                               <span style={{ color: '#64748b', fontWeight: 400 }}>({c.tenantId})</span>
                             </div>
-                            {c.customerEmail && (
-                              <div style={{ color: '#64748b', fontSize: '9.5px' }}>{c.customerEmail}</div>
+                            {c.businessName && (
+                              <div style={{ color: '#DAA520', fontSize: '9.5px', fontWeight: 700 }}>{c.businessName}</div>
+                            )}
+                            {(c.customerEmail || c.phoneNumber) && (
+                              <div style={{ color: '#64748b', fontSize: '9.5px' }}>
+                                {[c.customerEmail, c.phoneNumber].filter(Boolean).join(' • ')}
+                              </div>
                             )}
                           </td>
 
@@ -1004,30 +1032,37 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
                             {isExec ? (
                               <span style={{ color: '#DAA520', fontWeight: 700 }}>BASE-1-MASTER</span>
                             ) : (
-                              <button
-                                type="button"
-                                disabled={busyUserId === c.userId}
-                                onClick={() => handleToggleHosting(c)}
-                                title="Click to switch hosting classification between CONTABO-FR and BYO-VPS"
-                                style={{
-                                  padding: '3px 8px',
-                                  borderRadius: '3px',
-                                  border:
-                                    c.hostingMode === 'CONTABO-FR'
-                                      ? '1px solid #38bdf8'
-                                      : '1px solid #a78bfa',
-                                  backgroundColor:
-                                    c.hostingMode === 'CONTABO-FR'
-                                      ? 'rgba(56,189,248,0.14)'
-                                      : 'rgba(167,139,250,0.14)',
-                                  color: c.hostingMode === 'CONTABO-FR' ? '#7dd3fc' : '#c4b5fd',
-                                  fontSize: '9.5px',
-                                  fontWeight: 800,
-                                  cursor: 'pointer'
-                                }}
-                              >
-                                {c.hostingMode}
-                              </button>
+                              <div>
+                                <button
+                                  type="button"
+                                  disabled={busyUserId === c.userId}
+                                  onClick={() => handleToggleHosting(c)}
+                                  title="Click to switch hosting classification between CONTABO-FR and BYO-VPS"
+                                  style={{
+                                    padding: '3px 8px',
+                                    borderRadius: '3px',
+                                    border:
+                                      c.hostingMode === 'CONTABO-FR'
+                                        ? '1px solid #38bdf8'
+                                        : '1px solid #a78bfa',
+                                    backgroundColor:
+                                      c.hostingMode === 'CONTABO-FR'
+                                        ? 'rgba(56,189,248,0.14)'
+                                        : 'rgba(167,139,250,0.14)',
+                                    color: c.hostingMode === 'CONTABO-FR' ? '#7dd3fc' : '#c4b5fd',
+                                    fontSize: '9.5px',
+                                    fontWeight: 800,
+                                    cursor: 'pointer'
+                                  }}
+                                >
+                                  {c.hostingMode}
+                                </button>
+                                {c.hostingMode === 'BYO-VPS' && c.proxyUrl && (
+                                  <div style={{ color: '#94a3b8', fontSize: '9px', marginTop: '2px', maxWidth: '175px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={c.proxyUrl}>
+                                    {c.proxyUrl}
+                                  </div>
+                                )}
+                              </div>
                             )}
                           </td>
 
@@ -1047,13 +1082,18 @@ export default function OwnerHQModal({ isOpen, onClose, onAlertCountChange }) {
                             </span>
                             {c.daysSincePayment !== null && !isExec && (
                               <div style={{ color: '#64748b', fontSize: '9px', marginTop: '2px' }}>
-                                Paid {c.daysSincePayment}d ago
+                                Paid {c.daysSincePayment}d ago{c.nextBillingDate ? ` • Next ${c.nextBillingDate}` : ''}
                               </div>
                             )}
                           </td>
 
                           <td style={{ padding: '8px', color: '#cbd5e1' }}>
-                            {c.diskUsedMb} / {c.storageQuotaMb} MB
+                            <div>{c.diskUsedMb} / {c.storageQuotaMb} MB</div>
+                            {!isExec && (
+                              <div style={{ color: '#10b981', fontSize: '9px' }}>
+                                Credits: ${Number(c.creditBalanceUsd || 0).toFixed(2)}
+                              </div>
+                            )}
                           </td>
 
                           <td style={{ padding: '8px', color: '#94a3b8', fontSize: '9.5px' }}>

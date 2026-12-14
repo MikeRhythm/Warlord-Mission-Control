@@ -3,6 +3,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const express = require('express');
 const nodemailer = require('nodemailer');
 const { DatabaseSync } = require('node:sqlite');
 
@@ -60,31 +61,94 @@ function computeNextBillingDate(lastPaidAt) {
     return d.toISOString().slice(0, 10);
 }
 
+function getBillingCatalogSnapshot() {
+    return {
+        plans: [
+            {
+                id: 'BYO_49',
+                name: 'BYO-VPS License',
+                amountZar: Number(process.env.PAYFAST_PRICE_BYO_ZAR || 899),
+                quotaMb: 500,
+                hostingMode: 'BYO-VPS',
+                summary: 'Self-hosted on your own Pay-As-You-Go VPS + Bring-Your-Own AI Keys'
+            },
+            {
+                id: 'MANAGED_79',
+                name: 'Managed Contabo France Cloud',
+                amountZar: Number(process.env.PAYFAST_PRICE_MANAGED_ZAR || 1449),
+                quotaMb: 2048,
+                hostingMode: 'CONTABO-FR',
+                summary: 'Zero-setup Managed Contabo France NVMe hosting (2 GB NVMe included)'
+            }
+        ],
+        addons: [
+            {
+                id: 'STORAGE_2GB',
+                type: 'STORAGE',
+                name: '+2 GB Contabo NVMe Storage',
+                amountZar: Number(process.env.PAYFAST_PRICE_STORAGE_2GB_ZAR || 149),
+                addQuotaMb: 2048,
+                addCreditUsd: 0
+            },
+            {
+                id: 'STORAGE_5GB',
+                type: 'STORAGE',
+                name: '+5 GB Contabo NVMe Storage',
+                amountZar: Number(process.env.PAYFAST_PRICE_STORAGE_5GB_ZAR || 299),
+                addQuotaMb: 5120,
+                addCreditUsd: 0
+            },
+            {
+                id: 'CREDITS_200',
+                type: 'CREDITS',
+                name: '+$10 AI Compute Credits',
+                amountZar: Number(process.env.PAYFAST_PRICE_CREDITS_200_ZAR || 200),
+                addQuotaMb: 0,
+                addCreditUsd: 10
+            },
+            {
+                id: 'CREDITS_500',
+                type: 'CREDITS',
+                name: '+$25 AI Compute Credits',
+                amountZar: Number(process.env.PAYFAST_PRICE_CREDITS_500_ZAR || 500),
+                addQuotaMb: 0,
+                addCreditUsd: 25
+            }
+        ]
+    };
+}
+
 module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadcast) {
     const AUTH_DB_PATH = path.join(DATA_PATH, 'MCNC_Auth.db');
     const BILLING_DB_PATH = path.join(DATA_PATH, 'MCNC_Billing.db');
     const TENANTS_ROOT = path.join(DATA_PATH, 'Tenants');
     const SENTINEL_STATE_FILE = path.join(DATA_PATH, 'State', 'hq_sentinel_state.json');
 
-    // Ensure Account_Status, Billing_Notes & Support_Tickets schema exist (Zero-State Migration)
+    // Zero-State Schema Migration for Users & Support_Tickets
     function ensureOwnerHqSchema() {
         if (!fs.existsSync(AUTH_DB_PATH)) return;
         let db;
         try {
             db = new DatabaseSync(AUTH_DB_PATH);
             const cols = db.prepare('PRAGMA table_info(Users)').all().map(c => c.name);
-            if (!cols.includes('Account_Status')) {
-                db.exec("ALTER TABLE Users ADD COLUMN Account_Status TEXT NOT NULL DEFAULT 'ACTIVE'");
+            const userAdditions = [
+                ['Account_Status', "TEXT NOT NULL DEFAULT 'ACTIVE'"],
+                ['Suspended_Reason', "TEXT NOT NULL DEFAULT ''"],
+                ['Suspended_At', "TEXT NOT NULL DEFAULT ''"],
+                ['Hosting_Mode', "TEXT NOT NULL DEFAULT ''"],
+                ['Display_Name', "TEXT NOT NULL DEFAULT ''"],
+                ['Business_Name', "TEXT NOT NULL DEFAULT ''"],
+                ['Contact_Email', "TEXT NOT NULL DEFAULT ''"],
+                ['Phone_Number', "TEXT NOT NULL DEFAULT ''"],
+                ['Timezone', "TEXT NOT NULL DEFAULT 'Africa/Johannesburg'"],
+                ['Avatar_File', "TEXT NOT NULL DEFAULT ''"]
+            ];
+            for (const [colName, colDef] of userAdditions) {
+                if (!cols.includes(colName)) {
+                    db.exec(`ALTER TABLE Users ADD COLUMN ${colName} ${colDef}`);
+                }
             }
-            if (!cols.includes('Suspended_Reason')) {
-                db.exec("ALTER TABLE Users ADD COLUMN Suspended_Reason TEXT NOT NULL DEFAULT ''");
-            }
-            if (!cols.includes('Suspended_At')) {
-                db.exec("ALTER TABLE Users ADD COLUMN Suspended_At TEXT NOT NULL DEFAULT ''");
-            }
-            if (!cols.includes('Hosting_Mode')) {
-                db.exec("ALTER TABLE Users ADD COLUMN Hosting_Mode TEXT NOT NULL DEFAULT ''");
-            }
+
             db.exec(`
                 CREATE TABLE IF NOT EXISTS Support_Tickets (
                     Ticket_ID TEXT PRIMARY KEY,
@@ -174,7 +238,7 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
         }
     }
 
-    // Real-Time Kill-Switch Interceptor (blocks suspended users on login AND active API sessions)
+    // Real-Time Kill-Switch Interceptor
     app.use('/api', (req, res, next) => {
         if (req.path.startsWith('/owner-hq') || req.path.startsWith('/support')) return next();
 
@@ -295,7 +359,8 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
                 users = authDb.prepare(`
                     SELECT User_ID, Username, Role, Tenant_ID, Storage_Quota_MB, Proxy_URL,
                            Plan_Tier, Credit_Balance_USD, Credits_Used_USD, Total_Tokens_Used,
-                           Created_At, Account_Status, Suspended_Reason, Suspended_At, Hosting_Mode
+                           Created_At, Account_Status, Suspended_Reason, Suspended_At, Hosting_Mode,
+                           Display_Name, Business_Name, Contact_Email, Phone_Number, Timezone, Avatar_File
                     FROM Users
                     ORDER BY Created_At ASC
                 `).all();
@@ -352,8 +417,8 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
             const matchingPfSub = pfSubs.find(s => String(s.Tenant_ID || '').toLowerCase() === tenantKey);
             const matchingStripeSub = stripeSubs.find(s => String(s.Tenant_ID || '').toLowerCase() === tenantKey);
             const matchingOrders = pfOrders.filter(o => String(o.tenant_name || '').toLowerCase() === tenantKey);
-            const latestPaidOrder = matchingOrders.find(o => ['COMPLETE', 'PAID', 'ACTIVE'].includes(String(o.status || '').toUpperCase()));
-            const latestPendingOrder = matchingOrders.find(o => String(o.status || '').toUpperCase() === 'PENDING');
+            const latestPaidOrder = matchingOrders.find(o => ['COMPLETE', 'PAID', 'ACTIVE'].includes(String(o.status || '').toUpperCase()) && !String(o.m_payment_id || '').startsWith('MCNC-ADDON-'));
+            const latestPendingOrder = matchingOrders.find(o => String(o.status || '').toUpperCase() === 'PENDING' && !String(o.m_payment_id || '').startsWith('MCNC-ADDON-'));
 
             const resolvedPlan = matchingPfSub?.Plan_Tier
                 || matchingStripeSub?.Plan_Tier
@@ -408,12 +473,25 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
 
             const tenantDir = path.join(TENANTS_ROOT, u.Tenant_ID || u.Username);
             const diskUsedMb = Number((getDirectorySizeBytes(tenantDir) / (1024 * 1024)).toFixed(1));
+            const resolvedEmail = (u.Contact_Email || '').trim()
+                || matchingPfSub?.Customer_Email
+                || matchingStripeSub?.Customer_Email
+                || latestPaidOrder?.email
+                || latestPendingOrder?.email
+                || '';
 
             return {
                 userId: u.User_ID,
                 username: u.Username,
                 role: u.Role,
                 tenantId: u.Tenant_ID,
+                displayName: u.Display_Name || u.Username,
+                businessName: u.Business_Name || '',
+                contactEmail: u.Contact_Email || '',
+                phoneNumber: u.Phone_Number || '',
+                timezone: u.Timezone || 'Africa/Johannesburg',
+                hasAvatar: Boolean(u.Avatar_File),
+                avatarUrl: u.Avatar_File ? `/api/support/avatar/${encodeURIComponent(u.Tenant_ID)}?v=${encodeURIComponent(u.Avatar_File)}` : '',
                 planTier: resolvedPlan,
                 hostingMode,
                 proxyUrl: u.Proxy_URL || '',
@@ -421,7 +499,7 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
                 suspendedReason: u.Suspended_Reason || '',
                 suspendedAt: u.Suspended_At || '',
                 billingStatus,
-                customerEmail: matchingPfSub?.Customer_Email || matchingStripeSub?.Customer_Email || latestPaidOrder?.email || latestPendingOrder?.email || '',
+                customerEmail: resolvedEmail,
                 monthlyZar,
                 lastPaidAt,
                 nextBillingDate,
@@ -683,13 +761,82 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
     }, 15 * 60 * 1000);
 
     // ==========================================
-    // CLIENT SELF-SERVICE ACCOUNT & SUPPORT API
+    // LOGIN-POPUP ONLY AVATAR ENDPOINTS
+    // ==========================================
+    app.get('/api/support/login-avatar', (req, res) => {
+        try {
+            const username = String(req.query.username || '').trim();
+            if (!username || !fs.existsSync(AUTH_DB_PATH)) {
+                return res.json({ success: true, hasAvatar: false, avatarUrl: '' });
+            }
+            ensureOwnerHqSchema();
+            const db = new DatabaseSync(AUTH_DB_PATH);
+            let row = null;
+            try {
+                row = db.prepare(
+                    'SELECT Tenant_ID, Display_Name, Avatar_File FROM Users WHERE LOWER(Username) = LOWER(?) LIMIT 1'
+                ).get(username);
+            } finally {
+                db.close();
+            }
+            if (!row || !row.Avatar_File) {
+                return res.json({ success: true, hasAvatar: false, avatarUrl: '' });
+            }
+            return res.json({
+                success: true,
+                hasAvatar: true,
+                displayName: row.Display_Name || username,
+                avatarUrl: `/api/support/avatar/${encodeURIComponent(row.Tenant_ID)}?v=${encodeURIComponent(row.Avatar_File)}`
+            });
+        } catch (_) {
+            return res.json({ success: true, hasAvatar: false, avatarUrl: '' });
+        }
+    });
+
+    app.get('/api/support/avatar/:tenantId', (req, res) => {
+        try {
+            const safeTenant = String(req.params.tenantId || '').replace(/[^a-zA-Z0-9_-]/g, '');
+            if (!safeTenant || !fs.existsSync(AUTH_DB_PATH)) return res.status(404).end();
+            ensureOwnerHqSchema();
+            const db = new DatabaseSync(AUTH_DB_PATH);
+            let row = null;
+            try {
+                row = db.prepare('SELECT Avatar_File FROM Users WHERE LOWER(Tenant_ID) = LOWER(?) LIMIT 1').get(safeTenant);
+            } finally {
+                db.close();
+            }
+            if (!row || !row.Avatar_File) return res.status(404).end();
+            const safeFile = path.basename(String(row.Avatar_File));
+            const fullPath = path.resolve(TENANTS_ROOT, safeTenant, safeFile);
+            if (!fullPath.startsWith(path.resolve(TENANTS_ROOT)) || !fs.existsSync(fullPath)) {
+                return res.status(404).end();
+            }
+            const ext = path.extname(safeFile).toLowerCase();
+            const mime = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+            res.setHeader('Content-Type', mime);
+            res.setHeader('Cache-Control', 'no-cache');
+            return fs.createReadStream(fullPath).pipe(res);
+        } catch (_) {
+            return res.status(404).end();
+        }
+    });
+
+    // ==========================================
+    // CLIENT SELF-SERVICE BACK-OFFICE API
     // ==========================================
     function getRequestClaims(req) {
         const authHeader = req.headers['authorization'] || '';
         const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
         if (!token) return null;
         return decodeJwtPayloadUnsafe(token);
+    }
+
+    function resolveEffectiveTenant(claims, req) {
+        if (!claims) return '';
+        if (claims.role === 'EXEC_ADMIN' && req.headers['x-target-tenant']) {
+            return String(req.headers['x-target-tenant']).trim();
+        }
+        return String(claims.tenantId || '').trim();
     }
 
     app.get('/api/support/account', (req, res) => {
@@ -699,9 +846,7 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
                 return res.status(401).json({ success: false, error: 'Authentication required.' });
             }
             const snapshot = buildOwnerHqSnapshot();
-            const targetTenant = (claims.role === 'EXEC_ADMIN' && req.headers['x-target-tenant'])
-                ? String(req.headers['x-target-tenant']).trim()
-                : String(claims.tenantId).trim();
+            const targetTenant = resolveEffectiveTenant(claims, req);
 
             const client = snapshot.clients.find(
                 c => String(c.tenantId || '').toLowerCase() === targetTenant.toLowerCase()
@@ -718,11 +863,20 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
             res.json({
                 success: true,
                 account: {
+                    userId: client.userId,
                     tenantId: client.tenantId,
                     username: client.username,
                     role: client.role,
+                    displayName: client.displayName,
+                    businessName: client.businessName,
+                    contactEmail: client.contactEmail,
+                    phoneNumber: client.phoneNumber,
+                    timezone: client.timezone,
+                    hasAvatar: client.hasAvatar,
+                    avatarUrl: client.avatarUrl,
                     planTier: client.planTier,
                     hostingMode: client.hostingMode,
+                    proxyUrl: client.proxyUrl,
                     billingStatus: client.billingStatus,
                     monthlyZar: client.monthlyZar,
                     lastPaidAt: client.lastPaidAt,
@@ -736,8 +890,196 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
                     rendersUsed: 0,
                     rendersLimit: 100
                 },
-                tickets: myTickets
+                tickets: myTickets,
+                catalog: getBillingCatalogSnapshot()
             });
+        } catch (err) {
+            res.status(500).json({ success: false, error: err.message });
+        }
+    });
+
+    app.post('/api/support/profile', (req, res) => {
+        try {
+            const claims = getRequestClaims(req);
+            if (!claims || !claims.tenantId) {
+                return res.status(401).json({ success: false, error: 'Authentication required.' });
+            }
+            ensureOwnerHqSchema();
+            const targetTenant = resolveEffectiveTenant(claims, req);
+            const { displayName = '', businessName = '', contactEmail = '', phoneNumber = '', timezone = 'Africa/Johannesburg' } = req.body || {};
+
+            const cleanDisplay = String(displayName).trim().slice(0, 60);
+            const cleanBiz = String(businessName).trim().slice(0, 80);
+            const cleanEmail = String(contactEmail).trim().slice(0, 120);
+            const cleanPhone = String(phoneNumber).trim().slice(0, 40);
+            const cleanTz = String(timezone || 'Africa/Johannesburg').trim().slice(0, 60);
+
+            const db = new DatabaseSync(AUTH_DB_PATH);
+            try {
+                db.prepare(`
+                    UPDATE Users
+                    SET Display_Name = ?, Business_Name = ?, Contact_Email = ?, Phone_Number = ?, Timezone = ?
+                    WHERE LOWER(Tenant_ID) = LOWER(?)
+                `).run(cleanDisplay, cleanBiz, cleanEmail, cleanPhone, cleanTz, targetTenant);
+
+                db.prepare(
+                    'INSERT INTO Audit_Log (Actor_ID, Target_Tenant, Action, Target_Path, Timestamp) VALUES (?, ?, ?, ?, ?)'
+                ).run(claims.username || targetTenant, targetTenant, 'CLIENT_PROFILE_UPDATED', cleanEmail, new Date().toISOString());
+            } finally {
+                db.close();
+            }
+
+            res.json({ success: true });
+        } catch (err) {
+            res.status(500).json({ success: false, error: err.message });
+        }
+    });
+
+    app.post('/api/support/avatar', express.json({ limit: '2mb' }), (req, res) => {
+        try {
+            const claims = getRequestClaims(req);
+            if (!claims || !claims.tenantId) {
+                return res.status(401).json({ success: false, error: 'Authentication required.' });
+            }
+            const targetTenant = resolveEffectiveTenant(claims, req).replace(/[^a-zA-Z0-9_-]/g, '');
+            const dataUrl = String((req.body && req.body.dataUrl) || '').trim();
+            const match = dataUrl.match(/^data:(image\/(?:png|jpeg|jpg|webp));base64,([A-Za-z0-9+/=]+)$/);
+            if (!match) {
+                return res.status(400).json({ success: false, error: 'Invalid image format. Use PNG, JPG, or WEBP.' });
+            }
+            const mime = match[1];
+            const buf = Buffer.from(match[2], 'base64');
+            if (buf.length > 512 * 1024) {
+                return res.status(400).json({ success: false, error: 'Avatar image must be 512 KB or smaller.' });
+            }
+
+            const ext = mime === 'image/png' ? '.png' : mime === 'image/webp' ? '.webp' : '.jpg';
+            const fileName = `login_avatar_${Date.now()}${ext}`;
+            const tenantDir = path.resolve(TENANTS_ROOT, targetTenant);
+            fs.mkdirSync(tenantDir, { recursive: true });
+
+            // Remove previous login_avatar_* files so only one file remains
+            for (const entry of fs.readdirSync(tenantDir)) {
+                if (entry.startsWith('login_avatar_')) {
+                    try { fs.unlinkSync(path.join(tenantDir, entry)); } catch (_) {}
+                }
+            }
+
+            fs.writeFileSync(path.join(tenantDir, fileName), buf);
+            ensureOwnerHqSchema();
+            const db = new DatabaseSync(AUTH_DB_PATH);
+            try {
+                db.prepare('UPDATE Users SET Avatar_File = ? WHERE LOWER(Tenant_ID) = LOWER(?)').run(fileName, targetTenant);
+            } finally {
+                db.close();
+            }
+
+            res.json({
+                success: true,
+                avatarUrl: `/api/support/avatar/${encodeURIComponent(targetTenant)}?v=${encodeURIComponent(fileName)}`
+            });
+        } catch (err) {
+            res.status(500).json({ success: false, error: err.message });
+        }
+    });
+
+    app.delete('/api/support/avatar', (req, res) => {
+        try {
+            const claims = getRequestClaims(req);
+            if (!claims || !claims.tenantId) {
+                return res.status(401).json({ success: false, error: 'Authentication required.' });
+            }
+            const targetTenant = resolveEffectiveTenant(claims, req).replace(/[^a-zA-Z0-9_-]/g, '');
+            const tenantDir = path.resolve(TENANTS_ROOT, targetTenant);
+            if (fs.existsSync(tenantDir)) {
+                for (const entry of fs.readdirSync(tenantDir)) {
+                    if (entry.startsWith('login_avatar_')) {
+                        try { fs.unlinkSync(path.join(tenantDir, entry)); } catch (_) {}
+                    }
+                }
+            }
+            ensureOwnerHqSchema();
+            const db = new DatabaseSync(AUTH_DB_PATH);
+            try {
+                db.prepare("UPDATE Users SET Avatar_File = '' WHERE LOWER(Tenant_ID) = LOWER(?)").run(targetTenant);
+            } finally {
+                db.close();
+            }
+            res.json({ success: true });
+        } catch (err) {
+            res.status(500).json({ success: false, error: err.message });
+        }
+    });
+
+    app.post('/api/support/hosting-mode', (req, res) => {
+        try {
+            const claims = getRequestClaims(req);
+            if (!claims || !claims.tenantId) {
+                return res.status(401).json({ success: false, error: 'Authentication required.' });
+            }
+            const targetTenant = resolveEffectiveTenant(claims, req);
+            const { hostingMode, proxyUrl = '' } = req.body || {};
+            const mode = String(hostingMode || '').trim().toUpperCase();
+            if (!['CONTABO-FR', 'BYO-VPS'].includes(mode)) {
+                return res.status(400).json({ success: false, error: 'Valid hostingMode (CONTABO-FR | BYO-VPS) required.' });
+            }
+            const cleanProxy = String(proxyUrl || '').trim().slice(0, 240);
+            if (mode === 'BYO-VPS' && cleanProxy && !/^https?:\/\/.+/i.test(cleanProxy)) {
+                return res.status(400).json({ success: false, error: 'BYO-VPS URL must start with http:// or https://' });
+            }
+
+            ensureOwnerHqSchema();
+            const db = new DatabaseSync(AUTH_DB_PATH);
+            try {
+                db.prepare('UPDATE Users SET Hosting_Mode = ?, Proxy_URL = ? WHERE LOWER(Tenant_ID) = LOWER(?)')
+                    .run(mode, mode === 'BYO-VPS' ? cleanProxy : '', targetTenant);
+
+                db.prepare(
+                    'INSERT INTO Audit_Log (Actor_ID, Target_Tenant, Action, Target_Path, Timestamp) VALUES (?, ?, ?, ?, ?)'
+                ).run(claims.username || targetTenant, targetTenant, `CLIENT_HOSTING_${mode}`, cleanProxy, new Date().toISOString());
+            } finally {
+                db.close();
+            }
+
+            if (typeof broadcast === 'function') {
+                broadcast('TRACE', `[CLIENT PORTAL] ${targetTenant} switched hosting to ${mode}`);
+            }
+
+            res.json({ success: true, hostingMode: mode, proxyUrl: mode === 'BYO-VPS' ? cleanProxy : '' });
+        } catch (err) {
+            res.status(500).json({ success: false, error: err.message });
+        }
+    });
+
+    app.post('/api/support/checkout-link', (req, res) => {
+        try {
+            const claims = getRequestClaims(req);
+            if (!claims || !claims.tenantId) {
+                return res.status(401).json({ success: false, error: 'Authentication required.' });
+            }
+            const targetTenant = resolveEffectiveTenant(claims, req);
+            const { kind = 'PLAN', itemId } = req.body || {};
+            const cleanKind = String(kind).trim().toUpperCase();
+            const cleanId = String(itemId || '').trim();
+
+            const snapshot = buildOwnerHqSnapshot();
+            const client = snapshot.clients.find(c => String(c.tenantId || '').toLowerCase() === targetTenant.toLowerCase());
+            const buyerEmail = (client && client.customerEmail) || `${targetTenant.toLowerCase()}@rhythmtradingco.com`;
+            const origin = `${req.protocol}://${req.get('host')}`;
+
+            if (cleanKind === 'ADDON') {
+                if (!['STORAGE_2GB', 'STORAGE_5GB', 'CREDITS_200', 'CREDITS_500'].includes(cleanId)) {
+                    return res.status(400).json({ success: false, error: 'Invalid add-on selection.' });
+                }
+                const checkoutUrl = `${origin}/api/billing/payfast/addon-redirect/${encodeURIComponent(cleanId)}?email=${encodeURIComponent(buyerEmail)}&tenantName=${encodeURIComponent(targetTenant)}`;
+                return res.json({ success: true, checkoutUrl });
+            }
+
+            if (!['BYO_49', 'MANAGED_79'].includes(cleanId)) {
+                return res.status(400).json({ success: false, error: 'Invalid plan selection.' });
+            }
+            const checkoutUrl = `${origin}/api/billing/payfast/redirect/${encodeURIComponent(cleanId)}?email=${encodeURIComponent(buyerEmail)}&tenantName=${encodeURIComponent(targetTenant)}`;
+            return res.json({ success: true, checkoutUrl });
         } catch (err) {
             res.status(500).json({ success: false, error: err.message });
         }
@@ -757,8 +1099,8 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
             ensureOwnerHqSchema();
             const ticketId = `TKT-${Date.now().toString(36).toUpperCase()}`;
             const createdAt = new Date().toISOString();
-            const cleanTenant = String(claims.tenantId).trim();
-            const cleanUser = String(claims.username || claims.tenantId).trim();
+            const cleanTenant = resolveEffectiveTenant(claims, req);
+            const cleanUser = String(claims.username || cleanTenant).trim();
             const cleanCat = String(category).trim().toUpperCase().slice(0, 32);
             const cleanSubj = String(subject).trim().slice(0, 140);
             const cleanMsg = String(message).trim().slice(0, 4000);

@@ -1,3 +1,4 @@
+﻿// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC\PayFast_Billing.js
 'use strict';
 
 const crypto = require('crypto');
@@ -24,6 +25,47 @@ function getPlanCatalog() {
             usdRef: 79,
             quotaMb: 2048,
             description: 'Full 14-Station MCNC Dashboard + Zero-Setup Managed Contabo Hosting (2 GB NVMe)'
+        }
+    };
+}
+
+function getAddonCatalog() {
+    return {
+        STORAGE_2GB: {
+            id: 'STORAGE_2GB',
+            type: 'STORAGE',
+            name: 'MCNC Contabo NVMe Storage +2 GB',
+            amountZar: Number(process.env.PAYFAST_PRICE_STORAGE_2GB_ZAR || 149).toFixed(2),
+            addQuotaMb: 2048,
+            addCreditUsd: 0,
+            description: 'One-time permanent +2048 MB NVMe storage quota expansion for your MCNC tenant workspace'
+        },
+        STORAGE_5GB: {
+            id: 'STORAGE_5GB',
+            type: 'STORAGE',
+            name: 'MCNC Contabo NVMe Storage +5 GB',
+            amountZar: Number(process.env.PAYFAST_PRICE_STORAGE_5GB_ZAR || 299).toFixed(2),
+            addQuotaMb: 5120,
+            addCreditUsd: 0,
+            description: 'One-time permanent +5120 MB NVMe storage quota expansion for your MCNC tenant workspace'
+        },
+        CREDITS_200: {
+            id: 'CREDITS_200',
+            type: 'CREDITS',
+            name: 'MCNC AI Compute Credits (+$10 USD)',
+            amountZar: Number(process.env.PAYFAST_PRICE_CREDITS_200_ZAR || 200).toFixed(2),
+            addQuotaMb: 0,
+            addCreditUsd: 10,
+            description: 'One-time AI Compute Credit top-up (+$10.00 USD) for Elite Pro frontier models'
+        },
+        CREDITS_500: {
+            id: 'CREDITS_500',
+            type: 'CREDITS',
+            name: 'MCNC AI Compute Credits (+$25 USD)',
+            amountZar: Number(process.env.PAYFAST_PRICE_CREDITS_500_ZAR || 500).toFixed(2),
+            addQuotaMb: 0,
+            addCreditUsd: 25,
+            description: 'One-time AI Compute Credit top-up (+$25.00 USD) for Elite Pro frontier models'
         }
     };
 }
@@ -111,11 +153,41 @@ function buildCheckoutEntries(plan, email, tenantName, pf, publicBaseUrl) {
         ['custom_int1', String(plan.quotaMb)],
         ['custom_str1', plan.id],
         ['custom_str2', safeTenant],
+        ['custom_str3', 'SUBSCRIPTION'],
         ['subscription_type', '1'],
         ['billing_date', getNextMonthlyBillingDate()],
         ['recurring_amount', plan.amountZar],
         ['frequency', '3'],
         ['cycles', '0']
+    ];
+
+    const signed = buildSignedPayFastEntries(rawEntries, pf.passphrase);
+    return { mPaymentId, safeTenant, ...signed };
+}
+
+function buildAddonCheckoutEntries(addon, email, tenantName, pf, publicBaseUrl) {
+    const safeTenant = String(tenantName || email.split('@')[0] || 'member')
+        .replace(/[^a-zA-Z0-9_-]/g, '')
+        .slice(0, 24) || 'member';
+    const mPaymentId = `MCNC-ADDON-${addon.id}-${Date.now()}`;
+
+    const rawEntries = [
+        ['merchant_id', pf.merchantId],
+        ['merchant_key', pf.merchantKey],
+        ['return_url', `${publicBaseUrl}/?checkout=success&provider=payfast&addon=${addon.id}`],
+        ['cancel_url', `${publicBaseUrl}/?checkout=cancelled&provider=payfast`],
+        ['notify_url', `${publicBaseUrl}/api/billing/payfast/itn`],
+        ['name_first', safeTenant],
+        ['email_address', email],
+        ['m_payment_id', mPaymentId],
+        ['amount', addon.amountZar],
+        ['item_name', addon.name],
+        ['item_description', addon.description],
+        ['custom_int1', String(addon.addQuotaMb || 0)],
+        ['custom_int2', String(Math.round(Number(addon.addCreditUsd || 0) * 100))],
+        ['custom_str1', addon.id],
+        ['custom_str2', safeTenant],
+        ['custom_str3', 'ADDON']
     ];
 
     const signed = buildSignedPayFastEntries(rawEntries, pf.passphrase);
@@ -178,11 +250,13 @@ module.exports = function mountPayFastBilling(app, dataPath) {
     app.get('/api/billing/payfast/plans', (req, res) => {
         const pf = getPayFastConfig();
         const plans = getPlanCatalog();
+        const addons = getAddonCatalog();
         res.json({
             configured: pf.configured,
             env: pf.env,
             processUrl: pf.processUrl,
-            plans: Object.values(plans)
+            plans: Object.values(plans),
+            addons: Object.values(addons)
         });
     });
 
@@ -215,6 +289,46 @@ module.exports = function mountPayFastBilling(app, dataPath) {
 <body style="background:#09090b;color:#f59e0b;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;margin:0">
 <div style="text-align:center">
   <div>CONNECTING TO PAYFAST SECURE CHECKOUT...</div>
+  <form id="pfForm" action="${escapeHtml(pf.processUrl)}" method="POST">
+    ${hiddenInputs}
+  </form>
+</div>
+<script>document.getElementById('pfForm').submit();</script>
+</body></html>`);
+        } catch (err) {
+            return res.status(500).send(err.message);
+        }
+    });
+
+    app.get('/api/billing/payfast/addon-redirect/:addonId', (req, res) => {
+        try {
+            const pf = getPayFastConfig();
+            if (!pf.configured) return res.status(503).send('PayFast merchant credentials not configured.');
+            const addons = getAddonCatalog();
+            const addon = addons[req.params.addonId];
+            if (!addon) return res.status(400).send('Invalid addonId.');
+
+            const email = String(req.query.email || 'member@rhythmtradingco.com').trim().toLowerCase();
+            const tenantName = String(req.query.tenantName || email.split('@')[0] || 'member').trim();
+            const publicBaseUrl = String(process.env.PUBLIC_PORTAL_URL || 'https://rhythmtradingco.com').replace(/\/+$/, '');
+
+            const { mPaymentId, safeTenant, signedEntries } = buildAddonCheckoutEntries(addon, email, tenantName, pf, publicBaseUrl);
+
+            db.prepare(`
+                INSERT OR REPLACE INTO payfast_orders (m_payment_id, email, tenant_name, plan_id, amount_zar, quota_mb, status, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, 'PENDING', ?)
+            `).run(mPaymentId, email, safeTenant, addon.id, addon.amountZar, addon.addQuotaMb || 0, new Date().toISOString());
+
+            const hiddenInputs = signedEntries
+                .map(([k, v]) => `<input type="hidden" name="${escapeHtml(k)}" value="${escapeHtml(v)}" />`)
+                .join('\n');
+
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            return res.send(`<!doctype html>
+<html><head><meta charset="utf-8"><title>Redirecting to PayFast Add-On Checkout...</title></head>
+<body style="background:#09090b;color:#f59e0b;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;margin:0">
+<div style="text-align:center">
+  <div>CONNECTING TO PAYFAST SECURE ADD-ON CHECKOUT...</div>
   <form id="pfForm" action="${escapeHtml(pf.processUrl)}" method="POST">
     ${hiddenInputs}
   </form>
@@ -308,7 +422,9 @@ module.exports = function mountPayFastBilling(app, dataPath) {
             const token = String(body.token || '').trim();
             const planId = String(body.custom_str1 || 'BYO_49').trim();
             const tenantName = String(body.custom_str2 || 'member').trim();
-            const quotaMb = Number(body.custom_int1 || 500);
+            const orderKind = String(body.custom_str3 || 'SUBSCRIPTION').trim().toUpperCase();
+            const quotaMb = Number(body.custom_int1 || 0);
+            const creditCents = Number(body.custom_int2 || 0);
             const buyerEmail = String(body.email_address || '').trim().toLowerCase();
 
             if (paymentStatus === 'COMPLETE') {
@@ -318,23 +434,47 @@ module.exports = function mountPayFastBilling(app, dataPath) {
                     WHERE m_payment_id = ?
                 `).run(pfPaymentId, token, new Date().toISOString(), mPaymentId);
 
-                const publicBaseUrl = String(process.env.PUBLIC_PORTAL_URL || 'https://rhythmtradingco.com').replace(/\/+$/, '');
-                const inviteToken = signInviteToken({
-                    email: buyerEmail,
-                    tenantName,
-                    role: 'TENANT_ADMIN',
-                    quotaMb,
-                    planId,
-                    billingProvider: 'payfast',
-                    pfSubscriptionToken: token
-                });
-                const inviteLink = `${publicBaseUrl}/?invite=${inviteToken}`;
-
-                const plans = getPlanCatalog();
-                const planName = plans[planId] ? plans[planId].name : planId;
-                const mailRes = await sendInviteEmail({ toEmail: buyerEmail, tenantName, planName, inviteLink });
-
-                console.log(`[PAYFAST ITN COMPLETE] ${buyerEmail} -> ${planId} (Tenant: ${tenantName}, EmailSent: ${mailRes.sent})`);
+                if (orderKind === 'ADDON') {
+                    const addUsd = Number((creditCents / 100).toFixed(2));
+                    if (quotaMb > 0) {
+                        db.prepare('UPDATE Users SET Storage_Quota_MB = COALESCE(Storage_Quota_MB, 500) + ? WHERE LOWER(Tenant_ID) = LOWER(?)')
+                            .run(quotaMb, tenantName);
+                    }
+                    if (addUsd > 0) {
+                        db.prepare('UPDATE Users SET Credit_Balance_USD = COALESCE(Credit_Balance_USD, 0) + ? WHERE LOWER(Tenant_ID) = LOWER(?)')
+                            .run(addUsd, tenantName);
+                    }
+                    try {
+                        db.prepare('INSERT INTO Audit_Log (Actor_ID, Target_Tenant, Action, Target_Path, Timestamp) VALUES (?, ?, ?, ?, ?)')
+                            .run('PAYFAST_ITN', tenantName, 'ADDON_CREDITED', `${planId} (+${quotaMb}MB / +$${addUsd})`, new Date().toISOString());
+                    } catch (_) {}
+                    console.log(`[PAYFAST ADDON COMPLETE] ${tenantName} -> ${planId} (+${quotaMb}MB, +$${addUsd})`);
+                } else {
+                    const existingUser = db.prepare('SELECT User_ID, Storage_Quota_MB FROM Users WHERE LOWER(Tenant_ID) = LOWER(?)').get(tenantName);
+                    if (existingUser) {
+                        const nextQuota = Math.max(Number(existingUser.Storage_Quota_MB || 500), quotaMb || 500);
+                        const nextHost = planId === 'MANAGED_79' ? 'CONTABO-FR' : 'BYO-VPS';
+                        db.prepare('UPDATE Users SET Plan_Tier = ?, Storage_Quota_MB = ?, Hosting_Mode = ? WHERE User_ID = ?')
+                            .run(planId, nextQuota, nextHost, existingUser.User_ID);
+                        console.log(`[PAYFAST PLAN UPGRADE COMPLETE] ${tenantName} -> ${planId} (${nextHost}, ${nextQuota}MB)`);
+                    } else {
+                        const publicBaseUrl = String(process.env.PUBLIC_PORTAL_URL || 'https://rhythmtradingco.com').replace(/\/+$/, '');
+                        const inviteToken = signInviteToken({
+                            email: buyerEmail,
+                            tenantName,
+                            role: 'TENANT_ADMIN',
+                            quotaMb: quotaMb || 500,
+                            planId,
+                            billingProvider: 'payfast',
+                            pfSubscriptionToken: token
+                        });
+                        const inviteLink = `${publicBaseUrl}/?invite=${inviteToken}`;
+                        const plans = getPlanCatalog();
+                        const planName = plans[planId] ? plans[planId].name : planId;
+                        const mailRes = await sendInviteEmail({ toEmail: buyerEmail, tenantName, planName, inviteLink });
+                        console.log(`[PAYFAST ITN COMPLETE] ${buyerEmail} -> ${planId} (Tenant: ${tenantName}, EmailSent: ${mailRes.sent})`);
+                    }
+                }
             } else {
                 db.prepare(`UPDATE payfast_orders SET status = ? WHERE m_payment_id = ?`).run(paymentStatus, mPaymentId);
             }
@@ -347,5 +487,5 @@ module.exports = function mountPayFastBilling(app, dataPath) {
     });
 
     const pf = getPayFastConfig();
-    console.log(`[PAYFAST BILLING ENGINE]  : R899 BYO / R1449 Managed Checkout + Auto-Invite ITN MOUNTED (${pf.env.toUpperCase()})`);
+    console.log(`[PAYFAST BILLING ENGINE]  : R899 BYO / R1449 Managed + Storage/Credit Add-Ons MOUNTED (${pf.env.toUpperCase()})`);
 };
