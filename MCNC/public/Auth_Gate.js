@@ -256,7 +256,7 @@
             .replace(/"/g, '&quot;');
     }
 
-    // MCNC_CONTEXT_HELP_V5: Verified Ground-Truth Tab & Control Dictionary
+    // MCNC_CONTEXT_HELP_V6: Verified Ground-Truth Tab, Control & HQ // MIKE Dictionary
     const TAB_OVERVIEW_DICTIONARY = {
         '01': {
             title: '01 EXEC // Executive Command & Chief of Staff Chat',
@@ -345,6 +345,99 @@
     };
 
     const HELP_DICTIONARY = {
+        // --- HQ // MIKE OWNER COCKPIT CONTROLS ---
+        'RUN SENTINEL SCAN': {
+            title: 'HQ // MIKE — Run Autonomous Sentinel Scan',
+            what: 'Audits every client PayFast billing cycle, flags overdue or unpaid seats, checks open support tickets, and polls Contabo France VPS capacity.',
+            why: 'Gives you an immediate executive exception radar without waiting for the 15-minute background sweep.'
+        },
+        'REFRESH TELEMETRY': {
+            title: 'HQ // MIKE — Refresh Live Telemetry',
+            what: 'Re-fetches the latest client roster, PayFast billing ledger, disk usage per tenant, support tickets, and Contabo France VPS metrics.',
+            why: 'Ensures you are looking at live database and server state before taking billing or kill-switch actions.'
+        },
+        'FULL HQ // MIKE': {
+            title: 'HQ // MIKE — Return to Master Cockpit',
+            what: 'Exits the Focused Client Dossier and returns to the full multi-client HQ // MIKE command overview.',
+            why: 'Lets you jump back to aggregate MRR, Contabo capacity, and the full client roster in one click.'
+        },
+        'CONTABO PROBE SETUP': {
+            title: 'Contabo France Tailscale Telemetry Setup',
+            what: 'Displays the exact `.env` keys and lightweight Port 9105 JSON endpoint format to link your Contabo France VPS.',
+            why: 'Enables live CPU, RAM, and NVMe disk capacity bars so HQ Sentinel warns you before a server hits 80% load.'
+        },
+        'HIDE PROBE SCRIPT': {
+            title: 'Hide Contabo Probe Instructions',
+            what: 'Collapses the Contabo France Tailscale telemetry setup guide.',
+            why: 'Keeps the HQ // MIKE cockpit compact once your probe configuration is noted.'
+        },
+        'AUTO-CUTOFF': {
+            title: 'HQ Sentinel Autonomous Cutoff Mode',
+            what: 'Toggles between manual owner approval and automatic seat suspension for clients overdue by 38+ days.',
+            why: 'Lets you decide whether overdue accounts are suspended automatically on the 15-minute sweep or held for your manual click.'
+        },
+        'PAYING': {
+            title: 'Filter: Active Paying Clients',
+            what: 'Filters the HQ // MIKE roster to show only confirmed paid or grace-period PayFast subscribers.',
+            why: 'Isolates revenue-generating accounts contributing to your monthly recurring revenue (MRR).'
+        },
+        'OVERDUE / UNPAID': {
+            title: 'Filter: Overdue & Unpaid Seats',
+            what: 'Filters the roster to show clients with overdue renewals or uncompleted PayFast checkouts.',
+            why: 'Surfaces immediate follow-up and cutoff candidates in one click.'
+        },
+        'CONTABO-FR': {
+            title: 'Hosting Classification: Contabo France Managed',
+            what: 'Filters or toggles a client seat to Managed Contabo France hosting (counts toward your Contabo slot capacity).',
+            why: 'Tracks exact managed tenant density on your France VPS so you know when to scale.'
+        },
+        'BYO-VPS': {
+            title: 'Hosting Classification: Bring-Your-Own VPS',
+            what: 'Filters or toggles a client seat to self-hosted BYO-VPS mode (does not consume Contabo France managed slots).',
+            why: 'Separates self-hosted license holders from managed infrastructure clients.'
+        },
+        'SUSPENDED': {
+            title: 'Filter: Suspended Seats',
+            what: 'Filters the roster to show accounts currently locked by the HQ // MIKE kill-switch.',
+            why: 'Makes it fast to locate and reactivate a client seat as soon as arrears are settled.'
+        },
+        'SUSPEND / CUT OFF': {
+            title: 'Instant Client Kill-Switch',
+            what: 'Immediately revokes login and active API access for this client seat and logs the reason in the audit trail.',
+            why: 'Enforces real-time billing discipline—blocked clients are halted on their very next API call.'
+        },
+        'REACTIVATE': {
+            title: 'Restore Client Access',
+            what: 'Lifts the suspension lock on this client seat and restores full workspace login and API access immediately.',
+            why: 'Re-enables a client workspace in one click once payment or support review clears.'
+        },
+        'SWITCH TO': {
+            title: 'Reassign Client Hosting Node',
+            what: 'Switches this client between Managed Contabo France (`CONTABO-FR`) and self-hosted (`BYO-VPS`) classification.',
+            why: 'Keeps your Contabo France slot radar and client plan metadata aligned with reality.'
+        },
+        'IN PROGRESS': {
+            title: 'Mark Support Ticket In Progress',
+            what: 'Updates this client ticket status to `IN_PROGRESS` in MCNC so both HQ and the client see it is being worked.',
+            why: 'Tracks active support triage without leaving the HQ // MIKE cockpit.'
+        },
+        'RESOLVE': {
+            title: 'Resolve Support Ticket',
+            what: 'Marks this client support ticket as `RESOLVED` with a timestamp and clears it from the open ticket counter.',
+            why: 'Keeps your open support queue clean and gives the client confirmation in their portal.'
+        },
+        'REOPEN': {
+            title: 'Reopen Support Ticket',
+            what: 'Moves a resolved ticket back to `OPEN` status if follow-up is required.',
+            why: 'Ensures recurring client issues stay visible in your HQ Sentinel radar.'
+        },
+        '[ ESC ]': {
+            title: 'Close Active Overlay (Shortcut: Esc)',
+            what: 'Closes the currently open modal or cockpit overlay and returns to your active MCNC station.',
+            why: 'Fast keyboard-friendly exit without losing any saved workspace state.'
+        },
+
+        // --- GLOBAL TOP HEADER CONTROLS ---
         'OVERVIEW': {
             title: 'MCNC Client Orientation & 14-Tab Field Manual',
             what: 'Opens the illustrated 14-chapter interactive walkthrough showing live screenshots and step-by-step guides for every station.',
@@ -370,6 +463,8 @@
             what: 'Opens live port & service health diagnostics for OpenClaw Bridge (8081), Pipeline Server (8082), Vite UI (5173), CEO Ingestion Pipe, Hermes/Ollama (11434), and Mail Gateway (8085).',
             why: 'Confirms every local daemon, neural engine, and mail conduit on Base 1 is [OPEN] and responsive.'
         },
+
+        // --- 01 EXEC ---
         '+ NEW': {
             title: 'Create New Workspace Thread',
             what: 'Starts a fresh, blank conversation thread under your selected project.',
@@ -511,18 +606,18 @@
             why: 'Shows you every asset created inside the project at a glance.'
         },
         'ALL': {
-            title: 'Show All Projects',
-            what: 'Displays both active and archived projects in your workspace.',
-            why: 'Gives you a complete view of everything you have ever created.'
+            title: 'Show All Records',
+            what: 'Clears active filters and displays every item in the current list or roster.',
+            why: 'Gives you a complete, unfiltered view at a glance.'
         },
         'ACTIVE': {
-            title: 'Filter Active Projects',
-            what: 'Shows only projects currently in progress.',
-            why: 'Keeps your board focused on what you are working on right now.'
+            title: 'Filter Active Items',
+            what: 'Shows only items currently active or in progress.',
+            why: 'Keeps your view focused on live work.'
         },
         'ARCHIVED': {
-            title: 'Filter Archived Projects',
-            what: 'Shows completed or paused projects stored safely out of the way.',
+            title: 'Filter Archived Items',
+            what: 'Shows completed or paused items stored safely out of the way.',
             why: 'Declutters your main screen without permanently deleting past work.'
         },
         'DISCOVER': {
@@ -950,6 +1045,7 @@
     }
 
     // Intercept all /api/ fetch calls to inject Bearer token & X-Target-Tenant
+    // IMPORTANT: /api/owner-hq/* ALWAYS uses master user.tenantId so switching VIEW to a client never triggers FORBIDDEN
     const originalFetch = window.fetch.bind(window);
     window.fetch = function (input, init) {
         const url = typeof input === 'string' ? input : (input && input.url) || '';
@@ -958,7 +1054,10 @@
             const nextInit = Object.assign({}, init);
             const headers = new Headers(nextInit.headers || (typeof input !== 'string' && input.headers) || {});
             headers.set('Authorization', 'Bearer ' + token);
-            const targetTenant = getTargetTenant();
+            const user = getUser();
+            const targetTenant = url.includes('/api/owner-hq/')
+                ? ((user && user.tenantId) || 'Mike')
+                : getTargetTenant();
             if (targetTenant) {
                 headers.set('X-Target-Tenant', targetTenant);
             }

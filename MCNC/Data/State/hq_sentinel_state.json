@@ -2,9 +2,16 @@
   "enabled": true,
   "autoSuspendAfterDays": 38,
   "autoSuspendEnabled": false,
-  "lastRunAt": "2026-12-14T09:09:50.052Z",
+  "lastRunAt": "2026-12-14T09:37:19.891Z",
   "lastAlertsCount": 0,
   "history": [
+    {
+      "ts": "2026-12-14T09:37:19.891Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
     {
       "ts": "2026-12-14T09:09:50.052Z",
       "trigger": "CRON_15M",
@@ -133,13 +140,6 @@
     },
     {
       "ts": "2026-12-14T04:28:43.252Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-14T04:13:43.256Z",
       "trigger": "CRON_15M",
       "criticalCount": 0,
       "summary": "Nominal — no critical exceptions",
