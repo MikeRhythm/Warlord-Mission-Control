@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading / AI Tools // Modular MT4/MT5 Indicator Packs &amp; AI Agent Bundles</title>
+  <meta name="description" content="Explore Trading Tools (MT4/MT5 Indicator Packs) and AI Tools (Pre-Built AI Agent & Automation Bundles) from Rhythm Trading Co." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #07090d;
+      --bg-obsidian: #0d1017;
+      --bg-card: #121620;
+      --border-subtle: rgba(218, 165, 32, 0.24);
+      --border-strong: rgba(218, 165, 32, 0.68);
+      --gold-primary: #daa520;
+      --gold-bright: #f5c84c;
+      --gold-dim: #9a7416;
+      --champagne: #c5bd9f;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --ruby: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% -6%, rgba(218, 165, 32, 0.15), transparent 55%),
+        radial-gradient(circle at 82% 35%, rgba(56, 189, 248, 0.05), transparent 45%),
+        var(--bg-void);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* TOP NAVIGATION BAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(7, 9, 13, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 42px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links > a,
+    .nav-dropdown-trigger {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links > a:hover,
+    .nav-links > a.active,
+    .nav-dropdown:hover .nav-dropdown-trigger,
+    .nav-dropdown.open .nav-dropdown-trigger {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold-primary);
+    }
+
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      min-width: 245px;
+      background: #0d1017;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.92);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 80;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown.open .nav-dropdown-menu {
+      display: flex;
+    }
+
+    .nav-dropdown-menu a {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+
+    .nav-dropdown-menu a:hover {
+      background: rgba(218, 165, 32, 0.14);
+    }
+
+    .nav-dropdown-menu a strong {
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .nav-dropdown-menu a span {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      padding: 9px 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: rgba(218, 165, 32, 0.06);
+      color: var(--gold-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(218, 165, 32, 0.16);
+      box-shadow: 0 0 20px rgba(218, 165, 32, 0.22);
+    }
+
+    .btn-gold {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f5c84c 0%, #daa520 55%, #b8860b 100%);
+      color: #07090d;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(218, 165, 32, 0.28);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(218, 165, 32, 0.42);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-bright);
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px 20px;
+      gap: 10px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .mobile-drawer a.sub-link {
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+    }
+
+    /* PAGE HERO & SPLIT FILTER BAR */
+    .page-hero {
+      padding: 50px 0 38px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(18, 22, 32, 0.9);
+      color: var(--gold-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold-bright);
+    }
+
+    .page-hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.16;
+      max-width: 900px;
+      margin: 0 auto 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5c84c 68%, #daa520 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-hero p.lead {
+      font-size: 1.03rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto 26px;
+    }
+
+    .split-switcher {
+      display: inline-flex;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .split-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--champagne);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .split-btn.active,
+    .split-btn:hover {
+      background: linear-gradient(135deg, #f5c84c 0%, #daa520 100%);
+      color: #07090d;
+    }
+
+    /* DIVISION CONTAINERS */
+    .tool-division {
+      margin: 28px 0 76px;
+    }
+
+    .division-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .division-banner h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      color: #ffffff;
+    }
+
+    .division-banner p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 540px;
+    }
+
+    /* PACK CARDS GRID */
+    .packs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pack-card {
+      background: linear-gradient(180deg, rgba(18, 22, 32, 0.96) 0%, rgba(11, 14, 20, 0.99) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .pack-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78);
+    }
+
+    .pack-card.featured {
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 0 36px rgba(218, 165, 32, 0.13);
+    }
+
+    .pack-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(218, 165, 32, 0.14);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-strong);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .pack-badge.sky {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .pack-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.24rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .pack-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 12px 0 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .pack-price {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    .pack-subprice {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .pack-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .pack-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .check-gold { color: var(--gold-bright); font-weight: 700; margin-right: 8px; }
+
+    /* CUSTOM BUNDLE REQUEST STRIP */
+    .custom-pack-box {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 36px;
+      margin-bottom: 84px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .custom-pack-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .custom-pack-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 8, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #10141e;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      max-width: 470px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9);
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-top h3 { font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--gold-bright); }
+    .close-x { background: transparent; border: none; color: var(--text-muted); font-size: 1.4rem; cursor: pointer; }
+    .field-group { margin-bottom: 16px; }
+    .field-group label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .field-group input {
+      width: 100%;
+      padding: 11px 14px;
+      background: #07090d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .field-group input:focus { border-color: var(--gold-primary); }
+    .modal-note { font-size: 0.76rem; color: var(--text-dim); margin-top: 12px; text-align: center; line-height: 1.5; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(7, 9, 13, 0.95);
+      padding: 44px 0 48px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .footer-brand strong {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .footer-brand a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+    .risk-box {
+      background: rgba(18, 22, 32, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .risk-box strong { color: var(--champagne); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 1120px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-block; }
+    }
+    @media (max-width: 920px) {
+      .packs-grid, .custom-pack-box, .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-wrap">
+        <img src="assets/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+        <a href="Roxy_Algo.html">Roxy Algo</a>
+
+        <div class="nav-dropdown" id="rhythmAiDropdown">
+          <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
+            Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="Rhythm_AI.html#mcnc-dashboard">
+              <strong>The MCNC Dashboard</strong>
+              <span>14-Station AI Command Center &amp; Plans</span>
+            </a>
+            <a href="Rhythm_AI.html#ai-trading-ideas">
+              <strong>AI Trading Ideas</strong>
+              <span>Curated AI Strategies &amp; Discussion Forum</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="Trading_AI_Tools.html" class="active">Trading / AI Tools</a>
+        <a href="About.html">About</a>
+        <a href="Philanthropy.html">Philanthropy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-gold" onclick="openBundleModal('Early Access: Trading & AI Tool Packs')">EARLY BIRD PACKS</button>
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()">MENU &#9776;</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="index.html">Home</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_AI.html">Rhythm AI (All)</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="Rhythm_AI.html#ai-trading-ideas" class="sub-link">&rarr; AI Trading Ideas &amp; Forum</a>
+      <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+      <a href="About.html">About</a>
+      <a href="Philanthropy.html">Philanthropy</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> MODULAR TOOLKITS // PLUG-AND-PLAY BUNDLES</span>
+      </div>
+      <h1>Trading / AI Tools</h1>
+      <p class="lead">
+        Focused, high-utility software packs extracted directly from our internal trading desk and AI engineering stack—split cleanly into <strong>Trading Tools</strong> (MetaTrader indicators) and <strong>AI Tools</strong> (pre-built autonomous agent packs).
+      </p>
+      <div class="split-switcher" role="group" aria-label="Filter Tool Division">
+        <button type="button" class="split-btn active" id="filter-all" onclick="setDivisionFilter('ALL')">ALL TOOLS</button>
+        <button type="button" class="split-btn" id="filter-trading" onclick="setDivisionFilter('TRADING')">01 // TRADING TOOLS (INDICATORS)</button>
+        <button type="button" class="split-btn" id="filter-ai" onclick="setDivisionFilter('AI')">02 // AI TOOLS (AGENT BUNDLES)</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIVISION 01: TRADING TOOLS                                            -->
+    <!-- ===================================================================== -->
+    <section id="trading-tools" class="tool-division" data-division="TRADING">
+      <div class="division-banner">
+        <div>
+          <span class="section-kicker">DIVISION 01 // METATRADER 4 &amp; 5 UTILITIES</span>
+          <h2>Trading Tools</h2>
+        </div>
+        <p>Built to Warlord visual discipline—solid DodgerBlue, OrangeRed, and Goldenrod chart lines with zero histogram clutter or repainting noise.</p>
+      </div>
+
+      <div class="packs-grid">
+        <div class="pack-card featured">
+          <div>
+            <span class="pack-badge">STARTER BUNDLE // EARLY RELEASE</span>
+            <h3>5-Indicator Essentials Pack</h3>
+            <div class="pack-price-row">
+              <span class="pack-price">~$5</span>
+              <span class="pack-subprice">(~R95 ZAR &bull; One-Time Bundle)</span>
+            </div>
+            <p>Five clean, zero-state MetaTrader indicators engineered to strip away chart noise and highlight session levels, slope momentum, and structural pivots.</p>
+            <ul class="pack-list">
+              <li><span class="check-gold">&#10003;</span> Session Range &amp; Liquidity High/Low Marker</li>
+              <li><span class="check-gold">&#10003;</span> Solid-Line Directional Slope Gauge</li>
+              <li><span class="check-gold">&#10003;</span> Spread &amp; Volatility Expansion Monitor</li>
+              <li><span class="check-gold">&#10003;</span> Clean Multi-Timeframe Bias Line</li>
+              <li><span class="check-gold">&#10003;</span> Zero Histograms &bull; Zero Cloud Clutter</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-gold" style="width:100%;" onclick="openBundleModal('Trading Tools: 5-Indicator Essentials Pack (~$5 / R95)')">
+            RESERVE 5-INDICATOR PACK &rarr;
+          </button>
+        </div>
+
+        <div class="pack-card">
+          <div>
+            <span class="pack-badge">SCANNER SUITE // IN DEVELOPMENT</span>
+            <h3>Forex Forecaster &amp; Bias Scanner</h3>
+            <div class="pack-price-row">
+              <span class="pack-price">Early Access</span>
+              <span class="pack-subprice">Priority Queue Open</span>
+            </div>
+            <p>Multi-pair currency strength and cross-pair directional scanner designed to surface high-alignment setups across major FX pairs before you open a chart.</p>
+            <ul class="pack-list">
+              <li><span class="check-gold">&#10003;</span> Real-Time Currency Basket Strength Matrix</li>
+              <li><span class="check-gold">&#10003;</span> Cross-Timeframe Trend Alignment Alerts</li>
+              <li><span class="check-gold">&#10003;</span> Built to Complement Rhythm &amp; Roxy Engines</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-outline" style="width:100%;" onclick="openBundleModal('Trading Tools: Forex Forecaster & Bias Scanner')">
+            JOIN FORECASTER WAITLIST &rarr;
+          </button>
+        </div>
+
+        <div class="pack-card">
+          <div>
+            <span class="pack-badge">RISK &amp; EXECUTION // UTILITY PACK</span>
+            <h3>Position Sizing &amp; Guardrail Suite</h3>
+            <div class="pack-price-row">
+              <span class="pack-price">~$10</span>
+              <span class="pack-subprice">(~R189 ZAR &bull; One-Time Bundle)</span>
+            </div>
+            <p>Deterministic lot-size calculation, drawdown guardrails, and structural stop-loss placement tools to enforce strict per-trade risk limits.</p>
+            <ul class="pack-list">
+              <li><span class="check-gold">&#10003;</span> Instant Risk-% Lot Size Calculator</li>
+              <li><span class="check-gold">&#10003;</span> Daily Equity Drawdown Warning Overlay</li>
+              <li><span class="check-gold">&#10003;</span> Compatible with Standard MT4 / MT5 Accounts</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-outline" style="width:100%;" onclick="openBundleModal('Trading Tools: Position Sizing & Guardrail Suite (~$10 / R189)')">
+            RESERVE RISK SUITE &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIVISION 02: AI TOOLS                                                 -->
+    <!-- ===================================================================== -->
+    <section id="ai-tools" class="tool-division" data-division="AI">
+      <div class="division-banner">
+        <div>
+          <span class="section-kicker" style="color:#7dd3fc;">DIVISION 02 // READY-TO-RUN AGENT PACKS</span>
+          <h2>AI Tools</h2>
+        </div>
+        <p>Pre-configured specialist AI agents, prompt ledgers, and automation blueprints you can drop straight into your workflow—built to run on free-tier LLMs or OpenRouter.</p>
+      </div>
+
+      <div class="packs-grid">
+        <div class="pack-card featured">
+          <div>
+            <span class="pack-badge sky">FLAGSHIP AGENT PACK // EARLY RELEASE</span>
+            <h3>5-Agent Operator Productivity Pack</h3>
+            <div class="pack-price-row">
+              <span class="pack-price">~$20</span>
+              <span class="pack-subprice">(~R379 ZAR &bull; One-Time Bundle)</span>
+            </div>
+            <p>Five specialist AI agent rule-ledgers and system blueprints modeled directly on our internal MCNC Directors—ready to automate research, copy, and project planning.</p>
+            <ul class="pack-list">
+              <li><span class="check-gold">&#10003;</span> Research &amp; Technical Distiller Agent</li>
+              <li><span class="check-gold">&#10003;</span> High-Conversion Copy &amp; Email Sequence Agent</li>
+              <li><span class="check-gold">&#10003;</span> Structured PRD &amp; Project Blueprint Architect</li>
+              <li><span class="check-gold">&#10003;</span> Short-Form Video Hook &amp; Script Generator</li>
+              <li><span class="check-gold">&#10003;</span> Works with Free Gemini, NIM, Groq &amp; OpenRouter</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-gold" style="width:100%;" onclick="openBundleModal('AI Tools: 5-Agent Operator Productivity Pack (~$20 / R379)')">
+            RESERVE 5-AGENT PACK &rarr;
+          </button>
+        </div>
+
+        <div class="pack-card">
+          <div>
+            <span class="pack-badge sky">QUANT DESK // AGENT BUNDLE</span>
+            <h3>AI Trading Research &amp; Journal Pack</h3>
+            <div class="pack-price-row">
+              <span class="pack-price">~$15</span>
+              <span class="pack-subprice">(~R285 ZAR &bull; One-Time Bundle)</span>
+            </div>
+            <p>Specialized AI prompts and structured templates for pre-market macro briefings, MT4/MT5 trade-log auditing, and strategy hypothesis testing.</p>
+            <ul class="pack-list">
+              <li><span class="check-gold">&#10003;</span> Pre-London &amp; Pre-NY Session Macro Brief Agent</li>
+              <li><span class="check-gold">&#10003;</span> CSV Trade History Leak &amp; Drawdown Auditor</li>
+              <li><span class="check-gold">&#10003;</span> Zero-Placeholder Strategy Specification Template</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-outline" style="width:100%;" onclick="openBundleModal('AI Tools: AI Trading Research & Journal Pack (~$15 / R285)')">
+            RESERVE TRADING AI PACK &rarr;
+          </button>
+        </div>
+
+        <div class="pack-card">
+          <div>
+            <span class="pack-badge sky">GROWTH ENGINE // CONTENT BUNDLE</span>
+            <h3>Short-Video &amp; Funnel Automation Pack</h3>
+            <div class="pack-price-row">
+              <span class="pack-price">~$15</span>
+              <span class="pack-subprice">(~R285 ZAR &bull; One-Time Bundle)</span>
+            </div>
+            <p>Turn long-form videos, articles, or product notes into high-retention 9:16 vertical hooks, captions, and lead-capture email sequences.</p>
+            <ul class="pack-list">
+              <li><span class="check-gold">&#10003;</span> Viral Hook &amp; Timestamp Extractor Prompts</li>
+              <li><span class="check-gold">&#10003;</span> 30–45s Vertical Script &amp; Caption Frameworks</li>
+              <li><span class="check-gold">&#10003;</span> Automated Welcome &amp; Follow-Up Email Templates</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-outline" style="width:100%;" onclick="openBundleModal('AI Tools: Short-Video & Funnel Automation Pack (~$15 / R285)')">
+            RESERVE FUNNEL PACK &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GROWING CATALOG NOTICE -->
+    <section class="custom-pack-box">
+      <div>
+        <span class="section-kicker">EXPANDING CATALOG // REQUEST A TOOL PACK</span>
+        <h3>New Indicator &amp; AI Agent Packs Added Every Release</h3>
+        <p>
+          As we refine new indicators and autonomous workflows on our desk, we package the best performers here as affordable, standalone bundles. Have a specific MetaTrader utility or AI agent workflow you want built? Let Mike&rsquo;s desk know.
+        </p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="btn-gold" style="width:100%; padding:13px;" onclick="openBundleModal('Custom Tool / Indicator / Agent Pack Request')">
+          REQUEST A CUSTOM PACK &rarr;
+        </button>
+        <a href="Rhythm_AI.html#mcnc-dashboard" class="btn-outline" style="width:100%;">
+          OR EXPLORE FULL MCNC DASHBOARD
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>Rhythm Trading Co. // Trading &amp; AI Tools</strong>
+          <p style="margin-bottom:10px; line-height:1.6;">
+            Modular MetaTrader indicator packs, AI agent bundles, Rhythm Trading Platform, Roxy Algo, and the Chief Madothi Children's School &amp; Feeding Fund.
+          </p>
+          <a href="mailto:support@rhythmtradingco.com">support@rhythmtradingco.com</a>
+        </div>
+        <div class="risk-box">
+          <strong>Trading &amp; Software Risk Disclosure:</strong> Trading foreign exchange (Forex), options, CFDs, and financial derivatives carries a high level of risk and may not be suitable for all investors. Indicators and AI software tools are analytical utilities and do not constitute personalized financial advice or a guarantee of profit. Operators remain solely responsible for their trading decisions, broker accounts, and third-party API usage.
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rhythm Trading Co. All Rights Reserved.</span>
+        <span>Billing Currency: South African Rand (ZAR) via PayFast &nbsp;|&nbsp; Support: support@rhythmtradingco.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOOL PACK RESERVATION MODAL -->
+  <div class="modal-backdrop" id="bundleModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>Reserve Tool Bundle</h3>
+        <button type="button" class="close-x" onclick="closeBundleModal()">&times;</button>
+      </div>
+
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:18px; line-height:1.55;">
+        Reserve your Early Bird allocation for <strong id="bundleTitleDisplay" style="color:var(--gold-bright);">Selected Bundle</strong>. Mike&rsquo;s desk will send your download &amp; PayFast checkout link as soon as the pack opens.
+      </p>
+
+      <form id="bundleForm" onsubmit="submitBundleRequest(event)">
+        <div class="field-group">
+          <label for="bundleName">Your Name</label>
+          <input type="text" id="bundleName" required placeholder="e.g. Mark Hendricks" />
+        </div>
+
+        <div class="field-group">
+          <label for="bundleEmail">Email Address</label>
+          <input type="email" id="bundleEmail" required placeholder="mark@domain.com" />
+        </div>
+
+        <div class="field-group">
+          <label for="bundleSelection">Selected Bundle / Request</label>
+          <input type="text" id="bundleSelection" required />
+        </div>
+
+        <button type="submit" class="btn-gold" style="width:100%; padding:13px;" id="bundleSubmitBtn">
+          LOCK IN BUNDLE ACCESS &rarr;
+        </button>
+
+        <p class="modal-note" id="bundleStatus">
+          No upfront charge today. Priority release notification sent directly to your email.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+      ? ''
+      : 'https://api.rhythmtradingco.com';
+
+    function toggleDropdown(e, targetId) {
+      e.stopPropagation();
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => {
+        if (dd.id === targetId) dd.classList.toggle('open');
+        else dd.classList.remove('open');
+      });
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => dd.classList.remove('open'));
+    });
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      if (drawer) drawer.classList.toggle('open');
+    }
+
+    function setDivisionFilter(mode) {
+      ['ALL', 'TRADING', 'AI'].forEach((m) => {
+        const btn = document.getElementById('filter-' + m.toLowerCase());
+        if (btn) btn.classList.toggle('active', m === mode);
+      });
+      document.querySelectorAll('.tool-division').forEach((sec) => {
+        const div = sec.getAttribute('data-division');
+        sec.style.display = (mode === 'ALL' || div === mode) ? 'block' : 'none';
+      });
+    }
+
+    // Handle direct #trading-tools or #ai-tools hash navigation cleanly
+    (function checkInitialHash() {
+      if (window.location.hash === '#trading-tools') setDivisionFilter('TRADING');
+      else if (window.location.hash === '#ai-tools') setDivisionFilter('AI');
+    })();
+
+    function openBundleModal(bundleLabel) {
+      document.getElementById('bundleTitleDisplay').textContent = bundleLabel;
+      document.getElementById('bundleSelection').value = bundleLabel;
+      document.getElementById('bundleModal').classList.add('open');
+    }
+
+    function closeBundleModal() {
+      document.getElementById('bundleModal').classList.remove('open');
+    }
+
+    async function submitBundleRequest(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('bundleName');
+      const emailEl = document.getElementById('bundleEmail');
+      const selEl = document.getElementById('bundleSelection');
+      const btn = document.getElementById('bundleSubmitBtn');
+      const statusEl = document.getElementById('bundleStatus');
+
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'SUBMITTING...';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/invites/request`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: nameEl.value.trim(),
+            email: emailEl.value.trim(),
+            useCase: selEl.value.trim()
+          })
+        });
+        const data = await res.json();
+        if (data && data.success) {
+          statusEl.style.color = '#10b981';
+          statusEl.textContent = data.message;
+          nameEl.value = '';
+          emailEl.value = '';
+        } else {
+          statusEl.style.color = '#ef4444';
+          statusEl.textContent = (data && data.error) || 'Unable to submit request right now.';
+        }
+      } catch (err) {
+        statusEl.style.color = '#ef4444';
+        statusEl.textContent = 'Connection error — please ensure api.rhythmtradingco.com is reachable or email support@rhythmtradingco.com.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+  </script>
+</body>
+</html>

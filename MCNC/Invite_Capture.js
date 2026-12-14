@@ -1,13 +1,121 @@
+// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC\Invite_Capture.js
 // ============================================================================
-// WARLORD WASP // MCNC BACKEND // READ-ONLY INVITE & LEAD CAPTURE MODULE
+// WARLORD WASP // MCNC BACKEND // LEAD CAPTURE & AUTOMATED EMAIL FUNNEL
 // ============================================================================
+'use strict';
+
 const fs = require('fs');
 const path = require('path');
+const nodemailer = require('nodemailer');
+const { DatabaseSync } = require('node:sqlite');
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function classifyLead(useCase) {
+  const lower = String(useCase || '').toLowerCase();
+  if (lower.includes('waitlist') || lower.includes('rhythm') || lower.includes('roxy') || lower.includes('indicator')) {
+    return { category: 'QUANT_WAITLIST', status: 'PENDING_QUANT_WAITLIST' };
+  }
+  if (lower.includes('demo') || lower.includes('forecaster')) {
+    return { category: 'DEMO_REQUEST', status: 'PENDING_DEMO_REQUEST' };
+  }
+  return { category: 'MCNC_READONLY', status: 'PENDING_READONLY_INVITE' };
+}
+
+function getSmtpTransportConfig() {
+  const host = process.env.SMTP_RHYTHM_HOST || process.env.SMTP_SUPPORT_HOST || 'server706.web-hosting.com';
+  const port = Number(process.env.SMTP_RHYTHM_PORT || process.env.SMTP_SUPPORT_PORT || 465);
+  const secure = String(process.env.SMTP_RHYTHM_SECURE || process.env.SMTP_SUPPORT_SECURE || 'true').toLowerCase() !== 'false';
+  const user = process.env.SMTP_RHYTHM_USER || process.env.SMTP_SUPPORT_USER || '';
+  const pass = process.env.SMTP_RHYTHM_PASS || process.env.SMTP_SUPPORT_PASS || '';
+  const alertInbox = process.env.SUPPORT_INBOX_EMAIL || 'support@rhythmtradingco.com';
+  return { host, port, secure, user, pass, alertInbox, configured: Boolean(host && user && pass) };
+}
+
+async function dispatchFunnelEmails(record) {
+  const smtp = getSmtpTransportConfig();
+  if (!smtp.configured) {
+    return { prospectSent: false, alertSent: false, reason: 'SMTP_CREDENTIALS_NOT_CONFIGURED' };
+  }
+
+  const transporter = nodemailer.createTransport({
+    host: smtp.host,
+    port: smtp.port,
+    secure: smtp.secure,
+    auth: { user: smtp.user, pass: smtp.pass }
+  });
+
+  const isQuant = record.category === 'QUANT_WAITLIST' || record.category === 'DEMO_REQUEST';
+  const subject = isQuant
+    ? `Priority Queue Confirmed — ${record.useCase} | Rhythm Trading Co.`
+    : 'Your Rhythm AI (MCNC V2) Read-Only Access Request is Queued';
+
+  const bodyLead = isQuant
+    ? `You are officially logged on the priority list for <strong>${escapeHtml(record.useCase)}</strong>. As soon as your evaluation slot opens, Mike&rsquo;s desk will send your private access brief directly to this address.`
+    : `We have received your request for a private <strong>Read-Only MCNC V2 Sandbox Pass</strong> (${escapeHtml(record.useCase)}). Mike&rsquo;s desk will dispatch your personal login link shortly so you can explore all 14 stations firsthand.`;
+
+  let prospectSent = false;
+  let alertSent = false;
+
+  try {
+    await transporter.sendMail({
+      from: `"Mike // Rhythm Trading Co." <${smtp.user}>`,
+      to: record.email,
+      replyTo: smtp.alertInbox,
+      subject,
+      text: `Hi ${record.name},\n\nThank you for connecting with Rhythm Trading Co.\nInterest: ${record.useCase}\nReference ID: ${record.id}\n\nMike's desk has logged your request and will follow up shortly.\n\nSupport: ${smtp.alertInbox}\nhttps://rhythmtradingco.com\n`,
+      html: `
+        <div style="background:#07090d;color:#f1f5f9;font-family:'Segoe UI',Inter,Arial,sans-serif;padding:28px;border:1px solid #daa520;border-radius:10px;max-width:580px;margin:0 auto;">
+          <div style="font-family:monospace;font-size:11px;letter-spacing:1.6px;color:#f5c84c;text-transform:uppercase;margin-bottom:10px;">
+            RHYTHM TRADING CO. // MISSION CONTROL NERVE CENTER
+          </div>
+          <h2 style="color:#ffffff;margin:0 0 14px 0;font-size:20px;">Welcome, ${escapeHtml(record.name)}</h2>
+          <p style="color:#cbd5e1;font-size:14px;line-height:1.65;margin:0 0 16px 0;">
+            ${bodyLead}
+          </p>
+          <div style="background:#0d1017;border:1px solid rgba(218,165,32,0.3);border-radius:8px;padding:14px 16px;margin-bottom:18px;font-size:13px;color:#94a3b8;">
+            <strong style="color:#f5c84c;">Reference ID:</strong> ${escapeHtml(record.id)}<br/>
+            <strong style="color:#f5c84c;">Selected Track:</strong> ${escapeHtml(record.useCase)}<br/>
+            <strong style="color:#f5c84c;">Status:</strong> ${escapeHtml(record.status)}
+          </div>
+          <p style="color:#94a3b8;font-size:12px;line-height:1.6;margin:0;">
+            Ready to deploy immediately? View live ZAR plans at <a href="https://rhythmtradingco.com/#pricing" style="color:#f5c84c;">rhythmtradingco.com</a> or reply directly to <a href="mailto:${escapeHtml(smtp.alertInbox)}" style="color:#f5c84c;">${escapeHtml(smtp.alertInbox)}</a>.
+          </p>
+        </div>
+      `
+    });
+    prospectSent = true;
+  } catch (err) {
+    console.error('[INVITE_CAPTURE] Prospect email failed:', err.message);
+  }
+
+  try {
+    await transporter.sendMail({
+      from: `"MCNC Lead Engine" <${smtp.user}>`,
+      to: smtp.alertInbox,
+      replyTo: record.email,
+      subject: `[NEW LEAD // ${record.category}] ${record.name} — ${record.useCase}`,
+      text: `New lead captured on rhythmtradingco.com:\n\nID: ${record.id}\nName: ${record.name}\nEmail: ${record.email}\nCategory: ${record.category}\nInterest: ${record.useCase}\nTimestamp: ${record.timestamp}\nProspect Auto-Reply Sent: ${prospectSent}\n`
+    });
+    alertSent = true;
+  } catch (err) {
+    console.error('[INVITE_CAPTURE] Internal alert email failed:', err.message);
+  }
+
+  return { prospectSent, alertSent };
+}
 
 module.exports = function registerInviteCapture(app, DATA_PATH) {
   const leadsDir = path.join(DATA_PATH, 'Projects', 'Rhythm_Trading_Portal', 'Leads');
   const jsonFile = path.join(leadsDir, 'readonly_invites.json');
   const csvFile = path.join(leadsDir, 'readonly_invites.csv');
+  const authDbFile = path.join(DATA_PATH, 'MCNC_Auth.db');
 
   function ensureLeadsStorage() {
     if (!fs.existsSync(leadsDir)) {
@@ -17,7 +125,28 @@ module.exports = function registerInviteCapture(app, DATA_PATH) {
       fs.writeFileSync(jsonFile, '[]\r\n', 'utf8');
     }
     if (!fs.existsSync(csvFile)) {
-      fs.writeFileSync(csvFile, 'Timestamp,Name,Email,UseCase,Status\r\n', 'utf8');
+      fs.writeFileSync(csvFile, 'Timestamp,ID,Category,Name,Email,UseCase,Status,EmailSent\r\n', 'utf8');
+    }
+    try {
+      const db = new DatabaseSync(authDbFile);
+      try {
+        db.exec(`
+          CREATE TABLE IF NOT EXISTS Portal_Leads (
+            Lead_ID TEXT PRIMARY KEY,
+            Timestamp TEXT NOT NULL,
+            Category TEXT NOT NULL DEFAULT 'MCNC_READONLY',
+            Name TEXT NOT NULL,
+            Email TEXT NOT NULL,
+            Use_Case TEXT NOT NULL,
+            Status TEXT NOT NULL,
+            Email_Sent INTEGER NOT NULL DEFAULT 0
+          );
+        `);
+      } finally {
+        db.close();
+      }
+    } catch (dbErr) {
+      console.error('[INVITE_CAPTURE] SQLite init warning:', dbErr.message);
     }
   }
 
@@ -26,11 +155,13 @@ module.exports = function registerInviteCapture(app, DATA_PATH) {
     return `"${str.replace(/"/g, '""')}"`;
   }
 
-  app.post('/api/invites/request', (req, res) => {
+  ensureLeadsStorage();
+
+  app.post('/api/invites/request', async (req, res) => {
     try {
       const name = String(req.body?.name || '').trim();
       const email = String(req.body?.email || '').trim().toLowerCase();
-      const useCase = String(req.body?.useCase || '').trim();
+      const useCase = String(req.body?.useCase || '').trim() || 'MCNC 14-Station Walkthrough';
 
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return res.status(400).json({ success: false, error: 'Please enter a valid email address.' });
@@ -46,44 +177,82 @@ module.exports = function registerInviteCapture(app, DATA_PATH) {
         list = [];
       }
 
-      const existing = list.find((item) => item.email === email);
+      const { category, status } = classifyLead(useCase);
+      const existing = list.find((item) => item.email === email && (item.useCase || '') === useCase);
       if (existing) {
         return res.json({
           success: true,
           duplicate: true,
-          message: 'Your read-only invite request is already queued. Mike will send your access link shortly.'
+          message: 'Your request for this track is already queued. Check your inbox or email support@rhythmtradingco.com.'
         });
       }
 
       const record = {
-        id: `INV-${Date.now()}`,
+        id: `LEAD-${Date.now()}`,
         timestamp: new Date().toISOString(),
+        category,
         name: name || 'Prospective Operator',
         email,
-        useCase: useCase || 'MCNC 14-Station Walkthrough',
-        status: 'PENDING_READONLY_INVITE'
+        useCase,
+        status,
+        emailSent: false
       };
+
+      const mailOutcome = await dispatchFunnelEmails(record);
+      record.emailSent = Boolean(mailOutcome.prospectSent);
 
       list.unshift(record);
       fs.writeFileSync(jsonFile, JSON.stringify(list, null, 2) + '\r\n', 'utf8');
 
       const csvLine = [
         csvEscape(record.timestamp),
+        csvEscape(record.id),
+        csvEscape(record.category),
         csvEscape(record.name),
         csvEscape(record.email),
         csvEscape(record.useCase),
-        csvEscape(record.status)
+        csvEscape(record.status),
+        csvEscape(record.emailSent ? 'YES' : 'NO')
       ].join(',') + '\r\n';
       fs.appendFileSync(csvFile, csvLine, 'utf8');
 
-      console.log(`[INVITE_CAPTURE] Queued read-only invite request: ${record.email} (${record.name})`);
+      try {
+        const db = new DatabaseSync(authDbFile);
+        try {
+          db.prepare(`
+            INSERT OR REPLACE INTO Portal_Leads
+              (Lead_ID, Timestamp, Category, Name, Email, Use_Case, Status, Email_Sent)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+          `).run(
+            record.id,
+            record.timestamp,
+            record.category,
+            record.name,
+            record.email,
+            record.useCase,
+            record.status,
+            record.emailSent ? 1 : 0
+          );
+        } finally {
+          db.close();
+        }
+      } catch (dbErr) {
+        console.error('[INVITE_CAPTURE] SQLite insert warning:', dbErr.message);
+      }
+
+      console.log(`[INVITE_CAPTURE] Logged ${record.category}: ${record.email} (${record.name}) | EmailSent=${record.emailSent}`);
       return res.json({
         success: true,
-        message: 'Read-only invite request received! Check your inbox shortly for your private MCNC access link.'
+        leadId: record.id,
+        category: record.category,
+        emailDispatched: record.emailSent,
+        message: record.emailSent
+          ? 'Request received! Check your inbox now for your confirmation email from Rhythm Trading Co.'
+          : 'Request received and logged! Mike will send your private access link shortly.'
       });
     } catch (err) {
       console.error('[INVITE_CAPTURE] Error:', err);
-      return res.status(500).json({ success: false, error: 'Unable to log invite request right now.' });
+      return res.status(500).json({ success: false, error: 'Unable to log request right now.' });
     }
   });
 
