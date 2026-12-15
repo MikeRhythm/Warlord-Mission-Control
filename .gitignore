@@ -16,3 +16,6 @@ Thumbs.dbMCNC/Data/Chrome_Session/
 *.mp4
 **/Chrome_Session/
 *.exe
+
+.env
+*.env

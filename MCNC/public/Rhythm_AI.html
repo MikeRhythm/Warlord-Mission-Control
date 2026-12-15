@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rhythm AI // The MCNC Dashboard &amp; AI Trading Ideas</title>
-  <meta name="description" content="Rhythm AI — Explore The MCNC Dashboard (14-Station 16-Director AI Command Center) and AI Trading Ideas with curated strategies and community discussion forum." />
+  <meta name="description" content="Rhythm AI — Explore The MCNC Dashboard (14-Station 16-Director AI Command Center) and self-contained AI Trading Strategy Playbooks." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -563,10 +563,10 @@
 
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
-      max-width: 960px;
-      margin: 0 auto 84px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1180px;
+      margin: 0 auto 28px;
     }
 
     .tier-card {
@@ -627,221 +627,20 @@
     .check-gold { color: var(--gold-bright); font-weight: 700; flex-shrink: 0; }
     .tier-cta { width: 100%; text-align: center; padding: 14px 20px; font-size: 0.84rem; }
 
-    /* AI TRADING IDEAS & STRATEGY FORUM */
-    .ideas-divider {
-      border-top: 1.5px solid var(--border-strong);
-      padding-top: 64px;
-      margin-top: 24px;
-      margin-bottom: 84px;
-    }
-
-    .strategies-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-      margin-bottom: 52px;
-    }
-
-    .strategy-card {
-      background: linear-gradient(180deg, rgba(18, 22, 32, 0.96) 0%, rgba(10, 13, 20, 0.99) 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .strategy-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-
-    .strat-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .strat-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      text-transform: uppercase;
-    }
-
-    .strat-card h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .strat-card p {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-      line-height: 1.62;
-    }
-
-    /* COMMUNITY FORUM PANEL */
-    .forum-shell {
-      background: var(--bg-obsidian);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 34px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-    }
-
-    .forum-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      margin-bottom: 24px;
-    }
-
-    .forum-header-row h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.45rem;
-      color: #ffffff;
-    }
-
-    .forum-filter-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-pill {
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: #07090d;
-      color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .filter-pill.active,
-    .filter-pill:hover {
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-      background: rgba(218, 165, 32, 0.12);
-    }
-
-    .forum-layout {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .forum-threads {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .thread-card {
-      background: #080b10;
-      border: 1px solid rgba(218, 165, 32, 0.22);
-      border-radius: 12px;
-      padding: 18px 20px;
-    }
-
-    .thread-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .thread-cat {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
-      color: var(--gold-bright);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .thread-author {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--text-dim);
-    }
-
-    .thread-card h4 {
-      font-size: 1rem;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .thread-card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .forum-composer {
-      background: #080b10;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 22px;
-    }
-
-    .forum-composer h4 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.1rem;
-      color: var(--gold-bright);
-      margin-bottom: 8px;
-    }
-
+    /* AI TRADING IDEAS PLAYBOOKS */
+    .ideas-divider { border-top: 1.5px solid var(--border-strong); padding-top: 64px; margin-top: 24px; margin-bottom: 84px; }
+    .strategies-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 52px; }
+    .strategy-card { background: linear-gradient(180deg, rgba(18, 22, 32, 0.96) 0%, rgba(10, 13, 20, 0.99) 100%); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; transition: border-color 0.2s, transform 0.2s; }
+    .strategy-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .strat-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .strat-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; padding: 4px 10px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); text-transform: uppercase; }
+    .strategy-card h3 { font-family: 'Cinzel', serif; font-size: 1.2rem; color: #ffffff; margin-bottom: 8px; }
+    .strategy-card p { font-size: 0.87rem; color: var(--text-muted); line-height: 1.62; }
+    .early-bird-shell { background: var(--bg-obsidian); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 34px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85); }
     .field-group { margin-bottom: 14px; }
-    .field-group label {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-    }
-    .field-group input,
-    .field-group select,
-    .field-group textarea {
-      width: 100%;
-      padding: 10px 12px;
-      background: #0d1017;
-      border: 1px solid rgba(218, 165, 32, 0.35);
-      border-radius: 6px;
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.86rem;
-      outline: none;
-    }
-    .field-group input:focus,
-    .field-group select:focus,
-    .field-group textarea:focus {
-      border-color: var(--gold-bright);
-    }
+    .field-group label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px; }
+    .field-group input, .field-group select, .field-group textarea { width: 100%; padding: 10px 12px; background: #0d1017; border: 1px solid rgba(218, 165, 32, 0.35); border-radius: 6px; color: #fff; font-family: inherit; font-size: 0.86rem; outline: none; }
+    .field-group input:focus, .field-group select:focus, .field-group textarea:focus { border-color: var(--gold-bright); }
 
     /* LIGHTBOX & CHECKOUT MODAL */
     #mcnc-lightbox {
@@ -946,7 +745,7 @@
       .stations-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 920px) {
-      .showcase-row, .showcase-row.reverse, .forum-layout, .footer-grid { grid-template-columns: 1fr; }
+      .showcase-row, .showcase-row.reverse, .footer-grid { grid-template-columns: 1fr; }
       .inward-arrow-left, .inward-arrow-right { display: none; }
       .economics-grid, .pricing-grid, .strategies-grid, .stations-grid { grid-template-columns: 1fr; }
     }
@@ -1052,6 +851,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
         <a href="Overview.html">Overview</a>
       <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
         <a href="Roxy_Algo.html">Roxy Algo</a>
@@ -1067,7 +867,7 @@
             </a>
             <a href="#ai-trading-ideas">
               <strong>AI Trading Ideas</strong>
-              <span>Curated AI Strategies &amp; Discussion Forum</span>
+              <span>Curated AI Strategies &amp; Playbooks</span>
             </a>
             <a href="#sports-betting">
               <strong>Sports Betting Analytics</strong>
@@ -1094,7 +894,7 @@
       <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
       <a href="#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
-      <a href="#ai-trading-ideas" class="sub-link">&rarr; AI Trading Ideas &amp; Forum</a>
+      <a href="#ai-trading-ideas" class="sub-link">&rarr; AI Trading Ideas</a>
       <a href="#sports-betting" class="sub-link">&rarr; Sports Betting Analytics</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
@@ -1109,11 +909,11 @@
       </div>
       <h1>Rhythm AI</h1>
       <p class="lead">
-        Three specialized divisions under one roof: <strong>The MCNC Dashboard</strong> (our 14-station, 16-Director AI command center), <strong>AI Trading Ideas</strong> (curated quantitative strategies and community discussion), and <strong>Sports Betting Analytics</strong> (mathematical price-discovery and matched-betting mechanics).
+        Three specialized divisions under one roof: <strong>The MCNC Dashboard</strong> (our 14-station, 16-Director AI command center), <strong>AI Trading Ideas</strong> (self-contained quantitative strategy playbooks), and <strong>Sports Betting Analytics</strong> (mathematical price-discovery and matched-betting mechanics).
       </p>
       <div class="division-switcher">
         <a href="#mcnc-dashboard" class="div-tab-btn primary">01 // THE MCNC DASHBOARD</a>
-        <a href="#ai-trading-ideas" class="div-tab-btn">02 // AI TRADING IDEAS &amp; FORUM</a>
+        <a href="#ai-trading-ideas" class="div-tab-btn">02 // AI TRADING IDEAS</a>
         <a href="#sports-betting" class="div-tab-btn">03 // SPORTS BETTING ANALYTICS</a>
       </div>
     </section>
@@ -1125,6 +925,33 @@
       <div class="section-head" style="margin-bottom:24px;">
         <h2>THE MCNC DASHBOARD</h2>
         <p>Sixteen specialist AI Directors orchestrated across 14 live stations—running on your own $0 free-tier developer pools or prepaid OpenRouter keys with zero token markup.</p>
+      </div>
+
+      <div style="background:linear-gradient(180deg, rgba(18, 22, 32, 0.96) 0%, rgba(11, 14, 20, 0.99) 100%); border:1px solid var(--border-strong); border-radius:14px; padding:28px 30px; margin:20px 0 36px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px; border-bottom:1px solid rgba(255,255,255,0.07); padding-bottom:14px;">
+          <div>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.14em; color:var(--gold-bright); text-transform:uppercase; display:block; margin-bottom:4px;">NEW TO AI? START HERE // 3 CALM STEPS</span>
+            <h3 style="font-family:'Cinzel',serif; font-size:1.25rem; color:#ffffff; margin:0;">How Your First Session Works</h3>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--text-muted);">No coding &bull; No hype &bull; Pause anytime</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px;">
+          <div style="background:#080b10; border:1px solid var(--border-subtle); border-radius:10px; padding:18px 20px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; font-weight:700; color:var(--gold-bright); display:block; margin-bottom:6px;">STEP 01 // PLAIN ENGLISH</span>
+            <h4 style="font-size:1rem; color:#ffffff; margin-bottom:6px;">Open 01 EXEC &amp; Type Your Goal</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.58;">Describe what you want in everyday words or click any goldenrod <strong>[?]</strong> badge to read a calm explanation before clicking a button.</p>
+          </div>
+          <div style="background:#080b10; border:1px solid var(--border-subtle); border-radius:10px; padding:18px 20px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; font-weight:700; color:var(--gold-bright); display:block; margin-bottom:6px;">STEP 02 // CLEAR BLUEPRINT</span>
+            <h4 style="font-size:1rem; color:#ffffff; margin-bottom:6px;">Review Plan in 02 WAR ROOM</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.58;">Your AI Board writes a structured step-by-step blueprint (Stage 1) so you can verify the plan before any pages or files are built (Stage 2).</p>
+          </div>
+          <div style="background:#080b10; border:1px solid var(--border-subtle); border-radius:10px; padding:18px 20px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; font-weight:700; color:var(--emerald); display:block; margin-bottom:6px;">STEP 03 // YOU APPROVE</span>
+            <h4 style="font-size:1rem; color:#ffffff; margin-bottom:6px;">Inspect &amp; Approve at Your Pace</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.58;">Preview your finished work in <strong>09 PREVIEWS</strong>, approve only when satisfied, or message our desk anytime if you want help.</p>
+          </div>
+        </div>
       </div>
 
       <div class="economics-grid">
@@ -1317,7 +1144,7 @@
       <section id="pricing">
         <div class="section-head">
           <h2>CHOOSE YOUR MCNC DEPLOYMENT PLAN</h2>
-          <p>Transparent monthly plans billed securely via PayFast in South African Rand (ZAR)—or request a Free Read-Only Pass to explore all 14 stations first.</p>
+          <p>Predictable monthly plans billed securely via PayFast in South African Rand (ZAR)—backed by our 90-Day Calm Value Check policy.</p>
         </div>
 
         <div class="currency-wrap">
@@ -1332,184 +1159,151 @@
         <div class="pricing-grid">
           <div class="tier-card">
             <div>
-              <div class="tier-name">BYO-VPS License</div>
-              <div class="tier-desc">Full 14-station MCNC Dashboard connected to your own VPS node and AI API keys.</div>
+              <div class="tier-name">Solo &mdash; BYO Keys</div>
+              <div class="tier-desc">Full 14-station MCNC Dashboard connected to your own VPS node and free-tier or prepaid AI keys.</div>
               <div class="tier-price">
                 <span class="price-amount" data-zar="R899" data-usd="$49" data-eur="&euro;45">$49</span>
                 <span class="price-period">/ month</span>
               </div>
               <ul class="tier-features">
-                <li><span class="check-gold">&#10003;</span> Full 14-Station MCNC Command Dashboard</li>
+                <li><span class="check-gold">&#10003;</span> Full 14-Station MCNC Command Dashboard (1 Seat)</li>
                 <li><span class="check-gold">&#10003;</span> All 16 Specialist AI Directors &amp; Goldenrod [?] Help</li>
                 <li><span class="check-gold">&#10003;</span> Self-Hosted BYO-VPS Bridge + 500 MB Base Workspace</li>
-                <li><span class="check-gold">&#10003;</span> Connect Free-Tier Pools (Gemini, NIM, Groq) &amp; OpenRouter</li>
-                <li><span class="check-gold">&#10003;</span> Client Self-Service Back-Office &amp; Direct Support Portal</li>
+                <li><span class="check-gold">&#10003;</span> Connect Your Own Free-Tier Pools (Gemini, NIM, Groq)</li>
+                <li><span class="check-gold">&#10003;</span> Direct Private 1-on-1 Support Desk</li>
               </ul>
             </div>
-            <button type="button" class="btn-outline tier-cta" onclick="openCheckout('BYO_49', 'BYO-VPS License', 899, 49, 45)">
-              DEPLOY BYO-VPS SEAT &rarr;
+            <button type="button" class="btn-outline tier-cta" onclick="openCheckout('BYO_49', 'Solo — BYO Keys', 899, 49, 45)">
+              SELECT SOLO BYO ($49/MO) &rarr;
             </button>
           </div>
 
           <div class="tier-card featured">
+            <span class="tier-badge">MOST POPULAR</span>
             <div>
-              <div class="tier-name">Managed Contabo Cloud</div>
-              <div class="tier-desc">Turnkey European NVMe hosting managed by Rhythm Trading Co. — log in and execute immediately.</div>
+              <div class="tier-name">Solo &mdash; Managed</div>
+              <div class="tier-desc">Turnkey European NVMe hosting managed by Rhythm Trading Co. &mdash; log in and start immediately.</div>
               <div class="tier-price">
                 <span class="price-amount" data-zar="R1,449" data-usd="$79" data-eur="&euro;75">$79</span>
                 <span class="price-period">/ month</span>
               </div>
               <ul class="tier-features">
-                <li><span class="check-gold">&#10003;</span> Everything in BYO-VPS License + Zero Server Setup</li>
+                <li><span class="check-gold">&#10003;</span> Everything in Solo BYO + Zero Server Maintenance</li>
                 <li><span class="check-gold">&#10003;</span> Managed Contabo France NVMe Hosting (2 GB Dedicated)</li>
-                <li><span class="check-gold">&#10003;</span> Expandable Storage Packs (+2 GB / +5 GB) &amp; Credit Top-Ups</li>
-                <li><span class="check-gold">&#10003;</span> Continuous Managed Station 12 &rarr; Station 13 Intelligence Feeds</li>
-                <li><span class="check-gold">&#10003;</span> Priority Onboarding &amp; API Key Configuration Guidance</li>
+                <li><span class="check-gold">&#10003;</span> Guided 1-on-1 Key Setup &amp; Calm Onboarding Walkthrough</li>
+                <li><span class="check-gold">&#10003;</span> Continuous Station 12 &rarr; Station 13 Intelligence Feeds</li>
+                <li><span class="check-gold">&#10003;</span> Expandable Storage Packs &amp; Compute Credit Top-Ups</li>
               </ul>
             </div>
-            <button type="button" class="btn-gold tier-cta" onclick="openCheckout('MANAGED_79', 'Managed Contabo Cloud', 1449, 79, 75)">
-              DEPLOY MANAGED CLOUD SEAT &rarr;
+            <button type="button" class="btn-gold tier-cta" onclick="openCheckout('MANAGED_79', 'Solo — Managed Cloud', 1449, 79, 75)">
+              SELECT SOLO MANAGED ($79/MO) &rarr;
             </button>
           </div>
+
+          <div class="tier-card">
+            <div>
+              <div class="tier-name">Team / Desk</div>
+              <div class="tier-desc">Multi-operator command environment for trading desks, small agencies, and partner teams.</div>
+              <div class="tier-price">
+                <span class="price-amount" data-zar="R3,490" data-usd="$189" data-eur="&euro;175">$189</span>
+                <span class="price-period">/ month</span>
+              </div>
+              <ul class="tier-features">
+                <li><span class="check-gold">&#10003;</span> Up to 5 Isolated Operator Seats with Role Permissions</li>
+                <li><span class="check-gold">&#10003;</span> Dedicated Managed NVMe Instance (10 GB Shared Vault)</li>
+                <li><span class="check-gold">&#10003;</span> Pooled Multi-Key API Rotation &amp; Failover in Station 14</li>
+                <li><span class="check-gold">&#10003;</span> Custom Brand Palettes &amp; Client Deliverable Templates</li>
+                <li><span class="check-gold">&#10003;</span> Priority Direct Desk Architecture &amp; Workflow Support</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-outline tier-cta" onclick="openCheckout('TEAM_189', 'Team / Desk Workspace', 3490, 189, 175)">
+              SELECT TEAM / DESK ($189/MO) &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div style="max-width:1180px; margin:0 auto 84px; background:rgba(16, 185, 129, 0.08); border:1px solid rgba(16, 185, 129, 0.35); border-left:4px solid var(--emerald); border-radius:12px; padding:22px 26px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+          <div style="max-width:860px;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; font-weight:700; letter-spacing:0.1em; color:var(--emerald); text-transform:uppercase; margin-bottom:4px;">
+              90-DAY CALM VALUE CHECK POLICY // 25% RETENTION RATE
+            </div>
+            <p style="font-size:0.88rem; color:#e2e8f0; line-height:1.6; margin:0;">
+              We do not want you paying full price for software you struggle to use. At your <strong>90-day check-in</strong>, if you have given MCNC a fair try and feel it is not yet delivering clear daily value, your ongoing subscription rate adjusts to <strong>25% of your plan rate</strong> (a 75% reduction) while our desk helps tailor your workflows—no lock-in contracts, cancel anytime.
+            </p>
+          </div>
+          <button type="button" class="btn-outline" onclick="openInviteModal('Free Read-Only Walkthrough Before Subscribing')">
+            TRY READ-ONLY FIRST &rarr;
+          </button>
         </div>
       </section>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- DIVISION 2: AI TRADING IDEAS & COMMUNITY DISCUSSION FORUM             -->
-    <!-- ===================================================================== -->
+    <!-- DIVISION 2: AI TRADING IDEAS & SELF-CONTAINED STRATEGY PLAYBOOKS      -->
     <section id="ai-trading-ideas" class="ideas-divider">
       <div class="section-head">
         <h2>AI TRADING IDEAS</h2>
-        <p>Practical ways to pair AI orchestration with disciplined trading workflows—plus an open community forum to share setups, test hypotheses, and discuss strategy design.</p>
+        <p>Self-contained quantitative playbooks showing how to pair AI orchestration with disciplined trading rules—built for calm, methodical execution without noisy public chat rooms.</p>
       </div>
 
       <div class="strategies-grid">
         <div class="strategy-card">
           <div>
             <div class="strat-meta">
-              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">MT4 / MT5 + AI</span>
+              <span class="strat-tag">PLAYBOOK 01 // MT4 / MT5 + AI</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">STATIONS 01 &amp; 05</span>
             </div>
             <h3>Pre-Session Volatility &amp; News-Regime Gating</h3>
-            <p>Use an AI morning briefing agent to score high-impact economic releases, central bank speakers, and overnight ATR expansion—automatically flagging whether pairs favor trend continuation (Rhythm) or adaptive volatility execution (Roxy).</p>
+            <p>Use an AI morning briefing routine to score high-impact economic releases, central bank speakers, and overnight ATR expansion—automatically flagging whether pairs favor trend continuation (Rhythm) or adaptive volatility execution (Roxy).</p>
           </div>
-          <button type="button" class="btn-outline" style="width:100%;" onclick="focusForumTopic('Strategy 01: Pre-Session Volatility & News Gating')">DISCUSS THIS STRATEGY IN FORUM &rarr;</button>
+          <div style="background:#080b10; border:1px solid var(--border-subtle); border-radius:8px; padding:12px 14px; font-size:0.8rem; color:var(--champagne);">
+            <strong style="color:var(--gold-bright);">MCNC Blueprint:</strong> Schedule a 06:30 SAST brief in <strong>05 CALENDAR</strong> &rarr; store daily regime notes in <strong>13 DOCS</strong> before London open.
+          </div>
         </div>
 
         <div class="strategy-card">
           <div>
             <div class="strat-meta">
-              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">QUANT OPTIMIZATION</span>
+              <span class="strat-tag">PLAYBOOK 02 // QUANT SWEEPS</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">STATIONS 02 &amp; 12</span>
             </div>
             <h3>Fractional Slope Multiplier Sweeps (0.0 &ndash; 1.0)</h3>
             <p>Instead of curve-fitting brittle indicators, test discrete fractional slope thresholds across multi-year out-of-sample windows to isolate trigger bands that survive spread widening and session transitions.</p>
           </div>
-          <button type="button" class="btn-outline" style="width:100%;" onclick="focusForumTopic('Strategy 02: Fractional Slope Multiplier Sweeps')">DISCUSS THIS STRATEGY IN FORUM &rarr;</button>
+          <div style="background:#080b10; border:1px solid var(--border-subtle); border-radius:8px; padding:12px 14px; font-size:0.8rem; color:var(--champagne);">
+            <strong style="color:var(--gold-bright);">MCNC Blueprint:</strong> Define parameter matrices in <strong>02 WAR ROOM</strong> &rarr; audit backtest logs in <strong>12 REVIEW</strong> for clean regime stability.
+          </div>
         </div>
 
         <div class="strategy-card">
           <div>
             <div class="strat-meta">
-              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">POST-TRADE AUDIT</span>
+              <span class="strat-tag">PLAYBOOK 03 // POST-TRADE AUDIT</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">STATIONS 04 &amp; 12</span>
             </div>
             <h3>Automated Trade-Log &amp; Drawdown Anomaly Auditing</h3>
             <p>Feed exported MetaTrader trade histories into an AI audit director to detect emotional rule-breaks, over-trading during low-liquidity hours, and asymmetric risk-to-reward drift before small leaks compound.</p>
           </div>
-          <button type="button" class="btn-outline" style="width:100%;" onclick="focusForumTopic('Strategy 03: Automated Trade-Log & Drawdown Auditing')">DISCUSS THIS STRATEGY IN FORUM &rarr;</button>
+          <div style="background:#080b10; border:1px solid var(--border-subtle); border-radius:8px; padding:12px 14px; font-size:0.8rem; color:var(--champagne);">
+            <strong style="color:var(--gold-bright);">MCNC Blueprint:</strong> Drop weekly statement exports into <strong>12 REVIEW</strong> &rarr; log corrective guardrails on <strong>04 TASK BOARD</strong>.
+          </div>
         </div>
 
         <div class="strategy-card">
           <div>
             <div class="strat-meta">
-              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">PORTFOLIO RISK</span>
+              <span class="strat-tag">PLAYBOOK 04 // PORTFOLIO RISK</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">STATIONS 07 &amp; 13</span>
             </div>
             <h3>Cross-Pair USD &amp; Gold Correlation Exposure Cap</h3>
             <p>Prevent hidden triple-leverage on the same macro move by scoring live currency basket correlation across EURUSD, GBPUSD, USDJPY, and XAUUSD before opening simultaneous positions.</p>
           </div>
-          <button type="button" class="btn-outline" style="width:100%;" onclick="focusForumTopic('Strategy 04: Cross-Pair Correlation Exposure Cap')">DISCUSS THIS STRATEGY IN FORUM &rarr;</button>
-        </div>
-      </div>
-
-      <!-- AI TRADING IDEAS DISCUSSION FORUM -->
-      <div class="forum-shell" id="strategyForum">
-        <div class="forum-header-row">
-          <div>
-            <h3>AI Trading Ideas &amp; Strategy Forum</h3>
-          </div>
-          <div class="forum-filter-bar" id="forumFilters">
-            <button type="button" class="filter-pill active" onclick="filterThreads('ALL', this)">ALL TOPICS</button>
-            <button type="button" class="filter-pill" onclick="filterThreads('ALGO LOGIC', this)">ALGO LOGIC</button>
-            <button type="button" class="filter-pill" onclick="filterThreads('AI WORKFLOWS', this)">AI WORKFLOWS</button>
-            <button type="button" class="filter-pill" onclick="filterThreads('RISK & EXECUTION', this)">RISK &amp; EXECUTION</button>
-          </div>
-        </div>
-
-        <div class="forum-layout">
-          <div class="forum-threads" id="forumThreadsList">
-            <div class="thread-card" data-cat="ALGO LOGIC">
-              <div class="thread-top">
-              </div>
-              <h4>Why Zero-State Initialization Matters More Than Fancy Entry Signals</h4>
-              <p>A lot of traders wonder why an indicator looks great on historical bars but misfires after a weekend gap or timeframe switch. Uninitialized buffer memory is usually the culprit. Drop your thoughts or questions on clean buffer design below.</p>
-            </div>
-
-            <div class="thread-card" data-cat="AI WORKFLOWS">
-              <div class="thread-top">
-              </div>
-              <h4>Using Free-Tier LLMs to Summarize Pre-London Macro &amp; Session Levels</h4>
-              <p>How are you structuring your pre-market routine? We run a lightweight daily brief summarizing overnight Asian range highs/lows and high-impact calendar events before London opens.</p>
-            </div>
-
-            <div class="thread-card" data-cat="RISK & EXECUTION">
-              <div class="thread-top">
-                <span class="thread-author">Operator Desk</span>
-              </div>
-              <h4>Combining Rhythm Directional Bias with Roxy Volatility Triggers</h4>
-              <p>Sharing notes on using higher-timeframe Rhythm slope alignment as the directional filter while letting Roxy handle intraday session volatility entries. What pairs are you testing this on?</p>
-            </div>
-          </div>
-
-          <div class="forum-composer">
-            <h4>Post an Idea or Strategy Note</h4>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">
-              Share an AI trading idea, ask a strategy question, or propose a topic for Mike T &amp; Tess to review.
-            </p>
-            <form id="forumPostForm" onsubmit="submitForumIdea(event)">
-              <div class="field-group">
-                <label for="forumAuthor">Display Name</label>
-                <input type="text" id="forumAuthor" required placeholder="e.g. Trader Alex" />
-              </div>
-              <div class="field-group">
-                <label for="forumEmail">Email (Kept Private — Never Published)</label>
-                <input type="email" id="forumEmail" required placeholder="alex@domain.com" />
-              </div>
-              <div class="field-group">
-                <label for="forumCategory">Topic Category</label>
-                <select id="forumCategory">
-                  <option value="ALGO LOGIC">ALGO LOGIC</option>
-                  <option value="AI WORKFLOWS">AI WORKFLOWS</option>
-                  <option value="RISK & EXECUTION">RISK &amp; EXECUTION</option>
-                </select>
-              </div>
-              <div class="field-group">
-                <label for="forumTitle">Strategy / Topic Headline</label>
-                <input type="text" id="forumTitle" required placeholder="e.g. ATR-based session stop adjustment on XAUUSD" />
-              </div>
-              <div class="field-group">
-                <label for="forumBody">Your Strategy Note or Question</label>
-                <textarea id="forumBody" rows="4" required placeholder="Describe your idea, timeframe, or question..."></textarea>
-              </div>
-              <button type="submit" id="forumSubmitBtn" class="btn-gold" style="width:100%; padding:12px;">
-                POST TO STRATEGY FORUM &rarr;
-              </button>
-              <div id="forumStatus" style="margin-top:10px; font-family:'JetBrains Mono',monospace; font-size:0.76rem; color:var(--emerald); min-height:18px;"></div>
-            </form>
+          <div style="background:#080b10; border:1px solid var(--border-subtle); border-radius:8px; padding:12px 14px; font-size:0.8rem; color:var(--champagne);">
+            <strong style="color:var(--gold-bright);">MCNC Blueprint:</strong> Lock maximum basket exposure rules in <strong>13 DOCS</strong> as a standing check for your <strong>07 CEO ENGINE</strong> desk.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
     <!-- DIVISION 3: SPORTS BETTING ANALYTICS (MATCHED BETTING MECHANICS)      -->
     <!-- ===================================================================== -->
     <section id="sports-betting" class="ideas-divider">
@@ -1579,7 +1373,7 @@
     <!-- CALM BOTTOM EARLY BIRD INTEREST & ORDER SECTION                       -->
     <!-- ===================================================================== -->
     <section id="early-bird" class="ideas-divider" style="margin-bottom: 48px;">
-      <div class="forum-shell" style="border-color: var(--border-subtle);">
+      <div class="early-bird-shell" style="border-color: var(--border-subtle);">
         <div class="section-head" style="margin-bottom: 24px;">
           <h2 style="font-size: clamp(1.45rem, 2.5vw, 1.95rem);">Ready to Reserve an Early Bird Seat?</h2>
           <p>
@@ -1602,8 +1396,9 @@
           <div class="field-group">
             <label for="ebDivision">Which Rhythm AI Area Interests You Most?</label>
             <select id="ebDivision">
-              <option value="MCNC Dashboard (BYO-VPS $49/mo)">The MCNC Dashboard — BYO-VPS License ($49/mo)</option>
-              <option value="MCNC Dashboard (Managed Cloud $79/mo)">The MCNC Dashboard — Managed Contabo Cloud ($79/mo)</option>
+              <option value="Solo — BYO Keys ($49/mo)">The MCNC Dashboard — Solo BYO Keys ($49/mo)</option>
+              <option value="Solo — Managed Cloud ($79/mo)">The MCNC Dashboard — Solo Managed Cloud ($79/mo)</option>
+              <option value="Team / Desk ($189/mo)">The MCNC Dashboard — Team / Desk ($189/mo)</option>
               <option value="AI Trading Ideas & Strategy Lab">AI Trading Ideas &amp; Strategy Lab</option>
               <option value="Sports Betting Analytics (Notify When Ready)">Sports Betting Analytics (Notify Me When Ready)</option>
             </select>
@@ -1634,7 +1429,7 @@
           <a href="mailto:support@rhythmtradingco.com">support@rhythmtradingco.com</a>
         </div>
         <div class="risk-box">
-          <strong>Trading &amp; Software Risk Disclosure:</strong> Trading foreign exchange (Forex), options, CFDs, and financial derivatives carries a high level of risk and may not be suitable for all investors. Strategy ideas shared in the AI Trading Ideas forum are for educational and research discussion only and do not constitute personalized financial advice or a guarantee of profit. Operators remain solely responsible for their trading decisions, broker accounts, and third-party API usage.
+          <strong>Trading &amp; Software Risk Disclosure:</strong> Trading foreign exchange (Forex), options, CFDs, and financial derivatives carries a high level of risk and may not be suitable for all investors. Strategy playbooks shared under AI Trading Ideas are for educational and research reference only and do not constitute personalized financial advice or a guarantee of profit. Operators remain solely responsible for their trading decisions, broker accounts, and third-party API usage.
         </div>
       </div>
       <div class="footer-bottom">
@@ -1857,84 +1652,48 @@
       }
     }
 
-    // AI Trading Ideas Forum Logic
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function filterThreads(cat, btnEl) {
-      document.querySelectorAll('#forumFilters .filter-pill').forEach((p) => p.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      document.querySelectorAll('#forumThreadsList .thread-card').forEach((card) => {
-        if (cat === 'ALL' || card.getAttribute('data-cat') === cat) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-
-    function focusForumTopic(topicTitle) {
-      const titleInput = document.getElementById('forumTitle');
-      const forumEl = document.getElementById('strategyForum');
-      if (titleInput) titleInput.value = `Re: ${topicTitle}`;
-      if (forumEl) forumEl.scrollIntoView({ behavior: 'smooth' });
-      if (titleInput) titleInput.focus();
-    }
-
-    async function submitForumIdea(e) {
+    // Calm Early Bird & Private Inquiry Capture
+    async function submitRhythmAiEarlyBird(e) {
       e.preventDefault();
-      const author = document.getElementById('forumAuthor').value.trim();
-      const email = document.getElementById('forumEmail').value.trim();
-      const category = document.getElementById('forumCategory').value;
-      const title = document.getElementById('forumTitle').value.trim();
-      const body = document.getElementById('forumBody').value.trim();
-      const btn = document.getElementById('forumSubmitBtn');
-      const statusEl = document.getElementById('forumStatus');
-
-      if (!author || !email || !title || !body) return;
+      const nameEl = document.getElementById('ebName');
+      const emailEl = document.getElementById('ebEmail');
+      const divEl = document.getElementById('ebDivision');
+      const notesEl = document.getElementById('ebNotes');
+      const btn = document.getElementById('ebSubmitBtn');
+      const statusEl = document.getElementById('ebStatus');
 
       const origText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'POSTING IDEA...';
+      btn.textContent = 'SENDING REQUEST...';
 
-      // Render immediately in the forum feed
-      const list = document.getElementById('forumThreadsList');
-      const card = document.createElement('div');
-      card.className = 'thread-card';
-      card.setAttribute('data-cat', category);
-      card.innerHTML = `
-        <div class="thread-top">
-          <span class="thread-author">${escapeHtml(author)} &bull; Just now</span>
-        </div>
-        <h4>${escapeHtml(title)}</h4>
-        <p>${escapeHtml(body)}</p>
-      `;
-      list.prepend(card);
-
-      // Persist & notify desk via Invite_Capture backend
       try {
-        await fetch(`${API_BASE}/api/invites/request`, {
+        const res = await fetch(`${API_BASE}/api/invites/request`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            name: author,
-            email,
-            useCase: `AI Trading Ideas Forum [${category}]: ${title} — ${body.slice(0, 180)}`
+            name: nameEl.value.trim(),
+            email: emailEl.value.trim(),
+            useCase: `Early Bird / Order Inquiry [${divEl.value}]: ${notesEl.value.trim() || 'Requested onboarding information'}`
           })
         });
-      } catch (_) {}
-
-      statusEl.style.color = '#10b981';
-      statusEl.textContent = 'Posted to the AI Trading Ideas forum and logged for review.';
-      document.getElementById('forumTitle').value = '';
-      document.getElementById('forumBody').value = '';
-      btn.disabled = false;
-      btn.textContent = origText;
+        const data = await res.json();
+        if (data && data.success) {
+          statusEl.style.color = '#10b981';
+          statusEl.textContent = 'Received. Mike T’s desk will follow up privately via email.';
+          nameEl.value = '';
+          emailEl.value = '';
+          notesEl.value = '';
+        } else {
+          statusEl.style.color = '#ef4444';
+          statusEl.textContent = (data && data.error) || 'Unable to submit request right now.';
+        }
+      } catch (err) {
+        statusEl.style.color = '#ef4444';
+        statusEl.textContent = 'Connection error — please email support@rhythmtradingco.com directly.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
     }
   </script>
 

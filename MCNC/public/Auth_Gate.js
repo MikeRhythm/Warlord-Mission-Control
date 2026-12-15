@@ -670,6 +670,203 @@
             title: 'Audit Provider Key Pool',
             what: 'Tests live API key latency, rate-limit headroom, and automatic failover status for this provider.',
             why: 'Ensures uninterrupted inference and instant rollover if a single API key hits its quota.'
+        },
+
+        // --- 04 TASK BOARD ---
+        '+ ADD TASK': {
+            title: 'Add New Action Task',
+            what: 'Places a new task card onto Floor 01 (Capture) of your Kanban board.',
+            why: 'Lets you record a concrete next step so nothing is forgotten while building.'
+        },
+        'SIGN OFF': {
+            title: 'Human Gate Sign-Off',
+            what: 'Approves a pending task on Floor 03 so it can move forward to completion.',
+            why: 'Keeps you in final control—nothing goes live without your explicit approval.'
+        },
+        'MOVE TO': {
+            title: 'Move Task Floor',
+            what: 'Advances or returns this task card to the selected workflow stage.',
+            why: 'Updates your live progress tracker cleanly in one click.'
+        },
+
+        // --- 05 CALENDAR ---
+        'SYNC REGISTRY': {
+            title: 'Sync Model & Schedule Registry',
+            what: 'Refreshes the list of available AI engines and verifies scheduled background tasks.',
+            why: 'Ensures your automated routines run on the latest healthy AI endpoints.'
+        },
+        'RUN NOW': {
+            title: 'Trigger Scheduled Routine Immediately',
+            what: 'Runs this automated background task right now instead of waiting for its next timer.',
+            why: 'Useful when you want immediate results or want to test that a routine works properly.'
+        },
+        'PAUSE': {
+            title: 'Pause Automated Routine',
+            what: 'Temporarily stops this scheduled routine from running automatically until you resume it.',
+            why: 'Gives you full control to halt background activity anytime without deleting your setup.'
+        },
+        'RESUME': {
+            title: 'Resume Automated Routine',
+            what: 'Re-enables this paused background routine so it runs on its normal schedule again.',
+            why: 'Restarts hands-free automation once you are ready.'
+        },
+
+        // --- 06 LAUNCH-PAD ---
+        'DRY RUN': {
+            title: 'Safe Preview / Dry Run Check',
+            what: 'Simulates your launch or SEO update and shows what will happen without changing your live site.',
+            why: 'Lets non-technical operators verify everything is safe before publishing publicly.'
+        },
+        'LIVE DEPLOY': {
+            title: 'Publish Live Update',
+            what: 'Pushes your verified pages, checkout links, and SEO tags to your live domain.',
+            why: 'Makes your offer and payment links immediately accessible to customers.'
+        },
+        'TEST CHECKOUT': {
+            title: 'Verify Payment Checkout Link',
+            what: 'Opens a test checkout session to confirm your PayFast or payment gateway responds cleanly.',
+            why: 'Prevents broken payment buttons before you send traffic to your page.'
+        },
+
+        // --- 07 CEO ENGINE ---
+        'DISPATCH DIRECTIVE': {
+            title: 'Send Founder Directive to Project CEO',
+            what: 'Assigns a high-priority instruction directly to the AI Project CEO managing your selected venture.',
+            why: 'Turns an executive goal into tracked deliverables without micromanaging individual steps.'
+        },
+        'OVERRIDE': {
+            title: 'Founder Priority Override',
+            what: 'Instructs the Project CEO to pause routine tasks and execute your instruction immediately.',
+            why: 'Guarantees your direct command always takes top priority.'
+        },
+
+        // --- 08 PALETTES ---
+        'APPLY SUITE': {
+            title: 'Apply Visual Color Suite',
+            what: 'Applies this curated color and metallic gradient theme to your active project preview.',
+            why: 'Gives your pages a cohesive, high-finance look without needing graphic design skills.'
+        },
+        'SAVE PALETTE': {
+            title: 'Save Custom Brand Colors',
+            what: 'Locks your chosen primary, accent, and background colors into your project settings.',
+            why: 'Keeps your brand identity consistent across every page and asset you generate.'
+        },
+
+        // --- 09 PREVIEWS ---
+        'DESKTOP': {
+            title: 'Desktop Screen Preview (1920px)',
+            what: 'Displays your generated page at full widescreen desktop size.',
+            why: 'Lets you check layout spacing and readability on a computer monitor.'
+        },
+        'TABLET': {
+            title: 'Tablet Screen Preview (768px)',
+            what: 'Resizes the preview window to standard iPad/tablet width.',
+            why: 'Confirms buttons and text stack cleanly on medium-sized screens.'
+        },
+        'MOBILE': {
+            title: 'Mobile Phone Preview (375px)',
+            what: 'Resizes the preview window to smartphone width.',
+            why: 'Verifies that visitors on phones can read and tap everything easily.'
+        },
+        'ACCEPT & STAGE': {
+            title: 'Accept & Lock Clean Build',
+            what: 'Marks this previewed page or asset as approved and ready for live deployment.',
+            why: 'Saves a verified snapshot so accidental edits never overwrite a working build.'
+        },
+        'RED-LINE': {
+            title: 'Request Visual Changes (Red-Line)',
+            what: 'Opens revision notes so you can tell the AI exactly what to adjust on this preview.',
+            why: 'Lets you refine colors, wording, or layout in plain English without touching code.'
+        },
+
+        // --- 10 TOKENS ---
+        'REFRESH BALANCE': {
+            title: 'Refresh AI Credit & Usage Telemetry',
+            what: 'Polls live usage counters across free-tier engines and your Elite Pro credit balance.',
+            why: 'Shows exact remaining credits so you never run into surprise limits.'
+        },
+        'SAVE GUARDRAILS': {
+            title: 'Save Cost Protection Guardrails',
+            what: 'Locks your routing rules so routine tasks stay on free/included engines automatically.',
+            why: 'Protects your budget by reserving paid credits only for heavy reasoning tasks.'
+        },
+
+        // --- 11 CAMPAIGNS ---
+        'LAUNCH CAMPAIGN': {
+            title: 'Start Automated Campaign Run',
+            what: 'Activates your configured campaign pipeline using the selected source material and schedule.',
+            why: 'Automates repetitive outreach or short-form content production hands-free.'
+        },
+        'STOP CAMPAIGN': {
+            title: 'Halt Active Campaign',
+            what: 'Cleanly stops the currently running campaign batch after finishing its current step.',
+            why: 'Gives you an instant off-switch whenever you want to adjust targeting or copy.'
+        },
+
+        // --- 12 REVIEW ---
+        'HARVEST PURE NUGGET': {
+            title: 'Extract Clean Knowledge Summary',
+            what: 'Strips out fluff from a pasted video link, transcript, or article and saves only the core facts.',
+            why: 'Turns hours of raw research into a crisp, readable brief in seconds.'
+        },
+        'PUSH TO DOCS': {
+            title: 'Save Summary to 13 Docs Library',
+            what: 'Files your distilled research brief permanently into your searchable 13 DOCS vault.',
+            why: 'Builds an organized knowledge base your AI Directors can reference later.'
+        },
+
+        // --- 13 DOCS ---
+        'NEW DOC': {
+            title: 'Create New Document',
+            what: 'Opens a clean Markdown document inside your permanent knowledge vault.',
+            why: 'Lets you store standard operating procedures, notes, or playbooks in one place.'
+        },
+        'SAVE DOC': {
+            title: 'Save Document Changes',
+            what: 'Writes your latest edits safely to disk inside your 13 DOCS vault.',
+            why: 'Ensures your updated notes and playbooks are preserved permanently.'
+        },
+        'DELETE DOC': {
+            title: 'Delete Document',
+            what: 'Removes the selected document from your 13 DOCS vault.',
+            why: 'Keeps your library tidy by clearing out outdated drafts.'
+        },
+
+        // --- 14 PIPE-LINE ---
+        'ADD KEY': {
+            title: 'Add API Provider Key to Pool',
+            what: 'Adds an additional API key into the rotation pool for this AI provider.',
+            why: 'Increases speed and prevents rate-limit pauses by rotating across multiple keys.'
+        },
+        'TEST VOICE': {
+            title: 'Preview Agent Voice Profile',
+            what: 'Plays a short audio sample using the selected voice settings.',
+            why: 'Lets you verify tone and clarity before using voice briefings or audio outputs.'
+        },
+        'MANAGE & INJECT KEYS': {
+            title: '14 Pipe-Line // Add or Rotate Provider API Keys',
+            what: 'Opens the secure key vault modal for this AI provider so you can paste new API keys, replace expired keys, or remove old ones.',
+            why: 'Allows non-technical users on BYO plans to add provider keys safely without touching `.env` files or server code.'
+        },
+        'PROVIDER INSTANCE CARDS': {
+            title: '14 Pipe-Line // Live Provider Key Pool View',
+            what: 'Displays every connected AI provider card (NVIDIA NIM, Google Gemini, OpenRouter, ElevenLabs), its response latency, and each pooled key slot.',
+            why: 'Shows at a glance which AI engines are active, how many total calls remain, and whether every key slot is valid.'
+        },
+        'ROLLOVER & FAILOVER PLAN': {
+            title: '14 Pipe-Line // Automatic Key Rotation & Failover',
+            what: 'Switches the view to your automatic rate-limit rollover rules—when Key #1 hits its per-minute limit, traffic shifts instantly to Key #2.',
+            why: 'Prevents "rate limit exceeded" errors during busy runs so your work never stalls mid-task.'
+        },
+        '16-DIRECTOR VOICE MATRIX': {
+            title: '14 Pipe-Line // Specialist AI Voice Profiles',
+            what: 'Opens the voice calibration matrix mapping distinct ElevenLabs voice tones to your 16 specialist AI Directors.',
+            why: 'Lets you customize and test how each AI Director sounds during spoken executive briefings.'
+        },
+        '[CLEAR]': {
+            title: '14 Pipe-Line // Clear Key Pool Audit Trace',
+            what: 'Clears the on-screen log messages inside the right-hand Key Pool & Audit Trace panel without changing any saved API keys.',
+            why: 'Gives you a clean trace log before running a fresh pool audit.'
         }
     };
 
@@ -690,6 +887,19 @@
         return activeBtn ? (activeBtn.textContent || '').trim().slice(0, 2) : '01';
     }
 
+    function getNearestContextHeading(el) {
+        let cur = el.parentElement;
+        for (let depth = 0; cur && depth < 5; depth++) {
+            const heading = cur.querySelector('h1, h2, h3, h4, .section-title, .card-title');
+            if (heading) {
+                const txt = (heading.textContent || '').replace(/\?/g, '').replace(/\s+/g, ' ').trim();
+                if (txt && txt.length <= 65) return txt;
+            }
+            cur = cur.parentElement;
+        }
+        return '';
+    }
+
     function describeFormControl(el) {
         const tag = el.tagName.toLowerCase();
         const type = (el.type || '').toLowerCase();
@@ -697,70 +907,97 @@
         const name = (el.name || el.id || '').trim();
         const aria = (el.getAttribute('aria-label') || el.title || '').trim();
         const parentText = (el.closest('label') ? el.closest('label').textContent : '').trim();
-        const hint = (aria || placeholder || parentText || name || 'this field').replace(/\?/g, '').replace(/\s+/g, ' ').slice(0, 80);
+        const prevSiblingText = (el.previousElementSibling && el.previousElementSibling.textContent)
+            ? el.previousElementSibling.textContent.replace(/\?/g, '').replace(/\s+/g, ' ').trim()
+            : '';
+        const sectionHeading = getNearestContextHeading(el);
+        const rawHint = (aria || placeholder || parentText || prevSiblingText || name || sectionHeading || 'Workspace Setting')
+            .replace(/\?/g, '').replace(/\s+/g, ' ').slice(0, 75);
 
         if (type === 'checkbox' || type === 'radio') {
             return {
-                title: 'Option Toggle: ' + (hint || 'Selection'),
-                what: `Checking or unchecking "${hint}" turns this setting ON or OFF before you run the next step.`,
-                why: 'Lets you customize how your AI Directors process, filter, or format this action.'
+                title: 'Setting Switch: ' + rawHint,
+                what: `Click to turn "${rawHint}" ON or OFF. Nothing runs automatically until you click an action button.`,
+                why: 'Lets you safely choose which options apply to this step before executing.'
             };
         }
         if (tag === 'select') {
+            const firstOpt = el.options && el.options[0] ? el.options[0].text.trim() : '';
             return {
-                title: 'Dropdown Selector: ' + (hint || 'Choose Option'),
-                what: `Pick one of the options from "${hint}" to choose the right project, AI engine, or workflow mode.`,
-                why: 'Routes your instruction or generated deliverable to the exact destination you selected.'
+                title: 'Selection Menu: ' + rawHint,
+                what: `Click to open a list of choices${firstOpt ? ` (currently set to "${firstOpt}")` : ''}. Selecting an option only updates your choice—it does not spend credits.`,
+                why: 'Tells the system which project, AI engine, or mode you want to work with.'
             };
         }
         if (tag === 'textarea') {
             return {
-                title: 'Instruction & Idea Box',
+                title: sectionHeading ? `Text Area: ${sectionHeading}` : 'Instruction & Notes Box',
                 what: placeholder
-                    ? `Type or paste your instructions here (${placeholder}).`
-                    : 'Describe your goal, idea, script, or revision notes in everyday plain English.',
-                why: 'Your AI Chief and specialist Directors read everything here to build or refine your deliverable.'
+                    ? `Type or paste your text here (${placeholder}). Plain everyday English works best.`
+                    : 'Type or paste your goal, notes, or instructions here in plain everyday English.',
+                why: 'Your AI Chief reads this box to understand exactly what you want created or updated.'
             };
         }
-        if (type === 'url' || /url|link|youtube|http/i.test(hint)) {
+        if (type === 'url' || /url|link|youtube|http/i.test(rawHint)) {
             return {
-                title: 'Source Link / URL Box',
-                what: 'Paste the full web link (for example, a YouTube video or campaign link) into this field.',
-                why: 'Lets the system fetch, analyze, or clip the exact source content automatically.'
+                title: 'Web Link Input: ' + rawHint,
+                what: 'Copy and paste a complete web address (starting with https://) into this box.',
+                why: 'Points the station directly to the exact page or video you want analyzed.'
             };
         }
         if (type === 'number') {
             return {
-                title: 'Number Setting: ' + hint,
-                what: `Enter a numeric value for ${hint}.`,
-                why: 'Sets limits, clip counts, durations, or targets for this specific task.'
+                title: 'Numeric Value: ' + rawHint,
+                what: `Type a number here${el.min || el.max ? ` (allowed range: ${el.min || '0'} to ${el.max || 'any'})` : ''}.`,
+                why: 'Controls exact counts, durations, or thresholds for this station.'
             };
         }
         return {
-            title: 'Input Box: ' + hint,
+            title: 'Text Field: ' + rawHint,
             what: placeholder
                 ? `Type the requested detail here: "${placeholder}".`
-                : `Enter the required name, keyword, or detail for ${hint}.`,
-            why: 'Gives your AI Directors the exact title, search term, or parameter needed to complete this step.'
+                : `Enter the name, keyword, or value for "${rawHint}"${sectionHeading ? ` inside ${sectionHeading}` : ''}.`,
+            why: 'Supplies the exact label or search term needed before you click the next action button.'
         };
     }
 
     function describeGenericButton(btn) {
         const tabCode = getActiveTabPrefix();
         const tabInfo = TAB_OVERVIEW_DICTIONARY[tabCode];
+        const stationName = tabInfo ? tabInfo.title.split('//')[0].trim() : 'Current Station';
+        const sectionHeading = getNearestContextHeading(btn);
         const clone = btn.cloneNode(true);
         clone.querySelectorAll('.mcnc-q-badge, .mcnc-tab-info-badge').forEach((n) => n.remove());
         const rawLabel = (clone.textContent || btn.getAttribute('aria-label') || btn.title || '').replace(/\s+/g, ' ').trim();
         const btnTitle = (btn.title || '').trim();
-        const label = rawLabel || 'Workspace Control';
+        const label = rawLabel || 'Station Action';
+
+        // Smart verb-based clinical explanation so no button ever sounds vague
+        let clinicalWhat = btnTitle ? `${btnTitle}.` : '';
+        if (!clinicalWhat) {
+            if (/^SAVE|^APPLY|^UPDATE|^SET/i.test(label)) {
+                clinicalWhat = `Saves your current "${label.replace(/^(SAVE|APPLY|UPDATE|SET)\s*/i, '') || sectionHeading || 'settings'}" changes in ${stationName}.`;
+            } else if (/^LOAD|^OPEN|^VIEW|^INSPECT|^SHOW/i.test(label)) {
+                clinicalWhat = `Opens and displays "${label.replace(/^(LOAD|OPEN|VIEW|INSPECT|SHOW)\s*/i, '') || sectionHeading || 'this item'}" on screen without changing any data.`;
+            } else if (/^RUN|^EXECUTE|^START|^GENERATE|^BUILD|^LAUNCH/i.test(label)) {
+                clinicalWhat = `Starts the "${label}" process inside ${sectionHeading || stationName} using your currently selected inputs.`;
+            } else if (/^REFRESH|^SYNC|^SCAN|^CHECK|^TEST/i.test(label)) {
+                clinicalWhat = `Checks live status and refreshes "${label.replace(/^(REFRESH|SYNC|SCAN|CHECK|TEST)\s*/i, '') || sectionHeading || 'data'}" on screen.`;
+            } else if (/^DELETE|^REMOVE|^CLEAR|^RESET/i.test(label)) {
+                clinicalWhat = `Clears or removes "${label.replace(/^(DELETE|REMOVE|CLEAR|RESET)\s*/i, '') || sectionHeading || 'the selected item'}" from your current view.`;
+            } else if (/^COPY|^EXPORT|^DOWNLOAD/i.test(label)) {
+                clinicalWhat = `Copies or downloads "${label.replace(/^(COPY|EXPORT|DOWNLOAD)\s*/i, '') || 'the output'}" so you can paste or save it outside MCNC.`;
+            } else {
+                clinicalWhat = `Triggers "${label}"${sectionHeading ? ` inside the ${sectionHeading} panel` : ` in ${stationName}`}.`;
+            }
+        }
+
         return {
-            title: 'Control: ' + label,
-            what: btnTitle
-                ? `${btnTitle}.`
-                : `Activates "${label}" inside ${tabInfo ? tabInfo.title.split('//')[0].trim() : 'your current workspace'}.`,
-            why: tabInfo
-                ? `Supports your workflow in ${tabInfo.title.split('//')[0].trim()} (${tabInfo.when.replace(/^Use this\s*/i, '').replace(/\.$/, '')}).`
-                : 'Executes this step immediately using your active project and selected settings.'
+            title: `${stationName} // ${label}`,
+            what: clinicalWhat,
+            why: sectionHeading
+                ? `Part of your ${sectionHeading} workflow—safe to click whenever your inputs in this box are ready.`
+                : (tabInfo ? `${tabInfo.next}` : 'Executes this action cleanly using your current project context.')
         };
     }
 
@@ -913,6 +1150,11 @@
         pop.style.borderColor = '#DAA520';
         pop.style.borderTopColor = '#ffb800';
 
+        const calmReassuranceHtml = `
+            <div style="margin-top:9px;padding-top:7px;border-top:1px dashed #262c38;font-size:10px;color:#94A3B8;line-height:1.4;">
+                New to AI? Take your time—pause here anytime and click <strong style="color:#FFE082;">ACCOUNT // SUPPORT</strong> at the top if anything feels unclear.
+            </div>
+        `;
         if (isTabOverview) {
             pop.innerHTML = `
                 <div class="mcnc-q-pop-title">
@@ -922,6 +1164,7 @@
                 <div class="mcnc-q-pop-row"><span class="mcnc-q-pop-tag">What This Station Is</span>${info.what}</div>
                 <div class="mcnc-q-pop-row"><span class="mcnc-q-pop-tag">When To Use It</span>${info.when}</div>
                 <div class="mcnc-q-pop-row" style="margin-bottom:0;"><span class="mcnc-q-pop-tag" style="color:#10b981;">Recommended Next Step</span>${info.next}</div>
+                ${calmReassuranceHtml}
             `;
         } else {
             pop.innerHTML = `
@@ -929,8 +1172,9 @@
                     <span>${info.title}</span>
                     <span id="mcnc-q-pop-close" style="cursor:pointer;color:#94A3B8;padding:0 4px;">[X]</span>
                 </div>
-                <div class="mcnc-q-pop-row"><span class="mcnc-q-pop-tag">Action / Input</span>${info.what}</div>
-                <div class="mcnc-q-pop-row" style="margin-bottom:0;"><span class="mcnc-q-pop-tag" style="color:#10b981;">Tactical Purpose</span>${info.why}</div>
+                <div class="mcnc-q-pop-row"><span class="mcnc-q-pop-tag">What It Does</span>${info.what}</div>
+                <div class="mcnc-q-pop-row" style="margin-bottom:0;"><span class="mcnc-q-pop-tag" style="color:#10b981;">Why &amp; When To Use</span>${info.why}</div>
+                ${calmReassuranceHtml}
             `;
         }
 
