@@ -2423,3 +2423,418 @@
     else fix();
     setInterval(fix, 200);
 })();
+// MCNC_HELP_TOGGLE_V1: Persistent ON/OFF toggle for Goldenrod [?] help badges
+(function initMcncHelpToggle() {
+    const STORAGE_KEY = 'mcnc_hide_help_badges';
+
+    function ensureStyle() {
+        if (document.getElementById('mcnc-help-toggle-style')) return;
+        const style = document.createElement('style');
+        style.id = 'mcnc-help-toggle-style';
+        style.textContent = `
+            body.mcnc-hide-help-badges .mcnc-tab-info-badge,
+            body.mcnc-hide-help-badges .mcnc-q-badge {
+                display: none !important;
+            }
+            #mcnc-help-toggle-btn.off {
+                border-color: rgba(148, 163, 184, 0.38) !important;
+                color: #94a3b8 !important;
+            }
+            #mcnc-help-toggle-btn.on {
+                border-color: #DAA520 !important;
+                color: #ffb800 !important;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function isHidden() {
+        return localStorage.getItem(STORAGE_KEY) === '1';
+    }
+
+    function applyState() {
+        ensureStyle();
+        const hidden = isHidden();
+        document.body.classList.toggle('mcnc-hide-help-badges', hidden);
+        if (hidden) {
+            const pop = document.getElementById('mcnc-q-popover');
+            if (pop) pop.style.display = 'none';
+        }
+        const btn = document.getElementById('mcnc-help-toggle-btn');
+        if (btn) {
+            btn.textContent = hidden ? '?: OFF' : '?: ON';
+            btn.title = hidden
+                ? 'Show goldenrod [?] help icons across the dashboard'
+                : 'Hide goldenrod [?] help icons across the dashboard';
+            btn.classList.toggle('off', hidden);
+            btn.classList.toggle('on', !hidden);
+        }
+    }
+
+    function injectButton() {
+        const hud = document.getElementById('mcnc-floating-hud');
+        if (!hud || document.getElementById('mcnc-help-toggle-btn')) return;
+
+        const btn = document.createElement('button');
+        btn.id = 'mcnc-help-toggle-btn';
+        btn.type = 'button';
+        btn.className = 'mcnc-hud-btn';
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            localStorage.setItem(STORAGE_KEY, isHidden() ? '0' : '1');
+            applyState();
+        });
+
+        const logoutBtn = document.getElementById('mcnc-logout-btn');
+        if (logoutBtn && logoutBtn.parentNode === hud) {
+            hud.insertBefore(btn, logoutBtn);
+        } else {
+            hud.appendChild(btn);
+        }
+        applyState();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            applyState();
+            injectButton();
+        });
+    } else {
+        applyState();
+        injectButton();
+    }
+
+    setInterval(() => {
+        injectButton();
+        applyState();
+    }, 600);
+})();
+// MCNC_SETTINGS_GEAR_V1: Consolidated ⚙ SETTINGS modal (Profile, [?] Help Toggle, ROIs/SOPs, Admin)
+(function initMcncSettingsGear() {
+    const HELP_KEY = 'mcnc_hide_help_badges';
+    let activeTab = 'DISPLAY';
+
+    function isHelpHidden() {
+        return localStorage.getItem(HELP_KEY) === '1';
+    }
+
+    function applyHelpVisibility() {
+        const hidden = isHelpHidden();
+        document.body.classList.toggle('mcnc-hide-help-badges', hidden);
+        if (hidden) {
+            const pop = document.getElementById('mcnc-q-popover');
+            if (pop) pop.style.display = 'none';
+        }
+    }
+
+    function ensureStyles() {
+        if (document.getElementById('mcnc-settings-gear-style')) return;
+        const style = document.createElement('style');
+        style.id = 'mcnc-settings-gear-style';
+        style.textContent = `
+            body.mcnc-hide-help-badges .mcnc-tab-info-badge,
+            body.mcnc-hide-help-badges .mcnc-q-badge {
+                display: none !important;
+            }
+            /* Collapse secondary floating HUD controls into ⚙ SETTINGS */
+            #mcnc-floating-hud #mcnc-tenant-switcher,
+            #mcnc-floating-hud #mcnc-invite-open-btn,
+            #mcnc-floating-hud #mcnc-pwd-open-btn,
+            #mcnc-floating-hud #mcnc-logout-btn,
+            #mcnc-floating-hud #mcnc-help-toggle-btn {
+                display: none !important;
+            }
+            #mcnc-settings-gear-btn {
+                background: #14171c;
+                color: #ffb800;
+                border: 1px solid #DAA520;
+                border-radius: 3px;
+                padding: 4px 9px;
+                font-family: 'JetBrains Mono', 'Consolas', monospace;
+                font-size: 10px;
+                font-weight: 800;
+                letter-spacing: 0.6px;
+                cursor: pointer;
+                text-transform: uppercase;
+            }
+            #mcnc-settings-gear-btn:hover {
+                background: rgba(218, 165, 32, 0.18);
+                color: #FFE082;
+            }
+            #mcnc-settings-modal {
+                position: fixed;
+                inset: 0;
+                z-index: 100020;
+                background: rgba(4, 6, 10, 0.72);
+                backdrop-filter: blur(5px);
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 16px;
+                font-family: 'JetBrains Mono', 'Consolas', monospace;
+            }
+            #mcnc-settings-modal.open { display: flex; }
+            .mcnc-set-card {
+                width: 100%;
+                max-width: 560px;
+                background: linear-gradient(180deg, #10141d 0%, #090c12 100%);
+                border: 1px solid #DAA520;
+                border-top: 3px solid #ffb800;
+                border-radius: 8px;
+                padding: 20px;
+                color: #e2e8f0;
+                box-shadow: 0 24px 60px rgba(0,0,0,0.92);
+            }
+            .mcnc-set-tabs {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+                margin: 14px 0;
+            }
+            .mcnc-set-tab {
+                padding: 7px 6px;
+                background: #080a0c;
+                border: 1px solid #1f242d;
+                border-radius: 4px;
+                color: #94a3b8;
+                font-family: inherit;
+                font-size: 9.5px;
+                font-weight: 800;
+                cursor: pointer;
+                text-transform: uppercase;
+            }
+            .mcnc-set-tab.active {
+                background: rgba(218, 165, 32, 0.18);
+                border-color: #DAA520;
+                color: #FFE082;
+            }
+            .mcnc-set-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                padding: 12px;
+                background: #080a0c;
+                border: 1px solid #1f242d;
+                border-radius: 6px;
+                margin-bottom: 10px;
+            }
+            .mcnc-set-action {
+                background: #14171c;
+                color: #ffb800;
+                border: 1px solid #DAA520;
+                border-radius: 4px;
+                padding: 7px 12px;
+                font-family: inherit;
+                font-size: 10px;
+                font-weight: 800;
+                cursor: pointer;
+                text-transform: uppercase;
+                white-space: nowrap;
+            }
+            .mcnc-set-action:hover { background: rgba(218, 165, 32, 0.22); }
+            .mcnc-set-action.danger {
+                border-color: #ef4444;
+                color: #fca5a5;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function getUser() {
+        try { return JSON.parse(sessionStorage.getItem('mcnc_user_profile') || 'null'); } catch (_) { return null; }
+    }
+
+    function renderModal() {
+        let modal = document.getElementById('mcnc-settings-modal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'mcnc-settings-modal';
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('open');
+            });
+            document.body.appendChild(modal);
+        }
+
+        const user = getUser();
+        const isAdmin = user && user.role === 'EXEC_ADMIN';
+        const helpHidden = isHelpHidden();
+        const tenants = (user && Array.isArray(user.availableTenants)) ? user.availableTenants : ['Mike', 'Adine', 'Claire'];
+        const curTenant = sessionStorage.getItem('mcnc_target_tenant') || (user && user.tenantId) || 'Mike';
+
+        let bodyHtml = '';
+        if (activeTab === 'PROFILE') {
+            bodyHtml = `
+                <div class="mcnc-set-row">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;color:#FFE082;">Account &amp; Password</div>
+                        <div style="font-size:10px;color:#94a3b8;">Signed in as ${user ? user.username : 'Operator'}.</div>
+                    </div>
+                    <button type="button" class="mcnc-set-action" id="mcnc-set-pwd">PASSWORD</button>
+                </div>
+                ${!isAdmin ? `
+                <div class="mcnc-set-row">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;color:#FFE082;">Client Back-Office</div>
+                        <div style="font-size:10px;color:#94a3b8;">Profile, plan, storage &amp; support tickets.</div>
+                    </div>
+                    <button type="button" class="mcnc-set-action" id="mcnc-set-account">OPEN PORTAL</button>
+                </div>` : ''}
+                <div class="mcnc-set-row">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;color:#fca5a5;">End Session</div>
+                        <div style="font-size:10px;color:#94a3b8;">Sign out of your MCNC workspace.</div>
+                    </div>
+                    <button type="button" class="mcnc-set-action danger" id="mcnc-set-logout">LOGOUT</button>
+                </div>
+            `;
+        } else if (activeTab === 'DISPLAY') {
+            bodyHtml = `
+                <div class="mcnc-set-row">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;color:#FFE082;">Goldenrod [?] Help Icons</div>
+                        <div style="font-size:10px;color:#94a3b8;">Currently <strong style="color:${helpHidden ? '#94a3b8' : '#10b981'};">${helpHidden ? 'HIDDEN (Clean View)' : 'VISIBLE'}</strong> across all tabs &amp; drawers.</div>
+                    </div>
+                    <button type="button" class="mcnc-set-action" id="mcnc-set-help-toggle">${helpHidden ? 'SHOW [?]' : 'HIDE [?]'}</button>
+                </div>
+            `;
+        } else if (activeTab === 'BOARD') {
+            bodyHtml = `
+                <div class="mcnc-set-row">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;color:#FFE082;">16-Director Naming &amp; ROIs / SOPs</div>
+                        <div style="font-size:10px;color:#94a3b8;">Next module slot: rename your 16 Directors with suggestions, edit mission statement, and toggle/add ROIs &amp; SOPs.</div>
+                    </div>
+                </div>
+            `;
+        } else if (activeTab === 'ADMIN' && isAdmin) {
+            const opts = tenants.map((t) => `<option value="${t}" ${t === curTenant ? 'selected' : ''}>VIEW: ${String(t).toUpperCase()}</option>`).join('');
+            bodyHtml = `
+                <div class="mcnc-set-row">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;color:#FFE082;">Active Tenant View</div>
+                        <div style="font-size:10px;color:#94a3b8;">Switch workspace context cleanly.</div>
+                    </div>
+                    <select id="mcnc-set-tenant" style="background:#14171c;color:#e2e8f0;border:1px solid #DAA520;border-radius:4px;padding:6px 8px;font-family:inherit;font-size:10px;">${opts}</select>
+                </div>
+                <div class="mcnc-set-row">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;color:#FFE082;">Client Invite Link</div>
+                        <div style="font-size:10px;color:#94a3b8;">Generate a single-use onboarding link.</div>
+                    </div>
+                    <button type="button" class="mcnc-set-action" id="mcnc-set-invite">+ INVITE</button>
+                </div>
+            `;
+        }
+
+        modal.innerHTML = `
+            <div class="mcnc-set-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f242d;padding-bottom:10px;">
+                    <div style="color:#ffb800;font-size:12px;font-weight:900;letter-spacing:1px;">&#9881; MCNC // SETTINGS</div>
+                    <button type="button" id="mcnc-set-close" style="background:none;border:none;color:#94a3b8;font-family:inherit;font-size:12px;cursor:pointer;">[ X ]</button>
+                </div>
+                <div class="mcnc-set-tabs">
+                    <button type="button" class="mcnc-set-tab ${activeTab === 'PROFILE' ? 'active' : ''}" data-stab="PROFILE">01 PROFILE</button>
+                    <button type="button" class="mcnc-set-tab ${activeTab === 'DISPLAY' ? 'active' : ''}" data-stab="DISPLAY">02 DISPLAY</button>
+                    <button type="button" class="mcnc-set-tab ${activeTab === 'BOARD' ? 'active' : ''}" data-stab="BOARD">03 ROIs/SOPs</button>
+                    ${isAdmin ? `<button type="button" class="mcnc-set-tab ${activeTab === 'ADMIN' ? 'active' : ''}" data-stab="ADMIN">04 ADMIN</button>` : ''}
+                </div>
+                <div>${bodyHtml}</div>
+            </div>
+        `;
+
+        modal.querySelector('#mcnc-set-close').addEventListener('click', () => modal.classList.remove('open'));
+        modal.querySelectorAll('.mcnc-set-tab').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeTab = btn.getAttribute('data-stab');
+                renderModal();
+            });
+        });
+
+        const helpBtn = modal.querySelector('#mcnc-set-help-toggle');
+        if (helpBtn) {
+            helpBtn.addEventListener('click', () => {
+                localStorage.setItem(HELP_KEY, isHelpHidden() ? '0' : '1');
+                applyHelpVisibility();
+                renderModal();
+            });
+        }
+
+        const pwdBtn = modal.querySelector('#mcnc-set-pwd');
+        if (pwdBtn) {
+            pwdBtn.addEventListener('click', () => {
+                modal.classList.remove('open');
+                const orig = document.getElementById('mcnc-pwd-open-btn');
+                if (orig) orig.click();
+            });
+        }
+
+        const accBtn = modal.querySelector('#mcnc-set-account');
+        if (accBtn) {
+            accBtn.addEventListener('click', () => {
+                modal.classList.remove('open');
+                const orig = document.getElementById('mcnc-usage-trigger');
+                if (orig) orig.click();
+            });
+        }
+
+        const outBtn = modal.querySelector('#mcnc-set-logout');
+        if (outBtn) {
+            outBtn.addEventListener('click', () => {
+                const orig = document.getElementById('mcnc-logout-btn');
+                if (orig) orig.click();
+            });
+        }
+
+        const invBtn = modal.querySelector('#mcnc-set-invite');
+        if (invBtn) {
+            invBtn.addEventListener('click', () => {
+                modal.classList.remove('open');
+                const orig = document.getElementById('mcnc-invite-open-btn');
+                if (orig) orig.click();
+            });
+        }
+
+        const tSel = modal.querySelector('#mcnc-set-tenant');
+        if (tSel) {
+            tSel.addEventListener('change', (e) => {
+                const origSel = document.getElementById('mcnc-tenant-switcher');
+                if (origSel) {
+                    origSel.value = e.target.value;
+                    origSel.dispatchEvent(new Event('change'));
+                } else {
+                    sessionStorage.setItem('mcnc_target_tenant', e.target.value);
+                    window.dispatchEvent(new CustomEvent('mcnc:tenant-changed', { detail: { tenant: e.target.value } }));
+                }
+            });
+        }
+    }
+
+    function injectGear() {
+        ensureStyles();
+        applyHelpVisibility();
+        const hud = document.getElementById('mcnc-floating-hud');
+        if (!hud || document.getElementById('mcnc-settings-gear-btn')) return;
+
+        const gear = document.createElement('button');
+        gear.id = 'mcnc-settings-gear-btn';
+        gear.type = 'button';
+        gear.innerHTML = '&#9881; SETTINGS';
+        gear.title = 'Open Settings (Profile, [?] Help Toggle, ROIs/SOPs, Admin)';
+        gear.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            renderModal();
+            document.getElementById('mcnc-settings-modal').classList.add('open');
+        });
+        hud.appendChild(gear);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', injectGear);
+    } else {
+        injectGear();
+    }
+    setInterval(injectGear, 500);
+})();

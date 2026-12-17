@@ -2,56 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rhythmtradingco.com/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-17</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rhythmtradingco.com/Rhythm_AI.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://rhythmtradingco.com/Overview.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rhythmtradingco.com/Overview.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://rhythmtradingco.com/Rhythm_Trading_Platform.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://rhythmtradingco.com/Roxy_Algo.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://rhythmtradingco.com/Trading_AI_Tools.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rhythmtradingco.com/About.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://rhythmtradingco.com/Philanthropy.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rhythmtradingco.com/invite.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://rhythmtradingco.com/portal.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>
