@@ -1,18 +1,21 @@
 {
   "items": [
     {
-      "id": "qt_1796678773863_b81r",
-      "title": "Design modular Client Toolbox (Email Cleanup, SEO Audit, Content Repurposer, Social Media Studio + plug-in slots)",
-      "priority": "p2",
+      "id": "qt_1796677040436_j5u1",
+      "title": "Build Owner HQ Cockpit (client roster, PayFast arrears, 1-click suspend, Contabo France VPS gauge)",
+      "priority": "p1",
       "tags": [
-        "client-tools",
-        "retention"
+        "owner-hq",
+        "billing",
+        "vps"
       ],
-      "assignee": "ROXY",
-      "sourceTab": "14 PIPE-LINE",
+      "assignee": "JACK",
+      "sourceTab": "01 EXEC",
       "completed": false,
       "promotedToDocs": false,
-      "createdAt": "2026-12-07T21:26:13.863Z"
+      "createdAt": "2026-12-07T20:57:20.436Z",
+      "sortOrder": 0,
+      "updatedAt": "2026-12-17T14:25:50.599Z"
     },
     {
       "id": "qt_1796677103725_k29b",
@@ -26,22 +29,103 @@
       "sourceTab": "01 EXEC",
       "completed": false,
       "promotedToDocs": false,
-      "createdAt": "2026-12-07T20:58:23.725Z"
+      "createdAt": "2026-12-07T20:58:23.725Z",
+      "sortOrder": 1,
+      "updatedAt": "2026-12-17T14:25:50.599Z"
     },
     {
-      "id": "qt_1796677040436_j5u1",
-      "title": "Build Owner HQ Cockpit (client roster, PayFast arrears, 1-click suspend, Contabo France VPS gauge)",
-      "priority": "p1",
+      "id": "qt_1796678773863_b81r",
+      "title": "Design modular Client Toolbox (Email Cleanup, SEO Audit, Content Repurposer, Social Media Studio + plug-in slots)",
+      "priority": "p2",
       "tags": [
-        "owner-hq",
-        "billing",
-        "vps"
+        "client-tools",
+        "retention"
       ],
-      "assignee": "JACK",
+      "assignee": "ROXY",
+      "sourceTab": "14 PIPE-LINE",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-07T21:26:13.863Z",
+      "sortOrder": 2,
+      "updatedAt": "2026-12-17T14:25:50.599Z"
+    },
+    {
+      "id": "qt_1797506326699_j43m",
+      "title": "Create Affiliate Marketing program before launch",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
       "sourceTab": "01 EXEC",
       "completed": false,
       "promotedToDocs": false,
-      "createdAt": "2026-12-07T20:57:20.436Z"
+      "createdAt": "2026-12-17T11:18:46.699Z",
+      "sortOrder": 3,
+      "updatedAt": "2026-12-17T14:25:50.599Z"
+    },
+    {
+      "id": "qt_1797506492087_wvp6",
+      "title": "Create a button so that people who sign up or request 'read only' access can push or email the landing page or Rhythm tradingco.com's website",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:21:32.087Z",
+      "sortOrder": 4,
+      "updatedAt": "2026-12-17T14:25:50.599Z"
+    },
+    {
+      "id": "qt_1797506569557_xpid",
+      "title": "we must go through the Ducks folder before we launch and just structure it a bit and fill it up a bit so it doesn't look like a mess like it is right now",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:22:49.557Z",
+      "sortOrder": 5,
+      "updatedAt": "2026-12-17T14:25:50.599Z"
+    },
+    {
+      "id": "qt_1797506673442_s7zy",
+      "title": "we must create some kind of way so that clients in their onboarding sequence or program process can rename the 16 directors if they want to where we can give them or they can be a little button that suggests a name for them and then also wait for them to be able to edit there Ro is Sops and mission statement I was thinking that we could have a checkbox list of what our current rise and Sops are so that they can either select all of them or select the individual one and they must have a way to add their own rohes and Sops",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:24:33.442Z",
+      "sortOrder": 6,
+      "updatedAt": "2026-12-17T14:25:50.599Z"
+    },
+    {
+      "id": "qt_1797506784270_6agw",
+      "title": "I'm also thinking that for this read-only access we should create it in a way that we can use it over and over and over again in other words that we have a more detailed read-only independent MCC dashboard example so that we can use it again while posting for uploading videos or marketing or something like that",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:26:24.270Z",
+      "sortOrder": 7,
+      "updatedAt": "2026-12-17T14:25:50.599Z"
+    },
+    {
+      "id": "qt_1797506961198_gf5y",
+      "title": "another thing that I would like to have done is to have some way of switching these help little question mark dots to be visible or to be shown so that as clients get more familiar with the mcnc dashboard they can then select when they want to see the help feature or or not because right now they are everywhere which is good I'm happy with that but they must be a way that we can toggle them on or off",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:29:21.198Z",
+      "sortOrder": 8,
+      "updatedAt": "2026-12-17T14:25:50.599Z"
     }
   ]
 }

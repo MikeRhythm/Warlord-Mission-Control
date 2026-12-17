@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const nodemailer = require('nodemailer');
 const { DatabaseSync } = require('node:sqlite');
+const { resolveTenantContext } = require('./Tenant_Scope_Resolver');
 
 function escapeHtml(str) {
   return String(str || '')
@@ -111,11 +112,30 @@ async function dispatchFunnelEmails(record) {
   return { prospectSent, alertSent };
 }
 
-module.exports = function registerInviteCapture(app, DATA_PATH) {
+module.exports = function registerInviteCapture(app, DATA_PATH, requireExecAdmin) {
   const leadsDir = path.join(DATA_PATH, 'Projects', 'Rhythm_Trading_Portal', 'Leads');
   const jsonFile = path.join(leadsDir, 'readonly_invites.json');
   const csvFile = path.join(leadsDir, 'readonly_invites.csv');
   const authDbFile = path.join(DATA_PATH, 'MCNC_Auth.db');
+
+  function guardExecAdmin(req, res) {
+    if (typeof requireExecAdmin === 'function') {
+      return requireExecAdmin(req, res);
+    }
+    const ctx = resolveTenantContext(req);
+    if (!ctx || !ctx.authenticated) {
+      res.status(401).json({ success: false, error: 'Unauthorized: authentication required.' });
+      return false;
+    }
+    if (ctx.role !== 'EXEC_ADMIN' || ctx.effectiveTenant !== 'Mike') {
+      res.status(403).json({
+        success: false,
+        error: 'FORBIDDEN: Master EXEC_ADMIN clearance required.'
+      });
+      return false;
+    }
+    return true;
+  }
 
   function ensureLeadsStorage() {
     if (!fs.existsSync(leadsDir)) {
@@ -257,6 +277,7 @@ module.exports = function registerInviteCapture(app, DATA_PATH) {
   });
 
   app.get('/api/invites/list', (req, res) => {
+    if (!guardExecAdmin(req, res)) return;
     try {
       ensureLeadsStorage();
       const list = JSON.parse(fs.readFileSync(jsonFile, 'utf8'));

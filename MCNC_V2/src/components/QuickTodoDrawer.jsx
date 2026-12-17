@@ -1,5 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Plus, Check, Trash2, Mic, MicOff, ArrowUpRight, HelpCircle, CheckSquare, Sparkles } from 'lucide-react';
+import {
+  X, Plus, Check, Trash2, Mic, MicOff, ArrowUpRight,
+  HelpCircle, CheckSquare, Sparkles, ArrowUp, ArrowDown,
+  Pencil, Copy
+} from 'lucide-react';
+
+const PRIORITY_ORDER = ['p1', 'p2', 'p3', 'p4'];
+const PRIORITY_RANK = { p1: 1, p2: 2, p3: 3, p4: 4 };
 
 const PRIORITY_META = {
   p1: { label: 'P1 // CRIT', short: 'P1', color: '#FF4500', bg: 'rgba(255, 69, 0, 0.12)', border: 'rgba(255, 69, 0, 0.45)', glow: '0 0 10px rgba(255, 69, 0, 0.25)' },
@@ -7,6 +14,23 @@ const PRIORITY_META = {
   p3: { label: 'P3 // NORM', short: 'P3', color: '#1E90FF', bg: 'rgba(30, 144, 255, 0.12)', border: 'rgba(30, 144, 255, 0.45)', glow: '0 0 10px rgba(30, 144, 255, 0.20)' },
   p4: { label: 'P4 // NOTE', short: 'P4', color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.08)', border: 'rgba(148, 163, 184, 0.28)', glow: 'none' }
 };
+
+function normalizePriority(val, fallback = 'p4') {
+  const clean = String(val || '').trim().toLowerCase();
+  return Object.prototype.hasOwnProperty.call(PRIORITY_RANK, clean) ? clean : fallback;
+}
+
+function sortP1Top(list) {
+  return (Array.isArray(list) ? list.slice() : []).sort((a, b) => {
+    const ra = PRIORITY_RANK[normalizePriority(a?.priority)] || 4;
+    const rb = PRIORITY_RANK[normalizePriority(b?.priority)] || 4;
+    if (ra !== rb) return ra - rb;
+    const oa = typeof a?.sortOrder === 'number' ? a.sortOrder : 0;
+    const ob = typeof b?.sortOrder === 'number' ? b.sortOrder : 0;
+    if (oa !== ob) return oa - ob;
+    return String(b?.createdAt || '').localeCompare(String(a?.createdAt || ''));
+  });
+}
 
 export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountChange }) {
   const [items, setItems] = useState([]);
@@ -19,7 +43,11 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
   const [toast, setToast] = useState('');
   const [inputFocused, setInputFocused] = useState(false);
 
+  const [editingId, setEditingId] = useState(null);
+  const [editingText, setEditingText] = useState('');
+
   const inputRef = useRef(null);
+  const editInputRef = useRef(null);
   const recognitionRef = useRef(null);
   const shouldKeepListeningRef = useRef(false);
 
@@ -28,13 +56,37 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
     setTimeout(() => setToast(''), 2600);
   };
 
-  const stopVoiceCapture = () => {
+  const scrollInputToEnd = () => {
+    const el = inputRef.current;
+    if (!el) return;
+    requestAnimationFrame(() => {
+      try {
+        const len = el.value ? el.value.length : 0;
+        el.focus();
+        el.setSelectionRange(len, len);
+        el.scrollLeft = el.scrollWidth;
+      } catch (e) {}
+    });
+  };
+
+  const applyItems = (nextItems) => {
+    const sorted = sortP1Top(nextItems);
+    setItems(sorted);
+    if (typeof onCountChange === 'function') {
+      onCountChange(sorted.filter(i => !i.completed).length);
+    }
+  };
+
+  const stopVoiceCapture = (jumpToEnd = false) => {
     shouldKeepListeningRef.current = false;
     setIsListening(false);
     if (recognitionRef.current) {
       try {
         recognitionRef.current.stop();
       } catch (e) {}
+    }
+    if (jumpToEnd) {
+      setTimeout(scrollInputToEnd, 60);
     }
   };
 
@@ -43,10 +95,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
       const res = await fetch('/api/quick-todos');
       const data = await res.json();
       if (data && data.success && Array.isArray(data.items)) {
-        setItems(data.items);
-        if (typeof onCountChange === 'function') {
-          onCountChange(data.items.filter(i => !i.completed).length);
-        }
+        applyItems(data.items);
       }
     } catch (e) {}
   };
@@ -54,7 +103,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
   useEffect(() => {
     fetchTodos();
     return () => {
-      stopVoiceCapture();
+      stopVoiceCapture(false);
     };
   }, []);
 
@@ -65,16 +114,28 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
         if (inputRef.current) inputRef.current.focus();
       }, 120);
     } else {
-      stopVoiceCapture();
+      stopVoiceCapture(false);
+      setEditingId(null);
+      setEditingText('');
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    if (editingId && editInputRef.current) {
+      editInputRef.current.focus();
+      const len = editInputRef.current.value.length;
+      try {
+        editInputRef.current.setSelectionRange(len, len);
+      } catch (e) {}
+    }
+  }, [editingId]);
 
   const handleAdd = async (e) => {
     if (e) e.preventDefault();
     const trimmed = inputText.trim();
     if (!trimmed || loading) return;
 
-    stopVoiceCapture();
+    stopVoiceCapture(false);
     setLoading(true);
     try {
       const hasExplicitPrio = /(?:^|\s)!p[1-4]\b/i.test(trimmed);
@@ -89,11 +150,8 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
       });
       const data = await res.json();
       if (data && data.success && Array.isArray(data.items)) {
-        setItems(data.items);
+        applyItems(data.items);
         setInputText('');
-        if (typeof onCountChange === 'function') {
-          onCountChange(data.items.filter(i => !i.completed).length);
-        }
         showToast('LOGGED TO VAULT');
       }
     } catch (err) {
@@ -112,12 +170,109 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
       });
       const data = await res.json();
       if (data && data.success && Array.isArray(data.items)) {
-        setItems(data.items);
-        if (typeof onCountChange === 'function') {
-          onCountChange(data.items.filter(i => !i.completed).length);
-        }
+        applyItems(data.items);
       }
     } catch (e) {}
+  };
+
+  const startEdit = (item) => {
+    setEditingId(item.id);
+    setEditingText(item.title || '');
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setEditingText('');
+  };
+
+  const saveEdit = async (id) => {
+    const trimmed = editingText.trim();
+    if (!trimmed) {
+      cancelEdit();
+      return;
+    }
+    try {
+      const res = await fetch(`/api/quick-todos/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: trimmed })
+      });
+      const data = await res.json();
+      if (data && data.success && Array.isArray(data.items)) {
+        applyItems(data.items);
+        setEditingId(null);
+        setEditingText('');
+        showToast('UPDATED');
+      }
+    } catch (e) {
+      showToast('EDIT FAULT');
+    }
+  };
+
+  const moveItem = async (item, direction) => {
+    const delta = direction === 'up' ? -1 : 1;
+    const sorted = sortP1Top(items);
+    const sameBucket = sorted.filter(
+      (i) => i.completed === item.completed && normalizePriority(i.priority) === normalizePriority(item.priority)
+    );
+    const bucketIdx = sameBucket.findIndex((i) => i.id === item.id);
+    const curPrio = normalizePriority(item.priority);
+    const prioIdx = PRIORITY_ORDER.indexOf(curPrio);
+
+    let payloadItems = [];
+
+    if (bucketIdx !== -1 && bucketIdx + delta >= 0 && bucketIdx + delta < sameBucket.length) {
+      // Swap position inside the same priority tier
+      const reorderedBucket = sameBucket.slice();
+      const [moved] = reorderedBucket.splice(bucketIdx, 1);
+      reorderedBucket.splice(bucketIdx + delta, 0, moved);
+
+      const newOrderMap = new Map();
+      reorderedBucket.forEach((bItem, i) => newOrderMap.set(bItem.id, i));
+
+      let runningOrder = 0;
+      const rebuilt = sorted.map((s) => {
+        if (newOrderMap.has(s.id)) return null;
+        return { id: s.id, priority: normalizePriority(s.priority), sortOrder: runningOrder++ };
+      }).filter(Boolean);
+
+      const bucketPayload = reorderedBucket.map((bItem, i) => ({
+        id: bItem.id,
+        priority: normalizePriority(bItem.priority),
+        sortOrder: i
+      }));
+
+      payloadItems = [...bucketPayload, ...rebuilt.map((r, i) => ({ ...r, sortOrder: r.sortOrder + bucketPayload.length + i }))];
+    } else if (prioIdx + delta >= 0 && prioIdx + delta < PRIORITY_ORDER.length) {
+      // Step across P1 / P2 / P3 / P4 priority boundary
+      const nextPrio = PRIORITY_ORDER[prioIdx + delta];
+      const nextSort = direction === 'up' ? 999999 : -1;
+      payloadItems = sorted.map((s) => ({
+        id: s.id,
+        priority: s.id === item.id ? nextPrio : normalizePriority(s.priority),
+        sortOrder: s.id === item.id ? nextSort : (typeof s.sortOrder === 'number' ? s.sortOrder : 0)
+      }));
+    } else {
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/quick-todos/reorder', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: payloadItems })
+      });
+      const data = await res.json();
+      if (data && data.success && Array.isArray(data.items)) {
+        applyItems(data.items);
+        if (bucketIdx === -1 || bucketIdx + delta < 0 || bucketIdx + delta >= sameBucket.length) {
+          const nextPrio = PRIORITY_ORDER[prioIdx + delta];
+          showToast(`MOVED TO ${nextPrio.toUpperCase()}`);
+        }
+      }
+    } catch (e) {
+      showToast('REORDER FAULT');
+    }
   };
 
   const deleteItem = async (id) => {
@@ -125,10 +280,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
       const res = await fetch(`/api/quick-todos/${id}`, { method: 'DELETE' });
       const data = await res.json();
       if (data && data.success && Array.isArray(data.items)) {
-        setItems(data.items);
-        if (typeof onCountChange === 'function') {
-          onCountChange(data.items.filter(i => !i.completed).length);
-        }
+        applyItems(data.items);
       }
     } catch (e) {}
   };
@@ -138,7 +290,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
       const res = await fetch(`/api/quick-todos/${id}/promote`, { method: 'POST' });
       const data = await res.json();
       if (data && data.success && Array.isArray(data.items)) {
-        setItems(data.items);
+        applyItems(data.items);
         showToast('SYNCED TO 13 DOCS');
       }
     } catch (e) {
@@ -151,10 +303,44 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
       const res = await fetch('/api/quick-todos/clear-completed', { method: 'POST' });
       const data = await res.json();
       if (data && data.success && Array.isArray(data.items)) {
-        setItems(data.items);
+        applyItems(data.items);
         showToast('PURGED COMPLETED');
       }
     } catch (e) {}
+  };
+
+  const copyListToClipboard = async () => {
+    const visible = getFilteredItems();
+    if (!visible.length) {
+      showToast('LIST EMPTY');
+      return;
+    }
+    const text = visible.map((item) => {
+      const pLabel = normalizePriority(item.priority).toUpperCase();
+      const status = item.completed ? '[x]' : '[ ]';
+      const src = item.sourceTab ? ` (${item.sourceTab})` : '';
+      const assignee = item.assignee ? ` @${item.assignee}` : '';
+      const tags = Array.isArray(item.tags) && item.tags.length ? ` ${item.tags.map(t => `#${t}`).join(' ')}` : '';
+      return `${status} [${pLabel}] ${item.title}${src}${assignee}${tags}`;
+    }).join('\n');
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast(`COPIED ${visible.length} ITEM${visible.length === 1 ? '' : 'S'}`);
+    } catch (e) {
+      showToast('COPY FAULT');
+    }
   };
 
   const toggleVoiceCapture = () => {
@@ -165,7 +351,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
     }
 
     if (isListening || shouldKeepListeningRef.current) {
-      stopVoiceCapture();
+      stopVoiceCapture(true);
       return;
     }
 
@@ -195,9 +381,11 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
         } catch (e) {
           shouldKeepListeningRef.current = false;
           setIsListening(false);
+          scrollInputToEnd();
         }
       } else {
         setIsListening(false);
+        scrollInputToEnd();
       }
     };
 
@@ -211,7 +399,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
       }
       if (appended) {
         setInputText((prev) => (prev ? `${prev} ${appended}` : appended));
-        if (inputRef.current) inputRef.current.focus();
+        setTimeout(scrollInputToEnd, 20);
       }
     };
 
@@ -226,32 +414,35 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
 
   if (!isOpen) return null;
 
-  const openCount = items.filter(i => !i.completed).length;
-  const p1Count = items.filter(i => !i.completed && i.priority === 'p1').length;
-  const tabCount = items.filter(i => !i.completed && i.sourceTab === activeTabId).length;
-  const doneCount = items.filter(i => i.completed).length;
+  const sortedAll = sortP1Top(items);
+  const openCount = sortedAll.filter(i => !i.completed).length;
+  const p1Count = sortedAll.filter(i => !i.completed && normalizePriority(i.priority) === 'p1').length;
+  const tabCount = sortedAll.filter(i => !i.completed && i.sourceTab === activeTabId).length;
+  const doneCount = sortedAll.filter(i => i.completed).length;
 
-  const filteredItems = items.filter((item) => {
+  const getFilteredItems = () => sortedAll.filter((item) => {
     if (filterMode === 'OPEN') return !item.completed;
-    if (filterMode === 'P1') return !item.completed && item.priority === 'p1';
+    if (filterMode === 'P1') return !item.completed && normalizePriority(item.priority) === 'p1';
     if (filterMode === 'TAB') return !item.completed && item.sourceTab === activeTabId;
     if (filterMode === 'DONE') return item.completed;
     return true;
   });
+
+  const filteredItems = getFilteredItems();
 
   return (
     <div
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 9999,
+        zIndex: 100010,
         display: 'flex',
         justifyContent: 'flex-end',
-        background: 'rgba(2, 6, 12, 0.68)',
-        backdropFilter: 'blur(5px)'
+        background: 'rgba(2, 6, 12, 0.14)',
+        backdropFilter: 'blur(4px)'
       }}
       onClick={() => {
-        stopVoiceCapture();
+        stopVoiceCapture(false);
         onClose();
       }}
     >
@@ -270,7 +461,6 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
           color: '#e2e8f0'
         }}
       >
-        {/* TOP EMERALD HAIRLINE ACCENT */}
         <div
           style={{
             height: '2px',
@@ -278,7 +468,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
           }}
         />
 
-        {/* HIGH-FINANCE EMERALD HEADER */}
+        {/* HEADER */}
         <div
           style={{
             padding: '15px 18px 13px',
@@ -337,27 +527,50 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              stopVoiceCapture();
-              onClose();
-            }}
-            style={{
-              background: 'rgba(15, 23, 42, 0.9)',
-              border: '1px solid rgba(16, 185, 129, 0.28)',
-              color: '#94a3b8',
-              borderRadius: '4px',
-              padding: '6px',
-              cursor: 'pointer',
-              display: 'inline-flex'
-            }}
-          >
-            <X size={14} />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <button
+              type="button"
+              onClick={copyListToClipboard}
+              title="Copy current list to clipboard"
+              style={{
+                background: 'rgba(16, 185, 129, 0.12)',
+                border: '1px solid rgba(52, 211, 153, 0.42)',
+                color: '#34d399',
+                borderRadius: '4px',
+                padding: '5px 8px',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                fontSize: '9px',
+                fontWeight: 800,
+                letterSpacing: '0.6px',
+                fontFamily: 'inherit'
+              }}
+            >
+              <Copy size={11} /> COPY
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                stopVoiceCapture(false);
+                onClose();
+              }}
+              style={{
+                background: 'rgba(15, 23, 42, 0.9)',
+                border: '1px solid rgba(16, 185, 129, 0.28)',
+                color: '#94a3b8',
+                borderRadius: '4px',
+                padding: '6px',
+                cursor: 'pointer',
+                display: 'inline-flex'
+              }}
+            >
+              <X size={14} />
+            </button>
+          </div>
         </div>
 
-        {/* COLLAPSIBLE SYNTAX BRIEFING */}
         {showHelp && (
           <div
             style={{
@@ -372,14 +585,14 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
             <div style={{ color: '#34d399', fontWeight: 700, letterSpacing: '1px', marginBottom: '4px' }}>
               INLINE COMMAND SYNTAX:
             </div>
-            <div>&bull; <strong style={{ color: '#FF4500' }}>!p1</strong> (Critical) &bull; <strong style={{ color: '#DAA520' }}>!p2</strong> (High) &bull; <strong style={{ color: '#1E90FF' }}>!p3</strong> (Normal)</div>
+            <div>&bull; <strong style={{ color: '#FF4500' }}>!p1</strong> (Top/Critical) &bull; <strong style={{ color: '#DAA520' }}>!p2</strong> (High) &bull; <strong style={{ color: '#1E90FF' }}>!p3</strong> (Normal) &bull; <strong style={{ color: '#94a3b8' }}>!p4</strong> (Note)</div>
             <div>&bull; <strong style={{ color: '#1E90FF' }}>#tag</strong> attaches domain labels (e.g. <code>#vps #bounty</code>)</div>
             <div>&bull; <strong style={{ color: '#c084fc' }}>@director</strong> assigns an agent (e.g. <code>@charlie @roxy</code>)</div>
-            <div>&bull; <strong>Continuous Mic:</strong> Stays open through pauses until you click Mic again or hit <strong>LOG</strong></div>
+            <div>&bull; Click <strong>Pencil</strong> or double-click any card to edit; use <strong>&uarr;/&darr;</strong> to reorder or cross P1&ndash;P4 boundaries.</div>
           </div>
         )}
 
-        {/* RECESSED EMERALD CAPTURE WELL */}
+        {/* CAPTURE INPUT */}
         <form
           onSubmit={handleAdd}
           style={{
@@ -431,7 +644,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
             <button
               type="button"
               onClick={toggleVoiceCapture}
-              title={isListening ? 'Mic Live (Click to Stop)' : 'Start Continuous Voice Dictation'}
+              title={isListening ? 'Mic Live (Click to Stop & Jump to End)' : 'Start Continuous Voice Dictation'}
               style={{
                 background: isListening ? 'rgba(255, 69, 0, 0.22)' : 'rgba(10, 26, 28, 0.95)',
                 border: isListening ? '1px solid #FF4500' : '1px solid rgba(16, 185, 129, 0.42)',
@@ -473,11 +686,10 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
             </button>
           </div>
 
-          {/* PRIORITY SELECTOR + LIVE TELEMETRY TOAST */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
               <span style={{ fontSize: '9px', color: '#64748b', letterSpacing: '0.8px', marginRight: '3px' }}>PRIORITY:</span>
-              {(['p1', 'p2', 'p3', 'p4']).map((p) => {
+              {PRIORITY_ORDER.map((p) => {
                 const meta = PRIORITY_META[p];
                 const active = selectedPriority === p;
                 return (
@@ -512,7 +724,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
           </div>
         </form>
 
-        {/* SEGMENTED EMERALD FILTER RAIL */}
+        {/* FILTER RAIL */}
         <div
           style={{
             display: 'grid',
@@ -557,7 +769,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
           })}
         </div>
 
-        {/* TASK CARDS LEDGER */}
+        {/* TASK CARDS (P1 ALWAYS ON TOP) */}
         <div style={{ flex: 1, overflowY: 'auto', padding: '14px 18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {filteredItems.length === 0 ? (
             <div
@@ -577,7 +789,9 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
             </div>
           ) : (
             filteredItems.map((item) => {
-              const pMeta = PRIORITY_META[item.priority] || PRIORITY_META.p4;
+              const prioKey = normalizePriority(item.priority);
+              const pMeta = PRIORITY_META[prioKey] || PRIORITY_META.p4;
+              const isEditing = editingId === item.id;
               return (
                 <div
                   key={item.id}
@@ -620,18 +834,88 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
                       {item.completed && <Check size={11} strokeWidth={3.5} />}
                     </button>
 
-                    <div
-                      style={{
-                        flex: 1,
-                        fontSize: '12px',
-                        lineHeight: '1.5',
-                        color: item.completed ? '#64748b' : '#f1f5f9',
-                        textDecoration: item.completed ? 'line-through' : 'none',
-                        wordBreak: 'break-word'
-                      }}
-                    >
-                      {item.title}
-                    </div>
+                    {isEditing ? (
+                      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                        <textarea
+                          ref={editInputRef}
+                          value={editingText}
+                          onChange={(e) => setEditingText(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' && !e.shiftKey) {
+                              e.preventDefault();
+                              saveEdit(item.id);
+                            } else if (e.key === 'Escape') {
+                              cancelEdit();
+                            }
+                          }}
+                          rows={2}
+                          style={{
+                            width: '100%',
+                            background: '#03080b',
+                            border: '1px solid #DAA520',
+                            borderRadius: '4px',
+                            color: '#f8fafc',
+                            fontSize: '11.5px',
+                            fontFamily: 'inherit',
+                            padding: '6px 8px',
+                            outline: 'none',
+                            resize: 'vertical'
+                          }}
+                        />
+                        <div style={{ display: 'flex', gap: '6px' }}>
+                          <button
+                            type="button"
+                            onClick={() => saveEdit(item.id)}
+                            style={{
+                              background: 'rgba(16, 185, 129, 0.22)',
+                              border: '1px solid rgba(52, 211, 153, 0.65)',
+                              color: '#34d399',
+                              fontSize: '8.5px',
+                              fontWeight: 800,
+                              padding: '2px 8px',
+                              borderRadius: '3px',
+                              cursor: 'pointer',
+                              fontFamily: 'inherit'
+                            }}
+                          >
+                            SAVE
+                          </button>
+                          <button
+                            type="button"
+                            onClick={cancelEdit}
+                            style={{
+                              background: 'rgba(148, 163, 184, 0.12)',
+                              border: '1px solid rgba(148, 163, 184, 0.35)',
+                              color: '#cbd5e1',
+                              fontSize: '8.5px',
+                              fontWeight: 700,
+                              padding: '2px 8px',
+                              borderRadius: '3px',
+                              cursor: 'pointer',
+                              fontFamily: 'inherit'
+                            }}
+                          >
+                            CANCEL
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div
+                        onDoubleClick={() => startEdit(item)}
+                        title="Double-click to edit"
+                        style={{
+                          flex: 1,
+                          fontSize: '12px',
+                          lineHeight: '1.5',
+                          color: item.completed ? '#64748b' : '#f1f5f9',
+                          textDecoration: item.completed ? 'line-through' : 'none',
+                          wordBreak: 'break-word',
+                          cursor: 'text'
+                        }}
+                      >
+                        {item.title}
+                      </div>
+                    )}
                   </div>
 
                   {/* METADATA PILLS & ACTIONS */}
@@ -696,7 +980,55 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
                       ))}
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <button
+                        type="button"
+                        onClick={() => moveItem(item, 'up')}
+                        title="Move Up (toward P1)"
+                        style={{
+                          background: 'rgba(15, 23, 42, 0.75)',
+                          border: '1px solid rgba(148, 163, 184, 0.25)',
+                          color: '#cbd5e1',
+                          borderRadius: '3px',
+                          padding: '2px 4px',
+                          cursor: 'pointer',
+                          display: 'inline-flex'
+                        }}
+                      >
+                        <ArrowUp size={11} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => moveItem(item, 'down')}
+                        title="Move Down (toward P4)"
+                        style={{
+                          background: 'rgba(15, 23, 42, 0.75)',
+                          border: '1px solid rgba(148, 163, 184, 0.25)',
+                          color: '#cbd5e1',
+                          borderRadius: '3px',
+                          padding: '2px 4px',
+                          cursor: 'pointer',
+                          display: 'inline-flex'
+                        }}
+                      >
+                        <ArrowDown size={11} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => startEdit(item)}
+                        title="Edit Directive"
+                        style={{
+                          background: 'rgba(218, 165, 32, 0.10)',
+                          border: '1px solid rgba(218, 165, 32, 0.35)',
+                          color: '#DAA520',
+                          borderRadius: '3px',
+                          padding: '2px 4px',
+                          cursor: 'pointer',
+                          display: 'inline-flex'
+                        }}
+                      >
+                        <Pencil size={10} />
+                      </button>
                       <button
                         type="button"
                         onClick={() => promoteToDocs(item.id)}
@@ -708,7 +1040,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
                           fontSize: '8.5px',
                           fontWeight: 700,
                           letterSpacing: '0.5px',
-                          padding: '2px 7px',
+                          padding: '2px 6px',
                           borderRadius: '3px',
                           cursor: 'pointer',
                           display: 'inline-flex',
@@ -742,7 +1074,7 @@ export default function QuickTodoDrawer({ isOpen, onClose, activeTabId, onCountC
           )}
         </div>
 
-        {/* HIGH-FINANCE EMERALD TELEMETRY FOOTER */}
+        {/* FOOTER */}
         <div
           style={{
             padding: '11px 18px',

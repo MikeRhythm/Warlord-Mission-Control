@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philanthropy // The Chief Madothi Children's School &amp; Feeding Fund &amp; Soccer Academy</title>
+  <meta name="description" content="Explore Rhythm Trading Co.'s humanitarian cornerstone—supporting The Chief Madothi Children's School & Feeding Fund and our grassroots youth Soccer Academy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #07090d;
+      --bg-obsidian: #0d1017;
+      --bg-card: #121620;
+      --border-subtle: rgba(218, 165, 32, 0.24);
+      --border-strong: rgba(218, 165, 32, 0.68);
+      --gold-primary: #daa520;
+      --gold-bright: #f5c84c;
+      --gold-dim: #9a7416;
+      --champagne: #c5bd9f;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+      --emerald-border: rgba(16, 185, 129, 0.42);
+      --sky: #38bdf8;
+      --ruby: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% -6%, rgba(16, 185, 129, 0.12), transparent 52%),
+        radial-gradient(circle at 82% 28%, rgba(218, 165, 32, 0.11), transparent 48%),
+        var(--bg-void);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* TOP NAVIGATION BAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(7, 9, 13, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 42px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links > a,
+    .nav-dropdown-trigger {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links > a:hover,
+    .nav-links > a.active,
+    .nav-dropdown:hover .nav-dropdown-trigger,
+    .nav-dropdown.open .nav-dropdown-trigger {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold-primary);
+    }
+
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      min-width: 245px;
+      background: #0d1017;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.92);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 80;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown.open .nav-dropdown-menu {
+      display: flex;
+    }
+
+    .nav-dropdown-menu a {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+
+    .nav-dropdown-menu a:hover {
+      background: rgba(218, 165, 32, 0.14);
+    }
+
+    .nav-dropdown-menu a strong {
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .nav-dropdown-menu a span {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      padding: 9px 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: rgba(218, 165, 32, 0.06);
+      color: var(--gold-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(218, 165, 32, 0.16);
+      box-shadow: 0 0 20px rgba(218, 165, 32, 0.22);
+    }
+
+    .btn-gold {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f5c84c 0%, #daa520 55%, #b8860b 100%);
+      color: #07090d;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(218, 165, 32, 0.28);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(218, 165, 32, 0.42);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-bright);
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px 20px;
+      gap: 10px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .mobile-drawer a.sub-link {
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 54px 0 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--emerald-border);
+      background: rgba(16, 185, 129, 0.1);
+      color: #6ee7b7;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .page-hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.16;
+      max-width: 920px;
+      margin: 0 auto 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5c84c 68%, #daa520 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-hero p.lead {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* SECTION HEADERS */
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 2.9vw, 2.25rem);
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--text-muted); font-size: 0.94rem; max-width: 700px; margin: 0 auto; }
+
+    /* INITIATIVE SHOWCASE CARDS */
+    .initiative-block {
+      background: linear-gradient(180deg, rgba(18, 22, 32, 0.96) 0%, rgba(11, 14, 20, 0.99) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 36px;
+      margin-bottom: 44px;
+    }
+
+    .initiative-block.emerald-accent {
+      border-color: var(--emerald-border);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.82), 0 0 32px rgba(16, 185, 129, 0.08);
+    }
+
+    .initiative-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .init-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid var(--emerald-border);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .init-tag.gold {
+      background: rgba(218, 165, 32, 0.14);
+      color: var(--gold-bright);
+      border-color: var(--border-strong);
+    }
+
+    .initiative-block h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.22;
+    }
+
+    .initiative-block p {
+      font-size: 0.93rem;
+      color: #cbd5e1;
+      line-height: 1.72;
+      margin-bottom: 16px;
+    }
+
+    .impact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .check-emerald { color: var(--emerald); font-weight: 700; margin-right: 8px; }
+    .check-gold { color: var(--gold-bright); font-weight: 700; margin-right: 8px; }
+
+    /* FIELD PHOTO DROP-ZONES */
+    .photo-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .photo-slot {
+      background: radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.08), #07090d 75%);
+      border: 1px dashed rgba(218, 165, 32, 0.45);
+      border-radius: 12px;
+      min-height: 185px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .slot-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .slot-desc {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    /* CONTRIBUTION TIERS */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 76px;
+    }
+
+    .support-card {
+      background: linear-gradient(180deg, rgba(18, 22, 32, 0.96) 0%, rgba(11, 14, 20, 0.99) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .support-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .support-card.featured {
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 0 36px rgba(218, 165, 32, 0.14);
+    }
+
+    .support-amount {
+      font-family: 'Cinzel', serif;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    .support-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .support-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: #ffffff;
+    }
+
+    .support-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* PLEDGE & SPONSORSHIP FORM */
+    .pledge-box {
+      background: var(--bg-obsidian);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 40px 36px;
+      margin-bottom: 84px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88);
+    }
+
+    .pledge-box h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .pledge-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.66;
+      margin-bottom: 16px;
+    }
+
+    .pledge-form-card {
+      background: #07090d;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .field-group { margin-bottom: 14px; }
+    .field-group label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      background: #0d1017;
+      border: 1px solid rgba(218, 165, 32, 0.35);
+      border-radius: 6px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus { border-color: var(--gold-bright); }
+
+    /* LIGHTBOX */
+    #mcnc-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 10, 0.94);
+      backdrop-filter: blur(10px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+    #mcnc-lightbox.open { display: flex; }
+    #mcnc-lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(7, 9, 13, 0.95);
+      padding: 44px 0 48px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .footer-brand strong {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .footer-brand a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+    .risk-box {
+      background: rgba(18, 22, 32, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .risk-box strong { color: var(--champagne); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 1120px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-block; }
+    }
+    @media (max-width: 920px) {
+      .initiative-grid, .tiers-grid, .pledge-box, .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* HIGH-FINANCE x AFRICAN GEOMETRIC DIVIDERS & GENEROUS BREATHING ROOM */
+    .afro-finance-divider {
+      max-width: 820px;
+      margin: 64px auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.92;
+    }
+    main > section {
+      margin-bottom: 44px;
+    }
+    .section-head {
+      margin-bottom: 44px !important;
+    }
+    .section-head h2 {
+      margin-bottom: 14px !important;
+      letter-spacing: 0.04em;
+    }
+    .pillars-grid, .strategies-grid, .economics-grid, .stations-grid, .pricing-grid, .stages-grid, .gallery-grid, .packs-grid, .support-grid {
+      gap: 28px !important;
+    }
+    .pillar-card, .strategy-card, .econ-card, .tier-card, .stage-card, .pack-card, .support-card {
+      padding: 32px 28px !important;
+      gap: 20px !important;
+    }
+    .pillar-card h3, .strategy-card h3, .econ-card h3, .stage-card h3, .pack-card h3 {
+      margin-bottom: 12px !important;
+    }
+
+    /* FLOATING TOP / PREV SECTION / NEXT SECTION / BOTTOM DOCK */
+    .page-flow-dock {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(10, 13, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(218, 165, 32, 0.55);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88);
+    }
+    .flow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(218, 165, 32, 0.28);
+      background: rgba(18, 22, 32, 0.92);
+      color: #f5c84c;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    }
+    .flow-btn:hover {
+      background: rgba(218, 165, 32, 0.2);
+      border-color: #f5c84c;
+      transform: translateY(-1px);
+    }
+    @media (max-width: 640px) {
+      .page-flow-dock {
+        right: 12px;
+        bottom: 12px;
+        flex-direction: row;
+        padding: 6px;
+        gap: 5px;
+      }
+      .flow-btn {
+        padding: 7px 9px;
+        font-size: 0.64rem;
+      }
+    }
+    .flow-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
+      border-color: rgba(218, 165, 32, 0.14);
+      transform: none;
+    }
+  </style>
+  <link rel="canonical" href="https://rhythmtradingco.com/Philanthropy.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rhythm Trading Co." />
+  <meta property="og:title" content="Philanthropy // The Chief Madothi Children's School &amp; Feeding Fund &amp; Soccer Academy" />
+  <meta property="og:description" content="Explore Rhythm Trading Co.'s humanitarian cornerstone—supporting The Chief Madothi Children's School & Feeding Fund and our grassroots youth Soccer Academy." />
+  <meta property="og:url" content="https://rhythmtradingco.com/Philanthropy.html" />
+  <meta property="og:image" content="https://rhythmtradingco.com/assets/Rhythm_Logo1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Philanthropy // The Chief Madothi Children's School &amp; Feeding Fund &amp; Soccer Academy" />
+  <meta name="twitter:description" content="Explore Rhythm Trading Co.'s humanitarian cornerstone—supporting The Chief Madothi Children's School & Feeding Fund and our grassroots youth Soccer Academy." />
+  <meta name="twitter:image" content="https://rhythmtradingco.com/assets/Rhythm_Logo1.png" />
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-wrap">
+        <img src="assets/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="Overview.html">Overview</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+        <a href="Roxy_Algo.html">Roxy Algo</a>
+
+        <div class="nav-dropdown" id="rhythmAiDropdown">
+          <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
+            Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="Rhythm_AI.html">
+              <strong>The MCNC Dashboard</strong>
+              <span>14-Station AI Command Center &amp; Plans</span>
+            </a>
+            <a href="Rhythm_AI.html">
+              <strong>AI Trading Ideas</strong>
+              <span>Curated AI Strategies &amp; Playbooks</span>
+            </a>
+            <a href="Rhythm_AI.html">
+              <strong>Sports Betting Analytics</strong>
+              <span>Matched Betting &amp; Price-Discovery Logic</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+        <a href="About.html">About</a>
+        <a href="Philanthropy.html" class="active">Philanthropy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#support-pledge" class="btn-gold">SUPPORT &amp; DONATE</a>
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()">MENU &#9776;</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="index.html">Home</a>
+      <a href="Overview.html">Overview</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_AI.html">Rhythm AI (All)</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; AI Trading Ideas</a>
+      <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+      <a href="About.html">About</a>
+      <a href="Philanthropy.html">Philanthropy</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> HUMANITARIAN CORNERSTONE // PURPOSE BEYOND THE CHARTS</span>
+      </div>
+      <h1>Philanthropy &amp; Community Impact</h1>
+      <p class="lead">
+        Rhythm Trading Co. exists to build sustainable, real-world impact alongside quantitative trading and AI systems—channeling enterprise revenue and supporter contributions directly into <strong>The Chief Madothi Children's School &amp; Feeding Fund</strong> and our grassroots <strong>Soccer Academy</strong>.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#support-pledge" class="btn-gold" style="padding:13px 26px; font-size:0.82rem;">CONTRIBUTE OR PARTNER TODAY</a>
+        <a href="#chief-madothi" class="btn-outline" style="padding:12px 22px; font-size:0.76rem;">EXPLORE BOTH INITIATIVES</a>
+      </div>
+    </section>
+
+    <!-- INITIATIVE 01: CHIEF MADOTHI CHILDREN'S SCHOOL & FEEDING FUND -->
+    <section id="chief-madothi" class="initiative-block emerald-accent">
+      <div class="initiative-grid">
+        <div>
+          <h2>The Chief Madothi Children's School &amp; Feeding Fund</h2>
+          <p>
+            Children cannot learn, focus, or build a future on an empty stomach. <strong>The Chief Madothi Children's School &amp; Feeding Fund</strong> focuses on two essentials: providing consistent, nutritious daily meals and equipping young learners with foundational classroom supplies and educational support.
+          </p>
+          <p>
+            A portion of Rhythm Trading Co. operations—together with direct contributions from our trading and AI community—goes toward keeping daily feeding lines running and expanding classroom resources.
+          </p>
+          <ul class="impact-list">
+            <li><span class="check-emerald">&#10003;</span> <strong>Daily Nutritious Meals:</strong> Reliable school-day nutrition so children arrive energized and ready to learn.</li>
+            <li><span class="check-emerald">&#10003;</span> <strong>Books, Stationery &amp; Uniforms:</strong> Removing practical barriers that keep children out of the classroom.</li>
+            <li><span class="check-emerald">&#10003;</span> <strong>Direct Ground Accountability:</strong> Funds directed straight toward food procurement, school essentials, and local coordinators.</li>
+          </ul>
+          <button type="button" class="btn-gold" onclick="selectPledgeOption('Chief Madothi Children\'s School & Feeding Fund')">
+            SUPPORT THE CHIEF MADOTHI FUND &rarr;
+          </button>
+        </div>
+
+        <div class="photo-stack">
+          <div class="photo-slot">
+            <img src="assets/Madothi_School_01.png" alt="Chief Madothi Children's School & Feeding Fund" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div style="display:none;">
+              <div class="slot-desc">Drop <code>Madothi_School_01.png</code> into <code>assets/</code> to display classroom and daily meal program updates.</div>
+            </div>
+          </div>
+          <div class="photo-slot">
+            <img src="assets/Madothi_Feeding_02.png" alt="Chief Madothi School Supplies & Community" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div style="display:none;">
+              <div class="slot-desc">Drop <code>Madothi_Feeding_02.png</code> into <code>assets/</code> to display learning materials and school community milestones.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INITIATIVE 02: THE SOCCER ACADEMY -->
+    <section id="soccer-academy" class="initiative-block">
+      <div class="initiative-grid">
+        <div>
+          <h2>The Grassroots Youth Soccer Academy</h2>
+          <p>
+            Sport builds discipline, teamwork, and confidence that carry far beyond the touchline. Our <strong>Grassroots Soccer Academy</strong> gives local youth a structured, positive environment after school—combining coached football sessions with mentorship, discipline, and life skills.
+          </p>
+          <p>
+            Contributions to the Soccer Academy directly fund training balls, bibs, cones, match kits, proper boots for young players, and safe pitch maintenance.
+          </p>
+          <ul class="impact-list">
+            <li><span class="check-gold">&#10003;</span> <strong>Kits, Boots &amp; Training Gear:</strong> Equipping young athletes who otherwise play barefoot or without proper gear.</li>
+            <li><span class="check-gold">&#10003;</span> <strong>Structured Coaching &amp; Discipline:</strong> Regular training sessions reinforcing accountability, fitness, and teamwork.</li>
+            <li><span class="check-gold">&#10003;</span> <strong>School-First Mentorship:</strong> Encouraging players to stay engaged in school alongside their athletic growth.</li>
+          </ul>
+          <button type="button" class="btn-outline" onclick="selectPledgeOption('Grassroots Youth Soccer Academy')">
+            SPONSOR SOCCER ACADEMY GEAR &rarr;
+          </button>
+        </div>
+
+        <div class="photo-stack">
+          <div class="photo-slot">
+            <img src="assets/Soccer_Academy_01.png" alt="Grassroots Youth Soccer Academy Training" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div style="display:none;">
+              <div class="slot-desc">Drop <code>Soccer_Academy_01.png</code> into <code>assets/</code> to showcase academy training sessions and team kits.</div>
+            </div>
+          </div>
+          <div class="photo-slot">
+            <img src="assets/Soccer_Academy_02.png" alt="Grassroots Youth Soccer Academy Match Day" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div style="display:none;">
+              <div class="slot-desc">Drop <code>Soccer_Academy_02.png</code> into <code>assets/</code> to showcase match days and equipment handovers.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAYS TO CONTRIBUTE -->
+    <section>
+      <div class="section-head">
+        <h2>HOW YOU CAN HELP RAISE FUNDS</h2>
+        <p>Whether you are a fellow trader, an AI operator, or a community supporter, choose a sponsorship tier below or pledge a custom contribution.</p>
+      </div>
+
+      <div class="tiers-grid">
+        <div class="support-card">
+          <div>
+            <span class="init-tag" style="margin-bottom:8px;">DAILY NUTRITION</span>
+            <h3>Feeding &amp; School Supporter</h3>
+            <div class="support-amount">$14 <span style="font-size:0.9rem; color:var(--text-muted); font-family:'JetBrains Mono',monospace;">(~R250 ZAR)</span></div>
+            <span class="support-sub">One-Time or Monthly Supporter</span>
+            <p>Helps fund daily school meals and essential stationery packs for children under The Chief Madothi Children's School &amp; Feeding Fund.</p>
+          </div>
+          <button type="button" class="btn-outline" style="width:100%;" onclick="selectPledgeOption('Feeding & School Supporter — R250 (~$14)')">
+            PLEDGE $14 (~R250) &rarr;
+          </button>
+        </div>
+
+        <div class="support-card featured">
+          <div>
+            <h3>Academy Kit &amp; Classroom Patron</h3>
+            <div class="support-amount">$42 <span style="font-size:0.9rem; color:var(--text-muted); font-family:'JetBrains Mono',monospace;">(~R750 ZAR)</span></div>
+            <span class="support-sub">50/50 Split Across Both Initiatives</span>
+            <p>Provides soccer training kits/boots for the Youth Soccer Academy while simultaneously funding school meals and learning supplies.</p>
+          </div>
+          <button type="button" class="btn-gold" style="width:100%;" onclick="selectPledgeOption('Academy Kit & Classroom Patron — R750 (~$42)')">
+            PLEDGE $42 (~R750) &rarr;
+          </button>
+        </div>
+
+        <div class="support-card">
+          <div>
+            <span class="init-tag gold" style="margin-bottom:8px;">CORPORATE &amp; DESK PARTNER</span>
+            <h3>Team Equipment &amp; Fund Sponsor</h3>
+            <div class="support-amount">$140+ <span style="font-size:0.9rem; color:var(--text-muted); font-family:'JetBrains Mono',monospace;">(~R2,500+ ZAR)</span></div>
+            <span class="support-sub">Custom Equipment or Bulk Feeding Sponsorship</span>
+            <p>Sponsors full match balls, training gear sets, or bulk food &amp; school supply deliveries—with direct photo updates from Mike T&rsquo;s desk.</p>
+          </div>
+          <button type="button" class="btn-outline" style="width:100%;" onclick="selectPledgeOption('Team Equipment & Fund Sponsor — R2,500+ (~$140+)')">
+            BECOME A SPONSOR &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTRIBUTION / PLEDGE FORM -->
+    <section id="support-pledge" class="pledge-box">
+      <div>
+        <h2>Register a Contribution or Sponsorship Pledge</h2>
+        <p>
+          Submit your contribution pledge or partnership inquiry below. Mike T&rsquo;s desk will respond directly with verified EFT / PayFast contribution details and keep you updated as food, school supplies, and soccer academy equipment are delivered.
+        </p>
+        <p style="font-size:0.86rem; color:var(--champagne);">
+          Prefer to reach out directly? Email <a href="mailto:support@rhythmtradingco.com" style="color:var(--gold-bright);">support@rhythmtradingco.com</a> with subject <strong>Philanthropy Support</strong>.
+        </p>
+      </div>
+
+      <div class="pledge-form-card">
+        <form id="philanthropyForm" onsubmit="submitPhilanthropyPledge(event)">
+          <div class="field-group">
+            <label for="philName">Your Name / Organization</label>
+            <input type="text" id="philName" required placeholder="e.g. Johan & Family / Desk Partner" />
+          </div>
+          <div class="field-group">
+            <label for="philEmail">Email Address</label>
+            <input type="email" id="philEmail" required placeholder="johan@domain.com" />
+          </div>
+          <div class="field-group">
+            <label for="philInitiative">Initiative to Support</label>
+            <select id="philInitiative">
+              <option value="Chief Madothi Children's School & Feeding Fund">The Chief Madothi Children's School &amp; Feeding Fund</option>
+              <option value="Grassroots Youth Soccer Academy">The Grassroots Youth Soccer Academy</option>
+              <option value="50/50 Split: Chief Madothi Fund & Soccer Academy">50/50 Split: Chief Madothi Fund &amp; Soccer Academy</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="philAmount">Contribution Tier / Custom Pledge Amount</label>
+            <input type="text" id="philAmount" required placeholder="e.g. $42 (~R750 ZAR) or Custom Amount / Equipment Donation" />
+          </div>
+          <div class="field-group">
+            <label for="philNote">Optional Message for the School or Academy</label>
+            <textarea id="philNote" rows="3" placeholder="Any note or specific sponsorship question..."></textarea>
+          </div>
+          <button type="submit" id="philSubmitBtn" class="btn-gold" style="width:100%; padding:13px;">
+            SUBMIT CONTRIBUTION PLEDGE &rarr;
+          </button>
+          <div id="philStatus" style="margin-top:12px; font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--emerald); min-height:20px;"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>Rhythm Trading Co. // Philanthropy</strong>
+          <p style="margin-bottom:10px; line-height:1.6;">
+            Supporting The Chief Madothi Children's School &amp; Feeding Fund and our Grassroots Youth Soccer Academy alongside Rhythm Trading Platform, Roxy Algo, and Rhythm AI.
+          </p>
+          <a href="mailto:support@rhythmtradingco.com">support@rhythmtradingco.com</a>
+        </div>
+        <div class="risk-box">
+          <strong>Transparency &amp; Risk Disclosure:</strong> Philanthropy contributions are coordinated directly through Rhythm Trading Co. for The Chief Madothi Children's School &amp; Feeding Fund and the Grassroots Youth Soccer Academy. Trading foreign exchange, options, and derivatives carries significant risk and is separate from charitable contributions.
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rhythm Trading Co. All Rights Reserved.</span>
+        <span>Support &amp; Philanthropy Desk: support@rhythmtradingco.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="mcnc-lightbox" onclick="this.classList.remove('open')">
+    <img id="mcnc-lightbox-img" src="" alt="Expanded Community Photo" />
+  </div>
+
+  <script>
+    const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+      ? ''
+      : 'https://api.rhythmtradingco.com';
+
+    function toggleDropdown(e, targetId) {
+      e.stopPropagation();
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => {
+        if (dd.id === targetId) dd.classList.toggle('open');
+        else dd.classList.remove('open');
+      });
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => dd.classList.remove('open'));
+    });
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      if (drawer) drawer.classList.toggle('open');
+    }
+
+    (function initLightbox() {
+      const lightbox = document.getElementById('mcnc-lightbox');
+      const lightboxImg = document.getElementById('mcnc-lightbox-img');
+      document.querySelectorAll('.photo-slot img').forEach((img) => {
+        img.addEventListener('click', () => {
+          if (img.style.display === 'none') return;
+          lightboxImg.src = img.src;
+          lightbox.classList.add('open');
+        });
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') lightbox.classList.remove('open');
+      });
+    })();
+
+    function selectPledgeOption(label) {
+      const amountEl = document.getElementById('philAmount');
+      const pledgeEl = document.getElementById('support-pledge');
+      if (amountEl) amountEl.value = label;
+      if (pledgeEl) pledgeEl.scrollIntoView({ behavior: 'smooth' });
+      if (amountEl) amountEl.focus();
+    }
+
+    async function submitPhilanthropyPledge(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('philName');
+      const emailEl = document.getElementById('philEmail');
+      const initEl = document.getElementById('philInitiative');
+      const amountEl = document.getElementById('philAmount');
+      const noteEl = document.getElementById('philNote');
+      const btn = document.getElementById('philSubmitBtn');
+      const statusEl = document.getElementById('philStatus');
+
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'SUBMITTING PLEDGE...';
+
+      const noteText = noteEl.value.trim() ? ` | Note: ${noteEl.value.trim()}` : '';
+      try {
+        const res = await fetch(`${API_BASE}/api/invites/request`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: nameEl.value.trim(),
+            email: emailEl.value.trim(),
+            useCase: `Philanthropy Pledge [${initEl.value}]: ${amountEl.value.trim()}${noteText}`
+          })
+        });
+        const data = await res.json();
+        if (data && data.success) {
+          statusEl.style.color = '#10b981';
+          statusEl.textContent = 'Thank you! Your philanthropy pledge has been logged and Mike T\'s desk will email payment details shortly.';
+          nameEl.value = '';
+          emailEl.value = '';
+          amountEl.value = '';
+          noteEl.value = '';
+        } else {
+          statusEl.style.color = '#ef4444';
+          statusEl.textContent = (data && data.error) || 'Unable to submit pledge right now.';
+        }
+      } catch (err) {
+        statusEl.style.color = '#ef4444';
+        statusEl.textContent = 'Connection error — please ensure api.rhythmtradingco.com is reachable or email support@rhythmtradingco.com.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+  </script>
+
+  <!-- FLOATING SECTION & TOP/BOTTOM NAVIGATOR -->
+  <nav class="page-flow-dock" aria-label="Page Section Navigator">
+    <button type="button" class="flow-btn" id="flowBtnTop" onclick="flowGoTop()" title="Jump to Top of Page">&#9650; TOP</button>
+    <button type="button" class="flow-btn" id="flowBtnPrev" onclick="flowStepSection(-1)" title="Previous Section">&#8593; PREV</button>
+    <button type="button" class="flow-btn" id="flowBtnNext" onclick="flowStepSection(1)" title="Next Section">&#8595; NEXT</button>
+    <button type="button" class="flow-btn" id="flowBtnEnd" onclick="flowGoBottom()" title="Jump to Bottom of Page">&#9660; END</button>
+  </nav>
+
+  <script>
+    function updateFlowDockState() {
+      const btnTop  = document.getElementById('flowBtnTop');
+      const btnPrev = document.getElementById('flowBtnPrev');
+      const btnNext = document.getElementById('flowBtnNext');
+      const btnEnd  = document.getElementById('flowBtnEnd');
+      if (!btnTop || !btnPrev || !btnNext || !btnEnd) return;
+
+      const scrollY   = window.scrollY || window.pageYOffset || 0;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      const atTop    = scrollY <= 24;
+      const atBottom = maxScroll <= 24 || scrollY >= (maxScroll - 24);
+
+      btnTop.disabled  = atTop;
+      btnPrev.disabled = atTop;
+      btnNext.disabled = atBottom;
+      btnEnd.disabled  = atBottom;
+    }
+
+    (function enforceTopOnLoad() {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+      updateFlowDockState();
+      window.addEventListener('load', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('pageshow', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('scroll', updateFlowDockState, { passive: true });
+      window.addEventListener('resize', updateFlowDockState, { passive: true });
+    })();
+
+    function flowGoTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function flowGoBottom() {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }
+
+    function flowGetTargets() {
+      const nodes = Array.from(document.querySelectorAll('main > section, main section[id]'));
+      const seen = new Set();
+      return nodes.filter((el) => {
+        if (seen.has(el) || el.offsetParent === null) return false;
+        seen.add(el);
+        return true;
+      });
+    }
+
+    function flowStepSection(direction) {
+      const sections = flowGetTargets();
+      if (!sections.length) {
+        direction > 0 ? flowGoBottom() : flowGoTop();
+        return;
+      }
+      const headerOffset = 92;
+      const currentY = window.scrollY + headerOffset;
+
+      if (direction > 0) {
+        const next = sections.find((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top > currentY + 18;
+        });
+        if (next) {
+          const targetTop = Math.max(0, next.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoBottom();
+        }
+      } else {
+        const prevList = sections.filter((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top < currentY - 24;
+        });
+        const prev = prevList.length ? prevList[prevList.length - 1] : null;
+        if (prev) {
+          const targetTop = Math.max(0, prev.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoTop();
+        }
+      }
+    }
+  </script>
+</body>
+</html>

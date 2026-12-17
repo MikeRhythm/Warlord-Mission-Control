@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 const crypto = require('crypto');
 const path = require('path');
@@ -544,7 +544,7 @@ module.exports = function registerAuthAndTenants(app, DATA_PATH) {
         const param = role === 'GUEST_OBSERVER'
             ? `guest_token=${encodeURIComponent(inviteToken)}`
             : `invite=${encodeURIComponent(inviteToken)}`;
-        const inviteUrl = `${baseOrigin}/?${param}`;
+        const inviteUrl = `${baseOrigin}/portal.html?${param}`;
 
         let emailSent = false;
         let emailError = '';
@@ -587,34 +587,25 @@ module.exports = function registerAuthAndTenants(app, DATA_PATH) {
         if (!claims || claims.purpose !== 'MCNC_INVITE') {
             return res.status(400).json({ success: false, error: 'Invalid or expired invitation link' });
         }
-        const cleanUser = String(username || claims.tenantId).trim();
+
+        const tenantId = String(claims.tenantId || claims.tenantName || '')
+            .trim()
+            .replace(/\s+/g, '_')
+            .replace(/[^a-zA-Z0-9_-]/g, '');
+        if (!tenantId) {
+            return res.status(400).json({ success: false, error: 'Invalid tenant identifier in invitation link' });
+        }
+
+        const cleanUser = String(username || tenantId).trim();
         if (!cleanUser || !password || String(password).length < 8) {
             return res.status(400).json({ success: false, error: 'Username and password (min 8 chars) required' });
         }
 
-        const tenantId = claims.tenantId;
         const tenantBase = path.join(TENANTS_ROOT, tenantId);
-        ['Projects', 'Projects\\BOUNTY_ENGINE', 'Chats', 'Memory', 'Bounty_Clipping'].forEach((sub) => {
+        ['Projects', 'Chats', 'Memory', 'Keys'].forEach((sub) => {
             const full = path.join(tenantBase, sub);
             if (!fs.existsSync(full)) fs.mkdirSync(full, { recursive: true });
         });
-
-        const ledgerPath = path.join(tenantBase, 'Bounty_Clipping', 'Bounty_Ledger.db');
-        const ledgerDb = new DatabaseSync(ledgerPath);
-        ledgerDb.exec(`
-            CREATE TABLE IF NOT EXISTS Bounties (
-                Bounty_ID TEXT PRIMARY KEY,
-                Platform TEXT,
-                Campaign_Name TEXT,
-                Target_Channels TEXT,
-                Clip_URL TEXT,
-                Status TEXT,
-                Views INTEGER DEFAULT 0,
-                Payout_USD REAL DEFAULT 0,
-                Updated_At TEXT
-            );
-        `);
-        ledgerDb.close();
 
         const { salt, hash } = hashNewPassword(String(password));
         const aliases = customDirectorName ? JSON.stringify({ monty: String(customDirectorName).trim() }) : '{}';
@@ -700,4 +691,3 @@ module.exports = function registerAuthAndTenants(app, DATA_PATH) {
 
     console.log('[AUTH & TENANT ENGINE]   : /api/auth/* + SMTP_RHYTHM Invite Mailer MOUNTED');
 };
-

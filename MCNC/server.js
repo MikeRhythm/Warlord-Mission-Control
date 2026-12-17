@@ -1,4 +1,4 @@
-﻿// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC\server.js
+// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC\server.js
 const { creditMeterMiddleware } = require('./Credit_Meter');
 require('dotenv').config();
 const express = require('express');
@@ -38,6 +38,8 @@ const CHATS_PATH = path.join(DATA_PATH, 'Chats');
 const UPLOADS_PATH = path.join(__dirname, 'uploads');
 const VAULT_DIR = path.join(__dirname, 'vault');
 const DOCS_PATH = path.join(VAULT_DIR, 'Docs');
+const CLIENT_LIBRARY_DOCS_PATH = path.join(VAULT_DIR, 'Client_Library_Docs');
+const { resolveTenantContext } = require('./Tenant_Scope_Resolver');
 const TELEMETRY_DIR = path.join(VAULT_DIR, 'telemetry');
 const TELEMETRY_FILE = path.join(TELEMETRY_DIR, 'active_telemetry.md');
 const KEYS_DIR = path.join(VAULT_DIR, 'Keys');
@@ -54,7 +56,7 @@ const DIRECTOR_ROSTER = [
     'cipher', 'nexus', 'blake', 'reagan', 'bishop', 'kahn'
 ];
 
-[LOGS_PATH, UPLOADS_PATH, TELEMETRY_DIR, VAULT_DIR, KEYS_DIR, PROJECTS_PATH, DOCS_PATH, SOULS_PATH, CHATS_PATH, MEMORY_DIR].forEach(dir => {
+[LOGS_PATH, UPLOADS_PATH, TELEMETRY_DIR, VAULT_DIR, KEYS_DIR, PROJECTS_PATH, DOCS_PATH, CLIENT_LIBRARY_DOCS_PATH, SOULS_PATH, CHATS_PATH, MEMORY_DIR].forEach(dir => {
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 });
 
@@ -779,6 +781,7 @@ const getActiveGeminiKeys = () => {
 // TAB 10 DYNAMIC TUNNEL HANDLERS
 // ==========================================
 const handleTunnelUpdate = (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     try {
         const rawUrl = req.body.url || req.body.tunnelUrl || req.body.endpoint || req.body.target || req.query.url;
         if (!rawUrl) {
@@ -813,6 +816,7 @@ const handleTunnelUpdate = (req, res) => {
 };
 
 const handleTunnelGet = (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     res.json({
         success: true,
         status: process.env.KAGGLE_TUNNEL_URL ? 'ONLINE' : 'STANDBY',
@@ -1211,6 +1215,7 @@ async function dispatchToBrain(systemPrompt, rawBody) {
 // AGENT FS TOOLS
 // ==========================================
 app.post('/api/tools/read', async (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     try {
         const { filePath } = req.body;
         if (!filePath) return res.status(400).json({ status: 'ERROR', message: 'filePath is required.' });
@@ -1240,6 +1245,7 @@ app.post('/api/tools/write', async (req, res) => {
 });
 
 app.post('/api/tools/list', async (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     try {
         const { dirPath, recursive, maxDepth } = req.body;
         const target = dirPath ? (path.isAbsolute(dirPath) ? dirPath : path.join(WORKSPACE_ROOT, dirPath)) : WORKSPACE_ROOT;
@@ -1272,6 +1278,7 @@ app.post('/api/tools/list', async (req, res) => {
 });
 
 app.post('/api/tools/search', async (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     try {
         const { query, subDir, maxResults } = req.body;
         if (!query) return res.status(400).json({ status: 'ERROR', message: 'Query required.' });
@@ -1306,6 +1313,7 @@ app.post('/api/tools/search', async (req, res) => {
 });
 
 app.post('/api/tools/stat', async (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     try {
         const { targetPath } = req.body;
         if (!targetPath) return res.status(400).json({ status: 'ERROR', message: 'targetPath required.' });
@@ -1600,9 +1608,64 @@ function scanVaultDocuments() {
     return docList;
 }
 
+function scanClientLibraryDocuments() {
+    const docList = [];
+    const seenPaths = new Set();
+    if (!fs.existsSync(CLIENT_LIBRARY_DOCS_PATH)) return docList;
+
+    function walkClientLib(dir, domainName = 'Client Library', defaultNiche = 'Guides') {
+        let items;
+        try { items = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
+        for (const item of items) {
+            if (item.name.startsWith('.') || item.name === 'node_modules' || item.name === 'uploads' || item.name === 'dist') continue;
+            const fullPath = path.join(dir, item.name);
+            if (item.isDirectory()) {
+                const subDomain = domainName === 'Client Library' ? item.name : domainName;
+                walkClientLib(fullPath, subDomain, item.name);
+            } else if (item.isFile()) {
+                const ext = path.extname(item.name).toLowerCase();
+                if (!['.md', '.txt'].includes(ext)) continue;
+                const normalized = path.resolve(fullPath).toLowerCase();
+                if (seenPaths.has(normalized)) continue;
+                seenPaths.add(normalized);
+                try {
+                    const content = fs.readFileSync(fullPath, 'utf8');
+                    const stat = fs.statSync(fullPath);
+                    const firstHeaderMatch = content.match(/^#\s+(.+)$/m);
+                    const cleanBaseName = item.name.replace(/\.(md|txt)$/i, '').replace(/_/g, ' ');
+                    const title = firstHeaderMatch ? firstHeaderMatch[1].trim() : cleanBaseName;
+                    const resolvedNiche = (defaultNiche !== 'Guides' && defaultNiche !== domainName) ? defaultNiche : cleanBaseName;
+                    const relLib = path.relative(CLIENT_LIBRARY_DOCS_PATH, fullPath).replace(/\\/g, '/');
+                    docList.push({
+                        filename: path.basename(fullPath),
+                        title,
+                        domain: domainName.trim(),
+                        niche: resolvedNiche.trim(),
+                        specialization: resolvedNiche.trim(),
+                        path: `Client_Library_Docs/${relLib}`,
+                        relativePath: `Client_Library_Docs/${relLib}`,
+                        readOnly: true,
+                        content,
+                        size: stat.size,
+                        modified: stat.mtime
+                    });
+                } catch (e) {}
+            }
+        }
+    }
+
+    walkClientLib(CLIENT_LIBRARY_DOCS_PATH);
+    return docList;
+}
+
 app.get('/api/docs', (req, res) => {
     try {
-        const docs = scanVaultDocuments();
+        const ctx = resolveTenantContext(req);
+        if (!ctx || !ctx.authenticated) {
+            return res.status(401).json({ success: false, error: 'Unauthorized: authentication required.' });
+        }
+        const isMaster = (ctx.role === 'EXEC_ADMIN' && ctx.effectiveTenant === 'Mike');
+        const docs = isMaster ? scanVaultDocuments() : scanClientLibraryDocuments();
         res.json(docs);
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -1611,8 +1674,13 @@ app.get('/api/docs', (req, res) => {
 
 app.get('/api/docs/refresh', (req, res) => {
     try {
-        const docs = scanVaultDocuments();
-        res.json({ success: true, count: docs.length, documents: docs });
+        const ctx = resolveTenantContext(req);
+        if (!ctx || !ctx.authenticated) {
+            return res.status(401).json({ success: false, error: 'Unauthorized: authentication required.' });
+        }
+        const isMaster = (ctx.role === 'EXEC_ADMIN' && ctx.effectiveTenant === 'Mike');
+        const docs = isMaster ? scanVaultDocuments() : scanClientLibraryDocuments();
+        res.json({ success: true, readOnly: !isMaster, count: docs.length, documents: docs });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
@@ -1640,6 +1708,9 @@ app.post('/api/docs/save', async (req, res) => {
             targetFile = path.join(targetDir, targetFilename);
         }
 
+        if (!isPathSafe(targetFile)) {
+            return res.status(403).json({ error: 'Access denied: target path outside workspace root.' });
+        }
         fs.writeFileSync(targetFile, content.trim(), 'utf8');
         logTelemetry('DOCS_SAVED', `Updated document at: ${targetFile}`);
         broadcast('TRACE', `[VAULT WRITE] Updated authentic file: ${targetFile}`);
@@ -1762,21 +1833,27 @@ function autoPersistCodeArtifact(projectName, replyText) {
 // ==========================================
 app.post('/api/chat', creditMeterMiddleware, async (req, res) => {
     const __tCtx = resolveTenantContext(req);
+    if (!__tCtx || !__tCtx.authenticated) {
+        return res.status(401).json({ status: 'ERROR', reply: 'Unauthorized: authentication required.' });
+    }
     const __isMasterMike = (__tCtx.role === 'EXEC_ADMIN' && __tCtx.effectiveTenant === 'Mike');
     const PROJECTS_PATH = __tCtx.projectsRoot;
     const CHATS_PATH = __tCtx.chatsRoot;
     const BOUNTY_ROOT = path.join(PROJECTS_PATH, 'Bounty_Engine');
     const BOUNTY_DATA_DIR = path.join(PROJECTS_PATH, 'Bounty_Engine');
-    const MEMORY_DIR = __isMasterMike ? path.join(VAULT_DIR, 'Memory') : path.join('C:\\Warlord_Inc\\Warlord_WASP\\MCNC\\Data\\Tenants', __tCtx.effectiveTenant, 'Memory');
+    const MEMORY_DIR = __isMasterMike ? path.join(VAULT_DIR, 'Memory') : path.join(__tCtx.tenantRoot, 'Memory');
     try {
-        const montySoul = loadSoul('monty');
-        const liveTelemetry = getLiveSystemSnapshot();
+        const montySoul = __isMasterMike ? loadSoul('monty') : '';
+        const liveTelemetry = __isMasterMike ? getLiveSystemSnapshot() : '';
         const agentId = (req.body.agentId || req.body.agent || 'charlie').toLowerCase();
-        const agentMemory = getAgentDynamicMemory(agentId);
-        const activeProj = sanitizeProjectName(req.body.project || 'Bounty_Engine');
-        const canonicalProjectDir = path.join(PROJECTS_PATH, activeProj);
+        const agentMemory = getAgentDynamicMemory(agentId, MEMORY_DIR);
+        const activeProj = sanitizeProjectName(req.body.project || (__isMasterMike ? 'Bounty_Engine' : 'General'));
+        const canonicalProjectDir = __isMasterMike ? path.join(PROJECTS_PATH, activeProj) : `/workspace/Projects/${activeProj}`;
 
-        const baseSystemPrompt = liveTelemetry + "\n\n" + CORE_DIRECTIVE + 
+        const effectiveDirective = __isMasterMike
+            ? CORE_DIRECTIVE
+            : 'You are an AI operational assistant inside an isolated client workspace of the Mission Control Nerve Center (MCNC). Provide clear, complete, production-ready answers strictly within the active client workspace scope.';
+        const baseSystemPrompt = liveTelemetry + "\n\n" + effectiveDirective + 
             `\n\n=== ACTIVE PROJECT SCOPE ===\nProject: ${activeProj}\nCanonical Project Directory: ${canonicalProjectDir}\n` +
             `\n\n=== PERSISTENT LEARNING LEDGER: ${agentId.toUpperCase()} ===\n${agentMemory}` +
             (montySoul ? `\n\n=== PROTOCOL ===\n${montySoul}` : "");
@@ -1789,7 +1866,9 @@ app.post('/api/chat', creditMeterMiddleware, async (req, res) => {
 
         while (attempt <= maxAttempts) {
             const rawPromptText = extractPromptText(currentPromptBody);
-            const enrichedPrompt = rawPromptText + resolveReferencedDirectories(rawPromptText) + resolveReferencedFiles(rawPromptText);
+            const enrichedPrompt = __isMasterMike
+                ? rawPromptText + resolveReferencedDirectories(rawPromptText) + resolveReferencedFiles(rawPromptText)
+                : rawPromptText;
             const { reply, modelUsed } = await llmRouter.dispatchToBrain(baseSystemPrompt, { ...currentPromptBody, prompt: enrichedPrompt }, __tCtx);
             finalModel = modelUsed;
             
@@ -1810,7 +1889,7 @@ app.post('/api/chat', creditMeterMiddleware, async (req, res) => {
             }
         }
 
-        const persistedPath = autoPersistCodeArtifact(currentPromptBody.project, finalReply);
+        const persistedPath = __isMasterMike ? autoPersistCodeArtifact(currentPromptBody.project, finalReply) : null;
         if (persistedPath) {
             broadcast('TRACE', `[PIPELINE CLOSURE] Disk persistence verified at ${persistedPath}`);
         }
@@ -1839,15 +1918,15 @@ app.get('/api/health', (req, res) => {
 // ==========================================
 // DYNAMIC AGENT MEMORY ENGINE
 // ==========================================
-function getAgentDynamicMemory(agentId) {
-    const normalized = (agentId || 'charlie').toLowerCase();
-    const filePath = path.join(MEMORY_DIR, `${normalized}_rules.md`);
+function getAgentDynamicMemory(agentId, memDir = MEMORY_DIR) {
+    const normalized = path.basename(String(agentId || 'charlie').toLowerCase()).replace(/[^a-z0-9_-]/g, '') || 'charlie';
+    const filePath = path.join(memDir, `${normalized}_rules.md`);
     return fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : '';
 }
 
-function appendAgentRule(agentId, ruleText) {
-    const normalized = (agentId || 'charlie').toLowerCase();
-    const filePath = path.join(MEMORY_DIR, `${normalized}_rules.md`);
+function appendAgentRule(agentId, ruleText, memDir = MEMORY_DIR) {
+    const normalized = path.basename(String(agentId || 'charlie').toLowerCase()).replace(/[^a-z0-9_-]/g, '') || 'charlie';
+    const filePath = path.join(memDir, `${normalized}_rules.md`);
     const parentDir = path.dirname(filePath);
     if (!fs.existsSync(parentDir)) fs.mkdirSync(parentDir, { recursive: true });
     const timestamp = new Date().toISOString().split('T')[0];
@@ -1856,13 +1935,16 @@ function appendAgentRule(agentId, ruleText) {
 
 app.post('/api/memory/learn', (req, res) => {
     const __tCtx = resolveTenantContext(req);
+    if (!__tCtx || !__tCtx.authenticated) {
+        return res.status(401).json({ error: 'Unauthorized: authentication required.' });
+    }
     const __isMasterMike = (__tCtx.role === 'EXEC_ADMIN' && __tCtx.effectiveTenant === 'Mike');
-    const MEMORY_DIR = __isMasterMike ? path.join(VAULT_DIR, 'Memory') : path.join('C:\\Warlord_Inc\\Warlord_WASP\\MCNC\\Data\\Tenants', __tCtx.effectiveTenant, 'Memory');
+    const scopedMemDir = __isMasterMike ? path.join(VAULT_DIR, 'Memory') : path.join(__tCtx.tenantRoot, 'Memory');
     const { agentId, rule } = req.body;
     if (!agentId || !rule) return res.status(400).json({ error: 'Missing agentId or rule payload.' });
     try {
-        appendAgentRule(agentId, rule);
-        logTelemetry('MEMORY_LOCKED', `Appended persistent rule to ${agentId}: ${rule}`);
+        appendAgentRule(agentId, rule, scopedMemDir);
+        if (__isMasterMike) logTelemetry('MEMORY_LOCKED', `Appended persistent rule to ${agentId}: ${rule}`);
         return res.json({ status: 'SUCCESS', agentId: agentId.toLowerCase(), rule });
     } catch (err) {
         return res.status(500).json({ error: err.message });
@@ -1870,8 +1952,14 @@ app.post('/api/memory/learn', (req, res) => {
 });
 
 app.get('/api/memory/read/:agentId', (req, res) => {
+    const __tCtx = resolveTenantContext(req);
+    if (!__tCtx || !__tCtx.authenticated) {
+        return res.status(401).json({ error: 'Unauthorized: authentication required.' });
+    }
+    const __isMasterMike = (__tCtx.role === 'EXEC_ADMIN' && __tCtx.effectiveTenant === 'Mike');
+    const scopedMemDir = __isMasterMike ? path.join(VAULT_DIR, 'Memory') : path.join(__tCtx.tenantRoot, 'Memory');
     const { agentId } = req.params;
-    const memory = getAgentDynamicMemory(agentId);
+    const memory = getAgentDynamicMemory(agentId, scopedMemDir);
     res.json({ agentId: agentId.toLowerCase(), memory });
 });
 
@@ -1879,6 +1967,12 @@ app.get('/api/memory/read/:agentId', (req, res) => {
 // BASE 1 AUDITOR // DUAL-MODEL QUALIFICATION ENGINE
 // ==========================================
 app.post('/api/qualify/artifact', async (req, res) => {
+    const __tCtx = resolveTenantContext(req);
+    if (!__tCtx || !__tCtx.authenticated) {
+        return res.status(401).json({ qualified: false, reason: 'Authentication required.' });
+    }
+    const __isMasterMike = (__tCtx.role === 'EXEC_ADMIN' && __tCtx.effectiveTenant === 'Mike');
+    const scopedMemDir = __isMasterMike ? path.join(VAULT_DIR, 'Memory') : path.join(__tCtx.tenantRoot, 'Memory');
     const { artifact, agentId = 'charlie' } = req.body;
 
     if (!artifact) {
@@ -1911,7 +2005,7 @@ app.post('/api/qualify/artifact', async (req, res) => {
         });
     }
 
-    const agentRules = getAgentDynamicMemory(agentId);
+    const agentRules = getAgentDynamicMemory(agentId, scopedMemDir);
 
     return res.json({
         qualified: true,
@@ -1953,6 +2047,7 @@ function saveBountyLedger(data) {
 // PRIORITY BOUNTY DISCOVERY & LIVE RECONCILIATION
 // ==========================================
 app.post('/api/campaigns/discover', async (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     const __tCtx = resolveTenantContext(req);
     const PROJECTS_PATH = __tCtx.projectsRoot;
     const BOUNTY_DATA_DIR = path.join(PROJECTS_PATH, 'Bounty_Engine');
@@ -1992,22 +2087,26 @@ app.post('/api/campaigns/discover', async (req, res) => {
 });
 
 app.get('/api/campaigns/bounty/job-status', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     res.json(ACTIVE_BOUNTY_JOB);
 });
 
 app.post('/api/campaigns/bounty/clear-logs', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     ACTIVE_BOUNTY_JOB.logs = [`[${new Date().toLocaleTimeString()}] [TELEMETRY CLEARED] Ready for dispatch.`];
     if (!ACTIVE_BOUNTY_JOB.running) ACTIVE_BOUNTY_JOB.status = 'IDLE';
     res.json({ success: true, job: ACTIVE_BOUNTY_JOB });
 });
 
 app.post('/api/campaigns/bounty/auto-execute', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     const bounty = req.body && req.body.bounty ? req.body.bounty : null;
     const outcome = triggerBountyGovernor(bounty, 'UI-BUTTON');
     return res.json({ success: true, ...outcome });
 });
 
 app.post('/api/bounties/update-stats', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     try {
         const { id, totalClicks, dailyPostsUsed, poolStatus, runwayDays, cpmRate, viewFloor, mandatoryTags, hookHeadline, sourcePath } = req.body;
         let ledger = { lastDispatchDate: new Date().toISOString().slice(0, 10), active: [] };
@@ -2041,10 +2140,12 @@ app.post('/api/bounties/update-stats', (req, res) => {
 });
 
 app.get('/api/bounties', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     res.json(getBountyLedger());
 });
 
 app.post('/api/bounties', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     const { id, title, cpmRate, viewFloor, mandatoryTags, hookHeadline, sourcePath } = req.body;
     const ledger = getBountyLedger();
     const safeId = (id || title || `bounty_${Date.now()}`).toString().trim().replace(/[<>:"\/\\|?*]+/g, '').replace(/\s+/g, '_').toLowerCase();
@@ -2078,6 +2179,7 @@ app.post('/api/bounties', (req, res) => {
 });
 
 app.delete('/api/bounties/:id', (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     const { id } = req.params;
     const ledger = getBountyLedger();
     ledger.active = ledger.active.filter(b => b.id !== id);
@@ -2108,6 +2210,7 @@ function buildFfmpegRenderCommand(sourceFile, hookText, startTimestamp, endTimes
 }
 
 app.post('/api/campaigns/bounty/find-hooks', async (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     try {
         const { youtubeUrl, bountyId, clipCount = 3 } = req.body;
         if (!youtubeUrl || !bountyId) {
@@ -2195,6 +2298,7 @@ ${timestampedTranscript.slice(0, 45000)}`;
 // MANUAL SINGLE CUT EXECUTION ENGINE
 // ==========================================
 app.post('/api/campaigns/bounty/run', async (req, res) => {
+    if (!requireExecAdmin(req, res)) return;
     try {
         const { sourceFile, hookText, startTimestamp, endTimestamp, outputFilename, bountyId } = req.body;
         
@@ -2225,6 +2329,10 @@ app.post('/api/campaigns/bounty/run', async (req, res) => {
 // ==========================================
 app.get('/api/campaigns/artifacts/:projectId', (req, res) => {
     const __tCtx = resolveTenantContext(req);
+    if (!__tCtx || !__tCtx.authenticated) {
+        return res.status(401).json({ success: false, error: 'Unauthorized: authentication required.' });
+    }
+    const __isMasterMike = (__tCtx.role === 'EXEC_ADMIN' && __tCtx.effectiveTenant === 'Mike');
     const PROJECTS_PATH = __tCtx.projectsRoot;
     try {
         const { projectId } = req.params;
@@ -2232,10 +2340,18 @@ app.get('/api/campaigns/artifacts/:projectId', (req, res) => {
 
         let targetDir = '';
         if (projectId === 'BOUNTY_ENGINE') {
-            if (!bountyId) return res.json({ success: true, count: 0, artifacts: [] });
-            targetDir = path.join(BOUNTY_CAMPAIGNS_DIR, bountyId, 'clips');
+            if (!__isMasterMike) {
+                return res.status(403).json({ success: false, error: 'FORBIDDEN: Master EXEC_ADMIN clearance required.' });
+            }
+            if (!bountyId || /[\\\/]|\.\./.test(String(bountyId))) {
+                return res.json({ success: true, count: 0, artifacts: [] });
+            }
+            targetDir = path.join(BOUNTY_CAMPAIGNS_DIR, String(bountyId), 'clips');
         } else {
             targetDir = path.join(PROJECTS_PATH, sanitizeProjectName(projectId), 'Web_And_Social');
+            if (!path.resolve(targetDir).toLowerCase().startsWith(path.resolve(PROJECTS_PATH).toLowerCase())) {
+                return res.status(403).json({ success: false, error: 'Access denied.' });
+            }
         }
 
         if (!fs.existsSync(targetDir)) return res.json({ success: true, count: 0, artifacts: [] });
@@ -2299,7 +2415,6 @@ app.post('/api/projects/purge', (req, res) => {
 });
 
 const { scrapeBounties } = require('./Bounty_Scraper');
-const { resolveTenantContext } = require('./Tenant_Scope_Resolver');
 
 function requireExecAdmin(req, res) {
     const ctx = resolveTenantContext(req);
@@ -2318,8 +2433,8 @@ const PORT = process.env.PORT || 8081;
 require('./Owner_HQ')(app, DATA_PATH, requireExecAdmin, broadcast);
 require('./PayFast_Billing')(app, DATA_PATH);
 require('./Auth_Middleware')(app, DATA_PATH);
-require('./Comms_Triage')(app, DATA_PATH);
-require('./Invite_Capture')(app, DATA_PATH);
+require('./Comms_Triage')(app, DATA_PATH, requireExecAdmin);
+require('./Invite_Capture')(app, DATA_PATH, requireExecAdmin);
 require('./Stripe_Billing')(app, DATA_PATH);
 require('./Quick_Todos')(app, DATA_PATH, DOCS_PATH, broadcast);
 
@@ -2337,6 +2452,7 @@ cron.schedule('0 */6 * * *', () => {
 });
 
 app.post('/api/campaigns/artifacts/delete', (req, res) => {
+  if (!requireExecAdmin(req, res)) return;
   try {
     const { projectId, bountyId, fileName } = req.body || {};
     if (!fileName || fileName.includes('..') || fileName.includes('/') || fileName.includes('\\')) {

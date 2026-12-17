@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rhythm Trading Co. // Ecosystem Overview &amp; Market Mechanics</title>
+  <meta name="description" content="Explore The Roxy Algo—volatility-adaptive market structure, regime filtering, live chart captures, and Founding Early Bird access." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #07090d;
+      --bg-obsidian: #0d1017;
+      --bg-card: #121620;
+      --border-subtle: rgba(218, 165, 32, 0.24);
+      --border-strong: rgba(218, 165, 32, 0.68);
+      --gold-primary: #daa520;
+      --gold-bright: #f5c84c;
+      --gold-dim: #9a7416;
+      --champagne: #c5bd9f;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --ruby: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% -6%, rgba(218, 165, 32, 0.15), transparent 55%),
+        radial-gradient(circle at 18% 38%, rgba(56, 189, 248, 0.05), transparent 45%),
+        var(--bg-void);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* TOP NAVIGATION BAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(7, 9, 13, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 42px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links > a,
+    .nav-dropdown-trigger {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links > a:hover,
+    .nav-links > a.active,
+    .nav-dropdown:hover .nav-dropdown-trigger,
+    .nav-dropdown.open .nav-dropdown-trigger {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold-primary);
+    }
+
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      min-width: 245px;
+      background: #0d1017;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.92);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 80;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown.open .nav-dropdown-menu {
+      display: flex;
+    }
+
+    .nav-dropdown-menu a {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+
+    .nav-dropdown-menu a:hover {
+      background: rgba(218, 165, 32, 0.14);
+    }
+
+    .nav-dropdown-menu a strong {
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .nav-dropdown-menu a span {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      padding: 9px 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: rgba(218, 165, 32, 0.06);
+      color: var(--gold-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(218, 165, 32, 0.16);
+      box-shadow: 0 0 20px rgba(218, 165, 32, 0.22);
+    }
+
+    .btn-gold {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f5c84c 0%, #daa520 55%, #b8860b 100%);
+      color: #07090d;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(218, 165, 32, 0.28);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(218, 165, 32, 0.42);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-bright);
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px 20px;
+      gap: 10px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .mobile-drawer a.sub-link {
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 54px 0 46px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(18, 22, 32, 0.9);
+      color: var(--gold-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sky);
+      box-shadow: 0 0 10px var(--sky);
+    }
+
+    .page-hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.16;
+      max-width: 900px;
+      margin: 0 auto 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5c84c 68%, #daa520 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-hero p.lead {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 750px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* SECTION HEADERS */
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 2.9vw, 2.25rem);
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--text-muted); font-size: 0.94rem; max-width: 680px; margin: 0 auto; }
+
+    /* HOW ROXY ALGO WORKS */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 76px;
+    }
+
+    .stage-card {
+      background: linear-gradient(180deg, rgba(18, 22, 32, 0.96) 0%, rgba(11, 14, 20, 0.99) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .stage-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .stage-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .stage-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.24rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .stage-card p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.66;
+    }
+
+    .line-swatch-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .swatch-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #07090d;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* SCREENSHOT GALLERY (READY FOR MIKE'S CAPTURES) */
+    .gallery-section {
+      margin-bottom: 80px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .gallery-card {
+      background: #0b0e14;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .shot-slot {
+      position: relative;
+      background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.08), #07090d 75%);
+      border: 1px dashed rgba(218, 165, 32, 0.45);
+      border-radius: 10px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .shot-slot img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .slot-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .slot-desc {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .gallery-card h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .gallery-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* FOUNDING EARLY BIRD SPECIAL */
+    .early-bird-box {
+      background: linear-gradient(180deg, rgba(22, 27, 38, 0.97) 0%, rgba(10, 13, 20, 0.99) 100%);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 16px;
+      padding: 40px 36px;
+      margin-bottom: 84px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88), 0 0 40px rgba(218, 165, 32, 0.15);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eb-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #07090d;
+      background: linear-gradient(135deg, #f5c84c 0%, #daa520 100%);
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .early-bird-box h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .early-bird-box p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      line-height: 1.66;
+      margin-bottom: 18px;
+    }
+
+    .eb-perks {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .check-gold { color: var(--gold-bright); font-weight: 700; margin-right: 8px; }
+
+    .eb-form-panel {
+      background: #07090d;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .eb-form-panel h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.18rem;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .field-group { margin-bottom: 14px; }
+    .field-group label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .field-group input {
+      width: 100%;
+      padding: 11px 13px;
+      background: #0d1017;
+      border: 1px solid rgba(218, 165, 32, 0.35);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .field-group input:focus { border-color: var(--gold-bright); }
+
+    /* LIGHTBOX */
+    #mcnc-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 10, 0.94);
+      backdrop-filter: blur(10px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+    #mcnc-lightbox.open { display: flex; }
+    #mcnc-lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(7, 9, 13, 0.95);
+      padding: 44px 0 48px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .footer-brand strong {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .footer-brand a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+    .risk-box {
+      background: rgba(18, 22, 32, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .risk-box strong { color: var(--champagne); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 1120px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-block; }
+    }
+    @media (max-width: 920px) {
+      .stages-grid, .gallery-grid, .early-bird-box, .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* HIGH-FINANCE x AFRICAN GEOMETRIC DIVIDERS & GENEROUS BREATHING ROOM */
+    .afro-finance-divider {
+      max-width: 820px;
+      margin: 64px auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.92;
+    }
+    main > section {
+      margin-bottom: 44px;
+    }
+    .section-head {
+      margin-bottom: 44px !important;
+    }
+    .section-head h2 {
+      margin-bottom: 14px !important;
+      letter-spacing: 0.04em;
+    }
+    .pillars-grid, .strategies-grid, .economics-grid, .stations-grid, .pricing-grid, .stages-grid, .gallery-grid, .packs-grid, .support-grid {
+      gap: 28px !important;
+    }
+    .pillar-card, .strategy-card, .econ-card, .tier-card, .stage-card, .pack-card, .support-card {
+      padding: 32px 28px !important;
+      gap: 20px !important;
+    }
+    .pillar-card h3, .strategy-card h3, .econ-card h3, .stage-card h3, .pack-card h3 {
+      margin-bottom: 12px !important;
+    }
+
+    /* FLOATING TOP / PREV SECTION / NEXT SECTION / BOTTOM DOCK */
+    .page-flow-dock {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(10, 13, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(218, 165, 32, 0.55);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88);
+    }
+    .flow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(218, 165, 32, 0.28);
+      background: rgba(18, 22, 32, 0.92);
+      color: #f5c84c;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    }
+    .flow-btn:hover {
+      background: rgba(218, 165, 32, 0.2);
+      border-color: #f5c84c;
+      transform: translateY(-1px);
+    }
+    @media (max-width: 640px) {
+      .page-flow-dock {
+        right: 12px;
+        bottom: 12px;
+        flex-direction: row;
+        padding: 6px;
+        gap: 5px;
+      }
+      .flow-btn {
+        padding: 7px 9px;
+        font-size: 0.64rem;
+      }
+    }
+    .flow-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
+      border-color: rgba(218, 165, 32, 0.14);
+      transform: none;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .pillar-card, .econ-card {
+      background: linear-gradient(180deg, rgba(18, 22, 32, 0.94) 0%, rgba(11, 14, 21, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .pillar-card:hover, .econ-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-gold);
+    }
+    .pillar-card h3, .econ-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+    .pillar-card p, .econ-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .pillar-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+    .pillar-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.5;
+    }
+    .pillar-list li::before {
+      content: "•";
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+    .economics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .econ-card.options-card {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .econ-points {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .econ-point {
+      background: rgba(8, 10, 15, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .econ-point strong {
+      display: block;
+      font-size: 0.86rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .econ-point span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      display: block;
+    }
+    .risk-banner {
+      margin-top: 32px;
+      background: rgba(18, 22, 32, 0.92);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--gold-primary);
+      border-radius: 10px;
+      padding: 22px 26px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .risk-banner strong {
+      color: var(--gold-bright);
+    }
+    @media (max-width: 980px) {
+      .pillars-grid, .economics-grid { grid-template-columns: 1fr; }
+    }
+
+
+    :root {
+      --bg-void: #080a0c;
+      --bg-card: #0d1015;
+      --bg-elevated: #12161d;
+      --border-subtle: #1f242d;
+      --gold-primary: #DAA520;
+      --gold-bright: #ffb800;
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent-blue: #1E90FF;
+      --accent-green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.65;
+    }
+    /* TOP NAVIGATION */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8, 10, 12, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    
+    
+    
+    
+
+    /* HERO */
+    .hero {
+      padding: 72px 24px 56px;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(218, 165, 32, 0.12), transparent 65%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      background: rgba(218, 165, 32, 0.08);
+      border: 1px solid rgba(218, 165, 32, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(28px, 4.2vw, 46px);
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 1.2px;
+      max-width: 900px;
+      margin: 0 auto 18px;
+      line-height: 1.2;
+    }
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* CONTAINER & SECTIONS */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+    .section-
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--gold-primary);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .section-
+    .section-
+
+    /* STRUCTURE GRID */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+    .card:hover {
+      border-color: rgba(218, 165, 32, 0.55);
+    }
+    .card-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      color: #F8FAFC;
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .card ul {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+    .card ul li {
+      font-size: 13px;
+      color: #CBD5E1;
+      padding: 5px 0 5px 16px;
+      position: relative;
+    }
+    .card ul li::before {
+      content: "•";
+      color: var(--gold-primary);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    .card-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* FOREX VS OPTIONS COMPARISON */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .market-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 28px;
+    }
+    .market-box.forex { border-top: 3px solid var(--accent-blue); }
+    .market-box.options { border-top: 3px solid var(--gold-primary); }
+    .market-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 21px;
+      margin-bottom: 10px;
+      color: #F8FAFC;
+    }
+    .market-box .lead {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    .spec-row {
+      border-top: 1px solid var(--border-subtle);
+      padding: 11px 0;
+      font-size: 13.5px;
+    }
+    .spec-row strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 3px;
+    }
+    .market-box.forex .spec-row strong { color: #60A5FA; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold-primary);
+      background: var(--bg-elevated);
+    }
+    td:first-child {
+      font-weight: 600;
+      color: #F8FAFC;
+      width: 22%;
+    }
+    td { color: #CBD5E1; }
+
+    /* HOW TO EXPLORE */
+    .guide-banner {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--gold-primary);
+      border-radius: 8px;
+      padding: 26px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .guide-banner h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: #F8FAFC;
+      margin-bottom: 6px;
+    }
+    .guide-banner p {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 720px;
+    }
+    .btn-outline {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover {
+      background: var(--gold-primary);
+      color: #080a0c;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    footer a { color: var(--gold-primary); text-decoration: none; }
+  
+
+    /* OVERVIEW CARD GRID, SPACING & HIGH-CONTRAST GOLD LINKS */
+    main.container {
+      padding-top: 36px;
+      padding-bottom: 64px;
+    }
+    main a:not(.btn-primary):not(.btn-outline):not(.nav-logo) {
+      color: #f5c84c !important;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 9px 16px;
+      border: 1px solid rgba(218, 165, 32, 0.45);
+      border-radius: 8px;
+      background: rgba(218, 165, 32, 0.08);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    main a:not(.btn-primary):not(.btn-outline):not(.nav-logo):hover {
+      background: rgba(218, 165, 32, 0.2);
+      border-color: #f5c84c;
+      color: #ffffff !important;
+      transform: translateY(-1px);
+    }
+    .hero-overview, .overview-hero, section:first-of-type {
+      padding: 48px 0 28px;
+    }
+    .division-grid, .divisions-grid, .pillars-grid, .compare-grid, .economics-grid, .cards-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)) !important;
+      gap: 28px !important;
+      margin-top: 28px !important;
+    }
+    .division-card, .pillar-card, .compare-card, .econ-card, .info-card, .ov-card {
+      background: linear-gradient(180deg, rgba(18, 22, 32, 0.95) 0%, rgba(11, 14, 21, 0.99) 100%) !important;
+      border: 1px solid rgba(218, 165, 32, 0.25) !important;
+      border-radius: 14px !important;
+      padding: 32px 28px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
+    }
+    main h1, main h2 {
+      font-family: 'Cinzel', serif;
+      color: #f5c84c;
+      margin-bottom: 14px;
+    }
+    main h3 {
+      font-family: 'Cinzel', serif;
+      color: #ffffff;
+      font-size: 1.15rem;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    main p, main li {
+      color: #d8dee9;
+      line-height: 1.68;
+    }
+    main ul {
+      padding-left: 18px;
+      margin: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+  <link rel="canonical" href="https://rhythmtradingco.com/Overview.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rhythm Trading Co." />
+  <meta property="og:title" content="Rhythm Trading Co. // Ecosystem Overview &amp; Market Mechanics" />
+  <meta property="og:description" content="Explore The Roxy Algo—volatility-adaptive market structure, regime filtering, live chart captures, and Founding Early Bird access." />
+  <meta property="og:url" content="https://rhythmtradingco.com/Overview.html" />
+  <meta property="og:image" content="https://rhythmtradingco.com/assets/Rhythm_Logo1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rhythm Trading Co. // Ecosystem Overview &amp; Market Mechanics" />
+  <meta name="twitter:description" content="Explore The Roxy Algo—volatility-adaptive market structure, regime filtering, live chart captures, and Founding Early Bird access." />
+  <meta name="twitter:image" content="https://rhythmtradingco.com/assets/Rhythm_Logo1.png" />
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-wrap">
+        <img src="assets/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="Overview.html" class="active">Overview</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+        <a href="Roxy_Algo.html">Roxy Algo</a>
+
+        <div class="nav-dropdown" id="rhythmAiDropdown">
+          <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
+            Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="Rhythm_AI.html">
+              <strong>The MCNC Dashboard</strong>
+              <span>14-Station AI Command Center &amp; Plans</span>
+            </a>
+            <a href="Rhythm_AI.html">
+              <strong>AI Trading Ideas</strong>
+              <span>Curated AI Strategies &amp; Playbooks</span>
+            </a>
+            <a href="Rhythm_AI.html">
+              <strong>Sports Betting Analytics</strong>
+              <span>Matched Betting &amp; Price-Discovery Logic</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+        <a href="About.html">About</a>
+        <a href="Philanthropy.html">Philanthropy</a>
+      </nav>
+
+      <div class="nav-actions">
+        
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()">MENU &#9776;</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="index.html">Home</a>
+      <a href="Overview.html" class="active">Overview</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_AI.html">Rhythm AI (All)</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; AI Trading Ideas</a>
+      <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+      <a href="About.html">About</a>
+      <a href="Philanthropy.html">Philanthropy</a>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer">
+      <a href="index.html">Home</a>
+      <a href="Overview.html">Overview</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_AI.html">Rhythm AI (All)</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; AI Trading Ideas</a>
+      <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+      <a href="About.html">About</a>
+      <a href="Philanthropy.html">Philanthropy</a>
+    </div>
+
+  
+
+  <main class="container">
+
+    <!-- SECTION 1: COMPANY STRUCTURE -->
+    <section class="section-header">
+      <h2>The Structure of Rhythm Trading Co.</h2>
+      <p>
+        Founded by Mike T, Rhythm Trading Co. separates market execution engines from AI operational command and school philanthropy&mdash;so every tool has a clear job and zero overlap.
+      </p>
+    </section>
+
+    <div class="grid-3" style="margin-bottom: 64px;">
+      <div class="card">
+        <div>
+          <h3>Rhythm Trading Platform &amp; Roxy Algo</h3>
+          <p>
+            Deterministic MetaTrader 4/5 algorithmic engines built from decades of live options and currency research. Designed around zero-state initialization, slope multipliers, and clean solid-line chart geometry.
+          </p>
+          <ul>
+            <li><strong>Rhythm Trading Platform:</strong> Core multi-timeframe slope and structure engine.</li>
+            <li><strong>Roxy Algo:</strong> Volatility-adaptive execution module built to adjust across quiet and expanding market regimes.</li>
+          </ul>
+        </div>
+        <a href="Rhythm_Trading_Platform.html" class="card-link">EXPLORE TRADING ENGINES &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Rhythm AI (MCNC Dashboard &amp; Sub-Modules)</h3>
+          <p>
+            The Mission Control Nerve Center (MCNC)&mdash;a 14-station operational workspace and 16-Director AI board built for traders, founders, and quantitative researchers.
+          </p>
+          <ul>
+            <li><strong>The MCNC Dashboard:</strong> 14 stations for research, strategy, builds, and multi-key AI routing.</li>
+            <li><strong>AI Trading Ideas:</strong> Self-contained quantitative strategy playbooks pairing AI workflows with disciplined execution rules.</li>
+            <li><strong>Sports Betting Analytics:</strong> Quantitative probability and edge modeling housed directly under Rhythm AI.</li>
+          </ul>
+        </div>
+        <a href="Rhythm_AI.html" class="card-link">EXPLORE RHYTHM AI &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Trading Tools &amp; Chief Madothi Fund</h3>
+          <p>
+            Standalone desktop and terminal utilities for disciplined risk management, alongside our direct philanthropic commitment in Southern Africa.
+          </p>
+          <ul>
+            <li><strong>Trading / AI Tools:</strong> Position sizing, volatility scanners, and workflow automation utilities.</li>
+            <li><strong>Philanthropy:</strong> Direct support for the Chief Madothi Children's School &amp; Feeding Fund.</li>
+          </ul>
+        </div>
+        <a href="Philanthropy.html" class="card-link">VIEW IMPACT &amp; MISSION &rarr;</a>
+      </div>
+    </div>
+
+    <!-- SECTION 2: FOREX VS OPTIONS -->
+    <section class="section-header">
+      <h2>Forex Markets vs. Options Markets</h2>
+      <p>
+        Both markets can be traded systematically, but they reward completely different mechanics. Understanding how spot currency pairs differ from options contracts explains why our engines treat them differently.
+      </p>
+    </section>
+
+    <div class="compare-grid">
+      <div class="market-box forex">
+        <h3>Spot Forex Markets (Currencies)</h3>
+        <p class="lead">
+          Trading the relative strength of one currency against another (such as EUR/USD or GBP/JPY) in a continuous 24-hour, 5-day global market.
+        </p>
+        <div class="spec-row">
+          <strong>How Profit &amp; Loss Work</strong>
+          Linear movement measured in pips. You profit when price moves in your chosen direction beyond the spread, and risk is controlled strictly through stop-loss placement and lot sizing.
+        </div>
+        <div class="spec-row">
+          <strong>Time Horizon</strong>
+          No contract expiration date. A position can stay open for minutes or weeks as long as account margin supports it.
+        </div>
+        <div class="spec-row">
+          <strong>What Matters Most Algorithmically</strong>
+          Session liquidity (London/New York overlap), directional slope momentum, spread stability, and filtering out low-volatility sideways chop.
+        </div>
+      </div>
+
+      <div class="market-box options">
+        <h3>Options Markets (Derivatives)</h3>
+        <p class="lead">
+          Contracts giving the right (not the obligation) to buy or sell an underlying index, equity, or futures asset at a set strike price before a fixed expiration date.
+        </p>
+        <div class="spec-row">
+          <strong>How Profit &amp; Loss Work</strong>
+          Asymmetric and non-linear. Buyers have strictly capped upfront risk (the premium paid) with convex upside, while spreads allow targeting specific price ranges or volatility shifts.
+        </div>
+        <div class="spec-row">
+          <strong>Time Horizon</strong>
+          Every contract has an expiration date. Time decay (Theta) works against option buyers every day, meaning timing and speed of move matter just as much as direction.
+        </div>
+        <div class="spec-row">
+          <strong>What Matters Most Algorithmically</strong>
+          Implied Volatility (IV) expansion vs. contraction, strike selection, defined maximum drawdown per trade, and trigger confirmation before time decay erodes value.
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom: 56px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Spot Forex Markets</th>
+            <th>Options Markets</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Primary Instrument</td>
+            <td>Currency pairs (spot exchange rate)</td>
+            <td>Call &amp; Put contracts with fixed strike &amp; expiry</td>
+          </tr>
+          <tr>
+            <td>Risk Profile</td>
+            <td>Linear; requires active stop-loss discipline</td>
+            <td>Structurally defined max loss on long contracts/spreads</td>
+          </tr>
+          <tr>
+            <td>Role of Time</td>
+            <td>No expiry; swap/rollover applies overnight</td>
+            <td>Critical; daily time decay (Theta) affects contract value</td>
+          </tr>
+          <tr>
+            <td>Role of Volatility</td>
+            <td>Drives pip range and breakout follow-through</td>
+            <td>Directly priced into contract premiums (Implied Volatility)</td>
+          </tr>
+          <tr>
+            <td>Trading Hours</td>
+            <td>24 hours / 5 days a week globally</td>
+            <td>Exchange session hours (or ~23/5 on major index options)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 3: HOW EARLY BIRD WORKS -->
+    <div class="guide-banner">
+      <div>
+        <h3>How Early Access &amp; Orders Work Across This Site</h3>
+        <p>
+          We do not push sales banners in the main menu. Browse any division page&mdash;<strong>Rhythm Trading Platform</strong>, <strong>Roxy Algo</strong>, <strong>Rhythm AI</strong>, or <strong>Trading / AI Tools</strong>&mdash;to read exactly what the software does first. If a specific system fits how you operate, you will find a dedicated Early Bird order and interest section at the bottom of that page.
+        </p>
+      </div>
+      <a href="Rhythm_AI.html" class="btn-outline">START WITH RHYTHM AI &rarr;</a>
+    </div>
+
+  </main>
+
+  
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>Rhythm Trading Co. // The Roxy Algo</strong>
+          <p style="margin-bottom:10px; line-height:1.6;">
+            Algorithmic trading systems, Rhythm AI, modular tools, and the Chief Madothi Children's School &amp; Feeding Fund.
+          </p>
+          <a href="mailto:support@rhythmtradingco.com">support@rhythmtradingco.com</a>
+        </div>
+        <div class="risk-box">
+          <strong>Trading &amp; Software Risk Disclosure:</strong> Trading foreign exchange (Forex), options, CFDs, and financial derivatives carries a high level of risk and may not be suitable for all investors. Past performance of any algorithmic system, indicator, or quantitative model is not indicative of future results. Nothing on rhythmtradingco.com constitutes personalized financial advice or a guarantee of profit. Operators remain solely responsible for their trading decisions, broker accounts, and risk management.
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rhythm Trading Co. All Rights Reserved.</span>
+        <span>Billing Currency: South African Rand (ZAR) via PayFast &nbsp;|&nbsp; Support: support@rhythmtradingco.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleDropdown(e, id) {
+      e.stopPropagation();
+      const target = document.getElementById(id);
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => {
+        if (dd !== target) dd.classList.remove('open');
+      });
+      if (target) target.classList.toggle('open');
+    }
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => dd.classList.remove('open'));
+    });
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      if (drawer) drawer.classList.toggle('open');
+    }
+  </script>
+
+  <!-- FLOATING SECTION & TOP/BOTTOM NAVIGATOR -->
+  <nav class="page-flow-dock" aria-label="Page Section Navigator">
+    <button type="button" class="flow-btn" id="flowBtnTop" onclick="flowGoTop()" title="Jump to Top of Page">&#9650; TOP</button>
+    <button type="button" class="flow-btn" id="flowBtnPrev" onclick="flowStepSection(-1)" title="Previous Section">&#8593; PREV</button>
+    <button type="button" class="flow-btn" id="flowBtnNext" onclick="flowStepSection(1)" title="Next Section">&#8595; NEXT</button>
+    <button type="button" class="flow-btn" id="flowBtnEnd" onclick="flowGoBottom()" title="Jump to Bottom of Page">&#9660; END</button>
+  </nav>
+
+  <script>
+    function updateFlowDockState() {
+      const btnTop  = document.getElementById('flowBtnTop');
+      const btnPrev = document.getElementById('flowBtnPrev');
+      const btnNext = document.getElementById('flowBtnNext');
+      const btnEnd  = document.getElementById('flowBtnEnd');
+      if (!btnTop || !btnPrev || !btnNext || !btnEnd) return;
+
+      const scrollY   = window.scrollY || window.pageYOffset || 0;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      const atTop    = scrollY <= 24;
+      const atBottom = maxScroll <= 24 || scrollY >= (maxScroll - 24);
+
+      btnTop.disabled  = atTop;
+      btnPrev.disabled = atTop;
+      btnNext.disabled = atBottom;
+      btnEnd.disabled  = atBottom;
+    }
+
+    (function enforceTopOnLoad() {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+      updateFlowDockState();
+      window.addEventListener('load', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('pageshow', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('scroll', updateFlowDockState, { passive: true });
+      window.addEventListener('resize', updateFlowDockState, { passive: true });
+    })();
+
+    function flowGoTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function flowGoBottom() {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }
+
+    function flowGetTargets() {
+      const nodes = Array.from(document.querySelectorAll('main > section, main section[id]'));
+      const seen = new Set();
+      return nodes.filter((el) => {
+        if (seen.has(el) || el.offsetParent === null) return false;
+        seen.add(el);
+        return true;
+      });
+    }
+
+    function flowStepSection(direction) {
+      const sections = flowGetTargets();
+      if (!sections.length) {
+        direction > 0 ? flowGoBottom() : flowGoTop();
+        return;
+      }
+      const headerOffset = 92;
+      const currentY = window.scrollY + headerOffset;
+
+      if (direction > 0) {
+        const next = sections.find((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top > currentY + 18;
+        });
+        if (next) {
+          const targetTop = Math.max(0, next.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoBottom();
+        }
+      } else {
+        const prevList = sections.filter((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top < currentY - 24;
+        });
+        const prev = prevList.length ? prevList[prevList.length - 1] : null;
+        if (prev) {
+          const targetTop = Math.max(0, prev.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoTop();
+        }
+      }
+    }
+  </script>
+</body>
+</html>

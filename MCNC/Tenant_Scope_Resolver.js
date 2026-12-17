@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 const crypto = require('crypto');
 const path = require('path');
@@ -59,12 +59,14 @@ function resolveTenantContext(req) {
     const claims = verifyToken(token);
 
     if (!claims) {
+        const unauthRoot = path.join(TENANTS_ROOT, '_Unauthenticated_Empty');
         return {
             authenticated: false,
             role: 'GUEST',
             effectiveTenant: 'UNAUTHENTICATED',
-            projectsRoot: path.join(TENANTS_ROOT, '_Unauthenticated_Empty'),
-            chatsRoot: path.join(TENANTS_ROOT, '_Unauthenticated_Empty'),
+            tenantRoot: unauthRoot,
+            projectsRoot: unauthRoot,
+            chatsRoot: unauthRoot,
             quotaMb: 0
         };
     }
@@ -89,17 +91,21 @@ function resolveTenantContext(req) {
 
     // Mike viewing his own workspace uses Master Projects; Adine/Claire (or Mike inspecting them) use isolated Tenant folders
     const isMikeMaster = (claims.role === 'EXEC_ADMIN' && effectiveTenant === 'Mike');
-    const projectsRoot = isMikeMaster ? MASTER_PROJECTS_ROOT : path.join(TENANTS_ROOT, effectiveTenant, 'Projects');
-    const chatsRoot = isMikeMaster ? MASTER_CHATS_ROOT : path.join(TENANTS_ROOT, effectiveTenant, 'Chats');
+    const tenantRoot = path.join(TENANTS_ROOT, effectiveTenant);
+    const projectsRoot = isMikeMaster ? MASTER_PROJECTS_ROOT : path.join(tenantRoot, 'Projects');
+    const chatsRoot = isMikeMaster ? MASTER_CHATS_ROOT : path.join(tenantRoot, 'Chats');
+    const keysRoot = path.join(tenantRoot, 'Keys');
 
     if (!fs.existsSync(projectsRoot)) fs.mkdirSync(projectsRoot, { recursive: true });
     if (!fs.existsSync(chatsRoot)) fs.mkdirSync(chatsRoot, { recursive: true });
+    if (!isMikeMaster && !fs.existsSync(keysRoot)) fs.mkdirSync(keysRoot, { recursive: true });
 
     return {
         authenticated: true,
         userId: claims.userId,
         role: claims.role,
         effectiveTenant,
+        tenantRoot,
         projectsRoot,
         chatsRoot,
         quotaMb
@@ -126,4 +132,3 @@ function checkTenantQuota(req, res, next) {
 }
 
 module.exports = { resolveTenantContext, checkTenantQuota };
-

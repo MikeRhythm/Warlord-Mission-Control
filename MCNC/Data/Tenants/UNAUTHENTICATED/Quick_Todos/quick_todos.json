@@ -1,3 +1,92 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "qt_1797507331406_xbqz",
+      "title": "I'm so want to be able to edit any of the to-do lists to do's so that I can change or edit the specific to do and also move them up or down (small Up/Down arrows/icons) changing their associated \"P\" value when moving up or down across P1/P2/P3/P4 boundaries",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:35:31.406Z"
+    },
+    {
+      "id": "qt_1797507082125_bh7n",
+      "title": "also a quick tweak to the to do pop up there is no way that I can copy all the items in the current to-do list I'd like to be able to copy them to clipboard and also when I dictate when I'm finished dictating it doesn't jump to the end of the line it looks like my dictator has been cut off if we can have it automatically jump to the end of the line when thick a stop on the dictation then it must jump to the end of the line so that I can see that it hasn't been cut off and that it has been recorded",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:31:22.125Z"
+    },
+    {
+      "id": "qt_1797506961198_gf5y",
+      "title": "another thing that I would like to have done is to have some way of switching these help little question mark dots to be visible or to be shown so that as clients get more familiar with the mcnc dashboard they can then select when they want to see the help feature or or not because right now they are everywhere which is good I'm happy with that but they must be a way that we can toggle them on or off",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:29:21.198Z"
+    },
+    {
+      "id": "qt_1797506784270_6agw",
+      "title": "I'm also thinking that for this read-only access we should create it in a way that we can use it over and over and over again in other words that we have a more detailed read-only independent MCC dashboard example so that we can use it again while posting for uploading videos or marketing or something like that",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:26:24.270Z"
+    },
+    {
+      "id": "qt_1797506673442_s7zy",
+      "title": "we must create some kind of way so that clients in their onboarding sequence or program process can rename the 16 directors if they want to where we can give them or they can be a little button that suggests a name for them and then also wait for them to be able to edit there Ro is Sops and mission statement I was thinking that we could have a checkbox list of what our current rise and Sops are so that they can either select all of them or select the individual one and they must have a way to add their own rohes and Sops",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:24:33.442Z"
+    },
+    {
+      "id": "qt_1797506569557_xpid",
+      "title": "we must go through the Ducks folder before we launch and just structure it a bit and fill it up a bit so it doesn't look like a mess like it is right now",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:22:49.557Z"
+    },
+    {
+      "id": "qt_1797506492087_wvp6",
+      "title": "Create a button so that people who sign up or request 'read only' access can push or email the landing page or Rhythm tradingco.com's website",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:21:32.087Z"
+    },
+    {
+      "id": "qt_1797506326699_j43m",
+      "title": "Create Affiliate Marketing program before launch",
+      "priority": "p2",
+      "tags": [],
+      "assignee": "",
+      "sourceTab": "01 EXEC",
+      "completed": false,
+      "promotedToDocs": false,
+      "createdAt": "2026-12-17T11:18:46.699Z"
+    }
+  ]
 }

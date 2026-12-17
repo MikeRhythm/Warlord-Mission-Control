@@ -1,4 +1,4 @@
-﻿// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC\Owner_HQ.js
+// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC\Owner_HQ.js
 'use strict';
 
 const fs = require('fs');
@@ -79,6 +79,14 @@ function getBillingCatalogSnapshot() {
                 quotaMb: 2048,
                 hostingMode: 'CONTABO-FR',
                 summary: 'Zero-setup Managed Contabo France NVMe hosting (2 GB NVMe included)'
+            },
+            {
+                id: 'TEAM_189',
+                name: 'Team / Desk Workspace',
+                amountZar: Number(process.env.PAYFAST_PRICE_TEAM_ZAR || 3490),
+                quotaMb: 10240,
+                hostingMode: 'CONTABO-FR',
+                summary: 'Multi-operator managed NVMe workspace (up to 5 seats + 10 GB shared vault)'
             }
         ],
         addons: [
@@ -430,7 +438,7 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
             if (!hostingMode) {
                 if (isExec) hostingMode = 'BASE-1-MASTER';
                 else if (resolvedPlan === 'BYO_49' || (u.Proxy_URL && u.Proxy_URL.trim() !== '')) hostingMode = 'BYO-VPS';
-                else if (resolvedPlan === 'MANAGED_79') hostingMode = 'CONTABO-FR';
+                else if (resolvedPlan === 'MANAGED_79' || resolvedPlan === 'TEAM_189') hostingMode = 'CONTABO-FR';
                 else hostingMode = 'CONTABO-FR';
             }
 
@@ -465,8 +473,10 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
 
             const monthlyZar = isExec
                 ? 0
-                : resolvedPlan === 'MANAGED_79'
-                    ? Number(matchingPfSub?.Amount_ZAR || managedZar)
+                : resolvedPlan === 'TEAM_189'
+                    ? Number(matchingPfSub?.Amount_ZAR || Number(process.env.PAYFAST_PRICE_TEAM_ZAR || 3490))
+                    : resolvedPlan === 'MANAGED_79'
+                        ? Number(matchingPfSub?.Amount_ZAR || managedZar)
                     : resolvedPlan === 'BYO_49'
                         ? Number(matchingPfSub?.Amount_ZAR || byoZar)
                         : 0;
@@ -1075,7 +1085,7 @@ module.exports = function mountOwnerHQ(app, DATA_PATH, requireExecAdmin, broadca
                 return res.json({ success: true, checkoutUrl });
             }
 
-            if (!['BYO_49', 'MANAGED_79'].includes(cleanId)) {
+            if (!['BYO_49', 'MANAGED_79', 'TEAM_189'].includes(cleanId)) {
                 return res.status(400).json({ success: false, error: 'Invalid plan selection.' });
             }
             const checkoutUrl = `${origin}/api/billing/payfast/redirect/${encodeURIComponent(cleanId)}?email=${encodeURIComponent(buyerEmail)}&tenantName=${encodeURIComponent(targetTenant)}`;

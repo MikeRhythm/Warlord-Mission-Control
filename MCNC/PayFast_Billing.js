@@ -1,4 +1,4 @@
-﻿// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC\PayFast_Billing.js
+// TARGET_FILE: C:\Warlord_Inc\Warlord_WASP\MCNC\PayFast_Billing.js
 'use strict';
 
 const crypto = require('crypto');
@@ -9,6 +9,7 @@ const { DatabaseSync } = require('node:sqlite');
 function getPlanCatalog() {
     const byoZar = Number(process.env.PAYFAST_PRICE_BYO_ZAR || 899).toFixed(2);
     const managedZar = Number(process.env.PAYFAST_PRICE_MANAGED_ZAR || 1449).toFixed(2);
+    const teamZar = Number(process.env.PAYFAST_PRICE_TEAM_ZAR || 3490).toFixed(2);
     return {
         BYO_49: {
             id: 'BYO_49',
@@ -20,11 +21,19 @@ function getPlanCatalog() {
         },
         MANAGED_79: {
             id: 'MANAGED_79',
-            name: 'RhythmTradingCo AI - Managed Contabo Cloud',
+            name: 'RhythmTradingCo AI - Managed Cloud',
             amountZar: managedZar,
             usdRef: 79,
             quotaMb: 2048,
-            description: 'Full 14-Station MCNC Dashboard + Zero-Setup Managed Contabo Hosting (2 GB NVMe)'
+            description: 'Full 14-Station MCNC Dashboard + Zero-Setup Managed Cloud Hosting (2 GB NVMe)'
+        },
+        TEAM_189: {
+            id: 'TEAM_189',
+            name: 'RhythmTradingCo AI - Team / Desk Workspace',
+            amountZar: teamZar,
+            usdRef: 189,
+            quotaMb: 10240,
+            description: 'Multi-Operator 14-Station MCNC Dashboard (Up to 5 Seats + 10 GB Managed NVMe)'
         }
     };
 }
@@ -34,7 +43,7 @@ function getAddonCatalog() {
         STORAGE_2GB: {
             id: 'STORAGE_2GB',
             type: 'STORAGE',
-            name: 'MCNC Contabo NVMe Storage +2 GB',
+            name: 'MCNC Cloud NVMe Storage +2 GB',
             amountZar: Number(process.env.PAYFAST_PRICE_STORAGE_2GB_ZAR || 149).toFixed(2),
             addQuotaMb: 2048,
             addCreditUsd: 0,
@@ -43,7 +52,7 @@ function getAddonCatalog() {
         STORAGE_5GB: {
             id: 'STORAGE_5GB',
             type: 'STORAGE',
-            name: 'MCNC Contabo NVMe Storage +5 GB',
+            name: 'MCNC Cloud NVMe Storage +5 GB',
             amountZar: Number(process.env.PAYFAST_PRICE_STORAGE_5GB_ZAR || 299).toFixed(2),
             addQuotaMb: 5120,
             addCreditUsd: 0,
@@ -88,6 +97,22 @@ function getPayFastConfig() {
     };
 }
 
+function getApiPublicUrl() {
+    return String(process.env.API_PUBLIC_URL || process.env.PUBLIC_PORTAL_URL || 'https://api.rhythmtradingco.com').replace(/\/+$/, '');
+}
+
+function getFrontendPortalUrl() {
+    return String(process.env.FRONTEND_PORTAL_URL || process.env.PUBLIC_WEBSITE_URL || 'https://rhythmtradingco.com').replace(/\/+$/, '');
+}
+
+function sanitizeTenantId(raw, fallback = 'member') {
+    return String(raw || fallback)
+        .trim()
+        .replace(/\s+/g, '_')
+        .replace(/[^a-zA-Z0-9_-]/g, '')
+        .slice(0, 24) || fallback;
+}
+
 function pfEncode(val) {
     return encodeURIComponent(String(val).trim())
         .replace(/%20/g, '+')
@@ -110,12 +135,24 @@ function buildSignedPayFastEntries(orderedEntries, passphrase = '') {
     return { signature, queryString, signedEntries, fields };
 }
 
+function base64UrlEncode(input) {
+    return Buffer.from(input)
+        .toString('base64')
+        .replace(/=/g, '')
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_');
+}
+
 function signInviteToken(payloadObj, ttlSeconds = 7 * 24 * 3600) {
-    const secret = process.env.AUTH_SECRET || process.env.JWT_SECRET || 'warlord_mcnc_master_secret_2026';
-    const data = { ...payloadObj, exp: Math.floor(Date.now() / 1000) + ttlSeconds };
-    const encoded = Buffer.from(JSON.stringify(data)).toString('base64url');
-    const sig = crypto.createHmac('sha256', secret).update(encoded).digest('base64url');
-    return `${encoded}.${sig}`;
+    const secretSeed = process.env.MCNC_AUTH_SECRET || process.env.API_KEY || 'MCNC_RHYTHM_SOVEREIGN_BASE1_KEY_2026';
+    const signingKey = crypto.createHash('sha256').update(secretSeed).digest();
+    const nowSec = Math.floor(Date.now() / 1000);
+    const header = base64UrlEncode(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+    const body = base64UrlEncode(JSON.stringify({ ...payloadObj, iat: nowSec, exp: nowSec + ttlSeconds }));
+    const sig = base64UrlEncode(
+        crypto.createHmac('sha256', signingKey).update(`${header}.${body}`).digest()
+    );
+    return `${header}.${body}.${sig}`;
 }
 
 function escapeHtml(str) {
@@ -132,18 +169,16 @@ function getNextMonthlyBillingDate() {
     return d.toISOString().slice(0, 10);
 }
 
-function buildCheckoutEntries(plan, email, tenantName, pf, publicBaseUrl) {
-    const safeTenant = String(tenantName || email.split('@')[0] || 'member')
-        .replace(/[^a-zA-Z0-9_-]/g, '')
-        .slice(0, 24) || 'member';
+function buildCheckoutEntries(plan, email, tenantName, pf, apiBaseUrl, portalBaseUrl) {
+    const safeTenant = sanitizeTenantId(tenantName || email.split('@')[0] || 'member');
     const mPaymentId = `MCNC-${plan.id}-${Date.now()}`;
 
     const rawEntries = [
         ['merchant_id', pf.merchantId],
         ['merchant_key', pf.merchantKey],
-        ['return_url', `${publicBaseUrl}/?checkout=success&provider=payfast&plan=${plan.id}`],
-        ['cancel_url', `${publicBaseUrl}/?checkout=cancelled&provider=payfast`],
-        ['notify_url', `${publicBaseUrl}/api/billing/payfast/itn`],
+        ['return_url', `${portalBaseUrl}/?checkout=success&provider=payfast&plan=${plan.id}`],
+        ['cancel_url', `${portalBaseUrl}/?checkout=cancelled&provider=payfast`],
+        ['notify_url', `${apiBaseUrl}/api/billing/payfast/itn`],
         ['name_first', safeTenant],
         ['email_address', email],
         ['m_payment_id', mPaymentId],
@@ -165,18 +200,16 @@ function buildCheckoutEntries(plan, email, tenantName, pf, publicBaseUrl) {
     return { mPaymentId, safeTenant, ...signed };
 }
 
-function buildAddonCheckoutEntries(addon, email, tenantName, pf, publicBaseUrl) {
-    const safeTenant = String(tenantName || email.split('@')[0] || 'member')
-        .replace(/[^a-zA-Z0-9_-]/g, '')
-        .slice(0, 24) || 'member';
+function buildAddonCheckoutEntries(addon, email, tenantName, pf, apiBaseUrl, portalBaseUrl) {
+    const safeTenant = sanitizeTenantId(tenantName || email.split('@')[0] || 'member');
     const mPaymentId = `MCNC-ADDON-${addon.id}-${Date.now()}`;
 
     const rawEntries = [
         ['merchant_id', pf.merchantId],
         ['merchant_key', pf.merchantKey],
-        ['return_url', `${publicBaseUrl}/?checkout=success&provider=payfast&addon=${addon.id}`],
-        ['cancel_url', `${publicBaseUrl}/?checkout=cancelled&provider=payfast`],
-        ['notify_url', `${publicBaseUrl}/api/billing/payfast/itn`],
+        ['return_url', `${portalBaseUrl}/?checkout=success&provider=payfast&addon=${addon.id}`],
+        ['cancel_url', `${portalBaseUrl}/?checkout=cancelled&provider=payfast`],
+        ['notify_url', `${apiBaseUrl}/api/billing/payfast/itn`],
         ['name_first', safeTenant],
         ['email_address', email],
         ['m_payment_id', mPaymentId],
@@ -212,15 +245,17 @@ async function sendInviteEmail({ toEmail, tenantName, planName, inviteLink }) {
         from: `"RhythmTradingCo AI" <${user}>`,
         to: toEmail,
         subject: `Your RhythmTradingCo AI Workspace is Ready (${planName})`,
+        text: `Welcome to RhythmTradingCo AI.\n\nYour PayFast subscription for ${planName} is active.\nAssigned Workspace: ${tenantName}\n\nActivate your workspace here:\n${inviteLink}\n\nThis activation link expires in 7 days.\n`,
         html: `<div style="font-family:Inter,Arial,sans-serif;background:#0a0a0f;color:#e5e7eb;padding:28px;border:1px solid #27272a;border-radius:10px;max-width:560px">
             <h2 style="color:#f59e0b;margin-top:0">WELCOME TO RHYTHMTRADINGCO AI</h2>
-            <p>Your PayFast subscription for <strong>${planName}</strong> is active.</p>
-            <p><strong>Assigned Workspace:</strong> ${tenantName}</p>
+            <p>Your PayFast subscription for <strong>${escapeHtml(planName)}</strong> is active.</p>
+            <p><strong>Assigned Workspace:</strong> ${escapeHtml(tenantName)}</p>
             <p style="margin:24px 0">
-                <a href="${inviteLink}" style="background:#f59e0b;color:#09090b;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:700">
+                <a href="${escapeHtml(inviteLink)}" style="background:#f59e0b;color:#09090b;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:700">
                     ACTIVATE YOUR WORKSPACE &rarr;
                 </a>
             </p>
+            <p style="font-size:12px;color:#9ca3af;word-break:break-all">Direct Link: ${escapeHtml(inviteLink)}</p>
             <p style="font-size:12px;color:#9ca3af">This activation link expires in 7 days.</p>
         </div>`
     });
@@ -270,9 +305,10 @@ module.exports = function mountPayFastBilling(app, dataPath) {
 
             const email = String(req.query.email || 'member@rhythmtradingco.com').trim().toLowerCase();
             const tenantName = String(req.query.tenantName || email.split('@')[0] || 'member').trim();
-            const publicBaseUrl = String(process.env.PUBLIC_PORTAL_URL || 'https://rhythmtradingco.com').replace(/\/+$/, '');
+            const apiBaseUrl = getApiPublicUrl();
+            const portalBaseUrl = getFrontendPortalUrl();
 
-            const { mPaymentId, safeTenant, signedEntries } = buildCheckoutEntries(plan, email, tenantName, pf, publicBaseUrl);
+            const { mPaymentId, safeTenant, signedEntries } = buildCheckoutEntries(plan, email, tenantName, pf, apiBaseUrl, portalBaseUrl);
 
             db.prepare(`
                 INSERT OR REPLACE INTO payfast_orders (m_payment_id, email, tenant_name, plan_id, amount_zar, quota_mb, status, created_at)
@@ -310,9 +346,10 @@ module.exports = function mountPayFastBilling(app, dataPath) {
 
             const email = String(req.query.email || 'member@rhythmtradingco.com').trim().toLowerCase();
             const tenantName = String(req.query.tenantName || email.split('@')[0] || 'member').trim();
-            const publicBaseUrl = String(process.env.PUBLIC_PORTAL_URL || 'https://rhythmtradingco.com').replace(/\/+$/, '');
+            const apiBaseUrl = getApiPublicUrl();
+            const portalBaseUrl = getFrontendPortalUrl();
 
-            const { mPaymentId, safeTenant, signedEntries } = buildAddonCheckoutEntries(addon, email, tenantName, pf, publicBaseUrl);
+            const { mPaymentId, safeTenant, signedEntries } = buildAddonCheckoutEntries(addon, email, tenantName, pf, apiBaseUrl, portalBaseUrl);
 
             db.prepare(`
                 INSERT OR REPLACE INTO payfast_orders (m_payment_id, email, tenant_name, plan_id, amount_zar, quota_mb, status, created_at)
@@ -353,12 +390,13 @@ module.exports = function mountPayFastBilling(app, dataPath) {
             const { planId, email, tenantName } = req.body || {};
             const plans = getPlanCatalog();
             const plan = plans[planId];
-            if (!plan) return res.status(400).json({ success: false, error: 'Invalid planId (use BYO_49 or MANAGED_79).' });
+            if (!plan) return res.status(400).json({ success: false, error: 'Invalid planId (use BYO_49, MANAGED_79, or TEAM_189).' });
             if (!email || !String(email).includes('@')) return res.status(400).json({ success: false, error: 'Valid buyer email is required.' });
 
             const cleanEmail = String(email).trim().toLowerCase();
-            const publicBaseUrl = String(process.env.PUBLIC_PORTAL_URL || 'https://rhythmtradingco.com').replace(/\/+$/, '');
-            const { mPaymentId, safeTenant, fields, signedEntries } = buildCheckoutEntries(plan, cleanEmail, tenantName, pf, publicBaseUrl);
+            const apiBaseUrl = getApiPublicUrl();
+            const portalBaseUrl = getFrontendPortalUrl();
+            const { mPaymentId, safeTenant, fields, signedEntries } = buildCheckoutEntries(plan, cleanEmail, tenantName, pf, apiBaseUrl, portalBaseUrl);
 
             db.prepare(`
                 INSERT OR REPLACE INTO payfast_orders (m_payment_id, email, tenant_name, plan_id, amount_zar, quota_mb, status, created_at)
@@ -422,6 +460,7 @@ module.exports = function mountPayFastBilling(app, dataPath) {
             const token = String(body.token || '').trim();
             const planId = String(body.custom_str1 || 'BYO_49').trim();
             const tenantName = String(body.custom_str2 || 'member').trim();
+            const safeTenantId = sanitizeTenantId(tenantName);
             const orderKind = String(body.custom_str3 || 'SUBSCRIPTION').trim().toUpperCase();
             const quotaMb = Number(body.custom_int1 || 0);
             const creditCents = Number(body.custom_int2 || 0);
@@ -438,41 +477,43 @@ module.exports = function mountPayFastBilling(app, dataPath) {
                     const addUsd = Number((creditCents / 100).toFixed(2));
                     if (quotaMb > 0) {
                         db.prepare('UPDATE Users SET Storage_Quota_MB = COALESCE(Storage_Quota_MB, 500) + ? WHERE LOWER(Tenant_ID) = LOWER(?)')
-                            .run(quotaMb, tenantName);
+                            .run(quotaMb, safeTenantId);
                     }
                     if (addUsd > 0) {
                         db.prepare('UPDATE Users SET Credit_Balance_USD = COALESCE(Credit_Balance_USD, 0) + ? WHERE LOWER(Tenant_ID) = LOWER(?)')
-                            .run(addUsd, tenantName);
+                            .run(addUsd, safeTenantId);
                     }
                     try {
                         db.prepare('INSERT INTO Audit_Log (Actor_ID, Target_Tenant, Action, Target_Path, Timestamp) VALUES (?, ?, ?, ?, ?)')
-                            .run('PAYFAST_ITN', tenantName, 'ADDON_CREDITED', `${planId} (+${quotaMb}MB / +$${addUsd})`, new Date().toISOString());
+                            .run('PAYFAST_ITN', safeTenantId, 'ADDON_CREDITED', `${planId} (+${quotaMb}MB / +$${addUsd})`, new Date().toISOString());
                     } catch (_) {}
-                    console.log(`[PAYFAST ADDON COMPLETE] ${tenantName} -> ${planId} (+${quotaMb}MB, +$${addUsd})`);
+                    console.log(`[PAYFAST ADDON COMPLETE] ${safeTenantId} -> ${planId} (+${quotaMb}MB, +$${addUsd})`);
                 } else {
-                    const existingUser = db.prepare('SELECT User_ID, Storage_Quota_MB FROM Users WHERE LOWER(Tenant_ID) = LOWER(?)').get(tenantName);
+                    const existingUser = db.prepare('SELECT User_ID, Storage_Quota_MB FROM Users WHERE LOWER(Tenant_ID) = LOWER(?)').get(safeTenantId);
                     if (existingUser) {
                         const nextQuota = Math.max(Number(existingUser.Storage_Quota_MB || 500), quotaMb || 500);
-                        const nextHost = planId === 'MANAGED_79' ? 'CONTABO-FR' : 'BYO-VPS';
+                        const nextHost = (planId === 'MANAGED_79' || planId === 'TEAM_189') ? 'CONTABO-FR' : 'BYO-VPS';
                         db.prepare('UPDATE Users SET Plan_Tier = ?, Storage_Quota_MB = ?, Hosting_Mode = ? WHERE User_ID = ?')
                             .run(planId, nextQuota, nextHost, existingUser.User_ID);
-                        console.log(`[PAYFAST PLAN UPGRADE COMPLETE] ${tenantName} -> ${planId} (${nextHost}, ${nextQuota}MB)`);
+                        console.log(`[PAYFAST PLAN UPGRADE COMPLETE] ${safeTenantId} -> ${planId} (${nextHost}, ${nextQuota}MB)`);
                     } else {
-                        const publicBaseUrl = String(process.env.PUBLIC_PORTAL_URL || 'https://rhythmtradingco.com').replace(/\/+$/, '');
+                        const portalBaseUrl = getFrontendPortalUrl();
                         const inviteToken = signInviteToken({
+                            purpose: 'MCNC_INVITE',
                             email: buyerEmail,
-                            tenantName,
+                            tenantId: safeTenantId,
+                            tenantName: safeTenantId,
                             role: 'TENANT_ADMIN',
                             quotaMb: quotaMb || 500,
                             planId,
                             billingProvider: 'payfast',
                             pfSubscriptionToken: token
                         });
-                        const inviteLink = `${publicBaseUrl}/?invite=${inviteToken}`;
+                        const inviteLink = `${portalBaseUrl}/portal.html?invite=${encodeURIComponent(inviteToken)}`;
                         const plans = getPlanCatalog();
                         const planName = plans[planId] ? plans[planId].name : planId;
-                        const mailRes = await sendInviteEmail({ toEmail: buyerEmail, tenantName, planName, inviteLink });
-                        console.log(`[PAYFAST ITN COMPLETE] ${buyerEmail} -> ${planId} (Tenant: ${tenantName}, EmailSent: ${mailRes.sent})`);
+                        const mailRes = await sendInviteEmail({ toEmail: buyerEmail, tenantName: safeTenantId, planName, inviteLink });
+                        console.log(`[PAYFAST ITN COMPLETE] ${buyerEmail} -> ${planId} (Tenant: ${safeTenantId}, EmailSent: ${mailRes.sent})`);
                     }
                 }
             } else {

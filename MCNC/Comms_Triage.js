@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 const path = require('path');
 const crypto = require('crypto');
@@ -7,9 +7,29 @@ const { simpleParser } = require('mailparser');
 const nodemailer = require('nodemailer');
 const cron = require('node-cron');
 const { DatabaseSync } = require('node:sqlite');
+const { resolveTenantContext } = require('./Tenant_Scope_Resolver');
 
-module.exports = function registerCommsTriage(app, DATA_PATH) {
+module.exports = function registerCommsTriage(app, DATA_PATH, requireExecAdmin) {
     const DB_PATH = path.join(DATA_PATH, 'MCNC_Comms.db');
+
+    function guardExecAdmin(req, res) {
+        if (typeof requireExecAdmin === 'function') {
+            return requireExecAdmin(req, res);
+        }
+        const ctx = resolveTenantContext(req);
+        if (!ctx || !ctx.authenticated) {
+            res.status(401).json({ success: false, error: 'Unauthorized: authentication required.' });
+            return false;
+        }
+        if (ctx.role !== 'EXEC_ADMIN' || ctx.effectiveTenant !== 'Mike') {
+            res.status(403).json({
+                success: false,
+                error: 'FORBIDDEN: Master EXEC_ADMIN clearance required.'
+            });
+            return false;
+        }
+        return true;
+    }
 
     const dbInit = new DatabaseSync(DB_PATH);
     dbInit.exec(`
@@ -77,16 +97,16 @@ module.exports = function registerCommsTriage(app, DATA_PATH) {
     }
 
     function getConfiguredMailboxes() {
-    const list = [['RHYTHM','SMTP_RHYTHM'],['CHIEF_FUND','SMTP_CHIEF'],['ROBERT','SMTP_ROBERT'],['WILLIAM','SMTP_WILLIAM']];
-    return list.map(([label, p]) => {
-        const host = process.env[p + '_HOST'], user = process.env[p + '_USER'], pass = process.env[p + '_PASS'];
-        if (!host || !user || !pass) return null;
-        const port = Number(process.env[p + '_PORT'] || 465);
-        const sec = String(process.env[p + '_SECURE'] || '').toLowerCase();
-        const secure = sec ? (sec === 'true' || sec === '1') : (port === 465);
-        return { label, host: host.trim(), port, secure, user: user.trim(), pass, from: (process.env[p + '_FROM'] || user).trim() };
-    }).filter(Boolean);
-}
+        const list = [['RHYTHM','SMTP_RHYTHM'],['CHIEF_FUND','SMTP_CHIEF'],['ROBERT','SMTP_ROBERT'],['WILLIAM','SMTP_WILLIAM']];
+        return list.map(([label, p]) => {
+            const host = process.env[p + '_HOST'], user = process.env[p + '_USER'], pass = process.env[p + '_PASS'];
+            if (!host || !user || !pass) return null;
+            const port = Number(process.env[p + '_PORT'] || 465);
+            const sec = String(process.env[p + '_SECURE'] || '').toLowerCase();
+            const secure = sec ? (sec === 'true' || sec === '1') : (port === 465);
+            return { label, host: host.trim(), port, secure, user: user.trim(), pass, from: (process.env[p + '_FROM'] || user).trim() };
+        }).filter(Boolean);
+    }
 
     let isSyncing = false;
     async function syncAllMailboxes(limitPerBox = 25) {
@@ -185,8 +205,9 @@ module.exports = function registerCommsTriage(app, DATA_PATH) {
         syncAllMailboxes(20).catch((e) => console.error('[COMMS CRON ERROR]', e.message));
     });
 
-    // API 1: Fetch triaged messages + counts
+    // API 1: Fetch triaged messages + counts (EXEC_ADMIN only)
     app.get('/api/comms/inbox', (req, res) => {
+        if (!guardExecAdmin(req, res)) return;
         const db = new DatabaseSync(DB_PATH);
         try {
             const messages = db.prepare(`
@@ -208,8 +229,9 @@ module.exports = function registerCommsTriage(app, DATA_PATH) {
         }
     });
 
-    // API 2: Manual instant IMAP sync
+    // API 2: Manual instant IMAP sync (EXEC_ADMIN only)
     app.post('/api/comms/sync', async (req, res) => {
+        if (!guardExecAdmin(req, res)) return;
         try {
             const result = await syncAllMailboxes(30);
             return res.json(result);
@@ -218,8 +240,9 @@ module.exports = function registerCommsTriage(app, DATA_PATH) {
         }
     });
 
-    // API 3: Re-assign project or mark junk/dismissed
+    // API 3: Re-assign project or mark junk/dismissed (EXEC_ADMIN only)
     app.post('/api/comms/update', (req, res) => {
+        if (!guardExecAdmin(req, res)) return;
         const { msgId, assignedProject, status, category } = req.body || {};
         if (!msgId) return res.status(400).json({ success: false, error: 'msgId required' });
         const db = new DatabaseSync(DB_PATH);
@@ -241,8 +264,9 @@ module.exports = function registerCommsTriage(app, DATA_PATH) {
         }
     });
 
-    // API 4: Approve & Send Drafted Reply via matching SMTP profile
+    // API 4: Approve & Send Drafted Reply via matching SMTP profile (EXEC_ADMIN only)
     app.post('/api/comms/reply', async (req, res) => {
+        if (!guardExecAdmin(req, res)) return;
         const { msgId, replyText } = req.body || {};
         if (!msgId || !replyText) {
             return res.status(400).json({ success: false, error: 'msgId and replyText required' });
@@ -286,5 +310,5 @@ module.exports = function registerCommsTriage(app, DATA_PATH) {
         syncAllMailboxes(25).catch((e) => console.error('[COMMS BOOT SYNC ERROR]', e.message));
     }, 5000);
 
-    console.log('[COMMS TRIAGE ENGINE]    : IMAP Inbox Monitor + Auto-Junk Filter + /api/comms/* MOUNTED');
+    console.log('[COMMS TRIAGE ENGINE]    : IMAP Inbox Monitor + Auto-Junk Filter + /api/comms/* MOUNTED (EXEC_ADMIN gated)');
 };

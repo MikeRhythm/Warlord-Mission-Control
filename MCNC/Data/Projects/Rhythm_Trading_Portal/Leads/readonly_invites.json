@@ -1,5 +1,15 @@
 [
   {
+    "id": "LEAD-1797358733215",
+    "timestamp": "2026-12-15T18:18:53.215Z",
+    "category": "MCNC_READONLY",
+    "name": "Mike Launch Check",
+    "email": "mike@rhythmtradingco.com",
+    "useCase": "Go-Live Verification (191853)",
+    "status": "PENDING_READONLY_INVITE",
+    "emailSent": true
+  },
+  {
     "id": "INV-1796571922248",
     "timestamp": "2026-12-06T15:45:22.248Z",
     "name": "Mike",

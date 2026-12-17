@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Rhythm Trading Co. // How We Got Here &amp; Our Staged Rollout</title>
+  <meta name="description" content="Read the story behind Rhythm Trading Co.—how Mike T built the Rhythm Trading Platform, Roxy Algo, and Rhythm AI from real trading and engineering experience, and why we ship transparently in staged phases." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #07090d;
+      --bg-obsidian: #0d1017;
+      --bg-card: #121620;
+      --border-subtle: rgba(218, 165, 32, 0.24);
+      --border-strong: rgba(218, 165, 32, 0.68);
+      --gold-primary: #daa520;
+      --gold-bright: #f5c84c;
+      --gold-dim: #9a7416;
+      --champagne: #c5bd9f;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --ruby: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% -6%, rgba(218, 165, 32, 0.15), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(218, 165, 32, 0.05), transparent 45%),
+        var(--bg-void);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* TOP NAVIGATION BAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(7, 9, 13, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 42px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links > a,
+    .nav-dropdown-trigger {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links > a:hover,
+    .nav-links > a.active,
+    .nav-dropdown:hover .nav-dropdown-trigger,
+    .nav-dropdown.open .nav-dropdown-trigger {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold-primary);
+    }
+
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      min-width: 245px;
+      background: #0d1017;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.92);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 80;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown.open .nav-dropdown-menu {
+      display: flex;
+    }
+
+    .nav-dropdown-menu a {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+
+    .nav-dropdown-menu a:hover {
+      background: rgba(218, 165, 32, 0.14);
+    }
+
+    .nav-dropdown-menu a strong {
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .nav-dropdown-menu a span {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      padding: 9px 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: rgba(218, 165, 32, 0.06);
+      color: var(--gold-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(218, 165, 32, 0.16);
+      box-shadow: 0 0 20px rgba(218, 165, 32, 0.22);
+    }
+
+    .btn-gold {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f5c84c 0%, #daa520 55%, #b8860b 100%);
+      color: #07090d;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(218, 165, 32, 0.28);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(218, 165, 32, 0.42);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-bright);
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px 20px;
+      gap: 10px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .mobile-drawer a.sub-link {
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 54px 0 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(18, 22, 32, 0.9);
+      color: var(--gold-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold-bright);
+    }
+
+    .page-hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.16;
+      max-width: 920px;
+      margin: 0 auto 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5c84c 68%, #daa520 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-hero p.lead {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* FOUNDER LETTER & TRANSPARENCY BLOCK */
+    .story-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: start;
+      margin: 24px 0 76px;
+    }
+
+    .story-paper {
+      background: linear-gradient(180deg, rgba(18, 22, 32, 0.96) 0%, rgba(11, 14, 20, 0.99) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 38px 36px;
+    }
+
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .story-paper h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .story-paper p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      line-height: 1.78;
+      margin-bottom: 18px;
+    }
+
+    .story-paper p strong { color: #ffffff; }
+
+    .story-callout {
+      background: #080b10;
+      border-left: 3px solid var(--gold-primary);
+      border-radius: 0 10px 10px 0;
+      padding: 18px 20px;
+      margin: 22px 0;
+      font-size: 0.92rem;
+      color: var(--champagne);
+      line-height: 1.68;
+    }
+
+    .sig-block {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--gold-bright);
+    }
+
+    /* RIGHT SIDEBAR: LIVE ROLLOUT STATUS TRACKER */
+    .status-sidebar {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .status-sidebar h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.18rem;
+      color: var(--gold-bright);
+    }
+
+    .roadmap-item {
+      background: #080b10;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .roadmap-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .roadmap-top strong {
+      font-size: 0.86rem;
+      color: #ffffff;
+    }
+
+    .badge-live {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .badge-eb {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(218, 165, 32, 0.14);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-strong);
+    }
+
+    .roadmap-item p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* FOUR OPERATING PRINCIPLES */
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 2.9vw, 2.25rem);
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--text-muted); font-size: 0.94rem; max-width: 680px; margin: 0 auto; }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 84px;
+    }
+
+    .principle-card {
+      background: linear-gradient(180deg, rgba(18, 22, 32, 0.96) 0%, rgba(11, 14, 20, 0.99) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .principle-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .principle-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(7, 9, 13, 0.95);
+      padding: 44px 0 48px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .footer-brand strong {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .footer-brand a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+    .risk-box {
+      background: rgba(18, 22, 32, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .risk-box strong { color: var(--champagne); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 1120px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-block; }
+    }
+    @media (max-width: 920px) {
+      .story-layout, .principles-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* HIGH-FINANCE x AFRICAN GEOMETRIC DIVIDERS & GENEROUS BREATHING ROOM */
+    .afro-finance-divider {
+      max-width: 820px;
+      margin: 64px auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.92;
+    }
+    main > section {
+      margin-bottom: 44px;
+    }
+    .section-head {
+      margin-bottom: 44px !important;
+    }
+    .section-head h2 {
+      margin-bottom: 14px !important;
+      letter-spacing: 0.04em;
+    }
+    .pillars-grid, .strategies-grid, .economics-grid, .stations-grid, .pricing-grid, .stages-grid, .gallery-grid, .packs-grid, .support-grid {
+      gap: 28px !important;
+    }
+    .pillar-card, .strategy-card, .econ-card, .tier-card, .stage-card, .pack-card, .support-card {
+      padding: 32px 28px !important;
+      gap: 20px !important;
+    }
+    .pillar-card h3, .strategy-card h3, .econ-card h3, .stage-card h3, .pack-card h3 {
+      margin-bottom: 12px !important;
+    }
+
+    /* FLOATING TOP / PREV SECTION / NEXT SECTION / BOTTOM DOCK */
+    .page-flow-dock {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(10, 13, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(218, 165, 32, 0.55);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88);
+    }
+    .flow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(218, 165, 32, 0.28);
+      background: rgba(18, 22, 32, 0.92);
+      color: #f5c84c;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    }
+    .flow-btn:hover {
+      background: rgba(218, 165, 32, 0.2);
+      border-color: #f5c84c;
+      transform: translateY(-1px);
+    }
+    @media (max-width: 640px) {
+      .page-flow-dock {
+        right: 12px;
+        bottom: 12px;
+        flex-direction: row;
+        padding: 6px;
+        gap: 5px;
+      }
+      .flow-btn {
+        padding: 7px 9px;
+        font-size: 0.64rem;
+      }
+    }
+    .flow-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
+      border-color: rgba(218, 165, 32, 0.14);
+      transform: none;
+    }
+  </style>
+  <link rel="canonical" href="https://rhythmtradingco.com/About.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rhythm Trading Co." />
+  <meta property="og:title" content="About Rhythm Trading Co. // How We Got Here &amp; Our Staged Rollout" />
+  <meta property="og:description" content="Read the story behind Rhythm Trading Co.—how Mike T built the Rhythm Trading Platform, Roxy Algo, and Rhythm AI from real trading and engineering experience, and why we ship transparently in staged phases." />
+  <meta property="og:url" content="https://rhythmtradingco.com/About.html" />
+  <meta property="og:image" content="https://rhythmtradingco.com/assets/Rhythm_Logo1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Rhythm Trading Co. // How We Got Here &amp; Our Staged Rollout" />
+  <meta name="twitter:description" content="Read the story behind Rhythm Trading Co.—how Mike T built the Rhythm Trading Platform, Roxy Algo, and Rhythm AI from real trading and engineering experience, and why we ship transparently in staged phases." />
+  <meta name="twitter:image" content="https://rhythmtradingco.com/assets/Rhythm_Logo1.png" />
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-wrap">
+        <img src="assets/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="Overview.html">Overview</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+        <a href="Roxy_Algo.html">Roxy Algo</a>
+
+        <div class="nav-dropdown" id="rhythmAiDropdown">
+          <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
+            Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="Rhythm_AI.html">
+              <strong>The MCNC Dashboard</strong>
+              <span>14-Station AI Command Center &amp; Plans</span>
+            </a>
+            <a href="Rhythm_AI.html">
+              <strong>AI Trading Ideas</strong>
+              <span>Curated AI Strategies &amp; Playbooks</span>
+            </a>
+            <a href="Rhythm_AI.html">
+              <strong>Sports Betting Analytics</strong>
+              <span>Matched Betting &amp; Price-Discovery Logic</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+        <a href="About.html" class="active">About</a>
+        <a href="Philanthropy.html">Philanthropy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()">MENU &#9776;</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="index.html">Home</a>
+      <a href="Overview.html">Overview</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_AI.html">Rhythm AI (All)</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="Rhythm_AI.html" class="sub-link">&rarr; AI Trading Ideas</a>
+      <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+      <a href="About.html">About</a>
+      <a href="Philanthropy.html">Philanthropy</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> FOUNDER TRANSPARENCY // HOW WE GOT HERE</span>
+      </div>
+      <h1>Built From the Desk Up—Not From a Marketing Playbook.</h1>
+      <p class="lead">
+        An honest look at how Rhythm Trading Co. started, how our trading engines and AI command center evolved together, and why we are rolling out every division transparently step by step.
+      </p>
+    </section>
+
+    
+    <div class="afro-finance-divider" aria-hidden="true">
+      <svg viewBox="0 0 800 32" width="100%" height="32" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldLineL" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#daa520" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#daa520" stop-opacity="0.65"/>
+          </linearGradient>
+          <linearGradient id="goldLineR" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#daa520" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#daa520" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="20" y1="16" x2="325" y2="16" stroke="url(#goldLineL)" stroke-width="1"/>
+        <line x1="475" y1="16" x2="780" y2="16" stroke="url(#goldLineR)" stroke-width="1"/>
+        <!-- Left African Chevron -->
+        <polyline points="348,9 338,16 348,23" fill="none" stroke="#daa520" stroke-width="1.3" opacity="0.8"/>
+        <polyline points="358,9 348,16 358,23" fill="none" stroke="#f5c84c" stroke-width="1.3" opacity="0.95"/>
+        <!-- Center Shield Diamond -->
+        <polygon points="400,4 414,16 400,28 386,16" fill="#0d1017" stroke="#f5c84c" stroke-width="1.5"/>
+        <polygon points="400,10 407,16 400,22 393,16" fill="#daa520"/>
+        <!-- Right African Chevron -->
+        <polyline points="442,9 452,16 442,23" fill="none" stroke="#f5c84c" stroke-width="1.3" opacity="0.95"/>
+        <polyline points="452,9 462,16 452,23" fill="none" stroke="#daa520" stroke-width="1.3" opacity="0.8"/>
+      </svg>
+    </div>
+    <section class="story-layout">
+      <article class="story-paper">
+        <h2>How We Got Here—And Why Everything Is Not Finalized Yet</h2>
+
+        <p>
+          Rhythm Trading Co. did not start as a software agency trying to jump on an AI trend. It grew out of years of hands-on options trading, MetaTrader algorithmic development, and tens of thousands of lines of MQL4/MQL5 code engineered to solve a straightforward problem: <strong>eliminating emotional guesswork and chart noise from live market execution</strong>.
+        </p>
+
+        <p>
+          As our proprietary trading engines—<strong>The Rhythm Trading Platform</strong> and <strong>The Roxy Algo</strong>—expanded in complexity, we hit a second bottleneck. Testing parameters, organizing research, building web portals, and running daily operations across disconnected chat windows and overpriced AI subscriptions was slowing everything down. So we built our own internal orchestration cockpit: <strong>The MCNC Dashboard</strong>.
+        </p>
+
+        <div class="story-callout">
+          <strong>Why Everything on This Site Is Rolled Out in Staged Waves:</strong><br/>
+          You will notice that while <strong>The MCNC Dashboard</strong> is live today, several sections across <strong>Rhythm Trading Platform</strong>, <strong>Roxy Algo</strong>, and <strong>Trading / AI Tools</strong> are open under Founding Early Bird waves as we attach new screenshots, walkthroughs, and documentation. That is deliberate. We refuse to rush half-tested releases or inflate claims just to fill a page. Every chart capture, indicator pack, and agent bundle goes live here only after it has cleared real verification on our own workstation cluster.
+        </div>
+
+        <p>
+          Just as importantly, Rhythm Trading Co. is anchored by a purpose that sits above charts and code. Through our <a href="Philanthropy.html" style="color:var(--gold-bright);">Philanthropy</a> division, enterprise revenue and community fundraising directly support <strong>The Chief Madothi Children's School &amp; Feeding Fund</strong> and our youth <strong>Soccer Academy</strong>—ensuring that every milestone we hit on the technical side translates into tangible meals, education, and opportunity on the ground.
+        </p>
+
+        <div class="sig-block">
+          &mdash; Mike T // Founder, Rhythm Trading Co. &nbsp;|&nbsp; <a href="mailto:support@rhythmtradingco.com" style="color:var(--champagne);">support@rhythmtradingco.com</a>
+        </div>
+      </article>
+
+      <aside class="status-sidebar" aria-label="Staged Rollout Status">
+        <h3>Live Rollout Ledger</h3>
+        <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.55;">
+          Current deployment status across our six divisions so you know exactly what is live right now and what is in Early Bird onboarding:
+        </p>
+
+        <div class="roadmap-item">
+          <div class="roadmap-top">
+            <strong>The MCNC Dashboard</strong>
+            <span class="badge-live">LIVE NOW</span>
+          </div>
+          <p>All 14 stations operational. Free Read-Only Sandbox Pass, BYO-VPS, and Managed Contabo Cloud seats open.</p>
+        </div>
+
+        <div class="roadmap-item">
+          <div class="roadmap-top">
+            <strong>Rhythm Trading Platform</strong>
+            <span class="badge-eb">EARLY BIRD</span>
+          </div>
+          <p>Core engine verified; Founding Early Bird reservations open while live chart captures &amp; guides are published.</p>
+        </div>
+
+        <div class="roadmap-item">
+          <div class="roadmap-top">
+            <strong>Roxy Algo</strong>
+            <span class="badge-eb">EARLY BIRD</span>
+          </div>
+          <p>Volatility-adaptive regime module in Founding Early Bird wave alongside companion documentation.</p>
+        </div>
+
+        <div class="roadmap-item">
+          <div class="roadmap-top">
+            <strong>Trading / AI Tools</strong>
+            <span class="badge-eb">STAGED PACKS</span>
+          </div>
+          <p>Modular 5-Indicator and 5-Agent bundles rolling out progressively as standalone utility packs.</p>
+        </div>
+
+        <div class="roadmap-item">
+          <div class="roadmap-top">
+            <strong>Philanthropy Hub</strong>
+            <span class="badge-live">ACTIVE</span>
+          </div>
+          <p>Chief Madothi Children's School &amp; Feeding Fund + Soccer Academy project updates and fundraising.</p>
+        </div>
+
+        <a href="Philanthropy.html" class="btn-gold" style="width:100%;">EXPLORE PHILANTHROPY &rarr;</a>
+      </aside>
+    </section>
+
+    
+    <div class="afro-finance-divider" aria-hidden="true">
+      <svg viewBox="0 0 800 32" width="100%" height="32" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldLineL" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#daa520" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#daa520" stop-opacity="0.65"/>
+          </linearGradient>
+          <linearGradient id="goldLineR" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#daa520" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#daa520" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="20" y1="16" x2="325" y2="16" stroke="url(#goldLineL)" stroke-width="1"/>
+        <line x1="475" y1="16" x2="780" y2="16" stroke="url(#goldLineR)" stroke-width="1"/>
+        <!-- Left African Chevron -->
+        <polyline points="348,9 338,16 348,23" fill="none" stroke="#daa520" stroke-width="1.3" opacity="0.8"/>
+        <polyline points="358,9 348,16 358,23" fill="none" stroke="#f5c84c" stroke-width="1.3" opacity="0.95"/>
+        <!-- Center Shield Diamond -->
+        <polygon points="400,4 414,16 400,28 386,16" fill="#0d1017" stroke="#f5c84c" stroke-width="1.5"/>
+        <polygon points="400,10 407,16 400,22 393,16" fill="#daa520"/>
+        <!-- Right African Chevron -->
+        <polyline points="442,9 452,16 442,23" fill="none" stroke="#f5c84c" stroke-width="1.3" opacity="0.95"/>
+        <polyline points="452,9 462,16 452,23" fill="none" stroke="#daa520" stroke-width="1.3" opacity="0.8"/>
+      </svg>
+    </div>
+    <section>
+      <div class="section-head">
+        <span class="section-kicker">ENGINEERING &amp; OPERATING CODE</span>
+        <h2>FOUR PRINCIPLES WE NEVER COMPROMISE</h2>
+        <p>The internal standards governing every trading model, AI workflow, and client workspace we ship.</p>
+      </div>
+
+      <div class="principles-grid">
+        <div class="principle-card">
+          <h3>01 // Zero-State Truth Over Hype</h3>
+          <p>Every indicator buffer, trading script, and software module initializes from a clean, verified zero state. We publish real screenshots, transparent pricing in ZAR, and candid risk disclosures rather than cherry-picked promises.</p>
+        </div>
+
+        <div class="principle-card">
+          <h3>02 // Sovereign Operator Control</h3>
+          <p>Whether you run self-hosted on your own VPS or on our Managed Contabo Cloud, you retain ownership of your API keys, your project folders, and your data—with zero middleman token markup.</p>
+        </div>
+
+        <div class="principle-card">
+          <h3>03 // Visual &amp; Mechanical Simplicity</h3>
+          <p>Complexity belongs under the hood, never on your screen. Our charts use clean solid lines without histogram clutter, and our AI dashboard includes built-in goldenrod guidance on every control.</p>
+        </div>
+
+        <div class="principle-card">
+          <h3>04 // Purpose-Linked Enterprise</h3>
+          <p>Commercial sustainability directly funds community impact—channeling ongoing support into The Chief Madothi Children's School &amp; Feeding Fund and youth development through our Soccer Academy.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>Rhythm Trading Co.</strong>
+          <p style="margin-bottom:10px; line-height:1.6;">
+            Algorithmic trading systems, Rhythm AI, modular tools, and the Chief Madothi Children's School &amp; Feeding Fund.
+          </p>
+          <a href="mailto:support@rhythmtradingco.com">support@rhythmtradingco.com</a>
+        </div>
+        <div class="risk-box">
+          <strong>Trading &amp; Software Risk Disclosure:</strong> Trading foreign exchange (Forex), options, CFDs, and financial derivatives carries a high level of risk and may not be suitable for all investors. Past performance of any algorithmic system, indicator, or quantitative model is not indicative of future results. Nothing on rhythmtradingco.com constitutes personalized financial advice or a guarantee of profit.
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rhythm Trading Co. All Rights Reserved.</span>
+        <span>Billing Currency: South African Rand (ZAR) via PayFast &nbsp;|&nbsp; Support: support@rhythmtradingco.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleDropdown(e, targetId) {
+      e.stopPropagation();
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => {
+        if (dd.id === targetId) dd.classList.toggle('open');
+        else dd.classList.remove('open');
+      });
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => dd.classList.remove('open'));
+    });
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      if (drawer) drawer.classList.toggle('open');
+    }
+  </script>
+
+  <!-- FLOATING SECTION & TOP/BOTTOM NAVIGATOR -->
+  <nav class="page-flow-dock" aria-label="Page Section Navigator">
+    <button type="button" class="flow-btn" id="flowBtnTop" onclick="flowGoTop()" title="Jump to Top of Page">&#9650; TOP</button>
+    <button type="button" class="flow-btn" id="flowBtnPrev" onclick="flowStepSection(-1)" title="Previous Section">&#8593; PREV</button>
+    <button type="button" class="flow-btn" id="flowBtnNext" onclick="flowStepSection(1)" title="Next Section">&#8595; NEXT</button>
+    <button type="button" class="flow-btn" id="flowBtnEnd" onclick="flowGoBottom()" title="Jump to Bottom of Page">&#9660; END</button>
+  </nav>
+
+  <script>
+    function updateFlowDockState() {
+      const btnTop  = document.getElementById('flowBtnTop');
+      const btnPrev = document.getElementById('flowBtnPrev');
+      const btnNext = document.getElementById('flowBtnNext');
+      const btnEnd  = document.getElementById('flowBtnEnd');
+      if (!btnTop || !btnPrev || !btnNext || !btnEnd) return;
+
+      const scrollY   = window.scrollY || window.pageYOffset || 0;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      const atTop    = scrollY <= 24;
+      const atBottom = maxScroll <= 24 || scrollY >= (maxScroll - 24);
+
+      btnTop.disabled  = atTop;
+      btnPrev.disabled = atTop;
+      btnNext.disabled = atBottom;
+      btnEnd.disabled  = atBottom;
+    }
+
+    (function enforceTopOnLoad() {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+      updateFlowDockState();
+      window.addEventListener('load', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('pageshow', () => {
+        window.scrollTo(0, 0);
+        updateFlowDockState();
+      });
+      window.addEventListener('scroll', updateFlowDockState, { passive: true });
+      window.addEventListener('resize', updateFlowDockState, { passive: true });
+    })();
+
+    function flowGoTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function flowGoBottom() {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }
+
+    function flowGetTargets() {
+      const nodes = Array.from(document.querySelectorAll('main > section, main section[id]'));
+      const seen = new Set();
+      return nodes.filter((el) => {
+        if (seen.has(el) || el.offsetParent === null) return false;
+        seen.add(el);
+        return true;
+      });
+    }
+
+    function flowStepSection(direction) {
+      const sections = flowGetTargets();
+      if (!sections.length) {
+        direction > 0 ? flowGoBottom() : flowGoTop();
+        return;
+      }
+      const headerOffset = 92;
+      const currentY = window.scrollY + headerOffset;
+
+      if (direction > 0) {
+        const next = sections.find((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top > currentY + 18;
+        });
+        if (next) {
+          const targetTop = Math.max(0, next.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoBottom();
+        }
+      } else {
+        const prevList = sections.filter((sec) => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          return top < currentY - 24;
+        });
+        const prev = prevList.length ? prevList[prevList.length - 1] : null;
+        if (prev) {
+          const targetTop = Math.max(0, prev.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else {
+          flowGoTop();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
