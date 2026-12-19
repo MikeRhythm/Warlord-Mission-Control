@@ -792,6 +792,14 @@
   </style>
 <!-- rtc-header-logo-fix -->
 <style id="rtc-header-logo-fix">
+  header,
+  header nav,
+  header .nav-inner,
+  header .header-inner {
+    height: auto !important;
+    min-height: 96px !important;
+    overflow: visible !important;
+  }
   header .brand,
   header .logo,
   header a.brand,
@@ -803,7 +811,8 @@
     height: auto !important;
     overflow: visible !important;
     flex-shrink: 0 !important;
-    padding: 0 !important;
+    padding: 4px 0 !important;
+    margin-right: 18px !important;
   }
   header .brand img,
   header .logo img,
@@ -813,10 +822,11 @@
   header img[alt*="Rhythm" i],
   header img[src*="logo" i],
   header img[src*="Rhythm" i] {
-    height: 48px !important;
-    max-height: 48px !important;
+    height: 92px !important;
+    max-height: 92px !important;
     width: auto !important;
-    max-width: 185px !important;
+    max-width: 340px !important;
+    margin: 0 !important;
     transform: none !important;
     object-fit: contain !important;
     display: block !important;
@@ -845,7 +855,7 @@
             Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
           </button>
           <div class="nav-dropdown-menu">
-            <a href="index.html">
+            <a href="mcnc.html">
               <strong>The MCNC Dashboard</strong>
               <span>14-Station AI Command Center &amp; Plans</span>
             </a>
@@ -952,7 +962,7 @@
             <li><span class="check-gold">&#10003;</span> <strong>Structured Coaching &amp; Discipline:</strong> Regular training sessions reinforcing accountability, fitness, and teamwork.</li>
             <li><span class="check-gold">&#10003;</span> <strong>School-First Mentorship:</strong> Encouraging players to stay engaged in school alongside their athletic growth.</li>
           </ul>
-          <button type="button" class="btn-outline" onclick="selectPledgeOption('Beck's Football Academy')">
+          <button type="button" class="btn-outline" onclick="selectPledgeOption('Beck\'s Football Academy')">
             SPONSOR BECK'S FOOTBALL ACADEMY GEAR &rarr;
           </button>
         </div>
@@ -1002,7 +1012,7 @@
             <span class="support-sub">Per Child / Per Month &mdash; Beck's Football Academy</span>
             <p>Provides football training, kits, general running costs for Beck's Football Academy, and housing and meals for each of the academy's trainees &mdash; completely separate from The Chief Madothi Children's School &amp; Feeding Fund.</p>
           </div>
-          <button type="button" class="btn-gold" style="width:100%;" onclick="selectPledgeOption('Beck's Football Academy Supporter — R180 (~$10)')">
+          <button type="button" class="btn-gold" style="width:100%;" onclick="selectPledgeOption('Beck\'s Football Academy Supporter — R180 (~$10)')">
             Donate via BackaBuddy &rarr;
           </button>
         </div>

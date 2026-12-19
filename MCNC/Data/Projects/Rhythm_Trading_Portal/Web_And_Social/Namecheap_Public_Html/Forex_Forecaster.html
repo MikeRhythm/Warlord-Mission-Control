@@ -1,0 +1,1026 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forex Forecaster — Scheduled Maintenance &amp; Early Bird List | Rhythm Trading Co.</title>
+  <meta name="description" content="Forex Forecaster by Rhythm Trading Co. — standalone Forex forecasting project currently undergoing maintenance as legacy MetaTrader 4 code is modernized. Join the Early Bird List for release updates." />
+  <link rel="canonical" href="https://rhythmtradingco.com/Forex_Forecaster.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rhythm Trading Co." />
+  <meta property="og:title" content="Forex Forecaster — Scheduled Maintenance | Rhythm Trading Co." />
+  <meta property="og:description" content="Standalone Forex forecasting project undergoing MT4-to-current code modernization. Join the Early Bird List for release updates." />
+  <meta property="og:url" content="https://rhythmtradingco.com/Forex_Forecaster.html" />
+  <meta property="og:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Forex Forecaster — Scheduled Maintenance | Rhythm Trading Co." />
+  <meta name="twitter:description" content="Standalone Forex forecasting project undergoing MT4-to-current code modernization. Join the Early Bird List for release updates." />
+  <meta name="twitter:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #080a0c;
+      --bg-panel: #0d1016;
+      --bg-card: #12161e;
+      --wire-border: #1f242d;
+      --border-subtle: rgba(218, 165, 32, 0.24);
+      --border-strong: rgba(218, 165, 32, 0.62);
+      --gold: #DAA520;
+      --gold-bright: #ffb800;
+      --champagne: #C5BD9F;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --ruby: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      font-size: clamp(13px, 0.72vw + 4px, 16px);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% -6%, rgba(56, 189, 248, 0.1), transparent 52%),
+        radial-gradient(circle at 82% 28%, rgba(218, 165, 32, 0.06), transparent 46%),
+        var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.64;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HEADER & NAVIGATION (MATCHES index.html & invite.html) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(8, 10, 12, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--wire-border);
+    }
+
+    .nav-bar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 42px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links > a,
+    .nav-dropdown-trigger {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: clamp(0.76rem, 0.82vw, 0.9rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links > a:hover,
+    .nav-links > a.active,
+    .nav-dropdown:hover .nav-dropdown-trigger,
+    .nav-dropdown.open .nav-dropdown-trigger,
+    .nav-dropdown-trigger.active {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold);
+    }
+
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      min-width: 280px;
+      background: rgba(13, 16, 22, 0.98);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.92);
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 80;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown.open .nav-dropdown-menu {
+      display: flex;
+    }
+
+    .nav-dropdown-menu a {
+      display: flex;
+      flex-direction: column;
+      padding: 9px 12px;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+
+    .nav-dropdown-menu a:hover,
+    .nav-dropdown-menu a.current { background: rgba(218, 165, 32, 0.12); }
+    .nav-dropdown-menu a strong { color: var(--text-main); font-size: 0.82rem; font-weight: 600; }
+    .nav-dropdown-menu a.current strong,
+    .nav-dropdown-menu a:hover strong { color: var(--gold-bright); }
+    .nav-dropdown-menu a span { color: var(--text-muted); font-size: 0.71rem; margin-top: 2px; }
+
+    .dropdown-sep { height: 1px; background: var(--wire-border); margin: 4px 8px; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5c84c 0%, var(--gold) 58%, #b8860b 100%);
+      color: #080a0c;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(218, 165, 32, 0.35);
+    }
+
+    .btn-outline {
+      background: rgba(218, 165, 32, 0.06);
+      color: var(--champagne);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 9px 15px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(218, 165, 32, 0.15);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--wire-border);
+      color: var(--champagne);
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      background: #0b0e13;
+      border-bottom: 1px solid var(--wire-border);
+      padding: 14px 24px 20px;
+      gap: 8px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .mobile-drawer a.sub-link { padding-left: 16px; font-size: 0.82rem; color: var(--text-muted); }
+
+    /* MAIN CONTENT */
+    main.container {
+      padding-top: 52px;
+      padding-bottom: 74px;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 38px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sky);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 6px 15px;
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sky);
+      box-shadow: 0 0 10px var(--sky);
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 800;
+      line-height: 1.16;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5c84c 72%, #daa520 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .maintenance-banner {
+      background: rgba(13, 16, 22, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--sky);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 42px;
+    }
+
+    .maintenance-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--sky);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .maintenance-banner p {
+      font-size: 0.91rem;
+      color: #e2e8f0;
+      line-height: 1.65;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 42px;
+    }
+
+    .info-card {
+      background: rgba(18, 22, 30, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--wire-border);
+      border-radius: 12px;
+      padding: 26px 22px;
+    }
+
+    .info-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .info-card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .visual-status-card {
+      background: var(--bg-panel);
+      border: 1px dashed var(--wire-border);
+      border-radius: 12px;
+      padding: 32px 28px;
+      text-align: center;
+      margin-bottom: 46px;
+    }
+
+    .visual-status-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      color: var(--champagne);
+      margin-bottom: 8px;
+    }
+
+    .visual-status-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* EARLY BIRD FORM */
+    .early-bird-card {
+      background: rgba(13, 16, 22, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 34px 30px;
+      margin-bottom: 36px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+    }
+
+    .early-bird-card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+      color: var(--gold-bright);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .early-bird-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    .form-grid {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    .field label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--champagne);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      background: #080a0c;
+      border: 1px solid var(--wire-border);
+      border-radius: 6px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.89rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus { border-color: var(--gold-bright); }
+
+    .status-msg {
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-align: center;
+      min-height: 20px;
+      color: var(--emerald);
+    }
+
+    /* LIVE FOCUS STRIP */
+    .mcnc-strip {
+      background: rgba(18, 22, 30, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .mcnc-strip strong {
+      display: block;
+      color: var(--gold-bright);
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      margin-bottom: 3px;
+    }
+
+    .mcnc-strip span {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--wire-border);
+      background: rgba(8, 10, 12, 0.96);
+      padding: 40px 0 44px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+    .footer-brand strong {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .footer-brand a {
+      color: var(--champagne);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+    }
+    .footer-brand a:hover { color: var(--gold-bright); }
+    .risk-box {
+      background: rgba(18, 22, 30, 0.85);
+      border: 1px solid var(--wire-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .risk-box strong { color: var(--champagne); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 1120px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-block; }
+    }
+    @media (max-width: 860px) {
+      .overview-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+      .nav-actions .hide-mobile { display: none; }
+    }
+  </style>
+  <style id="rtc-header-fit">
+    header {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      gap: 10px !important;
+    }
+    header nav {
+      gap: 8px !important;
+    }
+    header nav a,
+    header nav button {
+      font-size: 12px !important;
+      padding-left: 3px !important;
+      padding-right: 3px !important;
+      letter-spacing: 0px !important;
+      white-space: nowrap !important;
+    }
+    header img {
+      max-height: 38px !important;
+      width: auto !important;
+    }
+    header a[class*="btn"],
+    header button[class*="btn"],
+    header a[href*="donate" i],
+    header a[href*="support" i] {
+      padding: 8px 12px !important;
+      font-size: 11px !important;
+      letter-spacing: 0.4px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+  </style>
+<!-- rtc-header-logo-fix -->
+<style id="rtc-header-logo-fix">
+  header,
+  header nav,
+  header .nav-inner,
+  header .header-inner {
+    height: auto !important;
+    min-height: 96px !important;
+    overflow: visible !important;
+  }
+  header .brand,
+  header .logo,
+  header a.brand,
+  header a.logo,
+  header .nav-logo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    height: auto !important;
+    overflow: visible !important;
+    flex-shrink: 0 !important;
+    padding: 4px 0 !important;
+    margin-right: 18px !important;
+  }
+  header .brand img,
+  header .logo img,
+  header a.brand img,
+  header a.logo img,
+  header .nav-logo img,
+  header img[alt*="Rhythm" i],
+  header img[src*="logo" i],
+  header img[src*="Rhythm" i] {
+    height: 92px !important;
+    max-height: 92px !important;
+    width: auto !important;
+    max-width: 340px !important;
+    margin: 0 !important;
+    transform: none !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+</style>
+<!-- /rtc-header-logo-fix -->
+</head>
+<body>
+  <header>
+    <div class="nav-bar">
+      <a href="index.html" class="brand-wrap">
+        <img src="assets/brand/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="Rhythm_AI.html#mcnc-dashboard">MCNC Dashboard</a>
+
+        <div class="nav-dropdown" id="projectsDropdown">
+          <button type="button" class="nav-dropdown-trigger active" onclick="toggleDropdown(event, 'projectsDropdown')">
+            Projects <span style="font-size:0.65rem;">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="Overview.html">
+              <strong>Company Overview</strong>
+              <span>Portfolio map &amp; standalone divisions</span>
+            </a>
+            <div class="dropdown-sep"></div>
+            <a href="Rhythm_Trading_Platform.html">
+              <strong>Rhythm Trading Platform</strong>
+              <span>Scheduled Maintenance &mdash; MT4 Modernization</span>
+            </a>
+            <a href="Roxy_Algo.html">
+              <strong>Roxy Algo</strong>
+              <span>Scheduled Maintenance &mdash; MT4 Modernization</span>
+            </a>
+            <a href="Forex_Forecaster.html" class="current">
+              <strong>Forex Forecaster</strong>
+              <span>Standalone &mdash; Scheduled Maintenance</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+        <a href="About.html">About</a>
+        <a href="Philanthropy.html">Philanthropy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html#early-bird" class="btn-gold hide-mobile">7-DAY FREE PASS</a>
+        <a href="portal.html" class="btn-outline hide-mobile">MEMBER SIGN IN &rarr;</a>
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()">MENU &#9776;</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="Rhythm_AI.html#mcnc-dashboard">MCNC Dashboard</a>
+      <a href="Overview.html" class="sub-link">&rarr; Company Overview</a>
+      <a href="Rhythm_Trading_Platform.html" class="sub-link">&rarr; Rhythm Trading Platform (Maintenance)</a>
+      <a href="Roxy_Algo.html" class="sub-link">&rarr; Roxy Algo (Maintenance)</a>
+      <a href="Forex_Forecaster.html" class="sub-link" style="color:var(--gold-bright);">&rarr; Forex Forecaster (Maintenance)</a>
+      <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+      <a href="About.html">About</a>
+      <a href="Philanthropy.html">Philanthropy</a>
+      <a href="portal.html" style="color:var(--champagne);">Member Sign In &rarr;</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="status-badge"><span class="status-dot"></span> SCHEDULED MAINTENANCE // STANDALONE PROJECT</div>
+      <h1>Forex Forecaster</h1>
+      <p>A dedicated, standalone foreign exchange forecasting project within the Rhythm Trading Co. portfolio &mdash; designed to operate independently from our other trading platforms.</p>
+    </section>
+
+    <div class="maintenance-banner" role="note">
+      <span class="maintenance-kicker">Scheduled Maintenance &mdash; Modernization in Progress</span>
+      <p>
+        This system is currently undergoing maintenance as we convert our legacy MetaTrader 4 codebase to updated, current-generation architecture. Below is a brief overview of what it is designed to do. Join the <strong>Early Bird List</strong> below to receive release updates when maintenance concludes.
+      </p>
+    </div>
+
+    <section class="overview-grid" aria-label="Forex Forecaster Overview">
+      <div class="info-card">
+        <span class="info-tag">01 // STANDALONE SCOPE</span>
+        <h2>Built Specifically for Forex</h2>
+        <p>Maintained on its own dedicated release track separate from the Rhythm Trading Platform and Roxy Algo so updates and testing stay isolated and predictable.</p>
+      </div>
+
+      <div class="info-card">
+        <span class="info-tag">02 // CODE MODERNIZATION</span>
+        <h2>Legacy MT4 to Current Code</h2>
+        <p>Legacy MetaTrader 4 forecasting routines are being converted into clean, maintainable, current-generation code before public screenshots, testing notes, and release documentation are posted.</p>
+      </div>
+
+      <div class="info-card">
+        <span class="info-tag">03 // EARLY BIRD UPDATES</span>
+        <h2>Release Notes Before Launch</h2>
+        <p>Leave your email below if you would like to follow progress, preview updated interface screenshots when ready, and receive priority notice before public release.</p>
+      </div>
+    </section>
+
+    <section class="visual-status-card" aria-label="Screenshots Status">
+      <h3>Updated Interface Screenshots Coming Soon</h3>
+      <p>Visual captures of the modernized Forex Forecaster interface will be published on this page once the current maintenance migration is complete.</p>
+    </section>
+
+    <section class="early-bird-card" id="early-bird">
+      <h2>Join the Early Bird List</h2>
+      <p class="early-bird-sub">Leave your email to hear when Forex Forecaster exits maintenance and receive Early Bird details before public release.</p>
+
+      <form id="earlyBirdForm" class="form-grid" onsubmit="submitEarlyBird(event)">
+        <div class="form-row">
+          <div class="field">
+            <label for="ebName">Your Name</label>
+            <input type="text" id="ebName" required placeholder="e.g. Jordan Taylor" />
+          </div>
+          <div class="field">
+            <label for="ebEmail">Email Address</label>
+            <input type="email" id="ebEmail" required placeholder="jordan@domain.com" />
+          </div>
+        </div>
+        <button type="submit" id="ebSubmitBtn" class="btn-gold" style="width:100%; padding:13px;">
+          JOIN THE EARLY BIRD LIST &rarr;
+        </button>
+        <div id="ebStatus" class="status-msg"></div>
+      </form>
+    </section>
+
+    <section class="mcnc-strip">
+      <div>
+        <strong>Looking for What Is Live Right Now?</strong>
+        <span>Explore <strong>The MCNC Dashboard</strong> &mdash; our flagship 14-station AI command center with a 7-Day Free Read-Only Pass.</span>
+      </div>
+      <a href="Rhythm_AI.html#mcnc-dashboard" class="btn-outline">OPEN MCNC DASHBOARD &rarr;</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>Rhythm Trading Co.</strong>
+          <p style="margin-bottom:10px; line-height:1.6;">
+            Home of <strong>The MCNC Dashboard</strong>, our trading systems (under maintenance modernization), modular Trading / AI Tools, and <strong>The Chief Madothi Children&rsquo;s School &amp; Feeding Fund</strong> &amp; <strong>Becks Football Academy</strong>.
+          </p>
+          <a href="mailto:support@rhythmtradingco.com">support@rhythmtradingco.com</a>
+          &nbsp;&middot;&nbsp;
+          <a href="portal.html">Member Portal</a>
+        </div>
+        <div class="risk-box">
+          <strong>Trading &amp; Software Risk Disclosure:</strong> Trading foreign exchange (Forex), options, CFDs, and financial derivatives carries a high level of risk and may not be suitable for all investors. Past performance of any algorithmic system, indicator, or quantitative model is not indicative of future results. Nothing on rhythmtradingco.com constitutes personalized financial advice or a guarantee of profit. Operators remain solely responsible for their trading decisions, broker accounts, and third-party API usage.
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rhythm Trading Co. All Rights Reserved.</span>
+        <span>Billing Currency: South African Rand (ZAR) via PayFast &nbsp;|&nbsp; Support: support@rhythmtradingco.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+      ? (window.location.port === '8081' ? '' : 'http://127.0.0.1:8081')
+      : 'https://api.rhythmtradingco.com';
+
+    function toggleDropdown(e, targetId) {
+      e.stopPropagation();
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => {
+        if (dd.id === targetId) dd.classList.toggle('open');
+        else dd.classList.remove('open');
+      });
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => dd.classList.remove('open'));
+    });
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      if (drawer) drawer.classList.toggle('open');
+    }
+
+    async function submitEarlyBird(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('ebName');
+      const emailEl = document.getElementById('ebEmail');
+      const btn = document.getElementById('ebSubmitBtn');
+      const statusEl = document.getElementById('ebStatus');
+
+      const origText = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'JOINING LIST...';
+      statusEl.style.color = '#94a3b8';
+      statusEl.textContent = 'Logging your Early Bird registration...';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/invites/request`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: nameEl.value.trim(),
+            email: emailEl.value.trim(),
+            useCase: 'Forex Forecaster — Early Bird Waitlist'
+          })
+        });
+        const data = await res.json();
+        if (data && data.success) {
+          statusEl.style.color = '#10b981';
+          statusEl.textContent = data.message || 'You are on the Forex Forecaster Early Bird List.';
+          nameEl.value = '';
+          emailEl.value = '';
+        } else {
+          statusEl.style.color = '#ef4444';
+          statusEl.textContent = (data && data.error) || 'Could not submit right now. Please email support@rhythmtradingco.com.';
+        }
+      } catch (err) {
+        statusEl.style.color = '#ef4444';
+        statusEl.textContent = 'Connection error — please email support@rhythmtradingco.com directly.';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origText;
+      }
+    }
+  </script>
+<!-- rtc-foundation-gate -->
+<style id="rtc-foundation-gate-style">
+  #rtc-gate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(6, 9, 13, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-family: inherit;
+  }
+  #rtc-gate-box {
+    width: 100%;
+    max-width: 560px;
+    background: #0d1218;
+    border: 1px solid rgba(218, 165, 32, 0.55);
+    border-radius: 12px;
+    padding: 28px 30px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    color: #e6e9ef;
+    line-height: 1.55;
+  }
+  #rtc-gate-badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: goldenrod;
+    border: 1px solid rgba(218, 165, 32, 0.4);
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+  }
+  #rtc-gate-box h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    color: #f5c84c;
+    letter-spacing: 0.3px;
+  }
+  #rtc-gate-box p {
+    margin: 0 0 12px;
+    font-size: 14.5px;
+    color: #cfd6e0;
+  }
+  #rtc-gate-check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 18px 0 20px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #f0f2f5;
+  }
+  #rtc-gate-check-row input {
+    margin-top: 3px;
+    width: 17px;
+    height: 17px;
+    accent-color: #f5c84c;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  #rtc-gate-btn {
+    width: 100%;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    background: #f5c84c;
+    color: #0b0f14;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+  }
+  #rtc-gate-btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+  #rtc-gate-btn:not(:disabled):hover {
+    opacity: 0.92;
+  }
+</style>
+<script id="rtc-foundation-gate-script">
+  (function () {
+    var KEY = 'rtc_foundation_ack_v1';
+    try {
+      if (localStorage.getItem(KEY) === '1') return;
+    } catch (e) {}
+
+    function mountGate() {
+      if (document.getElementById('rtc-gate-overlay')) return;
+      var prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+
+      var overlay = document.createElement('div');
+      overlay.id = 'rtc-gate-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-labelledby', 'rtc-gate-title');
+
+      overlay.innerHTML =
+        '<div id="rtc-gate-box">' +
+          '<div id="rtc-gate-badge">Before You Continue</div>' +
+          '<h2 id="rtc-gate-title">A Quick Reality Check</h2>' +
+          '<p>We give you the structure, the tools, and step-by-step guidance&mdash;including how to access free LLMs and set up your own free VPS. We do not set up your accounts or generate your API keys for you.</p>' +
+          '<p>Expect to put in a short amount of focused homework to build your own foundation. Once it is set up, you own it and control it.</p>' +
+          '<label id="rtc-gate-check-row">' +
+            '<input type="checkbox" id="rtc-gate-checkbox" />' +
+            '<span>I understand that I need to set up my own foundation (including my free VPS, free LLM access, and API keys) using the provided walkthroughs.</span>' +
+          '</label>' +
+          '<button type="button" id="rtc-gate-btn" disabled>I Agree &amp; Continue</button>' +
+        '</div>';
+
+      document.body.appendChild(overlay);
+
+      var cb = document.getElementById('rtc-gate-checkbox');
+      var btn = document.getElementById('rtc-gate-btn');
+
+      cb.addEventListener('change', function () {
+        btn.disabled = !cb.checked;
+      });
+
+      btn.addEventListener('click', function () {
+        if (!cb.checked) return;
+        try {
+          localStorage.setItem(KEY, '1');
+        } catch (e) {}
+        overlay.remove();
+        document.body.style.overflow = prevOverflow || '';
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', mountGate);
+    } else {
+      mountGate();
+    }
+  })();
+</script>
+<!-- /rtc-foundation-gate -->
+</body>
+</html>

@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "LEAD-1797698819863",
+    "type": "READ_ONLY",
+    "name": "Mike",
+    "email": "miketantoon@gmail.com",
+    "pack": "Rhythm Sports Betting — Early Bird Waitlist",
+    "source": "website",
+    "status": "PENDING_APPROVAL",
+    "timestamp": "2026-12-19T16:46:59.863Z",
+    "lastActiveAt": null
+  }
+]

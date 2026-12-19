@@ -834,6 +834,14 @@
   </style>
 <!-- rtc-header-logo-fix -->
 <style id="rtc-header-logo-fix">
+  header,
+  header nav,
+  header .nav-inner,
+  header .header-inner {
+    height: auto !important;
+    min-height: 96px !important;
+    overflow: visible !important;
+  }
   header .brand,
   header .logo,
   header a.brand,
@@ -845,7 +853,8 @@
     height: auto !important;
     overflow: visible !important;
     flex-shrink: 0 !important;
-    padding: 0 !important;
+    padding: 4px 0 !important;
+    margin-right: 18px !important;
   }
   header .brand img,
   header .logo img,
@@ -855,10 +864,11 @@
   header img[alt*="Rhythm" i],
   header img[src*="logo" i],
   header img[src*="Rhythm" i] {
-    height: 48px !important;
-    max-height: 48px !important;
+    height: 92px !important;
+    max-height: 92px !important;
     width: auto !important;
-    max-width: 185px !important;
+    max-width: 340px !important;
+    margin: 0 !important;
     transform: none !important;
     object-fit: contain !important;
     display: block !important;
@@ -969,10 +979,17 @@
           </a>
 
           <!-- SLIDE 3: RHYTHM AI -->
-          <a href="Trading_AI_Tools.html#ai-tools">
-            <strong>AI Tools</strong>
-            <span>Automation, Email Triage &amp; AI Utilities</span>
-          </a>
+          <a href="Rhythm_AI.html" class="slide-card">
+          <div>
+            <h2>Rhythm AI &mdash; MCNC Dashboard</h2>
+            <p>Our flagship 14-station AI command center built to run trading research, software builds, client operations, and automated workflows under one roof.</p>
+            <span class="btn-outline" style="margin-top:14px; display:inline-block;">OPEN RHYTHM AI &rarr;</span>
+          </div>
+          <div class="slide-visual-box">
+            <div class="slide-metric-val">14 STATIONS</div>
+            <div class="slide-metric-sub">AI Command Center &amp; Automation</div>
+          </div>
+        </a>
 
           <!-- SLIDE 4: TRADING / AI TOOLS -->
           <a href="Trading_AI_Tools.html" class="slide-card">

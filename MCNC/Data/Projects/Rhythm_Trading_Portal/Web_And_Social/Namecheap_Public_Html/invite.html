@@ -4,204 +4,596 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VIP Invite &amp; Fast-Track Onboarding — The MCNC Dashboard | Rhythm Trading Co.</title>
-  <meta name="description" content="Claim your personal invitation or request a Free Read-Only Pass to explore The MCNC Dashboard—14 specialized AI stations and 16 Directors in one calm command center." />
+  <meta name="description" content="Claim your personal invitation or request a 7-Day Free Read-Only Pass to explore The MCNC Dashboard—14 specialized AI stations and 16 Directors in one calm command center." />
   <link rel="canonical" href="https://rhythmtradingco.com/invite.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Rhythm Trading Co." />
   <meta property="og:title" content="You're Invited — The MCNC AI Command Dashboard" />
-  <meta property="og:description" content="Explore 14 specialized AI stations and 16 Directors in one calm workspace. Claim your invite or request a Free Read-Only Pass." />
+  <meta property="og:description" content="Explore 14 specialized AI stations and 16 Directors in one calm workspace. Claim your invite or request a 7-Day Free Read-Only Pass." />
   <meta property="og:url" content="https://rhythmtradingco.com/invite.html" />
   <meta property="og:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="You're Invited — The MCNC AI Command Dashboard" />
-  <meta name="twitter:description" content="Explore 14 specialized AI stations and 16 Directors in one calm workspace. Claim your invite or request a Free Read-Only Pass." />
+  <meta name="twitter:description" content="Explore 14 specialized AI stations and 16 Directors in one calm workspace. Claim your invite or request a 7-Day Free Read-Only Pass." />
   <meta name="twitter:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #06080d;
-      --bg-obsidian: #0b0e16;
-      --bg-card: #101522;
+      --bg-void: #080a0c;
+      --bg-obsidian: #0d1016;
+      --bg-card: #12161e;
+      --wire-border: #1f242d;
       --gold: #DAA520;
       --gold-bright: #ffb800;
-      --emerald: #34d399;
+      --champagne: #C5BD9F;
+      --emerald: #10b981;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
+      --text-dim: #64748b;
       --border-subtle: rgba(218, 165, 32, 0.24);
-      --border-strong: rgba(218, 165, 32, 0.55);
+      --border-strong: rgba(218, 165, 32, 0.62);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      font-size: clamp(13px, 0.72vw + 4px, 16px);
+    }
+
     body {
-      background: radial-gradient(circle at top center, #121827 0%, var(--bg-void) 62%);
+      background:
+        radial-gradient(circle at 50% -4%, rgba(218, 165, 32, 0.12), transparent 54%),
+        var(--bg-void);
       color: var(--text-main);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
+      line-height: 1.62;
       min-height: 100vh;
+      overflow-x: hidden;
     }
-    .topbar {
-      position: sticky; top: 0; z-index: 50;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 32px;
-      background: rgba(6, 8, 13, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
-      gap: 16px; flex-wrap: wrap;
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 18px; }
-    .brand-logo img { height: 42px; display: block; }
-    .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .nav-links a {
-      color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500;
-      transition: color 0.2s;
+
+    /* STICKY HEADER & NAV (MATCHES index.html) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(8, 10, 12, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--wire-border);
     }
-    .nav-links a:hover, .nav-links a.active { color: var(--gold-bright); }
+
+    .nav-bar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 42px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links > a,
+    .nav-dropdown-trigger {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: clamp(0.76rem, 0.82vw, 0.9rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links > a:hover,
+    .nav-links > a.active,
+    .nav-dropdown:hover .nav-dropdown-trigger,
+    .nav-dropdown.open .nav-dropdown-trigger {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold);
+    }
+
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      min-width: 280px;
+      background: rgba(13, 16, 22, 0.98);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.92);
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 80;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown.open .nav-dropdown-menu {
+      display: flex;
+    }
+
+    .nav-dropdown-menu a {
+      display: flex;
+      flex-direction: column;
+      padding: 9px 12px;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+
+    .nav-dropdown-menu a:hover { background: rgba(218, 165, 32, 0.12); }
+    .nav-dropdown-menu a strong { color: var(--text-main); font-size: 0.82rem; font-weight: 600; }
+    .nav-dropdown-menu a:hover strong { color: var(--gold-bright); }
+    .nav-dropdown-menu a span { color: var(--text-muted); font-size: 0.71rem; margin-top: 2px; }
+
+    .dropdown-sep { height: 1px; background: var(--wire-border); margin: 4px 8px; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
-      color: #07090e; border: none; border-radius: 6px;
-      padding: 11px 20px; font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #f5c84c 0%, var(--gold) 58%, #b8860b 100%);
+      color: #080a0c;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       transition: transform 0.15s, box-shadow 0.2s;
     }
-    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(218, 165, 32, 0.35); }
-    .btn-outline {
-      background: transparent; color: var(--gold-bright);
-      border: 1px solid var(--border-strong); border-radius: 6px;
-      padding: 10px 18px; font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .btn-outline:hover { background: rgba(218, 165, 32, 0.12); border-color: var(--gold-bright); }
-    .container { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; }
 
-    /* VIP TOKEN BANNER (SHOWN WHEN ?invite= IS IN URL) */
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(218, 165, 32, 0.35);
+    }
+
+    .btn-outline {
+      background: rgba(218, 165, 32, 0.06);
+      color: var(--champagne);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(218, 165, 32, 0.15);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--wire-border);
+      color: var(--champagne);
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      background: #0b0e13;
+      border-bottom: 1px solid var(--wire-border);
+      padding: 14px 24px 20px;
+      gap: 8px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .mobile-drawer a.sub-link {
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    main.container {
+      padding-top: 48px;
+      padding-bottom: 72px;
+    }
+
+    /* VIP TOKEN BANNER (SHOWN WHEN ?invite= OR ?guest_token= IS IN URL) */
     .vip-banner {
       display: none;
-      background: linear-gradient(135deg, rgba(218, 165, 32, 0.18) 0%, rgba(16, 21, 34, 0.98) 100%);
+      background: linear-gradient(135deg, rgba(218, 165, 32, 0.16) 0%, rgba(18, 22, 30, 0.98) 100%);
       border: 1.5px solid var(--gold-bright);
       border-radius: 14px;
-      padding: 28px 32px;
+      padding: 28px 30px;
       margin-bottom: 40px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);
     }
-    .vip-banner.visible { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .vip-banner.visible {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
     .vip-badge {
-      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
-      font-weight: 700; letter-spacing: 0.12em; color: #07090e; background: var(--gold-bright);
-      padding: 4px 10px; border-radius: 4px; margin-bottom: 8px; text-transform: uppercase;
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #080a0c;
+      background: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
     }
 
-    .hero { text-align: center; max-width: 820px; margin: 0 auto 52px; }
+    .hero {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 52px;
+    }
     .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em;
-      color: var(--gold-bright); border: 1px solid var(--border-strong);
-      background: rgba(218, 165, 32, 0.08); padding: 6px 14px; border-radius: 999px;
-      margin-bottom: 18px; text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--champagne);
+      border: 1px solid var(--wire-border);
+      background: rgba(18, 22, 30, 0.88);
+      backdrop-filter: blur(12px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
     }
     h1 {
-      font-family: 'Cinzel', serif; font-size: clamp(2rem, 4vw, 3.1rem);
-      font-weight: 800; letter-spacing: 0.04em; color: var(--gold-bright);
-      line-height: 1.18; margin-bottom: 18px;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--gold-bright);
+      line-height: 1.18;
+      margin-bottom: 16px;
     }
-    .hero p { color: var(--text-muted); font-size: 1.05rem; max-width: 680px; margin: 0 auto 28px; }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
 
     /* ONBOARDING SPLIT */
     .onboard-grid {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px;
-      align-items: start; margin-bottom: 64px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 64px;
     }
     .card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: 14px; padding: 30px;
+      background: rgba(18, 22, 30, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--wire-border);
+      border-radius: 14px;
+      padding: 30px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
     .card h2 {
-      font-family: 'Cinzel', serif; font-size: 1.35rem; color: #fff;
-      margin-bottom: 10px; letter-spacing: 0.03em;
+      font-family: 'Cinzel', serif;
+      font-size: 1.32rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
     }
-    .step-list { list-style: none; display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 18px;
+    }
     .step-item {
-      display: flex; gap: 14px; align-items: flex-start;
-      padding: 14px; border-radius: 10px;
-      background: rgba(6, 8, 13, 0.65); border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 15px;
+      border-radius: 10px;
+      background: rgba(8, 10, 12, 0.72);
+      border: 1px solid var(--wire-border);
     }
     .step-num {
-      font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.78rem;
-      color: #07090e; background: var(--gold-bright); border-radius: 6px;
-      padding: 4px 9px; flex-shrink: 0; margin-top: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.76rem;
+      color: #080a0c;
+      background: var(--gold-bright);
+      border-radius: 6px;
+      padding: 4px 9px;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
-    .step-item strong { color: #fff; display: block; margin-bottom: 3px; font-size: 0.95rem; }
-    .step-item span { color: var(--text-muted); font-size: 0.86rem; }
+    .step-item strong { color: #ffffff; display: block; margin-bottom: 3px; font-size: 0.94rem; }
+    .step-item span { color: var(--text-muted); font-size: 0.85rem; line-height: 1.55; }
 
     .field { margin-bottom: 14px; }
     .field label {
-      display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
-      color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--champagne);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
     .field input, .field select {
-      width: 100%; padding: 11px 13px; border-radius: 6px;
-      background: #07090e; border: 1px solid var(--border-strong);
-      color: #fff; font-family: inherit; font-size: 0.9rem; outline: none;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 6px;
+      background: #080a0c;
+      border: 1px solid var(--wire-border);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.89rem;
+      outline: none;
+      transition: border-color 0.2s;
     }
     .field input:focus, .field select:focus { border-color: var(--gold-bright); }
     .status-msg {
-      margin-top: 12px; font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem; min-height: 20px; color: var(--emerald);
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      min-height: 20px;
+      color: var(--emerald);
     }
 
     /* VISUAL TOUR */
     .section-title {
-      text-align: center; font-family: 'Cinzel', serif; font-size: 1.75rem;
-      color: var(--gold-bright); margin-bottom: 10px;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      color: var(--gold-bright);
+      margin-bottom: 10px;
     }
     .section-sub {
-      text-align: center; color: var(--text-muted); max-width: 660px;
-      margin: 0 auto 32px; font-size: 0.95rem;
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 32px;
+      font-size: 0.94rem;
     }
     .tour-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 64px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 64px;
     }
     .tour-card {
-      background: var(--bg-obsidian); border: 1px solid var(--border-subtle);
-      border-radius: 12px; overflow: hidden;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--wire-border);
+      border-radius: 12px;
+      overflow: hidden;
     }
     .tour-card img {
-      width: 100%; height: 210px; object-fit: cover; object-position: top left;
-      border-bottom: 1px solid var(--border-subtle); display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: top left;
+      border-bottom: 1px solid var(--wire-border);
+      display: block;
     }
     .tour-body { padding: 18px 20px; }
     .tour-tag {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--gold-bright);
-      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
-    .tour-body h3 { font-family: 'Cinzel', serif; font-size: 1.1rem; color: #fff; margin-bottom: 6px; }
-    .tour-body p { font-size: 0.86rem; color: var(--text-muted); }
+    .tour-body h3 { font-family: 'Cinzel', serif; font-size: 1.08rem; color: #ffffff; margin-bottom: 6px; }
+    .tour-body p { font-size: 0.85rem; color: var(--text-muted); }
 
     /* TIERS */
-    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .tier-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
     }
-    .tier-card.featured { border-color: var(--gold-bright); box-shadow: 0 12px 36px rgba(218, 165, 32, 0.18); }
-    .tier-price { font-family: 'Cinzel', serif; font-size: 1.9rem; font-weight: 800; color: var(--gold-bright); margin: 8px 0; }
-    .tier-zar { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 14px; }
-    .tier-card ul { list-style: none; margin-bottom: 20px; font-size: 0.85rem; color: var(--text-muted); }
-    .tier-card li { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .tier-card {
+      background: linear-gradient(180deg, #131822 0%, #0b0e13 100%);
+      border: 1px solid var(--wire-border);
+      border-radius: 12px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tier-card.featured {
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 12px 36px rgba(218, 165, 32, 0.16);
+    }
+    .tier-price {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin: 8px 0;
+    }
+    .tier-zar {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .tier-card ul {
+      list-style: none;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .tier-card li {
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
 
-    .footer-note {
-      margin-top: 48px; text-align: center; font-size: 0.82rem; color: var(--text-muted);
-      border-top: 1px solid var(--border-subtle); padding-top: 24px;
+    .callout-note {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .callout-note a { color: var(--champagne); text-decoration: none; border-bottom: 1px solid var(--border-subtle); }
+    .callout-note a:hover { color: var(--gold-bright); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--wire-border);
+      background: rgba(8, 10, 12, 0.96);
+      padding: 40px 0 44px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+    .footer-brand strong {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .footer-brand a {
+      color: var(--champagne);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+    }
+    .footer-brand a:hover { color: var(--gold-bright); }
+    .risk-box {
+      background: rgba(18, 22, 30, 0.85);
+      border: 1px solid var(--wire-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .risk-box strong { color: var(--champagne); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 1120px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-block; }
     }
     @media (max-width: 900px) {
-      .onboard-grid, .tour-grid, .tier-grid { grid-template-columns: 1fr; }
-      .topbar { padding: 12px 18px; }
+      .onboard-grid, .tour-grid, .tier-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-actions .hide-mobile { display: none; }
     }
   </style>
   <style id="rtc-header-fit">
@@ -238,6 +630,14 @@
   </style>
 <!-- rtc-header-logo-fix -->
 <style id="rtc-header-logo-fix">
+  header,
+  header nav,
+  header .nav-inner,
+  header .header-inner {
+    height: auto !important;
+    min-height: 96px !important;
+    overflow: visible !important;
+  }
   header .brand,
   header .logo,
   header a.brand,
@@ -249,7 +649,8 @@
     height: auto !important;
     overflow: visible !important;
     flex-shrink: 0 !important;
-    padding: 0 !important;
+    padding: 4px 0 !important;
+    margin-right: 18px !important;
   }
   header .brand img,
   header .logo img,
@@ -259,10 +660,11 @@
   header img[alt*="Rhythm" i],
   header img[src*="logo" i],
   header img[src*="Rhythm" i] {
-    height: 48px !important;
-    max-height: 48px !important;
+    height: 92px !important;
+    max-height: 92px !important;
     width: auto !important;
-    max-width: 185px !important;
+    max-width: 340px !important;
+    margin: 0 !important;
     transform: none !important;
     object-fit: contain !important;
     display: block !important;
@@ -271,47 +673,91 @@
 <!-- /rtc-header-logo-fix -->
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand-wrap">
-      <a href="index.html" class="brand-logo"><img src="assets/brand/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." /></a>
-      <nav class="nav-links">
+  <header>
+    <div class="nav-bar">
+      <a href="index.html" class="brand-wrap">
+        <img src="assets/brand/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
-        <a href="Overview.html">Overview</a>
-        <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
-        <a href="Roxy_Algo.html">Roxy Algo</a>
-      <a href="Rhythm_Options.html">Rhythm Options</a>
-      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
-        <a href="Rhythm_AI.html">Rhythm AI</a>
+        <a href="Rhythm_AI.html#mcnc-dashboard">MCNC Dashboard</a>
+
+        <div class="nav-dropdown" id="projectsDropdown">
+          <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'projectsDropdown')">
+            Projects <span style="font-size:0.65rem;">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="Overview.html">
+              <strong>Company Overview</strong>
+              <span>Portfolio map &amp; standalone divisions</span>
+            </a>
+            <div class="dropdown-sep"></div>
+            <a href="Rhythm_Trading_Platform.html">
+              <strong>Rhythm Trading Platform</strong>
+              <span>Scheduled Maintenance &mdash; MT4 Modernization</span>
+            </a>
+            <a href="Roxy_Algo.html">
+              <strong>Roxy Algo</strong>
+              <span>Scheduled Maintenance &mdash; MT4 Modernization</span>
+            </a>
+            <a href="Forex_Forecaster.html">
+              <strong>Forex Forecaster</strong>
+              <span>Standalone &mdash; Scheduled Maintenance</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+        <a href="About.html">About</a>
+        <a href="Philanthropy.html">Philanthropy</a>
         <a href="invite.html" class="active">VIP Invite</a>
       </nav>
+
+      <div class="nav-actions">
+        <a href="portal.html" class="btn-outline hide-mobile">MEMBER SIGN IN &rarr;</a>
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()">MENU &#9776;</button>
+      </div>
     </div>
-    <a href="portal.html" class="btn-outline">MEMBER SIGN IN &rarr;</a>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="Rhythm_AI.html#mcnc-dashboard">MCNC Dashboard</a>
+      <a href="Overview.html" class="sub-link">&rarr; Company Overview</a>
+      <a href="Rhythm_Trading_Platform.html" class="sub-link">&rarr; Rhythm Trading Platform (Maintenance)</a>
+      <a href="Roxy_Algo.html" class="sub-link">&rarr; Roxy Algo (Maintenance)</a>
+      <a href="Forex_Forecaster.html" class="sub-link">&rarr; Forex Forecaster (Standalone)</a>
+      <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+      <a href="About.html">About</a>
+      <a href="Philanthropy.html">Philanthropy</a>
+      <a href="invite.html" style="color:var(--gold-bright);">VIP Invite</a>
+      <a href="portal.html" style="color:var(--champagne);">Member Sign In &rarr;</a>
+    </div>
   </header>
 
   <main class="container">
-    <!-- AUTOMATICALLY ACTIVATES WHEN VISITED VIA ?invite=<token> -->
+    <!-- AUTOMATICALLY ACTIVATES WHEN VISITED VIA ?invite=<token> OR ?guest_token=<token> -->
     <section id="vipTokenBanner" class="vip-banner">
       <div>
-        <span class="vip-badge">PERSONAL VIP INVITATION DETECTED</span>
-        <h2 style="font-family:'Cinzel',serif; color:#fff; font-size:1.45rem; margin-bottom:6px;">Your Dedicated MCNC Workspace Seat Is Ready</h2>
-        <p style="color:var(--text-muted); font-size:0.92rem; max-width:640px;">
-          Click below to set your operator username, password, and Chief-of-Staff name and enter your 14-station dashboard immediately.
+        <span class="vip-badge" id="vipBadgeText">PERSONAL VIP INVITATION DETECTED</span>
+        <h2 id="vipHeadingText" style="font-family:'Cinzel',serif; color:#fff; font-size:1.4rem; margin-bottom:6px;">Your Dedicated MCNC Workspace Seat Is Ready</h2>
+        <p id="vipBodyText" style="color:var(--text-muted); font-size:0.9rem; max-width:640px;">
+          Click below to set your operator username, password, and Chief-of-Staff name and enter your isolated 14-station dashboard right away.
         </p>
       </div>
-      <a id="claimSeatLink" href="portal.html" class="btn-gold" style="padding:14px 24px; font-size:0.82rem;">
+      <a id="claimSeatLink" href="portal.html" class="btn-gold" style="padding:14px 24px; font-size:0.8rem;">
         CLAIM SEAT &amp; ENTER MCNC &rarr;
       </a>
     </section>
 
     <section class="hero">
-      <div class="pill">&#9679; INVITE-ONLY EARLY ACCESS // RHYTHM TRADING CO.</div>
-      <h1>One Calm Command Center.<br/>14 Stations. 16 AI Directors.</h1>
+      <div class="pill"><span class="pill-dot"></span> INVITE-ONLY EARLY ACCESS // RHYTHM TRADING CO.</div>
+      <h1>One Calm Command Center.<br />14 Stations. 16 AI Directors.</h1>
       <p>
-        Stop juggling 10 disconnected browser tabs, lost prompts, and surprise AI token bills.
-        MCNC brings research, strategy sweeps, documents, calendars, outreach, and execution into one structured workspace.
+        Stop juggling disconnected browser tabs, lost prompts, and surprise AI token bills.
+        MCNC brings research, strategy sweeps, design tokens, reference guides, calendars, outreach, and execution into one clean, isolated workspace.
       </p>
       <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
-        <a href="#request-pass" class="btn-gold">GET FREE READ-ONLY PASS</a>
+        <a href="#request-pass" class="btn-gold">GET 7-DAY FREE READ-ONLY PASS</a>
         <a href="#visual-tour" class="btn-outline">30-SECOND TOUR</a>
       </div>
     </section>
@@ -326,31 +772,31 @@
           <li class="step-item">
             <span class="step-num">01</span>
             <div>
-              <strong>Request Your Free Read-Only Pass</strong>
-              <span>Enter your name and email on the right. We queue your walkthrough pass and send your onboarding details straight to your inbox.</span>
+              <strong>Request Your 7-Day Free Read-Only Pass</strong>
+              <span>Enter your name and email on the right. We queue your 7-day walkthrough pass and send onboarding details straight to your inbox.</span>
             </div>
           </li>
           <li class="step-item">
             <span class="step-num">02</span>
             <div>
-              <strong>Choose Managed Cloud or BYO Free-Tier Keys</strong>
-              <span>Use your own $0 developer keys (Google Gemini, Groq, NVIDIA NIM) with zero token markup, or pick our zero-setup Managed Cloud seat.</span>
+              <strong>Choose Managed Cloud or BYO Keys</strong>
+              <span>Use your own free-tier developer keys (Google Gemini, Groq, NVIDIA NIM) with zero middleman token markup, or pick a turnkey Managed Cloud seat.</span>
             </div>
           </li>
           <li class="step-item">
             <span class="step-num">03</span>
             <div>
               <strong>Protected by Our 90-Day Calm Value Check</strong>
-              <span>If after 90 days you do not feel MCNC is saving you real time and focus, keep full access at a 75% rate reduction while we tune your workflow.</span>
+              <span>If after 90 days you feel MCNC is not yet delivering clear daily value, your ongoing rate adjusts to 25% of your plan rate (a 75% reduction) while our desk helps tune your workflow.</span>
             </div>
           </li>
         </ul>
       </div>
 
       <div class="card" style="border-color:var(--border-strong);">
-        <h2>Request Free Read-Only Pass</h2>
+        <h2>Request 7-Day Free Read-Only Pass</h2>
         <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:18px;">
-          Receive an instant confirmation email from <strong>mike@rhythmtradingco.com</strong> and early-access seat priority.
+          Receive confirmation details via <strong>support@rhythmtradingco.com</strong> and early-access seat priority.
         </p>
         <form id="vipInviteForm">
           <div class="field">
@@ -364,14 +810,14 @@
           <div class="field">
             <label for="vipTrack">Primary Focus</label>
             <select id="vipTrack">
-              <option value="MCNC Free Read-Only Pass">Free Read-Only Pass (Explore All 14 Stations)</option>
-              <option value="MCNC BYO Keys ($49/mo)">BYO Free-Tier AI Keys Seat ($49/mo)</option>
-              <option value="MCNC Managed Cloud ($79/mo)">Zero-Setup Managed Cloud Seat ($79/mo)</option>
-              <option value="Rhythm & Roxy Quantitative Trading">Rhythm &amp; Roxy Quantitative Trading Systems</option>
+              <option value="The MCNC Dashboard — 7-Day Free Read-Only Pass">7-Day Free Read-Only Pass (Browse All 14 Stations)</option>
+              <option value="MCNC Solo BYO Keys (R899/mo)">BYO Free-Tier AI Keys Seat (R899/mo &bull; ~$49)</option>
+              <option value="MCNC Solo Managed Cloud (R1,449/mo)">Zero-Setup Managed Cloud Seat (R1,449/mo &bull; ~$79)</option>
+              <option value="MCNC Team / Desk (R3,490/mo)">Team / Desk Workspace (R3,490/mo &bull; ~$189)</option>
             </select>
           </div>
           <button type="submit" id="vipSubmitBtn" class="btn-gold" style="width:100%; padding:13px;">
-            SEND MY READ-ONLY PASS &rarr;
+            SEND MY 7-DAY READ-ONLY PASS &rarr;
           </button>
           <div id="vipStatus" class="status-msg"></div>
         </form>
@@ -380,14 +826,14 @@
 
     <section id="visual-tour">
       <h2 class="section-title">Inside The 14-Station Command Center</h2>
-      <p class="section-sub">Every station is purpose-built with clear inputs, structured outputs, and zero clutter.</p>
+      <p class="section-sub">Every station is purpose-built with clear inputs, structured outputs, and isolated client workspaces.</p>
       <div class="tour-grid">
         <div class="tour-card">
           <img src="assets/MCNC/Tab01Exec.png" alt="Station 01 Executive Desk" />
           <div class="tour-body">
             <div class="tour-tag">STATION 01 // EXEC DESK</div>
             <h3>Executive Briefing &amp; Chief-of-Staff</h3>
-            <p>Start every session with clear priorities, daily market/project briefs, and direct delegation to your 16 specialist Directors.</p>
+            <p>Start every session with clear priorities, plain-English directives, and routing across your 16 specialist Directors.</p>
           </div>
         </div>
         <div class="tour-card">
@@ -395,7 +841,7 @@
           <div class="tour-body">
             <div class="tour-tag">STATION 02 // WAR ROOM</div>
             <h3>Multi-Director Strategy &amp; Analysis</h3>
-            <p>Pit quantitative, engineering, and editorial Directors against complex problems before committing capital or shipping code.</p>
+            <p>Lock down a structured blueprint in Stage 1 before generating working pages, documents, or builds in Stage 2.</p>
           </div>
         </div>
         <div class="tour-card">
@@ -409,9 +855,9 @@
         <div class="tour-card">
           <img src="assets/MCNC/Tab11Campaigns.png" alt="Station 11 Campaigns" />
           <div class="tour-body">
-            <div class="tour-tag">STATION 11 &amp; 13 // CAMPAIGNS &amp; DOCS</div>
-            <h3>Automated Outreach &amp; Vault Storage</h3>
-            <p>Run structured campaigns, organize deliverables in your private vault, and audit every action cleanly.</p>
+            <div class="tour-tag">STATION 11 &amp; 13 // CAMPAIGNS &amp; LIBRARY</div>
+            <h3>Automated Campaigns &amp; Reference Library</h3>
+            <p>Run structured campaigns alongside shared 08 Palettes and the read-only 13 Docs reference library (with private docs on BYO VPS).</p>
           </div>
         </div>
       </div>
@@ -419,19 +865,19 @@
 
     <section id="ready-to-start">
       <h2 class="section-title">Ready to Activate a Live Seat Today?</h2>
-      <p class="section-sub">Instant PayFast checkout with automatic seat provisioning—backed by our 90-Day Calm Value Check.</p>
+      <p class="section-sub">Founding launch access via PayFast in South African Rand (ZAR) &mdash; backed by our 90-Day Calm Value Check, with no lock-in contracts.</p>
       <div class="tier-grid">
         <div class="tier-card">
           <div>
             <div class="tour-tag">TIER 01 // SELF-HOSTED</div>
             <h3 style="font-family:'Cinzel',serif; color:#fff;">BYO Keys License</h3>
-            <div class="tier-price">$49<span style="font-size:0.9rem; color:var(--text-muted);">/mo</span></div>
+            <div class="tier-price">~$49<span style="font-size:0.9rem; color:var(--text-muted);">/mo</span></div>
             <div class="tier-zar">Billed at R899/mo via PayFast</div>
             <ul>
               <li>Full 14-Station, 16-Director MCNC Suite</li>
-              <li>Use your own $0 Gemini / Groq / NIM keys</li>
-              <li>500 MB Private Vault Storage</li>
-              <li>Zero AI token markup</li>
+              <li>Use your own Gemini / Groq / NIM keys</li>
+              <li>500 MB Base Workspace + BYO-VPS Bridge</li>
+              <li>Store Private Docs on Your Own VPS + Shared 08 Palettes</li>
             </ul>
           </div>
           <button type="button" class="btn-outline" onclick="startCheckout('BYO_49')">ACTIVATE BYO SEAT &rarr;</button>
@@ -441,13 +887,13 @@
           <div>
             <div class="tour-tag">TIER 02 // MOST POPULAR</div>
             <h3 style="font-family:'Cinzel',serif; color:#fff;">Managed Cloud Seat</h3>
-            <div class="tier-price">$79<span style="font-size:0.9rem; color:var(--text-muted);">/mo</span></div>
+            <div class="tier-price">~$79<span style="font-size:0.9rem; color:var(--text-muted);">/mo</span></div>
             <div class="tier-zar">Billed at R1,449/mo via PayFast</div>
             <ul>
-              <li>Zero-Setup Managed NVMe Cloud Hosting</li>
+              <li>Zero-Setup Managed Cloud NVMe Hosting</li>
               <li>Full 14-Station, 16-Director MCNC Suite</li>
-              <li>2 GB Dedicated NVMe Vault Storage</li>
-              <li>Priority Onboarding &amp; 90-Day Value Check</li>
+              <li>2 GB Dedicated Isolated Workspace</li>
+              <li>Read-Only 13 Docs Library &amp; 90-Day Value Check</li>
             </ul>
           </div>
           <button type="button" class="btn-gold" onclick="startCheckout('MANAGED_79')">ACTIVATE MANAGED SEAT &rarr;</button>
@@ -457,12 +903,12 @@
           <div>
             <div class="tour-tag">TIER 03 // MULTI-OPERATOR</div>
             <h3 style="font-family:'Cinzel',serif; color:#fff;">Team / Desk Workspace</h3>
-            <div class="tier-price">$189<span style="font-size:0.9rem; color:var(--text-muted);">/mo</span></div>
+            <div class="tier-price">~$189<span style="font-size:0.9rem; color:var(--text-muted);">/mo</span></div>
             <div class="tier-zar">Billed at R3,490/mo via PayFast</div>
             <ul>
-              <li>Up to 5 Collaborative Operator Seats</li>
+              <li>Up to 5 Isolated Operator Seats</li>
               <li>10 GB Shared Managed NVMe Vault</li>
-              <li>Role-Separated Workflows &amp; Audit Trail</li>
+              <li>Role-Separated Workflows &amp; Shared Palettes</li>
               <li>Dedicated Desk Setup Session</li>
             </ul>
           </div>
@@ -471,23 +917,71 @@
       </div>
     </section>
 
-    <div class="footer-note">
-      Questions before joining? Email <strong>support@rhythmtradingco.com</strong> or visit <a href="Rhythm_AI.html" style="color:var(--gold-bright);">Rhythm AI</a> for full architecture specs.
-    </div>
+    <p class="callout-note">
+      Want the full 14-station walkthrough first? Return to <a href="Rhythm_AI.html#mcnc-dashboard">The MCNC Dashboard</a> or email <strong>support@rhythmtradingco.com</strong>.
+    </p>
   </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>Rhythm Trading Co.</strong>
+          <p style="margin-bottom:10px; line-height:1.6;">
+            Home of <strong>The MCNC Dashboard</strong>, our trading systems (under maintenance modernization), modular Trading / AI Tools, and <strong>The Chief Madothi Children&rsquo;s School &amp; Feeding Fund</strong> &amp; <strong>Becks Football Academy</strong>.
+          </p>
+          <a href="mailto:support@rhythmtradingco.com">support@rhythmtradingco.com</a>
+          &nbsp;&middot;&nbsp;
+          <a href="portal.html">Member Portal</a>
+        </div>
+        <div class="risk-box">
+          <strong>Trading &amp; Software Risk Disclosure:</strong> Trading foreign exchange (Forex), options, CFDs, and financial derivatives carries a high level of risk and may not be suitable for all investors. Past performance of any algorithmic system, indicator, or quantitative model is not indicative of future results. Nothing on rhythmtradingco.com constitutes personalized financial advice or a guarantee of profit. Operators remain solely responsible for their trading decisions, broker accounts, and third-party API usage.
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rhythm Trading Co. All Rights Reserved.</span>
+        <span>Billing Currency: South African Rand (ZAR) via PayFast &nbsp;|&nbsp; Support: support@rhythmtradingco.com</span>
+      </div>
+    </div>
+  </footer>
 
   <script>
     const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-      ? 'http://127.0.0.1:8081'
+      ? (window.location.port === '8081' ? '' : 'http://127.0.0.1:8081')
       : 'https://api.rhythmtradingco.com';
+
+    function toggleDropdown(e, targetId) {
+      e.stopPropagation();
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => {
+        if (dd.id === targetId) dd.classList.toggle('open');
+        else dd.classList.remove('open');
+      });
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.nav-dropdown').forEach((dd) => dd.classList.remove('open'));
+    });
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      if (drawer) drawer.classList.toggle('open');
+    }
 
     (function detectInviteParam() {
       const params = new URLSearchParams(window.location.search);
-      const token = params.get('invite');
-      if (token) {
-        const banner = document.getElementById('vipTokenBanner');
-        const link = document.getElementById('claimSeatLink');
-        link.href = 'portal.html?invite=' + encodeURIComponent(token);
+      const inviteToken = params.get('invite');
+      const guestToken = params.get('guest_token');
+      const banner = document.getElementById('vipTokenBanner');
+      const link = document.getElementById('claimSeatLink');
+      if (inviteToken) {
+        link.href = 'portal.html?invite=' + encodeURIComponent(inviteToken);
+        banner.classList.add('visible');
+      } else if (guestToken) {
+        document.getElementById('vipBadgeText').textContent = 'READ-ONLY GUEST PASS DETECTED';
+        document.getElementById('vipHeadingText').textContent = 'Your MCNC Read-Only Walkthrough Pass Is Ready';
+        document.getElementById('vipBodyText').textContent = 'Click below to enter the dashboard in Read-Only mode and explore all 14 stations.';
+        link.innerHTML = 'OPEN READ-ONLY DASHBOARD &rarr;';
+        link.href = 'portal.html?guest_token=' + encodeURIComponent(guestToken);
         banner.classList.add('visible');
       }
     })();
@@ -513,19 +1007,19 @@
         });
         const data = await res.json();
         if (data && data.success) {
-          status.style.color = '#34d399';
-          status.textContent = data.message || 'Pass queued! Check your inbox for your confirmation from mike@rhythmtradingco.com.';
+          status.style.color = '#10b981';
+          status.textContent = data.message || 'Pass queued! Check your inbox for confirmation details from Rhythm Trading Co.';
           document.getElementById('vipInviteForm').reset();
         } else {
-          status.style.color = '#f87171';
+          status.style.color = '#ef4444';
           status.textContent = (data && data.error) ? data.error : 'Could not submit request. Please email support@rhythmtradingco.com.';
         }
       } catch (err) {
-        status.style.color = '#f87171';
+        status.style.color = '#ef4444';
         status.textContent = 'Connection error — please email support@rhythmtradingco.com and we will issue your pass directly.';
       } finally {
         btn.disabled = false;
-        btn.innerHTML = 'SEND MY READ-ONLY PASS &rarr;';
+        btn.innerHTML = 'SEND MY 7-DAY READ-ONLY PASS &rarr;';
       }
     });
 

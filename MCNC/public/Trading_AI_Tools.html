@@ -752,6 +752,14 @@
   </style>
 <!-- rtc-header-logo-fix -->
 <style id="rtc-header-logo-fix">
+  header,
+  header nav,
+  header .nav-inner,
+  header .header-inner {
+    height: auto !important;
+    min-height: 96px !important;
+    overflow: visible !important;
+  }
   header .brand,
   header .logo,
   header a.brand,
@@ -763,7 +771,8 @@
     height: auto !important;
     overflow: visible !important;
     flex-shrink: 0 !important;
-    padding: 0 !important;
+    padding: 4px 0 !important;
+    margin-right: 18px !important;
   }
   header .brand img,
   header .logo img,
@@ -773,10 +782,11 @@
   header img[alt*="Rhythm" i],
   header img[src*="logo" i],
   header img[src*="Rhythm" i] {
-    height: 48px !important;
-    max-height: 48px !important;
+    height: 92px !important;
+    max-height: 92px !important;
     width: auto !important;
-    max-width: 185px !important;
+    max-width: 340px !important;
+    margin: 0 !important;
     transform: none !important;
     object-fit: contain !important;
     display: block !important;
@@ -1017,7 +1027,7 @@
         <button type="button" class="btn-gold" style="width:100%; padding:13px;" onclick="openBundleModal('Custom Tool / Indicator / Agent Pack Request')">
           REQUEST A CUSTOM PACK &rarr;
         </button>
-        <a href="index.html" class="btn-outline" style="width:100%;">
+        <a href="mcnc.html" class="btn-outline" style="width:100%;">
           OR EXPLORE FULL MCNC DASHBOARD
         </a>
       </div>

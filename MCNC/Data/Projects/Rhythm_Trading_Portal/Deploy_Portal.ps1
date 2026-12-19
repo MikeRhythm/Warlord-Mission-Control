@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $Host.UI.RawUI.WindowTitle = 'RHYTHM TRADING CO. - LIVE PORTAL DEPLOY'
 
 $pubDir    = 'C:\Warlord_Inc\Warlord_WASP\MCNC\public'
@@ -27,7 +27,9 @@ $portalFiles = @(
     'invite.html',
     'Auth_Gate.js',
     'robots.txt',
-    'sitemap.xml'
+    'sitemap.xml',
+    'mcnc.html',
+    'Us.jpeg'
 )
 
 Write-Host "[1/3] Syncing latest portal files from MCNC\public -> Namecheap_Public_Html..." -ForegroundColor Cyan
@@ -150,7 +152,7 @@ $checkedDirs = [System.Collections.Generic.HashSet[string]]::new([System.StringC
 Ensure-FtpDirTree -remoteDirPath $remoteDir -checkedDirs $checkedDirs
 Ensure-FtpDirTree -remoteDirPath "$remoteDir/assets" -checkedDirs $checkedDirs
 
-$files = Get-ChildItem -LiteralPath $sourceDir -Recurse -File | Sort-Object FullName
+$files = Get-ChildItem -LiteralPath $sourceDir -Recurse -File | Where-Object { $_.Name -notmatch '\.bak_' } | Sort-Object FullName
 foreach ($f in $files) {
     $relPath = $f.FullName.Substring($sourceDir.Length).Replace('\', '/')
     $target  = "$remoteDir$relPath"
