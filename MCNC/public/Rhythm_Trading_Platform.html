@@ -619,36 +619,31 @@
 </head>
 <body>
   <header>
-    <div class="nav-bar">
+    <div class="container nav-bar">
       <a href="index.html" class="brand-wrap">
         <img src="assets/brand/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." class="brand-logo-img" />
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
-        <a href="Rhythm_AI.html#mcnc-dashboard">MCNC Dashboard</a>
+        <a href="Overview.html">Overview</a>
+      <a href="Rhythm_Trading_Platform.html" class="active">Rhythm Platform</a>
+        <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
 
-        <div class="nav-dropdown" id="projectsDropdown">
-          <button type="button" class="nav-dropdown-trigger active" onclick="toggleDropdown(event, 'projectsDropdown')">
-            Projects <span style="font-size:0.65rem;">&#9662;</span>
+        <div class="nav-dropdown" id="rhythmAiDropdown">
+          <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
+            Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
           </button>
           <div class="nav-dropdown-menu">
-            <a href="Overview.html">
-              <strong>Company Overview</strong>
-              <span>Portfolio map &amp; standalone divisions</span>
+            <a href="index.html">
+              <strong>The MCNC Dashboard</strong>
+              <span>14-Station AI Command Center &amp; Plans</span>
             </a>
-            <div class="dropdown-sep"></div>
-            <a href="Rhythm_Trading_Platform.html" class="current">
-              <strong>Rhythm Trading Platform</strong>
-              <span>Scheduled Maintenance &mdash; MT4 Modernization</span>
-            </a>
-            <a href="Roxy_Algo.html">
-              <strong>Roxy Algo</strong>
-              <span>Scheduled Maintenance &mdash; MT4 Modernization</span>
-            </a>
-            <a href="Forex_Forecaster.html">
-              <strong>Forex Forecaster</strong>
-              <span>Standalone &mdash; Scheduled Maintenance</span>
+            <a href="index.html">
+              <strong>AI Trading Ideas</strong>
+              <span>Curated AI Strategies &amp; Playbooks</span>
             </a>
           </div>
         </div>
@@ -659,22 +654,24 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="index.html#early-bird" class="btn-gold hide-mobile">7-DAY FREE PASS</a>
-        <a href="portal.html" class="btn-outline hide-mobile">MEMBER SIGN IN &rarr;</a>
+        
         <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()">MENU &#9776;</button>
       </div>
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
-      <a href="Rhythm_AI.html#mcnc-dashboard">MCNC Dashboard</a>
-      <a href="Overview.html" class="sub-link">&rarr; Company Overview</a>
-      <a href="Rhythm_Trading_Platform.html" class="sub-link" style="color:var(--gold-bright);">&rarr; Rhythm Trading Platform (Maintenance)</a>
-      <a href="Roxy_Algo.html" class="sub-link">&rarr; Roxy Algo (Maintenance)</a>
-      <a href="Forex_Forecaster.html" class="sub-link">&rarr; Forex Forecaster (Maintenance)</a>
+      <a href="index.html">Home</a>
+      <a href="Overview.html">Overview</a>
+      <a href="Rhythm_Trading_Platform.html" class="active">Rhythm Platform</a>
+      <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
+      <a href="Rhythm_AI.html">Rhythm AI (All)</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="index.html" class="sub-link">&rarr; AI Trading Ideas</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
-      <a href="portal.html" style="color:var(--champagne);">Member Sign In &rarr;</a>
     </div>
   </header>
 
