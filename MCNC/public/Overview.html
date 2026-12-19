@@ -1338,32 +1338,37 @@
       </div>
 
       <div class="card">
-        <div>
-          <h3>Rhythm AI (MCNC Dashboard &amp; Sub-Modules)</h3>
-          <p>
-            The Mission Control Nerve Center (MCNC)&mdash;a 14-station operational workspace and 16-Director AI board built for traders, founders, and quantitative researchers.
-          </p>
-          <ul>
-            <li><strong>The MCNC Dashboard:</strong> 14 stations for research, strategy, builds, and multi-key AI routing.</li>
-            <li><strong>AI Trading Ideas:</strong> Self-contained quantitative strategy playbooks pairing AI workflows with disciplined execution rules.</li>
-          </ul>
-        </div>
-        <a href="Rhythm_AI.html" class="card-link">EXPLORE RHYTHM AI &rarr;</a>
-      </div>
+      <h2>Rhythm AI &mdash; Mission Control Nerve Center (MCNC)</h2>
+      <p>Our flagship multi-tenant AI orchestration platform&mdash;a 14-station operational command center and 16-Director AI board built to run trading research, software builds, client operations, and automated workflows under one roof.</p>
+      <ul>
+        <li><strong>14-Station Command Architecture:</strong> Dedicated workspaces covering live research, strategy execution, build pipelines, multi-provider AI routing, and system telemetry.</li>
+        <li><strong>Built-In Automation:</strong> Integrated campaign management, automated email triage, multi-user authentication, and client back-office management.</li>
+      </ul>
+      <a href="Rhythm_AI.html" class="card-link">EXPLORE RHYTHM AI &rarr;</a>
+    </div>
 
       <div class="card">
-        <div>
-          <h3>Trading Tools &amp; Chief Madothi Fund</h3>
-          <p>
-            Standalone desktop and terminal utilities for disciplined risk management, alongside our direct philanthropic commitment in Southern Africa.
-          </p>
-          <ul>
-            <li><strong>Trading / AI Tools:</strong> Position sizing, volatility scanners, and workflow automation utilities.</li>
-            <li><strong>Philanthropy:</strong> Direct support for the Chief Madothi Children's School &amp; Feeding Fund.</li>
-          </ul>
-        </div>
-        <a href="Philanthropy.html" class="card-link">VIEW IMPACT &amp; MISSION &rarr;</a>
+      <h2>Trading &amp; AI Tools</h2>
+      <p>Standalone market utilities and AI automation tools built to streamline analysis, trade execution, and day-to-day workflows.</p>
+      <ul>
+        <li><strong>Trading Tools:</strong> Indicators, position sizing, volatility scanners, and standalone trading scripts.</li>
+        <li><strong>AI Tools:</strong> Workflow automation utilities including email filtering, triage, and custom AI assistants as they roll out.</li>
+      </ul>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
+        <a href="Trading_AI_Tools.html#trading-tools" class="card-link" style="flex:1; min-width:240px; text-align:center;">EXPLORE TRADING TOOLS &rarr;</a>
+        <a href="Trading_AI_Tools.html#ai-tools" class="card-link" style="flex:1; min-width:240px; text-align:center;">EXPLORE AI TOOLS &rarr;</a>
       </div>
+    </div>
+
+    <div class="card">
+      <h2>Philanthropy &amp; Community Impact</h2>
+      <p>Direct humanitarian support in Southern Africa, completely separate from our trading engines and software tools.</p>
+      <ul>
+        <li><strong>The Chief Madothi Children's School &amp; Feeding Fund:</strong> Supporting learners with daily meals and essential schooling resources.</li>
+        <li><strong>Beck's Football Academy:</strong> Structured youth football coaching, gear, boots, and mentorship after school.</li>
+      </ul>
+      <a href="Philanthropy.html" class="card-link">VIEW IMPACT &amp; MISSION &rarr;</a>
+    </div>
     </div>
 
 
@@ -1479,7 +1484,7 @@
     }
 
     function flowGetTargets() {
-      const nodes = Array.from(document.querySelectorAll('main > section, main section[id]'));
+      const nodes = Array.from(document.querySelectorAll('main > section, main section[id], main .card'));
       const seen = new Set();
       return nodes.filter((el) => {
         if (seen.has(el) || el.offsetParent === null) return false;
