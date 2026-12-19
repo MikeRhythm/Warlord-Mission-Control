@@ -2,9 +2,58 @@
   "enabled": true,
   "autoSuspendAfterDays": 38,
   "autoSuspendEnabled": false,
-  "lastRunAt": "2026-12-19T11:58:57.674Z",
+  "lastRunAt": "2026-12-19T13:43:57.677Z",
   "lastAlertsCount": 0,
   "history": [
+    {
+      "ts": "2026-12-19T13:43:57.677Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-19T13:28:57.674Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-19T13:13:57.680Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-19T12:58:57.678Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-19T12:43:57.684Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-19T12:28:57.682Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-19T12:13:57.677Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
     {
       "ts": "2026-12-19T11:58:57.674Z",
       "trigger": "CRON_15M",
@@ -91,55 +140,6 @@
     },
     {
       "ts": "2026-12-19T08:58:57.679Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-19T08:43:57.673Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-19T08:28:57.672Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-19T08:13:57.676Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-19T07:58:57.674Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-19T07:43:57.668Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-19T07:28:57.656Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-19T07:13:57.660Z",
       "trigger": "CRON_15M",
       "criticalCount": 0,
       "summary": "Nominal — no critical exceptions",

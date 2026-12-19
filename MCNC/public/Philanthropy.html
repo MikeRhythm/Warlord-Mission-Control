@@ -790,6 +790,39 @@
       flex-shrink: 0 !important;
     }
   </style>
+<!-- rtc-header-logo-fix -->
+<style id="rtc-header-logo-fix">
+  header .brand,
+  header .logo,
+  header a.brand,
+  header a.logo,
+  header .nav-logo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    height: auto !important;
+    overflow: visible !important;
+    flex-shrink: 0 !important;
+    padding: 0 !important;
+  }
+  header .brand img,
+  header .logo img,
+  header a.brand img,
+  header a.logo img,
+  header .nav-logo img,
+  header img[alt*="Rhythm" i],
+  header img[src*="logo" i],
+  header img[src*="Rhythm" i] {
+    height: 48px !important;
+    max-height: 48px !important;
+    width: auto !important;
+    max-width: 185px !important;
+    transform: none !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+</style>
+<!-- /rtc-header-logo-fix -->
 </head>
 <body>
 
@@ -816,10 +849,10 @@
               <strong>The MCNC Dashboard</strong>
               <span>14-Station AI Command Center &amp; Plans</span>
             </a>
-            <a href="index.html">
-              <strong>AI Trading Ideas</strong>
-              <span>Curated AI Strategies &amp; Playbooks</span>
-            </a>
+            <a href="Trading_AI_Tools.html#ai-tools">
+            <strong>AI Tools</strong>
+            <span>Automation, Email Triage &amp; AI Utilities</span>
+          </a>
           </div>
         </div>
 
@@ -843,7 +876,7 @@
       <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
       <a href="Rhythm_AI.html">Rhythm AI (All)</a>
       <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
-      <a href="index.html" class="sub-link">&rarr; AI Trading Ideas</a>
+      <a href="Trading_AI_Tools.html#ai-tools">&rarr; AI Tools</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
