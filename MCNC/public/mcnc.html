@@ -436,18 +436,299 @@
   }
 </style>
 <!-- /rtc-header-logo-fix -->
+
+<style id="synced-portal-header">
+header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(7, 9, 13, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+.nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 84px;
+      gap: 16px;
+    }
+.brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+.brand-logo-img {
+      height: 80px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+    }
+.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+.nav-links > a,
+    .nav-dropdown-trigger {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+.nav-links > a:hover,
+    .nav-links > a.active,
+    .nav-dropdown:hover .nav-dropdown-trigger,
+    .nav-dropdown.open .nav-dropdown-trigger {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold-primary);
+    }
+.nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+    }
+.nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      min-width: 245px;
+      background: #0d1017;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.92);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 80;
+    }
+.nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown.open .nav-dropdown-menu {
+      display: flex;
+    }
+.nav-dropdown-menu a {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+.nav-dropdown-menu a:hover {
+      background: rgba(218, 165, 32, 0.14);
+    }
+.nav-dropdown-menu a strong {
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+.nav-dropdown-menu a span {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+.nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+.mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-bright);
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+.mobile-drawer {
+      display: none;
+      flex-direction: column;
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px 20px;
+      gap: 10px;
+    }
+.mobile-drawer.open { display: flex; }
+.mobile-drawer a {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+.mobile-drawer a.sub-link {
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+    }
+.footer-brand strong {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+.footer-brand a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+@media (max-width: 1120px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-block; }
+    }
+header {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      gap: 10px !important;
+    }
+header nav {
+      gap: 8px !important;
+    }
+header nav a,
+    header nav button {
+      font-size: 12px !important;
+      padding-left: 3px !important;
+      padding-right: 3px !important;
+      letter-spacing: 0px !important;
+      white-space: nowrap !important;
+    }
+header img {
+      max-height: 38px !important;
+      width: auto !important;
+    }
+header a[class*="btn"],
+    header button[class*="btn"],
+    header a[href*="donate" i],
+    header a[href*="support" i] {
+      padding: 8px 12px !important;
+      font-size: 11px !important;
+      letter-spacing: 0.4px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+header,
+  header nav,
+  header .nav-inner,
+  header .header-inner {
+    height: auto !important;
+    min-height: 96px !important;
+    overflow: visible !important;
+  }
+header .brand,
+  header .logo,
+  header a.brand,
+  header a.logo,
+  header .nav-logo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    height: auto !important;
+    overflow: visible !important;
+    flex-shrink: 0 !important;
+    padding: 4px 0 !important;
+    margin-right: 18px !important;
+  }
+header .brand img,
+  header .logo img,
+  header a.brand img,
+  header a.logo img,
+  header .nav-logo img,
+  header img[alt*="Rhythm" i],
+  header img[src*="logo" i],
+  header img[src*="Rhythm" i] {
+    height: 92px !important;
+    max-height: 92px !important;
+    width: auto !important;
+    max-width: 340px !important;
+    margin: 0 !important;
+    transform: none !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+</style>
 </head>
 <body>
 
-  <header class="nav-bar">
-    <a href="index.html" aria-label="Rhythm Trading Co. Home">
-      <img src="assets/brand/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." class="brand-logo-img" />
-    </a>
-    <nav class="nav-right">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="index.html" class="nav-link">Explore All Products &rarr;</a>
-      <a href="portal.html" class="nav-btn">Member Sign In</a>
-    </nav>
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-wrap">
+        <img src="assets/brand/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="Overview.html">Overview</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
+        <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
+
+        <div class="nav-dropdown" id="rhythmAiDropdown">
+          <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
+            Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="mcnc.html">
+              <strong>The MCNC Dashboard</strong>
+              <span>14-Station AI Command Center &amp; Plans</span>
+            </a>
+            <a href="Trading_AI_Tools.html#ai-tools">
+            <strong>AI Tools</strong>
+            <span>Automation, Email Triage &amp; AI Utilities</span>
+          </a>
+          </div>
+        </div>
+
+        <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+        <a href="About.html">About</a>
+        <a href="Philanthropy.html">Philanthropy</a>
+      </nav>
+
+      <div class="nav-actions">
+        
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()">MENU &#9776;</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="index.html">Home</a>
+      <a href="Overview.html">Overview</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
+      <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
+      <a href="Rhythm_AI.html">Rhythm AI (All)</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="Trading_AI_Tools.html#ai-tools">&rarr; AI Tools</a>
+      <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
+      <a href="About.html">About</a>
+      <a href="Philanthropy.html">Philanthropy</a>
+    </div>
   </header>
 
   <main class="wrap">
@@ -573,7 +854,7 @@
           <div>
             <div class="badge">Community Impact</div>
             <h3>Philanthropy</h3>
-            <p>Giving back through the Chief Mydoty Fund and ongoing community initiatives supported by Rhythm Trading Co.</p>
+            <p>Giving back through the Chief Madothi Fund and ongoing community initiatives supported by Rhythm Trading Co.</p>
           </div>
           <a href="Philanthropy.html" class="card-link">Learn More &rarr;</a>
         </div>
