@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -80,7 +80,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      height: 84px;
       gap: 16px;
     }
 
@@ -92,7 +92,7 @@
     }
 
     .brand-logo-img {
-      height: 42px;
+      height: 80px;
       width: auto;
       display: block;
       object-fit: contain;
@@ -584,6 +584,38 @@
       .nav-actions .hide-mobile { display: none; }
     }
   </style>
+  <style id="rtc-header-fit">
+    header {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      gap: 10px !important;
+    }
+    header nav {
+      gap: 8px !important;
+    }
+    header nav a,
+    header nav button {
+      font-size: 12px !important;
+      padding-left: 3px !important;
+      padding-right: 3px !important;
+      letter-spacing: 0px !important;
+      white-space: nowrap !important;
+    }
+    header img {
+      max-height: 38px !important;
+      width: auto !important;
+    }
+    header a[class*="btn"],
+    header button[class*="btn"],
+    header a[href*="donate" i],
+    header a[href*="support" i] {
+      padding: 8px 12px !important;
+      font-size: 11px !important;
+      letter-spacing: 0.4px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -593,7 +625,8 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html">MCNC Dashboard</a>
+        <a href="index.html">Home</a>
+        <a href="Rhythm_AI.html#mcnc-dashboard">MCNC Dashboard</a>
 
         <div class="nav-dropdown" id="projectsDropdown">
           <button type="button" class="nav-dropdown-trigger active" onclick="toggleDropdown(event, 'projectsDropdown')">
@@ -602,7 +635,7 @@
           <div class="nav-dropdown-menu">
             <a href="Overview.html">
               <strong>Company Overview</strong>
-              <span>Portfolio map &amp; Forex vs. Options primer</span>
+              <span>Portfolio map &amp; standalone divisions</span>
             </a>
             <div class="dropdown-sep"></div>
             <a href="Rhythm_Trading_Platform.html" class="current">
@@ -616,14 +649,6 @@
             <a href="Forex_Forecaster.html">
               <strong>Forex Forecaster</strong>
               <span>Standalone &mdash; Scheduled Maintenance</span>
-            </a>
-            <a href="Rhythm_Options.html">
-              <strong>Rhythm Options</strong>
-              <span>Standalone Options &mdash; Scheduled Maintenance</span>
-            </a>
-            <a href="Rhythm_Sports_Betting.html">
-              <strong>Rhythm Sports Betting</strong>
-              <span>Scheduled Maintenance &mdash; In Development</span>
             </a>
           </div>
         </div>
@@ -641,13 +666,11 @@
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
-      <a href="index.html">MCNC Dashboard (Home)</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard">MCNC Dashboard</a>
       <a href="Overview.html" class="sub-link">&rarr; Company Overview</a>
       <a href="Rhythm_Trading_Platform.html" class="sub-link" style="color:var(--gold-bright);">&rarr; Rhythm Trading Platform (Maintenance)</a>
       <a href="Roxy_Algo.html" class="sub-link">&rarr; Roxy Algo (Maintenance)</a>
       <a href="Forex_Forecaster.html" class="sub-link">&rarr; Forex Forecaster (Maintenance)</a>
-      <a href="Rhythm_Options.html" class="sub-link">&rarr; Rhythm Options (Maintenance)</a>
-      <a href="Rhythm_Sports_Betting.html" class="sub-link">&rarr; Rhythm Sports Betting (Maintenance)</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
@@ -659,7 +682,7 @@
     <section class="hero">
       <div class="status-badge"><span class="status-dot"></span> SCHEDULED MAINTENANCE // MT4 MODERNIZATION</div>
       <h1>Rhythm Trading Platform</h1>
-      <p>Deterministic slope multipliers, strict zero-state initialization, and clean solid-line signal geometry &mdash; designed for structural repeatability without chart clutter.</p>
+      <p>An all-in-one trade management platform built around the Rhythm indicator &mdash; with push-button control to manage every trade yourself or switch to Auto for optimal entries, management, and exits.</p>
     </section>
 
     <div class="maintenance-banner" role="note">
@@ -671,32 +694,27 @@
 
     <section class="stages-grid" aria-label="How the Platform Works">
       <div class="stage-card">
-        <span class="stage-tag">01 // ZERO-STATE INIT</span>
-        <h2>Clean Buffer Integrity on Every Tick</h2>
-        <p>Unlike conventional indicators that carry uninitialized memory artifacts across timeframe switches or broker reconnects, the Rhythm Trading Platform enforces explicit zero-state buffer initialization &mdash; helping prevent stale readings and signal drift.</p>
+        <span class="stage-tag">01 // MANUAL OR AUTO</span>
+        <h2>Push-Button Control or Full Automation</h2>
+        <p>Stay hands-on with simple push-button controls for every single trade, or switch to Auto when you step away so the platform manages and exits your positions at the best possible time.</p>
       </div>
 
       <div class="stage-card">
-        <span class="stage-tag">02 // SLOPE SCALING</span>
-        <h2>Proportional Slope &amp; Momentum Scaling</h2>
-        <p>Raw price velocity and directional slope inputs pass through calibrated fractional multipliers (0.0 to 1.0), helping distinguish directional expansion from low-conviction market noise before a setup qualifies.</p>
+        <span class="stage-tag">02 // TRADE TOOLS</span>
+        <h2>Position Sizing, Trailing Stops &amp; Alerts</h2>
+        <p>Everything you need in one workspace: automatic trade-size calculation, built-in trailing stops, and real-time alerts for optimal trade entries and exits.</p>
       </div>
 
       <div class="stage-card">
-        <span class="stage-tag">03 // SOLID LINES ONLY</span>
-        <h2>Zero Histograms. Zero Cloud Clutter.</h2>
-        <p>Charts stay clean and readable. Visual references render strictly as solid structural lines so trend posture, inflection levels, and invalidation boundaries stay easy to scan.</p>
-        <div class="line-swatch-bar">
-          <span class="swatch-pill"><span style="width:10px;height:10px;border-radius:50%;background:#1e90ff;display:inline-block;"></span> DodgerBlue Primary</span>
-          <span class="swatch-pill"><span style="width:10px;height:10px;border-radius:50%;background:#ff4500;display:inline-block;"></span> OrangeRed Counter</span>
-          <span class="swatch-pill"><span style="width:10px;height:10px;border-radius:50%;background:#daa520;display:inline-block;"></span> Goldenrod Anchor</span>
-        </div>
+        <span class="stage-tag">03 // RHYTHM INDICATOR</span>
+        <h2>Clean, Readable Chart Signals</h2>
+        <p>Powered by the Rhythm indicator using clean solid lines &mdash; no cluttered histograms or clouds &mdash; so trend direction, entry zones, and exit levels are clear at a glance.</p>
       </div>
 
       <div class="stage-card">
-        <span class="stage-tag">04 // ECOSYSTEM</span>
-        <h2>Modular Quantitative Ecosystem</h2>
-        <p>Designed to run standalone on MetaTrader, pair with <a href="Roxy_Algo.html">Roxy Algo</a> for volatility-adaptive regime filtering, or organize research workflows inside <a href="index.html">The MCNC Dashboard</a>.</p>
+        <span class="stage-tag">04 // ALL-ROUND PLATFORM</span>
+        <h2>Built to Work Standalone or Connected</h2>
+        <p>Use the Rhythm Trading Platform as your complete standalone MetaTrader toolkit, or run it alongside <a href="Rhythm_AI.html#mcnc-dashboard">The MCNC Dashboard</a>.</p>
       </div>
     </section>
 
@@ -722,7 +740,7 @@
         </div>
         <div class="field">
           <label for="ebBroker">Primary Platform / Market Focus</label>
-          <input type="text" id="ebBroker" placeholder="e.g. MT4 / MT5 Forex, Indices, Options..." />
+          <input type="text" id="ebBroker" placeholder="e.g. MT4 / MT5 Forex, Indices..." />
         </div>
         <button type="submit" id="ebSubmitBtn" class="btn-gold" style="width:100%; padding:13px;">
           JOIN THE EARLY BIRD LIST &rarr;
@@ -736,7 +754,7 @@
         <strong>Looking for What Is Live Right Now?</strong>
         <span>Explore <strong>The MCNC Dashboard</strong> &mdash; our flagship 14-station AI command center with a 7-Day Free Read-Only Pass.</span>
       </div>
-      <a href="index.html" class="btn-outline">OPEN MCNC DASHBOARD &rarr;</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard" class="btn-outline">OPEN MCNC DASHBOARD &rarr;</a>
     </section>
   </main>
 
@@ -746,7 +764,7 @@
         <div class="footer-brand">
           <strong>Rhythm Trading Co. // Rhythm Trading Platform</strong>
           <p style="margin-bottom:10px; line-height:1.6;">
-            Home of <strong>The MCNC Dashboard</strong>, our algorithmic trading systems (under maintenance modernization), modular Trading / AI Tools, and <strong>The Chief Madothi Children&rsquo;s School &amp; Feeding Fund</strong> &amp; <strong>Becks Soccer Academy</strong>.
+            Home of <strong>The MCNC Dashboard</strong>, our algorithmic trading systems (under maintenance modernization), modular Trading / AI Tools, and <strong>The Chief Madothi Children&rsquo;s School &amp; Feeding Fund</strong> &amp; <strong>Becks Football Academy</strong>.
           </p>
           <a href="mailto:support@rhythmtradingco.com">support@rhythmtradingco.com</a>
           &nbsp;&middot;&nbsp;

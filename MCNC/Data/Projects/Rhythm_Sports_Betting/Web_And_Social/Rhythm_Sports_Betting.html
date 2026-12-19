@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rhythm Sports Betting — Matched Betting (South Africa) | RhythmTradingCo</title>
+  <style>
+    :root {
+      --color-obsidian: #080a0c;
+      --color-panel: #0d0f12;
+      --color-frame: #14171c;
+      --color-wire: #1f242d;
+      --gold-core: #ffb800;
+      --gold-accent: #DAA520;
+      --metal-champagne: #C5BD9F;
+      --slate-mist: #94A3B8;
+      --signal-active: #10b981;
+      --signal-info: #38bdf8;
+      --signal-warn: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: clamp(11px, 0.72vw + 2.5px, 15px);
+      background-color: var(--color-obsidian);
+      color: var(--metal-champagne);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #14171c 0%, #080a0c 60%);
+      min-height: 100vh;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .compliance-banner {
+      border: 1px solid rgba(218, 165, 32, 0.45);
+      background: rgba(218, 165, 32, 0.08);
+      color: var(--gold-core);
+      padding: 0.85rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .glass-card {
+      background: rgba(13, 15, 18, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--color-wire);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .eyebrow {
+      color: var(--gold-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: clamp(1.15rem, 1.4vw, 1.5rem);
+      color: var(--gold-core);
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--color-wire);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: clamp(1rem, 1.1vw, 1.2rem);
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: var(--metal-champagne);
+      margin-bottom: 1rem;
+    }
+
+    .muted {
+      color: var(--slate-mist);
+      font-size: 0.92rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-core), var(--gold-accent));
+      color: #080a0c;
+      font-weight: 700;
+      padding: 0.9rem 1.85rem;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--metal-champagne);
+      border: 1px solid var(--color-wire);
+      font-weight: 600;
+      padding: 0.9rem 1.6rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold-accent);
+      color: var(--gold-core);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .feature-box {
+      background: rgba(20, 23, 28, 0.85);
+      border: 1px solid var(--color-wire);
+      border-radius: 10px;
+      padding: 1.35rem;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: rgba(255, 184, 0, 0.14);
+      color: var(--gold-core);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.65rem;
+      letter-spacing: 0.05em;
+    }
+
+    .screenshot-slot {
+      border: 1px dashed var(--color-wire);
+      background: rgba(20, 23, 28, 0.55);
+      border-radius: 10px;
+      padding: 2.25rem 1.25rem;
+      text-align: center;
+      color: var(--slate-mist);
+      margin-top: 1rem;
+    }
+
+    .screenshot-slot strong {
+      color: var(--metal-champagne);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.75rem 0.65rem;
+      text-align: left;
+      border-bottom: 1px solid var(--color-wire);
+    }
+
+    th {
+      color: var(--gold-accent);
+      font-weight: 600;
+      background: rgba(20, 23, 28, 0.9);
+    }
+
+    .notice-box {
+      border-left: 3px solid var(--gold-accent);
+      padding: 0.9rem 1.15rem;
+      background: rgba(218, 165, 32, 0.06);
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      color: var(--metal-champagne);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      color: var(--slate-mist);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="compliance-banner">
+      18+ Only &bull; Matched Betting Is a Method, Not a Prediction Service &bull; Responsible Gambling Helpline: 0800 006 008
+    </div>
+
+    <header class="glass-card hero">
+      <div class="eyebrow">RhythmTradingCo &bull; Rhythm Sports Betting (South Africa)</div>
+      <h1>Matched Betting &amp; Bonus Extraction</h1>
+      <p>
+        Skip the guesswork and turn South African bookmaker bonuses into calculated, withdrawable cash.
+        Using the <strong>AiProfit</strong> platform alongside <strong>Betmatch</strong>, you cover both outcomes of a sporting event—backing the selection at a licensed SA bookmaker and laying the opposite result on the exchange—so the promotional bonus, not the match score, drives the return.
+      </p>
+      <div class="cta-row">
+        <!-- TODO: Replace href with your verified AiProfit Affiliate URL -->
+        <a id="aiprofit-affiliate-cta" class="btn-primary" href="https://aiprofit.co.za/" target="_blank" rel="noopener noreferrer">
+          Start Free on AiProfit
+        </a>
+        <a class="btn-secondary" href="#how-it-works">
+          See How It Works
+        </a>
+      </div>
+      <p class="muted" style="margin-top: 0.85rem; margin-bottom: 0;">
+        No sports knowledge required &bull; ZAR stakes &bull; SA-licensed betting sites &amp; Betmatch exchange
+      </p>
+    </header>
+
+    <section class="glass-card" id="how-it-works">
+      <h2>How Matched Betting Works (3 Steps)</h2>
+      <div class="grid-3">
+        <div class="feature-box">
+          <div class="step-badge">STEP 01</div>
+          <h3>Pick a Listed Offer</h3>
+          <p>
+            Choose a South African sign-up bonus or weekly reload offer with summarised terms—for example: <em>"Bet R50, get an R50 free bet."</em>
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="step-badge">STEP 02</div>
+          <h3>Back &amp; Lay to Cover Both Sides</h3>
+          <p>
+            Place the qualifying bet at the licensed betting site and hedge the opposite outcome on <strong>Betmatch</strong> using the calculator's exact lay stake.
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="step-badge">STEP 03</div>
+          <h3>Extract the Free Bet</h3>
+          <p>
+            Once the free bet lands, repeat the back-and-lay process in free-bet mode to lock in most of its value as withdrawable ZAR regardless of who wins.
+          </p>
+        </div>
+      </div>
+
+      <div class="screenshot-slot">
+        <strong>[ SCREENSHOT PLACEHOLDER: AiProfit OddsMatcher / Guided Offer ]</strong>
+        Drop your platform screenshot here (e.g., <code>&lt;img src="AiProfit_OddsMatcher.png" alt="AiProfit OddsMatcher" style="max-width:100%; border-radius:8px;" /&gt;</code>)
+      </div>
+    </section>
+
+    <section class="glass-card">
+      <h2>What You Get With AiProfit</h2>
+      <div class="grid-2">
+        <div class="feature-box">
+          <h3>Free Entry Tier</h3>
+          <p class="muted">Everything needed to complete your first offers.</p>
+          <p>
+            &bull; 5 short Basics video lessons (~20 min total)<br />
+            &bull; Guided first-offer walkthrough (R50 bet + ~R250 Betmatch liability)<br />
+            &bull; Live <strong>OddsMatcher</strong> (SA bookmakers vs. Betmatch)<br />
+            &bull; Core <strong>Matched Betting Calculator</strong> &amp; <strong>Profit Tracker</strong>
+          </p>
+        </div>
+        <div class="feature-box">
+          <h3>Advanced Suite (Optional Paid Tiers)</h3>
+          <p class="muted">Built for scaling reloads and multi-leg offers.</p>
+          <p>
+            &bull; <strong>Price Boost Matcher</strong> &amp; <strong>Acca Lay Calculator</strong><br />
+            &bull; <strong>Multi Lay Calculator</strong> &amp; <strong>BetBuilder Matcher</strong><br />
+            &bull; <strong>Each Way Matcher</strong> &amp; Bet Calculator Hub<br />
+            &bull; Live webinars &amp; community group support
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass-card">
+      <h2>Realistic Expectations &amp; Risk Disclosure</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>What to Expect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Starting Bankroll</strong></td>
+              <td>Typically ~R50 for the first qualifying bet plus ~R250 at Betmatch to cover lay liability.</td>
+            </tr>
+            <tr>
+              <td><strong>Time Per Offer</strong></td>
+              <td>Generally 15–20 minutes per offer once you know the workflow.</td>
+            </tr>
+            <tr>
+              <td><strong>Funds Custody</strong></td>
+              <td>You hold your own funds in your own FICA-verified accounts. Neither RhythmTradingCo nor AiProfit holds your money or places bets for you.</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Risks</strong></td>
+              <td>Human error (wrong market, wrong stake, missed lay), rollover requirements, and bookmakers restricting accounts over time.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice-box">
+        <strong>Disclaimer:</strong> Individual results vary depending on offer availability, execution accuracy, and account eligibility. Matched betting involves placing bets with licensed South African gambling operators. <strong>18+ only.</strong> For confidential help, contact the National Responsible Gambling Programme on <strong>0800 006 008</strong>.
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 RhythmTradingCo &bull; Rhythm Sports Betting &bull; Affiliate Partner Disclosure: Links to AiProfit may be affiliate links.
+    </footer>
+
+  </div>
+</body>
+</html>

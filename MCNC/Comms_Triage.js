@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 const path = require('path');
 const crypto = require('crypto');
@@ -97,7 +97,13 @@ module.exports = function registerCommsTriage(app, DATA_PATH, requireExecAdmin) 
     }
 
     function getConfiguredMailboxes() {
-        const list = [['RHYTHM','SMTP_RHYTHM'],['CHIEF_FUND','SMTP_CHIEF'],['ROBERT','SMTP_ROBERT'],['WILLIAM','SMTP_WILLIAM']];
+        const list = [
+            ['RHYTHM', 'SMTP_RHYTHM'],
+            ['ADMIN', 'SMTP_ADMIN'],
+            ['CHIEF_FUND', 'SMTP_CHIEF'],
+            ['ROBERT', 'SMTP_ROBERT'],
+            ['WILLIAM', 'SMTP_WILLIAM']
+        ];
         return list.map(([label, p]) => {
             const host = process.env[p + '_HOST'], user = process.env[p + '_USER'], pass = process.env[p + '_PASS'];
             if (!host || !user || !pass) return null;

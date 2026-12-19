@@ -2838,3 +2838,122 @@
     }
     setInterval(injectGear, 500);
 })();
+// MCNC_SETTINGS_STYLE_V2: Low-key slate/gray Settings button placed LEFT of HQ // MIKE
+(function refineMcncSettingsButton() {
+    function applyCss() {
+        if (document.getElementById('mcnc-settings-v2-style')) return;
+        const style = document.createElement('style');
+        style.id = 'mcnc-settings-v2-style';
+        style.textContent = `
+            #mcnc-settings-gear-btn {
+                order: -1 !important;
+                background: #0b0f17 !important;
+                color: #cbd5e1 !important;
+                border: 1px solid #2c3544 !important;
+                border-radius: 5px !important;
+                padding: 5px 11px !important;
+                font-family: 'JetBrains Mono', 'Consolas', monospace !important;
+                font-size: 10px !important;
+                font-weight: 700 !important;
+                letter-spacing: 0.7px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 6px !important;
+                box-shadow: none !important;
+                transition: border-color 0.18s, color 0.18s, background 0.18s !important;
+            }
+            #mcnc-settings-gear-btn:hover {
+                background: #131926 !important;
+                border-color: #475569 !important;
+                color: #f1f5f9 !important;
+            }
+            #mcnc-settings-gear-btn svg {
+                width: 12px;
+                height: 12px;
+                stroke: #94a3b8;
+                fill: none;
+                stroke-width: 2;
+                flex-shrink: 0;
+            }
+            #mcnc-settings-gear-btn:hover svg {
+                stroke: #cbd5e1;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function updateGear() {
+        applyCss();
+        const hud = document.getElementById('mcnc-floating-hud');
+        const gear = document.getElementById('mcnc-settings-gear-btn');
+        if (!hud || !gear) return;
+
+        // MCNC_SETTINGS_CENTER_V3 handles positioning on document.body (no DOM tug-of-war)
+
+        // Replace unicode gold cog with crisp standard gray SVG cog
+        if (!gear.querySelector('svg')) {
+            gear.innerHTML = `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>SETTINGS</span>`;
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', updateGear);
+    } else {
+        updateGear();
+    }
+    setInterval(updateGear, 500);
+})();
+// MCNC_SETTINGS_CENTER_V3: Dynamically center SETTINGS between TODO and HQ // MIKE
+(function centerMcncSettingsButton() {
+    function findTodoButton() {
+        const buttons = Array.from(document.querySelectorAll('button, a, div[role="button"]'));
+        return buttons.find((el) => {
+            if (el.id === 'mcnc-settings-gear-btn' || el.offsetParent === null) return false;
+            const txt = (el.textContent || '').trim().toUpperCase();
+            return txt.includes('TODO') && el.getBoundingClientRect().top < 120 && el.getBoundingClientRect().width < 220;
+        }) || null;
+    }
+
+    function positionCentered() {
+        const gear = document.getElementById('mcnc-settings-gear-btn');
+        const hud  = document.getElementById('mcnc-floating-hud');
+        if (!gear || !hud) return;
+
+        // Move gear to body so fixed coordinates aren't clipped by #mcnc-floating-hud
+        if (gear.parentElement !== document.body) {
+            document.body.appendChild(gear);
+        }
+
+        const todoBtn = findTodoButton();
+        const hudRect = hud.getBoundingClientRect();
+        const gearRect = gear.getBoundingClientRect();
+
+        if (!todoBtn || hudRect.width === 0) return;
+
+        const todoRect = todoBtn.getBoundingClientRect();
+        const gapLeft = todoRect.right;
+        const gapRight = hudRect.left;
+        const gapWidth = gapRight - gapLeft;
+
+        // Vertically align with HQ // MIKE
+        const centerY = hudRect.top + (hudRect.height / 2);
+
+        if (gapWidth > gearRect.width + 16) {
+            const centerX = gapLeft + (gapWidth / 2);
+            gear.style.setProperty('position', 'fixed', 'important');
+            gear.style.setProperty('left', `${Math.round(centerX - gearRect.width / 2)}px`, 'important');
+            gear.style.setProperty('top', `${Math.round(centerY - gearRect.height / 2)}px`, 'important');
+            gear.style.setProperty('right', 'auto', 'important');
+            gear.style.setProperty('z-index', '100010', 'important');
+        }
+    }
+
+    window.addEventListener('resize', positionCentered);
+    window.addEventListener('scroll', positionCentered, { passive: true });
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', positionCentered);
+    } else {
+        positionCentered();
+    }
+    setInterval(positionCentered, 400);
+})();

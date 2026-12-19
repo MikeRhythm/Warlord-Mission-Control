@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -819,6 +819,38 @@
   <meta name="twitter:title" content="Rhythm Trading Co. // Algorithmic Trading, Rhythm AI &amp; Sovereign Infrastructure" />
   <meta name="twitter:description" content="Rhythm Trading Co. — Home of the Rhythm Trading Platform, Roxy Algo, Rhythm AI (The MCNC Dashboard & AI Trading Ideas), Trading / AI Tools, and the Chief Madothi Children's School & Feeding Fund." />
   <meta name="twitter:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
+  <style id="rtc-header-fit">
+    header {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      gap: 10px !important;
+    }
+    header nav {
+      gap: 8px !important;
+    }
+    header nav a,
+    header nav button {
+      font-size: 12px !important;
+      padding-left: 3px !important;
+      padding-right: 3px !important;
+      letter-spacing: 0px !important;
+      white-space: nowrap !important;
+    }
+    header img {
+      max-height: 38px !important;
+      width: auto !important;
+    }
+    header a[class*="btn"],
+    header button[class*="btn"],
+    header a[href*="donate" i],
+    header a[href*="support" i] {
+      padding: 8px 12px !important;
+      font-size: 11px !important;
+      letter-spacing: 0.4px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -831,8 +863,11 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+        <a href="index.html">Home</a>
+        <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
         <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
 
         <div class="nav-dropdown" id="rhythmAiDropdown">
           <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
@@ -862,10 +897,13 @@
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
-      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="index.html">Home</a>
+        <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
-      <a href="index.html">Rhythm AI (All)</a>
-      <a href="index.html" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
+      <a href="Rhythm_AI.html">Rhythm AI (All)</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
       <a href="index.html" class="sub-link">&rarr; AI Trading Ideas</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
@@ -888,7 +926,7 @@
             <div class="slide-visual-box">
               <span class="slide-metric-label">CORE ARCHITECTURE</span>
               <div class="slide-metric-val">Zero-State Signal Discipline</div>
-              <div class="slide-metric-sub">Pure DodgerBlue, OrangeRed &amp; Goldenrod signal geometry with zero histogram clutter. Early Bird seats open now.</div>
+              <div class="slide-metric-sub">Built-in trade-size calculator, trailing stops, and optimal entry/exit alerts. Early Bird seats open now.</div>
             </div>
           </a>
 
@@ -924,8 +962,8 @@
 
           <!-- SLIDE 5: PHILANTHROPY -->
           <a href="Philanthropy.html" class="slide-card">
-              <h2>Philanthropy: Chief Madothi Fund &amp; Soccer Academy</h2>
-              <p>Every project under Rhythm Trading Co. helps sustain <strong>The Chief Madothi Children's School &amp; Feeding Fund</strong> and our grassroots youth <strong>Soccer Academy</strong>. Click to see the work and support directly.</p>
+              <h2>Philanthropy: Chief Madothi Fund &amp; Football Academy</h2>
+              <p>Every project under Rhythm Trading Co. helps sustain <strong>The Chief Madothi Children's School &amp; Feeding Fund</strong> and our grassroots youth <strong>Football Academy</strong>. Click to see the work and support directly.</p>
               <span class="slide-cta-inline">VIEW PHILANTHROPY &amp; DONATE &rarr;</span>
             </div>
             <div class="slide-visual-box">
@@ -969,10 +1007,10 @@
           <ul class="nav-guide-list">
             <li><a href="Rhythm_Trading_Platform.html">1. Rhythm Trading Platform &rarr;</a> How our flagship trading system works, live captures, and Founding Early Bird access.</li>
             <li><a href="Roxy_Algo.html">2. Roxy Algo &rarr;</a> Our volatility-adaptive execution algorithm, architecture notes, and Early Bird special.</li>
-            <li><a href="index.html">3. Rhythm AI &rarr;</a> Split into <strong>The MCNC Dashboard</strong> (14-station AI command center) and <strong>AI Trading Ideas</strong> (self-contained strategy playbooks).</li>
+            <li><a href="Rhythm_AI.html">3. Rhythm AI &rarr;</a> Split into <strong>The MCNC Dashboard</strong> (14-station AI command center) and <strong>AI Trading Ideas</strong> (self-contained strategy playbooks).</li>
             <li><a href="Trading_AI_Tools.html">4. Trading / AI Tools &rarr;</a> Dedicated page split cleanly into <strong>Trading Tools</strong> (indicators) and <strong>AI Tools</strong> (agent packs).</li>
             <li><a href="About.html">5. About &rarr;</a> How we got here, why we ship transparently in staged phases, and our engineering rules.</li>
-            <li><a href="Philanthropy.html">6. Philanthropy &rarr;</a> The <strong>Chief Madothi Children's School &amp; Feeding Fund</strong> and <strong>Soccer Academy</strong> fundraising hub.</li>
+            <li><a href="Philanthropy.html">6. Philanthropy &rarr;</a> The <strong>Chief Madothi Children's School &amp; Feeding Fund</strong> and <strong>Football Academy</strong> fundraising hub.</li>
           </ul>
         </div>
       </div>
@@ -997,7 +1035,7 @@
             <p>Split into <strong>The MCNC Dashboard</strong> (14-station AI command center) and <strong>AI Trading Ideas</strong> (self-contained strategy playbooks).</p>
           </div>
           <div class="split-btn-row">
-            <a href="index.html" class="btn-outline">MCNC DASHBOARD</a>
+            <a href="Rhythm_AI.html#mcnc-dashboard" class="btn-outline">MCNC DASHBOARD</a>
             <a href="index.html" class="btn-outline">AI TRADING IDEAS</a>
           </div>
         </div>
@@ -1012,7 +1050,7 @@
           <a href="About.html" class="btn-outline" style="width:100%;">OPEN ABOUT PAGE &rarr;</a>
         </div>
             <h3>Philanthropy</h3>
-            <p>Support <strong>The Chief Madothi Children's School &amp; Feeding Fund</strong> and our youth <strong>Soccer Academy</strong>.</p>
+            <p>Support <strong>The Chief Madothi Children's School &amp; Feeding Fund</strong> and our youth <strong>Football Academy</strong>.</p>
           </div>
           <a href="Philanthropy.html" class="btn-outline" style="width:100%;">OPEN PHILANTHROPY &rarr;</a>
         </div>
@@ -1038,7 +1076,7 @@
           <option value="AI Trading Ideas & Strategy Playbooks">Interest: AI Trading Ideas</option>
           <option value="Waitlist: Trading Tools & Indicator Packs">Interest: Trading Tools (Indicators)</option>
           <option value="Waitlist: AI Tools & Agent Bundles">Interest: AI Tools (Agent Packs)</option>
-          <option value="Philanthropy Partner: Chief Madothi Fund & Soccer Academy">Interest: Philanthropy &amp; Fundraising</option>
+          <option value="Philanthropy Partner: Chief Madothi Fund & Football Academy">Interest: Philanthropy &amp; Fundraising</option>
         </select>
         <button type="submit" id="inlineInviteBtn" class="btn-gold" style="padding:14px 22px; font-size:0.8rem;">
           LOCK IN ACCESS

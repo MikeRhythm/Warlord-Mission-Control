@@ -1,24 +1,35 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roxy Algo // Volatility-Adaptive Execution Engine &amp; Early Bird Access</title>
-  <meta name="description" content="Explore The Roxy Algo—volatility-adaptive market structure, regime filtering, live chart captures, and Founding Early Bird access." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Roxy Algo — Scheduled Maintenance &amp; Early Bird List | Rhythm Trading Co.</title>
+  <meta name="description" content="The Roxy Algo by Rhythm Trading Co. — volatility-adaptive market structure and regime filtering, currently undergoing MT4-to-current code modernization. Join the Early Bird List." />
+  <link rel="canonical" href="https://rhythmtradingco.com/Roxy_Algo.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rhythm Trading Co." />
+  <meta property="og:title" content="Roxy Algo — Scheduled Maintenance | Rhythm Trading Co." />
+  <meta property="og:description" content="Volatility-adaptive execution engine undergoing MT4-to-current code modernization. Join the Early Bird List for release updates." />
+  <meta property="og:url" content="https://rhythmtradingco.com/Roxy_Algo.html" />
+  <meta property="og:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Roxy Algo — Scheduled Maintenance | Rhythm Trading Co." />
+  <meta name="twitter:description" content="Volatility-adaptive execution engine undergoing MT4-to-current code modernization. Join the Early Bird List for release updates." />
+  <meta name="twitter:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #07090d;
-      --bg-obsidian: #0d1017;
-      --bg-card: #121620;
+      --bg-void: #080a0c;
+      --bg-panel: #0d1016;
+      --bg-card: #12161e;
+      --wire-border: #1f242d;
       --border-subtle: rgba(218, 165, 32, 0.24);
-      --border-strong: rgba(218, 165, 32, 0.68);
-      --gold-primary: #daa520;
-      --gold-bright: #f5c84c;
-      --gold-dim: #9a7416;
-      --champagne: #c5bd9f;
+      --border-strong: rgba(218, 165, 32, 0.62);
+      --gold: #DAA520;
+      --gold-bright: #ffb800;
+      --champagne: #C5BD9F;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
@@ -32,54 +43,56 @@
     html {
       scroll-behavior: smooth;
       background-color: var(--bg-void);
-      color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(13px, 0.72vw + 4px, 16px);
     }
 
     body {
       background:
-        radial-gradient(circle at 50% -6%, rgba(218, 165, 32, 0.15), transparent 55%),
-        radial-gradient(circle at 18% 38%, rgba(56, 189, 248, 0.05), transparent 45%),
+        radial-gradient(circle at 50% -6%, rgba(56, 189, 248, 0.1), transparent 52%),
+        radial-gradient(circle at 18% 36%, rgba(218, 165, 32, 0.06), transparent 46%),
         var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.64;
       min-height: 100vh;
-      line-height: 1.6;
       overflow-x: hidden;
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* TOP NAVIGATION BAR */
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(7, 9, 13, 0.94);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(8, 10, 12, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--wire-border);
     }
 
     .nav-bar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      height: 84px;
       gap: 16px;
     }
 
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
       text-decoration: none;
       flex-shrink: 0;
     }
 
     .brand-logo-img {
-      height: 42px;
+      height: 80px;
       width: auto;
       display: block;
       object-fit: contain;
@@ -89,14 +102,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
     }
 
     .nav-links > a,
     .nav-dropdown-trigger {
       color: var(--champagne);
       text-decoration: none;
-      font-size: 0.78rem;
+      font-size: clamp(0.76rem, 0.82vw, 0.9rem);
       font-weight: 500;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -117,9 +130,10 @@
     .nav-links > a:hover,
     .nav-links > a.active,
     .nav-dropdown:hover .nav-dropdown-trigger,
-    .nav-dropdown.open .nav-dropdown-trigger {
+    .nav-dropdown.open .nav-dropdown-trigger,
+    .nav-dropdown-trigger.active {
       color: var(--gold-bright);
-      border-bottom-color: var(--gold-primary);
+      border-bottom-color: var(--gold);
     }
 
     .nav-dropdown {
@@ -133,47 +147,39 @@
       position: absolute;
       top: calc(100% + 2px);
       left: 0;
-      min-width: 245px;
-      background: #0d1017;
+      min-width: 280px;
+      background: rgba(13, 16, 22, 0.98);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       padding: 8px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.92);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.92);
       display: none;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       z-index: 80;
     }
 
     .nav-dropdown:hover .nav-dropdown-menu,
-    .nav-dropdown.open .nav-dropdown-menu {
-      display: flex;
-    }
+    .nav-dropdown.open .nav-dropdown-menu { display: flex; }
 
     .nav-dropdown-menu a {
       display: flex;
       flex-direction: column;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 7px;
       text-decoration: none;
       transition: background 0.18s;
     }
 
-    .nav-dropdown-menu a:hover {
-      background: rgba(218, 165, 32, 0.14);
-    }
+    .nav-dropdown-menu a:hover,
+    .nav-dropdown-menu a.current { background: rgba(218, 165, 32, 0.12); }
+    .nav-dropdown-menu a strong { color: var(--text-main); font-size: 0.82rem; font-weight: 600; }
+    .nav-dropdown-menu a.current strong,
+    .nav-dropdown-menu a:hover strong { color: var(--gold-bright); }
+    .nav-dropdown-menu a span { color: var(--text-muted); font-size: 0.71rem; margin-top: 2px; }
 
-    .nav-dropdown-menu a strong {
-      color: var(--gold-bright);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .nav-dropdown-menu a span {
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      margin-top: 2px;
-    }
+    .dropdown-sep { height: 1px; background: var(--wire-border); margin: 4px 8px; }
 
     .nav-actions {
       display: flex;
@@ -182,61 +188,62 @@
       flex-shrink: 0;
     }
 
-    .btn-outline {
-      padding: 9px 15px;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      background: rgba(218, 165, 32, 0.06);
-      color: var(--gold-bright);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-decoration: none;
-      white-space: nowrap;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-    }
-
-    .btn-outline:hover {
-      background: rgba(218, 165, 32, 0.16);
-      box-shadow: 0 0 20px rgba(218, 165, 32, 0.22);
-    }
-
     .btn-gold {
-      padding: 10px 18px;
+      background: linear-gradient(135deg, #f5c84c 0%, var(--gold) 58%, #b8860b 100%);
+      color: #080a0c;
       border: none;
       border-radius: 6px;
-      background: linear-gradient(135deg, #f5c84c 0%, #daa520 55%, #b8860b 100%);
-      color: #07090d;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.76rem;
+      padding: 10px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      cursor: pointer;
       text-decoration: none;
       white-space: nowrap;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 24px rgba(218, 165, 32, 0.28);
-      transition: transform 0.18s, box-shadow 0.18s;
+      transition: transform 0.15s, box-shadow 0.2s;
     }
 
     .btn-gold:hover {
       transform: translateY(-1px);
-      box-shadow: 0 10px 30px rgba(218, 165, 32, 0.42);
+      box-shadow: 0 8px 24px rgba(218, 165, 32, 0.35);
+    }
+
+    .btn-outline {
+      background: rgba(218, 165, 32, 0.06);
+      color: var(--champagne);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 9px 15px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(218, 165, 32, 0.15);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
     }
 
     .mobile-menu-btn {
       display: none;
       background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--gold-bright);
+      border: 1px solid var(--wire-border);
+      color: var(--champagne);
       padding: 7px 11px;
       border-radius: 6px;
       font-family: 'JetBrains Mono', monospace;
@@ -247,10 +254,10 @@
     .mobile-drawer {
       display: none;
       flex-direction: column;
-      background: #0b0e14;
-      border-bottom: 1px solid var(--border-subtle);
+      background: #0b0e13;
+      border-bottom: 1px solid var(--wire-border);
       padding: 14px 24px 20px;
-      gap: 10px;
+      gap: 8px;
     }
     .mobile-drawer.open { display: flex; }
     .mobile-drawer a {
@@ -260,35 +267,37 @@
       padding: 6px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
-    .mobile-drawer a.sub-link {
-      padding-left: 16px;
-      font-size: 0.82rem;
-      color: var(--gold-bright);
+    .mobile-drawer a.sub-link { padding-left: 16px; font-size: 0.82rem; color: var(--text-muted); }
+
+    main.container {
+      padding-top: 52px;
+      padding-bottom: 74px;
     }
 
-    /* PAGE HERO */
-    .page-hero {
-      padding: 54px 0 46px;
+    .hero {
       text-align: center;
+      max-width: 820px;
+      margin: 0 auto 38px;
     }
 
-    .eyebrow {
+    .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(18, 22, 32, 0.9);
-      color: var(--gold-bright);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
-      letter-spacing: 0.14em;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+      color: var(--sky);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 6px 15px;
       margin-bottom: 18px;
     }
 
-    .eyebrow-dot {
+    .status-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
@@ -296,94 +305,92 @@
       box-shadow: 0 0 10px var(--sky);
     }
 
-    .page-hero h1 {
+    h1 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-size: clamp(2rem, 3.8vw, 3rem);
       font-weight: 800;
       line-height: 1.16;
-      max-width: 900px;
-      margin: 0 auto 18px;
-      background: linear-gradient(180deg, #ffffff 0%, #f5c84c 68%, #daa520 100%);
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5c84c 72%, #daa520 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .page-hero p.lead {
-      font-size: 1.04rem;
+    .hero p {
+      font-size: 1rem;
       color: var(--text-muted);
-      max-width: 750px;
-      margin: 0 auto 28px;
+      max-width: 720px;
+      margin: 0 auto;
     }
 
-    .hero-cta-row {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
+    .maintenance-banner {
+      background: rgba(13, 16, 22, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--sky);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 42px;
     }
 
-    /* SECTION HEADERS */
-    .section-head { text-align: center; margin-bottom: 36px; }
-    .section-kicker {
+    .maintenance-kicker {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
-      letter-spacing: 0.16em;
-      color: var(--gold-bright);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--sky);
       text-transform: uppercase;
+      margin-bottom: 6px;
       display: block;
-      margin-bottom: 8px;
     }
-    .section-head h2 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.6rem, 2.9vw, 2.25rem);
-      color: var(--gold-bright);
-      margin-bottom: 10px;
-    }
-    .section-head p { color: var(--text-muted); font-size: 0.94rem; max-width: 680px; margin: 0 auto; }
 
-    /* HOW ROXY ALGO WORKS */
+    .maintenance-banner p {
+      font-size: 0.91rem;
+      color: #e2e8f0;
+      line-height: 1.65;
+    }
+
     .stages-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 22px;
-      margin-bottom: 76px;
+      margin-bottom: 42px;
     }
 
     .stage-card {
-      background: linear-gradient(180deg, rgba(18, 22, 32, 0.96) 0%, rgba(11, 14, 20, 0.99) 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 28px;
-      transition: border-color 0.2s, transform 0.2s;
+      background: rgba(18, 22, 30, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--wire-border);
+      border-radius: 12px;
+      padding: 26px 24px;
     }
 
-    .stage-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-
-    .stage-num {
+    .stage-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      color: var(--gold-primary);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
       text-transform: uppercase;
       display: block;
       margin-bottom: 8px;
     }
 
-    .stage-card h3 {
+    .stage-card h2 {
       font-family: 'Cinzel', serif;
-      font-size: 1.24rem;
+      font-size: 1.12rem;
       color: #ffffff;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .stage-card p {
-      font-size: 0.89rem;
+      font-size: 0.87rem;
       color: var(--text-muted);
-      line-height: 1.66;
+      line-height: 1.64;
     }
+
+    .stage-card a { color: var(--gold-bright); text-decoration: none; border-bottom: 1px solid var(--border-subtle); }
+    .stage-card a:hover { border-bottom-color: var(--gold-bright); }
 
     .line-swatch-bar {
       display: flex;
@@ -397,200 +404,128 @@
       font-size: 0.68rem;
       padding: 4px 10px;
       border-radius: 999px;
-      background: #07090d;
+      background: #080a0c;
       border: 1px solid rgba(255, 255, 255, 0.12);
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      color: var(--champagne);
     }
 
-    /* SCREENSHOT GALLERY (READY FOR MIKE'S CAPTURES) */
-    .gallery-section {
-      margin-bottom: 80px;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .gallery-card {
-      background: #0b0e14;
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .shot-slot {
-      position: relative;
-      background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.08), #07090d 75%);
-      border: 1px dashed rgba(218, 165, 32, 0.45);
-      border-radius: 10px;
-      min-height: 210px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .shot-slot img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      display: block;
-      cursor: zoom-in;
-    }
-
-    .slot-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--gold-bright);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .slot-desc {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      line-height: 1.5;
-    }
-
-    .gallery-card h4 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.05rem;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .gallery-card p {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* FOUNDING EARLY BIRD SPECIAL */
-    .early-bird-box {
-      background: linear-gradient(180deg, rgba(22, 27, 38, 0.97) 0%, rgba(10, 13, 20, 0.99) 100%);
-      border: 1.5px solid var(--gold-primary);
-      border-radius: 16px;
-      padding: 40px 36px;
-      margin-bottom: 84px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88), 0 0 40px rgba(218, 165, 32, 0.15);
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .eb-pill {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #07090d;
-      background: linear-gradient(135deg, #f5c84c 0%, #daa520 100%);
-      padding: 4px 12px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .early-bird-box h2 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.55rem, 2.7vw, 2.15rem);
-      color: #ffffff;
-      margin-bottom: 12px;
-    }
-
-    .early-bird-box p {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-      line-height: 1.66;
-      margin-bottom: 18px;
-    }
-
-    .eb-perks {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-    }
-
-    .check-gold { color: var(--gold-bright); font-weight: 700; margin-right: 8px; }
-
-    .eb-form-panel {
-      background: #07090d;
-      border: 1px solid var(--border-strong);
+    .visual-status-card {
+      background: var(--bg-panel);
+      border: 1px dashed var(--wire-border);
       border-radius: 12px;
-      padding: 26px;
+      padding: 32px 28px;
+      text-align: center;
+      margin-bottom: 46px;
     }
 
-    .eb-form-panel h3 {
+    .visual-status-card h3 {
       font-family: 'Cinzel', serif;
-      font-size: 1.18rem;
-      color: var(--gold-bright);
+      font-size: 1.08rem;
+      color: var(--champagne);
       margin-bottom: 8px;
     }
 
-    .field-group { margin-bottom: 14px; }
-    .field-group label {
+    .visual-status-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .early-bird-card {
+      background: rgba(13, 16, 22, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 34px 30px;
+      margin-bottom: 36px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+    }
+
+    .early-bird-card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+      color: var(--gold-bright);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .early-bird-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    .form-grid { max-width: 640px; margin: 0 auto; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
       display: block;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
-      color: var(--text-muted);
+      color: var(--champagne);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 5px;
     }
-    .field-group input {
+    .field input {
       width: 100%;
       padding: 11px 13px;
-      background: #0d1017;
-      border: 1px solid rgba(218, 165, 32, 0.35);
+      background: #080a0c;
+      border: 1px solid var(--wire-border);
       border-radius: 6px;
-      color: #fff;
-      font-size: 0.88rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.89rem;
       outline: none;
+      transition: border-color 0.2s;
     }
-    .field-group input:focus { border-color: var(--gold-bright); }
+    .field input:focus { border-color: var(--gold-bright); }
 
-    /* LIGHTBOX */
-    #mcnc-lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 6, 10, 0.94);
-      backdrop-filter: blur(10px);
-      z-index: 10000;
-      display: none;
+    .status-msg {
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-align: center;
+      min-height: 20px;
+      color: var(--emerald);
+    }
+
+    .mcnc-strip {
+      background: rgba(18, 22, 30, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 22px 26px;
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 28px;
-      cursor: zoom-out;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
     }
-    #mcnc-lightbox.open { display: flex; }
-    #mcnc-lightbox img {
-      max-width: 95vw;
-      max-height: 92vh;
-      border: 1.5px solid var(--gold-primary);
-      border-radius: 10px;
+    .mcnc-strip strong {
+      display: block;
+      color: var(--gold-bright);
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      margin-bottom: 3px;
     }
+    .mcnc-strip span { font-size: 0.86rem; color: var(--text-muted); }
 
-    /* FOOTER */
     footer {
-      border-top: 1px solid var(--border-subtle);
-      background: rgba(7, 9, 13, 0.95);
-      padding: 44px 0 48px;
+      border-top: 1px solid var(--wire-border);
+      background: rgba(8, 10, 12, 0.96);
+      padding: 40px 0 44px;
       font-size: 0.82rem;
       color: var(--text-muted);
     }
@@ -599,7 +534,7 @@
       grid-template-columns: 1.2fr 1.8fr;
       gap: 32px;
       align-items: start;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .footer-brand strong {
       font-family: 'Cinzel', serif;
@@ -609,14 +544,15 @@
       margin-bottom: 8px;
     }
     .footer-brand a {
-      color: var(--gold-bright);
+      color: var(--champagne);
       text-decoration: none;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
+    .footer-brand a:hover { color: var(--gold-bright); }
     .risk-box {
-      background: rgba(18, 22, 32, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(18, 22, 30, 0.85);
+      border: 1px solid var(--wire-border);
       border-radius: 8px;
       padding: 14px 18px;
       font-size: 0.75rem;
@@ -626,7 +562,7 @@
     .risk-box strong { color: var(--champagne); }
     .footer-bottom {
       border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding-top: 18px;
+      padding-top: 16px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -640,143 +576,79 @@
       .nav-links { display: none; }
       .mobile-menu-btn { display: inline-block; }
     }
-    @media (max-width: 920px) {
-      .stages-grid, .gallery-grid, .early-bird-box, .footer-grid { grid-template-columns: 1fr; }
-    }
-
-    /* HIGH-FINANCE x AFRICAN GEOMETRIC DIVIDERS & GENEROUS BREATHING ROOM */
-    .afro-finance-divider {
-      max-width: 820px;
-      margin: 64px auto;
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.92;
-    }
-    main > section {
-      margin-bottom: 44px;
-    }
-    .section-head {
-      margin-bottom: 44px !important;
-    }
-    .section-head h2 {
-      margin-bottom: 14px !important;
-      letter-spacing: 0.04em;
-    }
-    .pillars-grid, .strategies-grid, .economics-grid, .stations-grid, .pricing-grid, .stages-grid, .gallery-grid, .packs-grid, .support-grid {
-      gap: 28px !important;
-    }
-    .pillar-card, .strategy-card, .econ-card, .tier-card, .stage-card, .pack-card, .support-card {
-      padding: 32px 28px !important;
-      gap: 20px !important;
-    }
-    .pillar-card h3, .strategy-card h3, .econ-card h3, .stage-card h3, .pack-card h3 {
-      margin-bottom: 12px !important;
-    }
-
-    /* FLOATING TOP / PREV SECTION / NEXT SECTION / BOTTOM DOCK */
-    .page-flow-dock {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 95;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: rgba(10, 13, 20, 0.94);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(218, 165, 32, 0.55);
-      border-radius: 12px;
-      padding: 8px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88);
-    }
-    .flow-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 7px;
-      border: 1px solid rgba(218, 165, 32, 0.28);
-      background: rgba(18, 22, 32, 0.92);
-      color: #f5c84c;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.18s, border-color 0.18s, transform 0.15s;
-    }
-    .flow-btn:hover {
-      background: rgba(218, 165, 32, 0.2);
-      border-color: #f5c84c;
-      transform: translateY(-1px);
+    @media (max-width: 860px) {
+      .stages-grid, .footer-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .page-flow-dock {
-        right: 12px;
-        bottom: 12px;
-        flex-direction: row;
-        padding: 6px;
-        gap: 5px;
-      }
-      .flow-btn {
-        padding: 7px 9px;
-        font-size: 0.64rem;
-      }
-    }
-    .flow-btn:disabled {
-      opacity: 0.28;
-      cursor: default;
-      pointer-events: none;
-      border-color: rgba(218, 165, 32, 0.14);
-      transform: none;
+      .form-row { grid-template-columns: 1fr; }
+      .nav-actions .hide-mobile { display: none; }
     }
   </style>
-  <link rel="canonical" href="https://rhythmtradingco.com/Roxy_Algo.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Rhythm Trading Co." />
-  <meta property="og:title" content="Roxy Algo // Volatility-Adaptive Execution Engine &amp; Early Bird Access" />
-  <meta property="og:description" content="Explore The Roxy Algo—volatility-adaptive market structure, regime filtering, live chart captures, and Founding Early Bird access." />
-  <meta property="og:url" content="https://rhythmtradingco.com/Roxy_Algo.html" />
-  <meta property="og:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Roxy Algo // Volatility-Adaptive Execution Engine &amp; Early Bird Access" />
-  <meta name="twitter:description" content="Explore The Roxy Algo—volatility-adaptive market structure, regime filtering, live chart captures, and Founding Early Bird access." />
-  <meta name="twitter:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
+  <style id="rtc-header-fit">
+    header {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      gap: 10px !important;
+    }
+    header nav {
+      gap: 8px !important;
+    }
+    header nav a,
+    header nav button {
+      font-size: 12px !important;
+      padding-left: 3px !important;
+      padding-right: 3px !important;
+      letter-spacing: 0px !important;
+      white-space: nowrap !important;
+    }
+    header img {
+      max-height: 38px !important;
+      width: auto !important;
+    }
+    header a[class*="btn"],
+    header button[class*="btn"],
+    header a[href*="donate" i],
+    header a[href*="support" i] {
+      padding: 8px 12px !important;
+      font-size: 11px !important;
+      letter-spacing: 0.4px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+  </style>
 </head>
 <body>
-
   <header>
-    <div class="container nav-bar">
+    <div class="nav-bar">
       <a href="index.html" class="brand-wrap">
         <img src="assets/brand/Rhythm_Logo1_Trans.png" alt="Rhythm Trading Co." class="brand-logo-img" />
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
-        <a href="Overview.html">Overview</a>
-      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
-        <a href="Roxy_Algo.html" class="active">Roxy Algo</a>
+        <a href="Rhythm_AI.html#mcnc-dashboard">MCNC Dashboard</a>
 
-        <div class="nav-dropdown" id="rhythmAiDropdown">
-          <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
-            Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
+        <div class="nav-dropdown" id="projectsDropdown">
+          <button type="button" class="nav-dropdown-trigger active" onclick="toggleDropdown(event, 'projectsDropdown')">
+            Projects <span style="font-size:0.65rem;">&#9662;</span>
           </button>
           <div class="nav-dropdown-menu">
-            <a href="Rhythm_AI.html">
-              <strong>The MCNC Dashboard</strong>
-              <span>14-Station AI Command Center &amp; Plans</span>
+            <a href="Overview.html">
+              <strong>Company Overview</strong>
+              <span>Portfolio map &amp; standalone divisions</span>
             </a>
-            <a href="Rhythm_AI.html">
-              <strong>AI Trading Ideas</strong>
-              <span>Curated AI Strategies &amp; Playbooks</span>
+            <div class="dropdown-sep"></div>
+            <a href="Rhythm_Trading_Platform.html">
+              <strong>Rhythm Trading Platform</strong>
+              <span>Scheduled Maintenance &mdash; MT4 Modernization</span>
             </a>
-            <a href="Rhythm_AI.html">
-              <strong>Sports Betting Analytics</strong>
-              <span>Matched Betting &amp; Price-Discovery Logic</span>
+            <a href="Roxy_Algo.html" class="current">
+              <strong>Roxy Algo</strong>
+              <span>Scheduled Maintenance &mdash; MT4 Modernization</span>
+            </a>
+            <a href="Forex_Forecaster.html">
+              <strong>Forex Forecaster</strong>
+              <span>Standalone &mdash; Scheduled Maintenance</span>
             </a>
           </div>
         </div>
@@ -787,172 +659,102 @@
       </nav>
 
       <div class="nav-actions">
-        
+        <a href="index.html#early-bird" class="btn-gold hide-mobile">7-DAY FREE PASS</a>
+        <a href="portal.html" class="btn-outline hide-mobile">MEMBER SIGN IN &rarr;</a>
         <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()">MENU &#9776;</button>
       </div>
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
-      <a href="index.html">Home</a>
-      <a href="Overview.html">Overview</a>
-      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
-      <a href="Roxy_Algo.html">Roxy Algo</a>
-      <a href="Rhythm_AI.html">Rhythm AI (All)</a>
-      <a href="Rhythm_AI.html" class="sub-link">&rarr; The MCNC Dashboard</a>
-      <a href="Rhythm_AI.html" class="sub-link">&rarr; AI Trading Ideas</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard">MCNC Dashboard</a>
+      <a href="Overview.html" class="sub-link">&rarr; Company Overview</a>
+      <a href="Rhythm_Trading_Platform.html" class="sub-link">&rarr; Rhythm Trading Platform (Maintenance)</a>
+      <a href="Roxy_Algo.html" class="sub-link" style="color:var(--gold-bright);">&rarr; Roxy Algo (Maintenance)</a>
+      <a href="Forex_Forecaster.html" class="sub-link">&rarr; Forex Forecaster (Maintenance)</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
+      <a href="portal.html" style="color:var(--champagne);">Member Sign In &rarr;</a>
     </div>
   </header>
 
   <main class="container">
-    <section class="page-hero">
-      <div>
-        <span class="eyebrow"><span class="eyebrow-dot"></span> VOLATILITY-ADAPTIVE EXECUTION // REGIME FILTERING</span>
-      </div>
+    <section class="hero">
+      <div class="status-badge"><span class="status-dot"></span> SCHEDULED MAINTENANCE // MT4 MODERNIZATION</div>
       <h1>The Roxy Algo</h1>
-      <p class="lead">
-        Built to thrive where static systems stall—The Roxy Algo adapts dynamically to shifting session volatility, filters sideways consolidation chop, and synchronizes cleanly with the Rhythm Trading Platform.
+      <p>Volatility-adaptive market structure and regime filtering &mdash; designed to adapt to shifting session volatility, bypass sideways chop, and pair cleanly with the Rhythm Trading Platform.</p>
+    </section>
+
+    <div class="maintenance-banner" role="note">
+      <span class="maintenance-kicker">Scheduled Maintenance &mdash; Modernization in Progress</span>
+      <p>
+        This system is currently undergoing maintenance as we convert our legacy MetaTrader 4 codebase to updated, current-generation architecture. Below is a concise overview of how the engine is structured. Join the <strong>Early Bird List</strong> below to receive release updates when maintenance concludes.
       </p>
-      <div class="hero-cta-row">
-        <a href="#roxy-mechanics" class="btn-outline" style="padding:12px 22px; font-size:0.76rem;">EXPLORE ROXY MECHANICS</a>
+    </div>
+
+    <section class="stages-grid" aria-label="How The Roxy Algo Works">
+      <div class="stage-card">
+        <span class="stage-tag">01 // ADAPTIVE VOLATILITY</span>
+        <h2>Dynamic Adaptation to Market Pace</h2>
+        <p>Static parameters often stall when liquidity shifts between Asian range, London open, and New York overlap. The Roxy Algo measures real-time volatility expansion to scale entry sensitivity and stop structure proportionally.</p>
+      </div>
+
+      <div class="stage-card">
+        <span class="stage-tag">02 // REGIME GATING</span>
+        <h2>Bypassing Sideways Ranges</h2>
+        <p>Drawdowns typically build when trend-following models keep firing inside tight, directionless ranges. Roxy applies regime gating so low-energy chop is skipped until directional structure re-asserts.</p>
+      </div>
+
+      <div class="stage-card">
+        <span class="stage-tag">03 // 30-PAIR BASKET</span>
+        <h2>Predetermined 30-Pair Portfolio</h2>
+        <p>Monitors a fixed, predetermined basket of 30 currency pairs simultaneously, placing small orders and balancing exposure across the entire portfolio in real time.</p>
+      </div>
+
+      <div class="stage-card">
+        <span class="stage-tag">04 // DYNAMIC OFFSETTING</span>
+        <h2>Standalone Portfolio Balancing Engine</h2>
+        <p>Runs as a fully standalone system. It continuously cross-references weakening positions against strong incoming setups, canceling them out to lock in small profit margins while keeping the 30-pair basket balanced.</p>
       </div>
     </section>
 
-    <!-- HOW THE ROXY ALGO WORKS -->
-    <section id="roxy-mechanics">
-      <div class="section-head">
-        <h2>HOW THE ROXY ALGO WORKS</h2>
-        <p>Designed around real-time volatility regime detection so trade timing adjusts automatically when markets transition from compression to expansion.</p>
-      </div>
-
-      <div class="stages-grid">
-        <div class="stage-card">
-          <h3>Dynamic Adaptation to Market Pace</h3>
-          <p>
-            Static parameters break when liquidity shifts between Asian range, London open, and New York overlap. The Roxy Algo continuously measures real-time volatility expansion to scale entry sensitivity and stop structure proportionally.
-          </p>
-        </div>
-
-        <div class="stage-card">
-          <h3>Preserving Capital in Sideways Ranges</h3>
-          <p>
-            Most drawdowns happen when trend-following models keep firing inside tight, directionless ranges. Roxy enforces strict regime gating so low-energy chop is bypassed until directional structure re-asserts.
-          </p>
-        </div>
-
-        <div class="stage-card">
-          <h3>Zero Visual Clutter on MetaTrader</h3>
-          <p>
-            Built to the exact same visual discipline as the Rhythm Trading Platform—rendering crisp, solid structural lines on chart with zero repainting histograms or distracting cloud overlays.
-          </p>
-          <div class="line-swatch-bar">
-            <span class="swatch-pill"><span style="width:10px;height:10px;border-radius:50%;background:#1e90ff;display:inline-block;"></span> DodgerBlue Regime</span>
-            <span class="swatch-pill"><span style="width:10px;height:10px;border-radius:50%;background:#ff4500;display:inline-block;"></span> OrangeRed Trigger</span>
-            <span class="swatch-pill"><span style="width:10px;height:10px;border-radius:50%;background:#daa520;display:inline-block;"></span> Goldenrod Guard</span>
-          </div>
-        </div>
-
-        <div class="stage-card">
-          <h3>Built to Pair With Rhythm Trading Platform</h3>
-          <p>
-            Deploy The Roxy Algo independently on your preferred FX pairs or run it alongside the <a href="Overview.html">Overview</a>
-      <a href="Rhythm_Trading_Platform.html" style="color:var(--gold-bright);">Rhythm Trading Platform</a> for dual confirmation across higher-timeframe bias and intraday volatility triggers.
-          </p>
-        </div>
-      </div>
+    <section class="visual-status-card" aria-label="Chart Captures Status">
+      <h3>Updated Interface Screenshots Coming Soon</h3>
+      <p>Verified chart captures and volatility-regime walkthroughs for the modernized Roxy Algo will be published here once the current MT4 migration phase concludes.</p>
     </section>
 
-    <!-- SCREENSHOT SHOWCASE (READY FOR MIKE'S CAPTURES) -->
-    <section class="gallery-section" aria-label="Roxy Algo Chart Captures">
-      <div class="section-head">
-        <h2>LIVE REGIME &amp; EXECUTION PREVIEWS</h2>
-        <p>Verified chart captures and volatility-regime walkthroughs are published directly into the slots below as each release stage is locked.</p>
-      </div>
+    <section class="early-bird-card" id="early-bird">
+      <h2>Join the Early Bird List</h2>
+      <p class="early-bird-sub">No payment is required today. Leave your details to receive release updates and Early Bird details when maintenance wraps up.</p>
 
-      <div class="gallery-grid">
-        <div class="gallery-card">
-          <div class="shot-slot" id="slot-roxy-1">
-            <img src="assets/Roxy_Algo/Roxy_Overview_01.png" alt="Roxy Algo Overview" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div style="display:none;">
-              <div class="slot-desc">Drop <code>Roxy_Overview_01.png</code> into <code>assets/</code> to display Roxy&rsquo;s volatility envelope and directional lines.</div>
-            </div>
-          </div>
-          <div>
-            <h4>Session Volatility Envelope</h4>
-            <p>Visualizing how Roxy expands and contracts trigger thresholds across active London and New York sessions.</p>
-          </div>
-        </div>
-
-        <div class="gallery-card">
-          <div class="shot-slot" id="slot-roxy-2">
-            <img src="assets/Roxy_Algo/Roxy_Volatility_02.png" alt="Roxy Algo Chop Filter" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div style="display:none;">
-              <div class="slot-desc">Drop <code>Roxy_Volatility_02.png</code> into <code>assets/</code> to display sideways range filtering in action.</div>
-            </div>
-          </div>
-          <div>
-            <h4>Sideways Consolidation Filter</h4>
-            <p>Holding fire during low-volume range compression until clean directional expansion confirms.</p>
-          </div>
-        </div>
-
-        <div class="gallery-card">
-          <div class="shot-slot" id="slot-roxy-3">
-            <img src="assets/Roxy_Algo/Roxy_Execution_03.png" alt="Roxy Algo Trade Execution" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div style="display:none;">
-              <div class="slot-desc">Drop <code>Roxy_Execution_03.png</code> into <code>assets/</code> to display entry confirmation and trailing protection.</div>
-            </div>
-          </div>
-          <div>
-            <h4>Precision Entry &amp; Adaptive Protection</h4>
-            <p>Structured entry execution paired with volatility-scaled stop and exit management.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOUNDING EARLY BIRD SPECIAL -->
-    <section id="early-bird" class="early-bird-box">
-      <div>
-        <h2>Interested in Early Access to The Roxy Algo?</h2>
-        <p>
-          Now that we have explained how Roxy adapts to shifting volatility regimes, we are taking initial early-bird orders and onboarding requests for traders who want early access. Leave your details below if you are interested—no upfront payment is required today, and Mike T&rsquo;s desk will follow up with next steps.
-        </p>
-        <ul class="eb-perks">
-          <li><span class="check-gold">&#10003;</span> Founding Early Bird Rate locked permanently before public release</li>
-          <li><span class="check-gold">&#10003;</span> Priority parameter guide &amp; session configuration notes from Mike T</li>
-          <li><span class="check-gold">&#10003;</span> Eligible for Dual-Engine Bundle with <a href="Overview.html">Overview</a>
-      <a href="Rhythm_Trading_Platform.html" style="color:var(--gold-bright);">Rhythm Trading Platform</a></li>
-          <li><span class="check-gold">&#10003;</span> Zero upfront payment required today to reserve your Early Bird allocation</li>
-        </ul>
-      </div>
-
-      <div class="eb-form-panel">
-        <h3>Register Roxy Algo Early Bird Interest</h3>
-        <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:16px;">
-          Leave your name, email, and preferred pairs or sessions below if you would like to place an early-bird order or request onboarding details.
-        </p>
-        <form id="roxyEbForm" onsubmit="submitRoxyEarlyBird(event)">
-          <div class="field-group">
+      <form id="roxyEbForm" class="form-grid" onsubmit="submitRoxyEarlyBird(event)">
+        <div class="form-row">
+          <div class="field">
             <label for="roxyName">Your Name</label>
             <input type="text" id="roxyName" required placeholder="e.g. Claire Botha" />
           </div>
-          <div class="field-group">
+          <div class="field">
             <label for="roxyEmail">Email Address</label>
             <input type="email" id="roxyEmail" required placeholder="claire@domain.com" />
           </div>
-          <div class="field-group">
-            <label for="roxyPairs">Preferred Pairs / Sessions</label>
-            <input type="text" id="roxyPairs" placeholder="e.g. EURUSD, GBPUSD, XAUUSD, London/NY..." />
-          </div>
-          <button type="submit" id="roxySubmitBtn" class="btn-gold" style="width:100%; padding:13px;">
-            SUBMIT EARLY BIRD INTEREST &rarr;
-          </button>
-          <div id="roxyStatus" style="margin-top:12px; font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--emerald); min-height:20px;"></div>
-        </form>
+        </div>
+        <div class="field">
+          <label for="roxyPairs">Preferred Pairs / Sessions</label>
+          <input type="text" id="roxyPairs" placeholder="e.g. EURUSD, GBPUSD, XAUUSD, London/NY..." />
+        </div>
+        <button type="submit" id="roxySubmitBtn" class="btn-gold" style="width:100%; padding:13px;">
+          JOIN THE EARLY BIRD LIST &rarr;
+        </button>
+        <div id="roxyStatus" class="status-msg"></div>
+      </form>
+    </section>
+
+    <section class="mcnc-strip">
+      <div>
+        <strong>Looking for What Is Live Right Now?</strong>
+        <span>Explore <strong>The MCNC Dashboard</strong> &mdash; our flagship 14-station AI command center with a 7-Day Free Read-Only Pass.</span>
       </div>
+      <a href="Rhythm_AI.html#mcnc-dashboard" class="btn-outline">OPEN MCNC DASHBOARD &rarr;</a>
     </section>
   </main>
 
@@ -962,9 +764,11 @@
         <div class="footer-brand">
           <strong>Rhythm Trading Co. // The Roxy Algo</strong>
           <p style="margin-bottom:10px; line-height:1.6;">
-            Algorithmic trading systems, Rhythm AI, modular tools, and the Chief Madothi Children's School &amp; Feeding Fund.
+            Home of <strong>The MCNC Dashboard</strong>, our algorithmic trading systems (under maintenance modernization), modular Trading / AI Tools, and <strong>The Chief Madothi Children&rsquo;s School &amp; Feeding Fund</strong> &amp; <strong>Becks Football Academy</strong>.
           </p>
           <a href="mailto:support@rhythmtradingco.com">support@rhythmtradingco.com</a>
+          &nbsp;&middot;&nbsp;
+          <a href="portal.html">Member Portal</a>
         </div>
         <div class="risk-box">
           <strong>Trading &amp; Software Risk Disclosure:</strong> Trading foreign exchange (Forex), options, CFDs, and financial derivatives carries a high level of risk and may not be suitable for all investors. Past performance of any algorithmic system, indicator, or quantitative model is not indicative of future results. Nothing on rhythmtradingco.com constitutes personalized financial advice or a guarantee of profit. Operators remain solely responsible for their trading decisions, broker accounts, and risk management.
@@ -977,13 +781,9 @@
     </div>
   </footer>
 
-  <div id="mcnc-lightbox" onclick="this.classList.remove('open')">
-    <img id="mcnc-lightbox-img" src="" alt="Expanded Roxy Algo Capture" />
-  </div>
-
   <script>
     const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-      ? ''
+      ? (window.location.port === '8081' ? '' : 'http://127.0.0.1:8081')
       : 'https://api.rhythmtradingco.com';
 
     function toggleDropdown(e, targetId) {
@@ -1003,21 +803,6 @@
       if (drawer) drawer.classList.toggle('open');
     }
 
-    (function initLightbox() {
-      const lightbox = document.getElementById('mcnc-lightbox');
-      const lightboxImg = document.getElementById('mcnc-lightbox-img');
-      document.querySelectorAll('.shot-slot img').forEach((img) => {
-        img.addEventListener('click', () => {
-          if (img.style.display === 'none') return;
-          lightboxImg.src = img.src;
-          lightbox.classList.add('open');
-        });
-      });
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') lightbox.classList.remove('open');
-      });
-    })();
-
     async function submitRoxyEarlyBird(e) {
       e.preventDefault();
       const nameEl = document.getElementById('roxyName');
@@ -1026,9 +811,11 @@
       const btn = document.getElementById('roxySubmitBtn');
       const statusEl = document.getElementById('roxyStatus');
 
-      const origText = btn.textContent;
+      const origText = btn.innerHTML;
       btn.disabled = true;
-      btn.textContent = 'RESERVING SPOT...';
+      btn.textContent = 'JOINING LIST...';
+      statusEl.style.color = '#94a3b8';
+      statusEl.textContent = 'Logging your Early Bird registration...';
 
       const pairsNote = pairsEl.value.trim() ? ` (${pairsEl.value.trim()})` : '';
       try {
@@ -1044,123 +831,20 @@
         const data = await res.json();
         if (data && data.success) {
           statusEl.style.color = '#10b981';
-          statusEl.textContent = data.message;
+          statusEl.textContent = data.message || 'You are on the Roxy Algo Early Bird List.';
           nameEl.value = '';
           emailEl.value = '';
           pairsEl.value = '';
         } else {
           statusEl.style.color = '#ef4444';
-          statusEl.textContent = (data && data.error) || 'Unable to submit reservation right now.';
+          statusEl.textContent = (data && data.error) || 'Unable to submit right now. Please email support@rhythmtradingco.com.';
         }
       } catch (err) {
         statusEl.style.color = '#ef4444';
-        statusEl.textContent = 'Connection error — please ensure api.rhythmtradingco.com is reachable or email support@rhythmtradingco.com.';
+        statusEl.textContent = 'Connection error — please email support@rhythmtradingco.com directly.';
       } finally {
         btn.disabled = false;
-        btn.textContent = origText;
-      }
-    }
-  </script>
-
-  <!-- FLOATING SECTION & TOP/BOTTOM NAVIGATOR -->
-  <nav class="page-flow-dock" aria-label="Page Section Navigator">
-    <button type="button" class="flow-btn" id="flowBtnTop" onclick="flowGoTop()" title="Jump to Top of Page">&#9650; TOP</button>
-    <button type="button" class="flow-btn" id="flowBtnPrev" onclick="flowStepSection(-1)" title="Previous Section">&#8593; PREV</button>
-    <button type="button" class="flow-btn" id="flowBtnNext" onclick="flowStepSection(1)" title="Next Section">&#8595; NEXT</button>
-    <button type="button" class="flow-btn" id="flowBtnEnd" onclick="flowGoBottom()" title="Jump to Bottom of Page">&#9660; END</button>
-  </nav>
-
-  <script>
-    function updateFlowDockState() {
-      const btnTop  = document.getElementById('flowBtnTop');
-      const btnPrev = document.getElementById('flowBtnPrev');
-      const btnNext = document.getElementById('flowBtnNext');
-      const btnEnd  = document.getElementById('flowBtnEnd');
-      if (!btnTop || !btnPrev || !btnNext || !btnEnd) return;
-
-      const scrollY   = window.scrollY || window.pageYOffset || 0;
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-      const atTop    = scrollY <= 24;
-      const atBottom = maxScroll <= 24 || scrollY >= (maxScroll - 24);
-
-      btnTop.disabled  = atTop;
-      btnPrev.disabled = atTop;
-      btnNext.disabled = atBottom;
-      btnEnd.disabled  = atBottom;
-    }
-
-    (function enforceTopOnLoad() {
-      if ('scrollRestoration' in history) {
-        history.scrollRestoration = 'manual';
-      }
-      if (window.location.hash) {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-      window.scrollTo(0, 0);
-      updateFlowDockState();
-      window.addEventListener('load', () => {
-        window.scrollTo(0, 0);
-        updateFlowDockState();
-      });
-      window.addEventListener('pageshow', () => {
-        window.scrollTo(0, 0);
-        updateFlowDockState();
-      });
-      window.addEventListener('scroll', updateFlowDockState, { passive: true });
-      window.addEventListener('resize', updateFlowDockState, { passive: true });
-    })();
-
-    function flowGoTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function flowGoBottom() {
-      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-    }
-
-    function flowGetTargets() {
-      const nodes = Array.from(document.querySelectorAll('main > section, main section[id]'));
-      const seen = new Set();
-      return nodes.filter((el) => {
-        if (seen.has(el) || el.offsetParent === null) return false;
-        seen.add(el);
-        return true;
-      });
-    }
-
-    function flowStepSection(direction) {
-      const sections = flowGetTargets();
-      if (!sections.length) {
-        direction > 0 ? flowGoBottom() : flowGoTop();
-        return;
-      }
-      const headerOffset = 92;
-      const currentY = window.scrollY + headerOffset;
-
-      if (direction > 0) {
-        const next = sections.find((sec) => {
-          const top = sec.getBoundingClientRect().top + window.scrollY;
-          return top > currentY + 18;
-        });
-        if (next) {
-          const targetTop = Math.max(0, next.getBoundingClientRect().top + window.scrollY - headerOffset);
-          window.scrollTo({ top: targetTop, behavior: 'smooth' });
-        } else {
-          flowGoBottom();
-        }
-      } else {
-        const prevList = sections.filter((sec) => {
-          const top = sec.getBoundingClientRect().top + window.scrollY;
-          return top < currentY - 24;
-        });
-        const prev = prevList.length ? prevList[prevList.length - 1] : null;
-        if (prev) {
-          const targetTop = Math.max(0, prev.getBoundingClientRect().top + window.scrollY - headerOffset);
-          window.scrollTo({ top: targetTop, behavior: 'smooth' });
-        } else {
-          flowGoTop();
-        }
+        btn.innerHTML = origText;
       }
     }
   </script>

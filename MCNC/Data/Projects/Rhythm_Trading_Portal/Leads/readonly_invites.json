@@ -1,5 +1,15 @@
 [
   {
+    "id": "LEAD-1797585402345",
+    "timestamp": "2026-12-18T09:16:42.345Z",
+    "category": "QUANT_WAITLIST",
+    "name": "Mike",
+    "email": "miketantoon@gmail.com",
+    "useCase": "MCNC Dashboard, Rhythm Options",
+    "status": "PENDING_QUANT_WAITLIST",
+    "emailSent": true
+  },
+  {
     "id": "LEAD-1797358733215",
     "timestamp": "2026-12-15T18:18:53.215Z",
     "category": "MCNC_READONLY",

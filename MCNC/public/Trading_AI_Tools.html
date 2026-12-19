@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -66,7 +66,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      height: 84px;
       gap: 16px;
     }
 
@@ -79,7 +79,7 @@
     }
 
     .brand-logo-img {
-      height: 42px;
+      height: 80px;
       width: auto;
       display: block;
       object-fit: contain;
@@ -718,6 +718,38 @@
   <meta name="twitter:title" content="Trading / AI Tools // Modular MT4/MT5 Indicator Packs &amp; AI Agent Bundles" />
   <meta name="twitter:description" content="Explore Trading Tools (MT4/MT5 Indicator Packs) and AI Tools (Pre-Built AI Agent & Automation Bundles) from Rhythm Trading Co." />
   <meta name="twitter:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
+  <style id="rtc-header-fit">
+    header {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      gap: 10px !important;
+    }
+    header nav {
+      gap: 8px !important;
+    }
+    header nav a,
+    header nav button {
+      font-size: 12px !important;
+      padding-left: 3px !important;
+      padding-right: 3px !important;
+      letter-spacing: 0px !important;
+      white-space: nowrap !important;
+    }
+    header img {
+      max-height: 38px !important;
+      width: auto !important;
+    }
+    header a[class*="btn"],
+    header button[class*="btn"],
+    header a[href*="donate" i],
+    header a[href*="support" i] {
+      padding: 8px 12px !important;
+      font-size: 11px !important;
+      letter-spacing: 0.4px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -730,8 +762,10 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
         <a href="Overview.html">Overview</a>
-      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
         <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
 
         <div class="nav-dropdown" id="rhythmAiDropdown">
           <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
@@ -745,10 +779,6 @@
             <a href="index.html">
               <strong>AI Trading Ideas</strong>
               <span>Curated AI Strategies &amp; Playbooks</span>
-            </a>
-            <a href="index.html">
-              <strong>Sports Betting Analytics</strong>
-              <span>Matched Betting &amp; Price-Discovery Logic</span>
             </a>
           </div>
         </div>
@@ -766,10 +796,12 @@
     <div id="mobileDrawer" class="mobile-drawer">
       <a href="index.html">Home</a>
       <a href="Overview.html">Overview</a>
-      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
-      <a href="index.html">Rhythm AI (All)</a>
-      <a href="index.html" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
+      <a href="Rhythm_AI.html">Rhythm AI (All)</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
       <a href="index.html" class="sub-link">&rarr; AI Trading Ideas</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
@@ -801,7 +833,7 @@
         <div>
           <h2>Trading Tools</h2>
         </div>
-        <p>Built to Rhythm Trading visual discipline—solid DodgerBlue, OrangeRed, and Goldenrod chart lines with zero histogram clutter or repainting noise.</p>
+        <p>Clean, practical tools engineered for clarity and fast execution without unnecessary chart noise.</p>
       </div>
 
       <div class="packs-grid">

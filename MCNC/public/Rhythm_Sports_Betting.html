@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -581,6 +581,38 @@
       .nav-actions .hide-mobile { display: none; }
     }
   </style>
+  <style id="rtc-header-fit">
+    header {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      gap: 10px !important;
+    }
+    header nav {
+      gap: 8px !important;
+    }
+    header nav a,
+    header nav button {
+      font-size: 12px !important;
+      padding-left: 3px !important;
+      padding-right: 3px !important;
+      letter-spacing: 0px !important;
+      white-space: nowrap !important;
+    }
+    header img {
+      max-height: 38px !important;
+      width: auto !important;
+    }
+    header a[class*="btn"],
+    header button[class*="btn"],
+    header a[href*="donate" i],
+    header a[href*="support" i] {
+      padding: 8px 12px !important;
+      font-size: 11px !important;
+      letter-spacing: 0.4px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -590,7 +622,8 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html">MCNC Dashboard</a>
+        <a href="index.html">Home</a>
+        <a href="Rhythm_AI.html#mcnc-dashboard">MCNC Dashboard</a>
 
         <div class="nav-dropdown" id="projectsDropdown">
           <button type="button" class="nav-dropdown-trigger active" onclick="toggleDropdown(event, 'projectsDropdown')">
@@ -599,7 +632,7 @@
           <div class="nav-dropdown-menu">
             <a href="Overview.html">
               <strong>Company Overview</strong>
-              <span>Portfolio map &amp; Forex vs. Options primer</span>
+              <span>Portfolio map &amp; standalone divisions</span>
             </a>
             <div class="dropdown-sep"></div>
             <a href="Rhythm_Trading_Platform.html">
@@ -638,7 +671,7 @@
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
-      <a href="index.html">MCNC Dashboard (Home)</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard">MCNC Dashboard</a>
       <a href="Overview.html" class="sub-link">&rarr; Company Overview</a>
       <a href="Rhythm_Trading_Platform.html" class="sub-link">&rarr; Rhythm Trading Platform (Maintenance)</a>
       <a href="Roxy_Algo.html" class="sub-link">&rarr; Roxy Algo (Maintenance)</a>
@@ -724,7 +757,7 @@
         <strong>Looking for What Is Live Right Now?</strong>
         <span>Explore <strong>The MCNC Dashboard</strong> &mdash; our flagship 14-station AI command center with a 7-Day Free Read-Only Pass.</span>
       </div>
-      <a href="index.html" class="btn-outline">OPEN MCNC DASHBOARD &rarr;</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard" class="btn-outline">OPEN MCNC DASHBOARD &rarr;</a>
     </section>
   </main>
 
@@ -734,7 +767,7 @@
         <div class="footer-brand">
           <strong>Rhythm Trading Co.</strong>
           <p style="margin-bottom:10px; line-height:1.6;">
-            Home of <strong>The MCNC Dashboard</strong>, our trading systems (under maintenance modernization), modular Trading / AI Tools, and <strong>The Chief Madothi Children&rsquo;s School &amp; Feeding Fund</strong> &amp; <strong>Becks Soccer Academy</strong>.
+            Home of <strong>The MCNC Dashboard</strong>, our trading systems (under maintenance modernization), modular Trading / AI Tools, and <strong>The Chief Madothi Children&rsquo;s School &amp; Feeding Fund</strong> &amp; <strong>Becks Football Academy</strong>.
           </p>
           <a href="mailto:support@rhythmtradingco.com">support@rhythmtradingco.com</a>
           &nbsp;&middot;&nbsp;

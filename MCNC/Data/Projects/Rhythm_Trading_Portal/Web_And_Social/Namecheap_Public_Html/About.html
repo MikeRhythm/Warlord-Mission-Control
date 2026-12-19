@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Rhythm Trading Co. // How We Got Here &amp; Our Staged Rollout</title>
-  <meta name="description" content="Read the story behind Rhythm Trading Co.—how Mike T built the Rhythm Trading Platform, Roxy Algo, and Rhythm AI from real trading and engineering experience, and why we ship transparently in staged phases." />
+  <meta name="description" content="Read the story behind Rhythm Trading Co.—how Mike built the Rhythm Trading Platform, Roxy Algo, and Rhythm AI from real trading and engineering experience, and why we ship transparently in staged phases." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -66,7 +66,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      height: 84px;
       gap: 16px;
     }
 
@@ -79,7 +79,7 @@
     }
 
     .brand-logo-img {
-      height: 42px;
+      height: 80px;
       width: auto;
       display: block;
       object-fit: contain;
@@ -630,13 +630,45 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Rhythm Trading Co." />
   <meta property="og:title" content="About Rhythm Trading Co. // How We Got Here &amp; Our Staged Rollout" />
-  <meta property="og:description" content="Read the story behind Rhythm Trading Co.—how Mike T built the Rhythm Trading Platform, Roxy Algo, and Rhythm AI from real trading and engineering experience, and why we ship transparently in staged phases." />
+  <meta property="og:description" content="Read the story behind Rhythm Trading Co.—how Mike built the Rhythm Trading Platform, Roxy Algo, and Rhythm AI from real trading and engineering experience, and why we ship transparently in staged phases." />
   <meta property="og:url" content="https://rhythmtradingco.com/About.html" />
   <meta property="og:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="About Rhythm Trading Co. // How We Got Here &amp; Our Staged Rollout" />
-  <meta name="twitter:description" content="Read the story behind Rhythm Trading Co.—how Mike T built the Rhythm Trading Platform, Roxy Algo, and Rhythm AI from real trading and engineering experience, and why we ship transparently in staged phases." />
+  <meta name="twitter:description" content="Read the story behind Rhythm Trading Co.—how Mike built the Rhythm Trading Platform, Roxy Algo, and Rhythm AI from real trading and engineering experience, and why we ship transparently in staged phases." />
   <meta name="twitter:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
+  <style id="rtc-header-fit">
+    header {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      gap: 10px !important;
+    }
+    header nav {
+      gap: 8px !important;
+    }
+    header nav a,
+    header nav button {
+      font-size: 12px !important;
+      padding-left: 3px !important;
+      padding-right: 3px !important;
+      letter-spacing: 0px !important;
+      white-space: nowrap !important;
+    }
+    header img {
+      max-height: 38px !important;
+      width: auto !important;
+    }
+    header a[class*="btn"],
+    header button[class*="btn"],
+    header a[href*="donate" i],
+    header a[href*="support" i] {
+      padding: 8px 12px !important;
+      font-size: 11px !important;
+      letter-spacing: 0.4px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -649,25 +681,23 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
         <a href="Overview.html">Overview</a>
-      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
         <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
 
         <div class="nav-dropdown" id="rhythmAiDropdown">
           <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
             Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
           </button>
           <div class="nav-dropdown-menu">
-            <a href="Rhythm_AI.html">
+            <a href="index.html">
               <strong>The MCNC Dashboard</strong>
               <span>14-Station AI Command Center &amp; Plans</span>
             </a>
-            <a href="Rhythm_AI.html">
+            <a href="index.html">
               <strong>AI Trading Ideas</strong>
               <span>Curated AI Strategies &amp; Playbooks</span>
-            </a>
-            <a href="Rhythm_AI.html">
-              <strong>Sports Betting Analytics</strong>
-              <span>Matched Betting &amp; Price-Discovery Logic</span>
             </a>
           </div>
         </div>
@@ -685,11 +715,13 @@
     <div id="mobileDrawer" class="mobile-drawer">
       <a href="index.html">Home</a>
       <a href="Overview.html">Overview</a>
-      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
       <a href="Rhythm_AI.html">Rhythm AI (All)</a>
-      <a href="Rhythm_AI.html" class="sub-link">&rarr; The MCNC Dashboard</a>
-      <a href="Rhythm_AI.html" class="sub-link">&rarr; AI Trading Ideas</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="index.html" class="sub-link">&rarr; AI Trading Ideas</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
@@ -738,7 +770,7 @@
         <h2>How We Got Here—And Why Everything Is Not Finalized Yet</h2>
 
         <p>
-          Rhythm Trading Co. did not start as a software agency trying to jump on an AI trend. It grew out of years of hands-on options trading, MetaTrader algorithmic development, and tens of thousands of lines of MQL4/MQL5 code engineered to solve a straightforward problem: <strong>eliminating emotional guesswork and chart noise from live market execution</strong>.
+          Rhythm Trading Co. did not start as a software agency trying to jump on an AI trend. It grew out of years of hands-on Forex trading, MetaTrader algorithmic development, and tens of thousands of lines of MQL4/MQL5 code engineered to solve a straightforward problem: <strong>eliminating emotional guesswork and chart noise from live market execution</strong>.
         </p>
 
         <p>
@@ -747,15 +779,15 @@
 
         <div class="story-callout">
           <strong>Why Everything on This Site Is Rolled Out in Staged Waves:</strong><br/>
-          You will notice that while <strong>The MCNC Dashboard</strong> is live today, several sections across <strong>Rhythm Trading Platform</strong>, <strong>Roxy Algo</strong>, and <strong>Trading / AI Tools</strong> are open under Founding Early Bird waves as we attach new screenshots, walkthroughs, and documentation. That is deliberate. We refuse to rush half-tested releases or inflate claims just to fill a page. Every chart capture, indicator pack, and agent bundle goes live here only after it has cleared real verification on our own workstation cluster.
+          You will notice that while <strong>The MCNC Dashboard</strong> is live today, several sections across <strong>Rhythm Trading Platform</strong>, <strong>Roxy Algo</strong>, <strong>Rhythm Options</strong>, <strong>Rhythm Sports Betting</strong>, and <strong>Trading / AI Tools</strong> are open under Founding Early Bird waves as we attach new screenshots, walkthroughs, and documentation. That is deliberate. We refuse to rush half-tested releases or inflate claims just to fill a page. Every chart capture, indicator pack, and agent bundle goes live here only after it has cleared real verification on our own workstation cluster.
         </div>
 
         <p>
-          Just as importantly, Rhythm Trading Co. is anchored by a purpose that sits above charts and code. Through our <a href="Philanthropy.html" style="color:var(--gold-bright);">Philanthropy</a> division, enterprise revenue and community fundraising directly support <strong>The Chief Madothi Children's School &amp; Feeding Fund</strong> and our youth <strong>Soccer Academy</strong>—ensuring that every milestone we hit on the technical side translates into tangible meals, education, and opportunity on the ground.
+          Just as importantly, Rhythm Trading Co. is anchored by a purpose that sits above charts and code. Through our <a href="Philanthropy.html" style="color:var(--gold-bright);">Philanthropy</a> division, enterprise revenue and community fundraising directly support <strong>The Chief Madothi Children's School &amp; Feeding Fund</strong> and our youth <strong>Football Academy</strong>—ensuring that every milestone we hit on the technical side translates into tangible meals, education, and opportunity on the ground.
         </p>
 
         <div class="sig-block">
-          &mdash; Mike T // Founder, Rhythm Trading Co. &nbsp;|&nbsp; <a href="mailto:support@rhythmtradingco.com" style="color:var(--champagne);">support@rhythmtradingco.com</a>
+          &mdash; Mike // Founder, Rhythm Trading Co. &nbsp;|&nbsp; <a href="mailto:support@rhythmtradingco.com" style="color:var(--champagne);">support@rhythmtradingco.com</a>
         </div>
       </article>
 
@@ -770,7 +802,7 @@
             <strong>The MCNC Dashboard</strong>
             <span class="badge-live">LIVE NOW</span>
           </div>
-          <p>All 14 stations operational. Free Read-Only Sandbox Pass, BYO-VPS, and Managed Contabo Cloud seats open.</p>
+          <p>All 14 stations operational. Free Read-Only Sandbox Pass, BYO-VPS, and Managed Cloud seats open.</p>
         </div>
 
         <div class="roadmap-item">
@@ -786,7 +818,7 @@
             <strong>Roxy Algo</strong>
             <span class="badge-eb">EARLY BIRD</span>
           </div>
-          <p>Volatility-adaptive regime module in Founding Early Bird wave alongside companion documentation.</p>
+          <p>Standalone 30-pair dynamic portfolio-balancing engine in Founding Early Bird wave.</p>
         </div>
 
         <div class="roadmap-item">
@@ -802,7 +834,7 @@
             <strong>Philanthropy Hub</strong>
             <span class="badge-live">ACTIVE</span>
           </div>
-          <p>Chief Madothi Children's School &amp; Feeding Fund + Soccer Academy project updates and fundraising.</p>
+          <p>Chief Madothi Children's School &amp; Feeding Fund + Football Academy project updates and fundraising.</p>
         </div>
 
         <a href="Philanthropy.html" class="btn-gold" style="width:100%;">EXPLORE PHILANTHROPY &rarr;</a>
@@ -850,17 +882,17 @@
 
         <div class="principle-card">
           <h3>02 // Sovereign Operator Control</h3>
-          <p>Whether you run self-hosted on your own VPS or on our Managed Contabo Cloud, you retain ownership of your API keys, your project folders, and your data—with zero middleman token markup.</p>
+          <p>Whether you run self-hosted on your own VPS or on our Managed Cloud, you retain ownership of your API keys, your project folders, and your data—with zero middleman token markup.</p>
         </div>
 
         <div class="principle-card">
           <h3>03 // Visual &amp; Mechanical Simplicity</h3>
-          <p>Complexity belongs under the hood, never on your screen. Our charts use clean solid lines without histogram clutter, and our AI dashboard includes built-in goldenrod guidance on every control.</p>
+          <p>Complexity belongs under the hood, never on your screen. Our tools are built to stay clean and readable, and our AI dashboard includes built-in contextual guidance on every control.</p>
         </div>
 
         <div class="principle-card">
           <h3>04 // Purpose-Linked Enterprise</h3>
-          <p>Commercial sustainability directly funds community impact—channeling ongoing support into The Chief Madothi Children's School &amp; Feeding Fund and youth development through our Soccer Academy.</p>
+          <p>Commercial sustainability directly funds community impact—channeling ongoing support into The Chief Madothi Children's School &amp; Feeding Fund and youth development through Beck's Football Academy, run by David and his team.</p>
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -852,6 +852,38 @@
   <meta name="twitter:title" content="Rhythm AI // The MCNC Dashboard &amp; AI Trading Ideas" />
   <meta name="twitter:description" content="Rhythm AI — Explore The MCNC Dashboard (14-Station 16-Director AI Command Center) and self-contained AI Trading Strategy Playbooks." />
   <meta name="twitter:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
+  <style id="rtc-header-fit">
+    header {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      gap: 10px !important;
+    }
+    header nav {
+      gap: 8px !important;
+    }
+    header nav a,
+    header nav button {
+      font-size: 12px !important;
+      padding-left: 3px !important;
+      padding-right: 3px !important;
+      letter-spacing: 0px !important;
+      white-space: nowrap !important;
+    }
+    header img {
+      max-height: 38px !important;
+      width: auto !important;
+    }
+    header a[class*="btn"],
+    header button[class*="btn"],
+    header a[href*="donate" i],
+    header a[href*="support" i] {
+      padding: 8px 12px !important;
+      font-size: 11px !important;
+      letter-spacing: 0.4px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -864,8 +896,10 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
         <a href="Overview.html">Overview</a>
-      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
         <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
 
         <div class="nav-dropdown" id="rhythmAiDropdown">
           <button type="button" class="nav-dropdown-trigger active" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
@@ -879,10 +913,6 @@
             <a href="#ai-trading-ideas">
               <strong>AI Trading Ideas</strong>
               <span>Curated AI Strategies &amp; Playbooks</span>
-            </a>
-            <a href="#sports-betting">
-              <strong>Sports Betting Analytics</strong>
-              <span>Matched Betting &amp; Price-Discovery Logic</span>
             </a>
           </div>
         </div>
@@ -902,11 +932,12 @@
     <div id="mobileDrawer" class="mobile-drawer">
       <a href="index.html">Home</a>
       <a href="Overview.html">Overview</a>
-      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
       <a href="#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
       <a href="#ai-trading-ideas" class="sub-link">&rarr; AI Trading Ideas</a>
-      <a href="#sports-betting" class="sub-link">&rarr; Sports Betting Analytics</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
@@ -920,12 +951,11 @@
       </div>
       <h1>Rhythm AI</h1>
       <p class="lead">
-        Three specialized divisions under one roof: <strong>The MCNC Dashboard</strong> (our 14-station, 16-Director AI command center), <strong>AI Trading Ideas</strong> (self-contained quantitative strategy playbooks), and <strong>Sports Betting Analytics</strong> (mathematical price-discovery and matched-betting mechanics).
+        Three specialized divisions under one roof: <strong>The MCNC Dashboard</strong> (our 14-station, 16-Director AI command center), and <strong>AI Trading Ideas</strong> (self-contained quantitative strategy playbooks).
       </p>
       <div class="division-switcher">
         <a href="#mcnc-dashboard" class="div-tab-btn primary">01 // THE MCNC DASHBOARD</a>
         <a href="#ai-trading-ideas" class="div-tab-btn">02 // AI TRADING IDEAS</a>
-        <a href="#sports-betting" class="div-tab-btn">03 // SPORTS BETTING ANALYTICS</a>
       </div>
     </section>
 
@@ -950,7 +980,7 @@
           <div style="background:#080b10; border:1px solid var(--border-subtle); border-radius:10px; padding:18px 20px;">
             <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; font-weight:700; color:var(--gold-bright); display:block; margin-bottom:6px;">STEP 01 // PLAIN ENGLISH</span>
             <h4 style="font-size:1rem; color:#ffffff; margin-bottom:6px;">Open 01 EXEC &amp; Type Your Goal</h4>
-            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.58;">Describe what you want in everyday words or click any goldenrod <strong>[?]</strong> badge to read a calm explanation before clicking a button.</p>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.58;">Describe what you want in everyday words or click any <strong>[?]</strong> help badge to read a calm explanation before clicking a button.</p>
           </div>
           <div style="background:#080b10; border:1px solid var(--border-subtle); border-radius:10px; padding:18px 20px;">
             <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; font-weight:700; color:var(--gold-bright); display:block; margin-bottom:6px;">STEP 02 // CLEAR BLUEPRINT</span>
@@ -976,7 +1006,7 @@
         </div>
         <div class="econ-card">
           <h3>Operate in Plain English</h3>
-          <p>No coding background required. Every station and control ships with instant goldenrod <strong>[?]</strong> help popovers, and Chief of Staff Monty routes every directive automatically.</p>
+          <p>No coding background required. Every station and control ships with instant <strong>[?]</strong> help popovers, and Chief of Staff Monty routes every directive automatically.</p>
         </div>
       </div>
 
@@ -1178,7 +1208,7 @@
               </div>
               <ul class="tier-features">
                 <li><span class="check-gold">&#10003;</span> Full 14-Station MCNC Command Dashboard (1 Seat)</li>
-                <li><span class="check-gold">&#10003;</span> All 16 Specialist AI Directors &amp; Goldenrod [?] Help</li>
+                <li><span class="check-gold">&#10003;</span> All 16 Specialist AI Directors &amp; Contextual [?] Help</li>
                 <li><span class="check-gold">&#10003;</span> Self-Hosted BYO-VPS Bridge + 500 MB Base Workspace</li>
                 <li><span class="check-gold">&#10003;</span> Connect Your Own Free-Tier Pools (Gemini, NIM, Groq)</li>
                 <li><span class="check-gold">&#10003;</span> Direct Private 1-on-1 Support Desk</li>
@@ -1315,70 +1345,6 @@
       </div>
     </section>
 
-    <!-- DIVISION 3: SPORTS BETTING ANALYTICS (MATCHED BETTING MECHANICS)      -->
-    <!-- ===================================================================== -->
-    <section id="sports-betting" class="ideas-divider">
-      <div class="section-head">
-        <h2>SPORTS BETTING ANALYTICS</h2>
-        <p>
-          An analytical approach to sports markets rooted in mathematical price comparison rather than guesswork—pairing traditional bookmaker odds with peer-to-peer betting exchanges to neutralize directional match risk.
-        </p>
-      </div>
-
-      <div class="strategies-grid" style="margin-bottom: 36px;">
-        <div class="strategy-card">
-          <div>
-            <div class="strat-meta">
-              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">BACK VS. LAY</span>
-            </div>
-            <h3>Neutralizing Match Outcome Risk</h3>
-            <p>
-              Instead of predicting who wins a fixture, matched betting pairs two opposing positions on the same event: a <strong>Back bet</strong> at a traditional bookmaker (for a specific outcome) and an opposing <strong>Lay bet</strong> on a betting exchange (against that exact outcome). Because all outcomes are covered across the two platforms, the final score becomes mathematically neutral.
-            </p>
-          </div>
-        </div>
-
-        <div class="strategy-card">
-          <div>
-            <div class="strat-meta">
-              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">ODDS COMPARISON</span>
-            </div>
-            <h3>Real-Time Bookmaker vs. Exchange Scanning</h3>
-            <p>
-              Bookmakers and peer-to-peer exchanges price events independently. An OddsMatcher engine continuously scans both sides across live fixtures to isolate markets where the Back price and Lay price sit closely aligned—minimizing spread friction before any position is placed.
-            </p>
-          </div>
-        </div>
-
-        <div class="strategy-card">
-          <div>
-            <div class="strat-meta">
-              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">QUALIFYING &amp; BONUS</span>
-            </div>
-            <h3>Converting Free-Bet Incentives Methodically</h3>
-            <p>
-              Tightly matched odds allow operators to satisfy qualifying bet requirements at a small, predictable friction cost to unlock bookmaker sign-up credits, free bets, and price boosts—then repeat the two-sided pairing to extract a deterministic portion of the promotional credit.
-            </p>
-          </div>
-        </div>
-
-        <div class="strategy-card">
-          <div>
-            <div class="strat-meta">
-              <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim);">STAKE PRECISION</span>
-            </div>
-            <h3>Exact Exchange Liability Calculation</h3>
-            <p>
-              Because exchange Lay wagers require covering another participant&rsquo;s potential payout (liability), stake sizing calculators compute the exact Lay stake required so the net position remains balanced whether the bookmaker side or the exchange side settles as the winner.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div style="background: rgba(18, 22, 32, 0.9); border: 1px solid var(--border-subtle); border-left: 3px solid var(--gold-primary); border-radius: 10px; padding: 20px 24px; font-size: 0.86rem; color: var(--text-muted); line-height: 1.65;">
-        <strong style="color: var(--gold-bright);">Module Status:</strong> Our internal matched-betting &amp; odds-comparison tooling under Rhythm AI is currently undergoing structured evaluation by Mike T&rsquo;s desk. Additional implementation details will be published here once testing is complete.
-      </div>
-    </section>
 
     <!-- ===================================================================== -->
     <!-- CALM BOTTOM EARLY BIRD INTEREST & ORDER SECTION                       -->
@@ -1388,7 +1354,7 @@
         <div class="section-head" style="margin-bottom: 24px;">
           <h2 style="font-size: clamp(1.45rem, 2.5vw, 1.95rem);">Ready to Reserve an Early Bird Seat?</h2>
           <p>
-            Now that you have seen how The MCNC Dashboard, AI Trading Ideas, and our Sports Betting analytics fit together, you can either deploy a live seat above or register early-bird interest below—no pressure, no obligation.
+            Now that you have seen how The MCNC Dashboard and AI Trading Ideas fit together, you can either deploy a live seat above or register early-bird interest below—no pressure, no obligation.
           </p>
         </div>
 
@@ -1411,7 +1377,6 @@
               <option value="Solo — Managed Cloud ($79/mo)">The MCNC Dashboard — Solo Managed Cloud ($79/mo)</option>
               <option value="Team / Desk ($189/mo)">The MCNC Dashboard — Team / Desk ($189/mo)</option>
               <option value="AI Trading Ideas & Strategy Lab">AI Trading Ideas &amp; Strategy Lab</option>
-              <option value="Sports Betting Analytics (Notify When Ready)">Sports Betting Analytics (Notify Me When Ready)</option>
             </select>
           </div>
 

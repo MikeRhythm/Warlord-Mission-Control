@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -66,7 +66,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      height: 84px;
       gap: 16px;
     }
 
@@ -79,7 +79,7 @@
     }
 
     .brand-logo-img {
-      height: 42px;
+      height: 80px;
       width: auto;
       display: block;
       object-fit: contain;
@@ -1201,6 +1201,38 @@
   <meta name="twitter:title" content="Rhythm Trading Co. // Ecosystem Overview &amp; Market Mechanics" />
   <meta name="twitter:description" content="Explore The Roxy Algo—volatility-adaptive market structure, regime filtering, live chart captures, and Founding Early Bird access." />
   <meta name="twitter:image" content="https://rhythmtradingco.com/assets/brand/Rhythm_Logo1.png" />
+  <style id="rtc-header-fit">
+    header {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      gap: 10px !important;
+    }
+    header nav {
+      gap: 8px !important;
+    }
+    header nav a,
+    header nav button {
+      font-size: 12px !important;
+      padding-left: 3px !important;
+      padding-right: 3px !important;
+      letter-spacing: 0px !important;
+      white-space: nowrap !important;
+    }
+    header img {
+      max-height: 38px !important;
+      width: auto !important;
+    }
+    header a[class*="btn"],
+    header button[class*="btn"],
+    header a[href*="donate" i],
+    header a[href*="support" i] {
+      padding: 8px 12px !important;
+      font-size: 11px !important;
+      letter-spacing: 0.4px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -1212,25 +1244,23 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
         <a href="Overview.html" class="active">Overview</a>
-      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
         <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
 
         <div class="nav-dropdown" id="rhythmAiDropdown">
           <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
             Rhythm AI <span style="font-size:0.65rem;">&#9662;</span>
           </button>
           <div class="nav-dropdown-menu">
-            <a href="Rhythm_AI.html">
+            <a href="index.html">
               <strong>The MCNC Dashboard</strong>
               <span>14-Station AI Command Center &amp; Plans</span>
             </a>
-            <a href="Rhythm_AI.html">
+            <a href="index.html">
               <strong>AI Trading Ideas</strong>
               <span>Curated AI Strategies &amp; Playbooks</span>
-            </a>
-            <a href="Rhythm_AI.html">
-              <strong>Sports Betting Analytics</strong>
-              <span>Matched Betting &amp; Price-Discovery Logic</span>
             </a>
           </div>
         </div>
@@ -1249,11 +1279,13 @@
     <div id="mobileDrawer" class="mobile-drawer">
       <a href="index.html">Home</a>
       <a href="Overview.html" class="active">Overview</a>
-      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
       <a href="Rhythm_AI.html">Rhythm AI (All)</a>
-      <a href="Rhythm_AI.html" class="sub-link">&rarr; The MCNC Dashboard</a>
-      <a href="Rhythm_AI.html" class="sub-link">&rarr; AI Trading Ideas</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="index.html" class="sub-link">&rarr; AI Trading Ideas</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
@@ -1263,11 +1295,13 @@
   <div id="mobileDrawer" class="mobile-drawer">
       <a href="index.html">Home</a>
       <a href="Overview.html">Overview</a>
-      <a href="Rhythm_Trading_Platform.html">Rhythm Trading Platform</a>
+      <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
       <a href="Roxy_Algo.html">Roxy Algo</a>
+      <a href="Rhythm_Options.html">Rhythm Options</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
       <a href="Rhythm_AI.html">Rhythm AI (All)</a>
-      <a href="Rhythm_AI.html" class="sub-link">&rarr; The MCNC Dashboard</a>
-      <a href="Rhythm_AI.html" class="sub-link">&rarr; AI Trading Ideas</a>
+      <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
+      <a href="index.html" class="sub-link">&rarr; AI Trading Ideas</a>
       <a href="Trading_AI_Tools.html">Trading / AI Tools</a>
       <a href="About.html">About</a>
       <a href="Philanthropy.html">Philanthropy</a>
@@ -1281,7 +1315,7 @@
     <section class="section-header">
       <h2>The Structure of Rhythm Trading Co.</h2>
       <p>
-        Founded by Mike T, Rhythm Trading Co. separates market execution engines from AI operational command and school philanthropy&mdash;so every tool has a clear job and zero overlap.
+        Founded by Mike, Rhythm Trading Co. separates market execution engines from AI operational command and school philanthropy&mdash;so every tool has a clear job and zero overlap.
       </p>
     </section>
 
@@ -1290,7 +1324,7 @@
         <div>
           <h3>Rhythm Trading Platform &amp; Roxy Algo</h3>
           <p>
-            Deterministic MetaTrader 4/5 algorithmic engines built from decades of live options and currency research. Designed around zero-state initialization, slope multipliers, and clean solid-line chart geometry.
+            Deterministic MetaTrader 4/5 algorithmic engines built from years of live Forex trading and algorithmic research.
           </p>
           <ul>
             <li><strong>Rhythm Trading Platform:</strong> Core multi-timeframe slope and structure engine.</li>
@@ -1309,7 +1343,6 @@
           <ul>
             <li><strong>The MCNC Dashboard:</strong> 14 stations for research, strategy, builds, and multi-key AI routing.</li>
             <li><strong>AI Trading Ideas:</strong> Self-contained quantitative strategy playbooks pairing AI workflows with disciplined execution rules.</li>
-            <li><strong>Sports Betting Analytics:</strong> Quantitative probability and edge modeling housed directly under Rhythm AI.</li>
           </ul>
         </div>
         <a href="Rhythm_AI.html" class="card-link">EXPLORE RHYTHM AI &rarr;</a>
@@ -1330,92 +1363,6 @@
       </div>
     </div>
 
-    <!-- SECTION 2: FOREX VS OPTIONS -->
-    <section class="section-header">
-      <h2>Forex Markets vs. Options Markets</h2>
-      <p>
-        Both markets can be traded systematically, but they reward completely different mechanics. Understanding how spot currency pairs differ from options contracts explains why our engines treat them differently.
-      </p>
-    </section>
-
-    <div class="compare-grid">
-      <div class="market-box forex">
-        <h3>Spot Forex Markets (Currencies)</h3>
-        <p class="lead">
-          Trading the relative strength of one currency against another (such as EUR/USD or GBP/JPY) in a continuous 24-hour, 5-day global market.
-        </p>
-        <div class="spec-row">
-          <strong>How Profit &amp; Loss Work</strong>
-          Linear movement measured in pips. You profit when price moves in your chosen direction beyond the spread, and risk is controlled strictly through stop-loss placement and lot sizing.
-        </div>
-        <div class="spec-row">
-          <strong>Time Horizon</strong>
-          No contract expiration date. A position can stay open for minutes or weeks as long as account margin supports it.
-        </div>
-        <div class="spec-row">
-          <strong>What Matters Most Algorithmically</strong>
-          Session liquidity (London/New York overlap), directional slope momentum, spread stability, and filtering out low-volatility sideways chop.
-        </div>
-      </div>
-
-      <div class="market-box options">
-        <h3>Options Markets (Derivatives)</h3>
-        <p class="lead">
-          Contracts giving the right (not the obligation) to buy or sell an underlying index, equity, or futures asset at a set strike price before a fixed expiration date.
-        </p>
-        <div class="spec-row">
-          <strong>How Profit &amp; Loss Work</strong>
-          Asymmetric and non-linear. Buyers have strictly capped upfront risk (the premium paid) with convex upside, while spreads allow targeting specific price ranges or volatility shifts.
-        </div>
-        <div class="spec-row">
-          <strong>Time Horizon</strong>
-          Every contract has an expiration date. Time decay (Theta) works against option buyers every day, meaning timing and speed of move matter just as much as direction.
-        </div>
-        <div class="spec-row">
-          <strong>What Matters Most Algorithmically</strong>
-          Implied Volatility (IV) expansion vs. contraction, strike selection, defined maximum drawdown per trade, and trigger confirmation before time decay erodes value.
-        </div>
-      </div>
-    </div>
-
-    <div class="table-wrap" style="margin-bottom: 56px;">
-      <table>
-        <thead>
-          <tr>
-            <th>Dimension</th>
-            <th>Spot Forex Markets</th>
-            <th>Options Markets</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Primary Instrument</td>
-            <td>Currency pairs (spot exchange rate)</td>
-            <td>Call &amp; Put contracts with fixed strike &amp; expiry</td>
-          </tr>
-          <tr>
-            <td>Risk Profile</td>
-            <td>Linear; requires active stop-loss discipline</td>
-            <td>Structurally defined max loss on long contracts/spreads</td>
-          </tr>
-          <tr>
-            <td>Role of Time</td>
-            <td>No expiry; swap/rollover applies overnight</td>
-            <td>Critical; daily time decay (Theta) affects contract value</td>
-          </tr>
-          <tr>
-            <td>Role of Volatility</td>
-            <td>Drives pip range and breakout follow-through</td>
-            <td>Directly priced into contract premiums (Implied Volatility)</td>
-          </tr>
-          <tr>
-            <td>Trading Hours</td>
-            <td>24 hours / 5 days a week globally</td>
-            <td>Exchange session hours (or ~23/5 on major index options)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
 
     <!-- SECTION 3: HOW EARLY BIRD WORKS -->
     <div class="guide-banner">

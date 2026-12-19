@@ -113,10 +113,24 @@ async function dispatchFunnelEmails(record) {
 }
 
 module.exports = function registerInviteCapture(app, DATA_PATH, requireExecAdmin) {
+  // LAUNCH_DB_WIRED_V1
   const leadsDir = path.join(DATA_PATH, 'Projects', 'Rhythm_Trading_Portal', 'Leads');
   const jsonFile = path.join(leadsDir, 'readonly_invites.json');
   const csvFile = path.join(leadsDir, 'readonly_invites.csv');
   const authDbFile = path.join(DATA_PATH, 'MCNC_Auth.db');
+  const launchDir = path.join(DATA_PATH, 'Launch');
+  const launchLeadsFile = path.join(launchDir, 'leads_db.json');
+  const kbQueriesFile = path.join(launchDir, 'kb_queries.json');
+
+  function appendJsonRecord(filePath, entry) {
+    if (!fs.existsSync(launchDir)) fs.mkdirSync(launchDir, { recursive: true });
+    let arr = [];
+    if (fs.existsSync(filePath)) {
+      try { arr = JSON.parse(fs.readFileSync(filePath, 'utf8')); if (!Array.isArray(arr)) arr = []; } catch (_) { arr = []; }
+    }
+    arr.unshift(entry);
+    fs.writeFileSync(filePath, JSON.stringify(arr, null, 2) + '\r\n', 'utf8');
+  }
 
   function guardExecAdmin(req, res) {
     if (typeof requireExecAdmin === 'function') {
@@ -179,12 +193,36 @@ module.exports = function registerInviteCapture(app, DATA_PATH, requireExecAdmin
 
   app.post('/api/invites/request', async (req, res) => {
     try {
+      const reqType = String(req.body?.type || '').trim().toUpperCase();
       const name = String(req.body?.name || '').trim();
       const email = String(req.body?.email || '').trim().toLowerCase();
-      const useCase = String(req.body?.useCase || '').trim() || 'MCNC 14-Station Walkthrough';
+      const source = String(req.body?.source || 'website').trim();
+      const question = String(req.body?.question || '').trim();
+      const useCase = String(req.body?.useCase || req.body?.pack || '').trim() || 'MCNC 14-Station Walkthrough';
 
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return res.status(400).json({ success: false, error: 'Please enter a valid email address.' });
+      }
+
+      // Handle Ask-Before-You-Join Q&A Knowledgebase submissions
+      if (reqType === 'KB_QUESTION' && question) {
+        const kbEntry = {
+          id: `KB-${Date.now()}`,
+          timestamp: new Date().toISOString(),
+          email,
+          question,
+          source,
+          draftReply: '',
+          approvedReply: '',
+          status: 'PENDING_APPROVAL'
+        };
+        appendJsonRecord(kbQueriesFile, kbEntry);
+        console.log(`[INVITE_CAPTURE] Logged KB_QUESTION: ${email} | ID=${kbEntry.id}`);
+        return res.json({
+          success: true,
+          queryId: kbEntry.id,
+          message: 'Question logged! Our team will review and reply shortly.'
+        });
       }
 
       ensureLeadsStorage();
@@ -223,6 +261,18 @@ module.exports = function registerInviteCapture(app, DATA_PATH, requireExecAdmin
 
       list.unshift(record);
       fs.writeFileSync(jsonFile, JSON.stringify(list, null, 2) + '\r\n', 'utf8');
+
+      appendJsonRecord(launchLeadsFile, {
+        id: record.id,
+        type: reqType || 'READ_ONLY',
+        name: record.name,
+        email: record.email,
+        pack: record.useCase,
+        source,
+        status: 'PENDING_APPROVAL',
+        timestamp: record.timestamp,
+        lastActiveAt: null
+      });
 
       const csvLine = [
         csvEscape(record.timestamp),
