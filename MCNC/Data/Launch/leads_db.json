@@ -1,5 +1,60 @@
 [
   {
+    "id": "LEAD-1797856652286",
+    "type": "READ_ONLY",
+    "name": "Harry Murfin",
+    "email": "murfin.harry@gmail.com",
+    "pack": "MCNC Dashboard",
+    "source": "mcnc.html",
+    "status": "PENDING_APPROVAL",
+    "timestamp": "2026-12-21T12:37:32.286Z",
+    "lastActiveAt": null
+  },
+  {
+    "id": "LEAD-1797856562827",
+    "type": "READ_ONLY",
+    "name": "Harry Murfin",
+    "email": "murfin.harry@gmai.com",
+    "pack": "MCNC Dashboard",
+    "source": "mcnc.html",
+    "status": "PENDING_APPROVAL",
+    "timestamp": "2026-12-21T12:36:02.827Z",
+    "lastActiveAt": null
+  },
+  {
+    "id": "LEAD-1797782064551",
+    "type": "READ_ONLY",
+    "name": "Claire",
+    "email": "claireallan6508@gmail.com",
+    "pack": "Early Bird Special: Roxy Algo",
+    "source": "website",
+    "status": "PENDING_APPROVAL",
+    "timestamp": "2026-12-20T15:54:24.551Z",
+    "lastActiveAt": null
+  },
+  {
+    "id": "LEAD-1797781986259",
+    "type": "READ_ONLY",
+    "name": "Claire",
+    "email": "claireallan6508@gmail.com",
+    "pack": "Early Bird Special: Rhythm Trading Platform",
+    "source": "website",
+    "status": "PENDING_APPROVAL",
+    "timestamp": "2026-12-20T15:53:06.259Z",
+    "lastActiveAt": null
+  },
+  {
+    "id": "LEAD-1797778504050",
+    "type": "READ_ONLY",
+    "name": "John",
+    "email": "johntanton2@gmail.com",
+    "pack": "MCNC Dashboard, Rhythm Platform, Roxy Algo, Trading / AI Tools, Forex Forecaster",
+    "source": "mcnc.html",
+    "status": "PENDING_APPROVAL",
+    "timestamp": "2026-12-20T14:55:04.050Z",
+    "lastActiveAt": null
+  },
+  {
     "id": "LEAD-1797698819863",
     "type": "READ_ONLY",
     "name": "Mike",

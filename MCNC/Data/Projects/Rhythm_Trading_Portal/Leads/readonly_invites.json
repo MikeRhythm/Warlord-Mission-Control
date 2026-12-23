@@ -1,5 +1,55 @@
 [
   {
+    "id": "LEAD-1797856652286",
+    "timestamp": "2026-12-21T12:37:32.286Z",
+    "category": "MCNC_READONLY",
+    "name": "Harry Murfin",
+    "email": "murfin.harry@gmail.com",
+    "useCase": "MCNC Dashboard",
+    "status": "PENDING_READONLY_INVITE",
+    "emailSent": true
+  },
+  {
+    "id": "LEAD-1797856562827",
+    "timestamp": "2026-12-21T12:36:02.827Z",
+    "category": "MCNC_READONLY",
+    "name": "Harry Murfin",
+    "email": "murfin.harry@gmai.com",
+    "useCase": "MCNC Dashboard",
+    "status": "PENDING_READONLY_INVITE",
+    "emailSent": true
+  },
+  {
+    "id": "LEAD-1797782064551",
+    "timestamp": "2026-12-20T15:54:24.551Z",
+    "category": "QUANT_WAITLIST",
+    "name": "Claire",
+    "email": "claireallan6508@gmail.com",
+    "useCase": "Early Bird Special: Roxy Algo",
+    "status": "PENDING_QUANT_WAITLIST",
+    "emailSent": true
+  },
+  {
+    "id": "LEAD-1797781986259",
+    "timestamp": "2026-12-20T15:53:06.259Z",
+    "category": "QUANT_WAITLIST",
+    "name": "Claire",
+    "email": "claireallan6508@gmail.com",
+    "useCase": "Early Bird Special: Rhythm Trading Platform",
+    "status": "PENDING_QUANT_WAITLIST",
+    "emailSent": true
+  },
+  {
+    "id": "LEAD-1797778504050",
+    "timestamp": "2026-12-20T14:55:04.050Z",
+    "category": "QUANT_WAITLIST",
+    "name": "John",
+    "email": "johntanton2@gmail.com",
+    "useCase": "MCNC Dashboard, Rhythm Platform, Roxy Algo, Trading / AI Tools, Forex Forecaster",
+    "status": "PENDING_QUANT_WAITLIST",
+    "emailSent": true
+  },
+  {
     "id": "LEAD-1797698819863",
     "timestamp": "2026-12-19T16:46:59.863Z",
     "category": "QUANT_WAITLIST",

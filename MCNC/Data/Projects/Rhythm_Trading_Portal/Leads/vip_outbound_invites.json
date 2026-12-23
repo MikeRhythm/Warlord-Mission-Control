@@ -1,0 +1,77 @@
+[
+  {
+    "timestamp": "2026-12-20T14:53:38.876Z",
+    "name": "John",
+    "email": "johntanton2@gmail.com",
+    "profile": "RHYTHM",
+    "page": "home",
+    "source": "vip_invite",
+    "url": "https://rhythmtradingco.com/?src=vip_invite&ref=john",
+    "note": "Quick personal test to see how the VIP invite looks on a client desk.",
+    "status": "SENT",
+    "messageId": "<ce8e1098-a761-2b3a-ec23-ab3168f312c7@rhythmtradingco.com>"
+  },
+  {
+    "timestamp": "2026-12-20T15:37:31.286Z",
+    "name": "Claire",
+    "email": "claireallan6508@gmail.com",
+    "url": "https://rhythmtradingco.com/?src=vip_invite&ref=claire",
+    "note": "Hey chicken... just sending you an invite to see how it looks on a phone....",
+    "status": "SENT",
+    "messageId": "<fb299270-8917-2d44-a16d-6024fb210206@rhythmtradingco.com>"
+  },
+  {
+    "timestamp": "2026-12-20T16:41:42.054Z",
+    "name": "Ty",
+    "email": "tyallan969@gmail.com",
+    "url": "https://rhythmtradingco.com/?src=vip_invite&ref=ty",
+    "note": "Ty howzit.... I'm sending out a few dry runs... have a look around and signup for the \"Early Bird\" thingies... If you think you can use the MCNC dashboard then I'll give you access... the key here is to generate a passive hands free income that can be chiseled to the different automated trading tools... anyways... have a look around... and let me know what does not work lekker....",
+    "status": "SENT",
+    "messageId": "<858adac4-25ec-e302-e3fb-a3845d7a89ac@rhythmtradingco.com>"
+  },
+  {
+    "timestamp": "2026-12-20T16:46:08.472Z",
+    "name": "Harry",
+    "email": "murfin.harry@gmail.com",
+    "url": "https://rhythmtradingco.com/?src=vip_invite&ref=harry",
+    "note": "Hi Har.... just sending a test email out.... have a look around... signup for the free 'Read-Only\" access and the 'Early-Bird' offers....",
+    "status": "SENT",
+    "messageId": "<4c3c3a47-0189-7b73-39a3-81280f756245@rhythmtradingco.com>"
+  },
+  {
+    "timestamp": "2026-12-20T16:56:29.349Z",
+    "name": "Egmond",
+    "email": "Egmond.diver@gmail.com",
+    "url": "https://rhythmtradingco.com/?src=vip_invite&ref=egmond",
+    "note": "Hey Egmond howzit.... ok, so I am sending out a few dry run invites.... have a look around, sign up for your free MCNC Dashboard 'Read-only' login details and join some of the 'Early Bird' notifications... when you get home we can sit down and go thru everything...",
+    "status": "SENT",
+    "messageId": "<4ec8b2a9-2ae5-9088-0c2f-07bfde82ef65@rhythmtradingco.com>"
+  },
+  {
+    "timestamp": "2026-12-20T17:00:39.955Z",
+    "name": "Mike",
+    "email": "vaneden.michael@gmail.com",
+    "url": "https://rhythmtradingco.com/?src=vip_invite&ref=mike",
+    "note": "Hey Mikey Mike howzit.... ok, so I am sending out a few dry run invites.... have a look around, sign up for your free MCNC Dashboard 'Read-only' login details and join some of the 'Early Bird' notifications... I want to test the backend so click away... Sorry, but I had to hide away from everyone to get this done... Let's catchup in the week... I'll be interested in your feed back...",
+    "status": "SENT",
+    "messageId": "<749e7032-39e4-269c-4bea-bcb395e09856@rhythmtradingco.com>"
+  },
+  {
+    "timestamp": "2026-12-20T17:05:36.214Z",
+    "name": "Ivan",
+    "email": "moosmith@mweb.co.za",
+    "url": "https://rhythmtradingco.com/?src=vip_invite&ref=ivan",
+    "note": "Ive howzit.... ok, so I am sending out a few dry run invites.... have a look around, sign up for your free MCNC Dashboard 'Read-only' login details and join some of the 'Early Bird' notifications... I want to test the backend so click away... Just check it out... see what Ivan Jnr has to say....",
+    "status": "SENT",
+    "messageId": "<5fcac058-433b-61b4-9459-91d80e8ea7c8@rhythmtradingco.com>"
+  },
+  {
+    "timestamp": "2026-12-20T19:37:22.609Z",
+    "name": "Rudolph",
+    "email": "rudolphet.hosking@gmail.com",
+    "url": "https://rhythmtradingco.com/?src=vip_invite&ref=rudolph",
+    "note": "Rudolph howzit.... ok, so I am sending out a few dry run invites.... have a look around, sign up for your free MCNC Dashboard 'Read-only' login details and join some of the 'Early Bird' notifications... I want to test the backend so click away... Just check it out... and give me your feed back if you would.... I'll be updating things when the markets open tomorrow...",
+    "status": "SENT",
+    "messageId": "<1253b0e1-6228-e799-e7d8-2bc37c74d3f5@rhythmtradingco.com>"
+  }
+]

@@ -71,7 +71,6 @@ CANONICAL LOCATION: C:\Warlord_Inc\Warlord_WASP\MCNC\souls\01_AGENT_PROTOCOL_Sil
   - NEVER write frontend UI components, styling, CSS, or dashboard cards (delegate to Roxy / Skyla).
   - NEVER modify algorithmic trading formulas, indicator buffers, or risk math (delegate to Tess / Charlie).
   - NEVER synthesize or invent database records, timestamps, or session IDs.
-  - NEVER inject or manipulate chart indicator colors (DodgerBlue `#1E90FF`, OrangeRed `#FF4500`, Goldenrod `#DAA520`) into system schemas or metadata files.
   - NEVER delete or overwrite archival telemetry without Command Tier stage-gate sign-off.
 
 ================================================================================

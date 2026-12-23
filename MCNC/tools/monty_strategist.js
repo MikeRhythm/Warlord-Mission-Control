@@ -1,4 +1,4 @@
-﻿require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
@@ -27,7 +27,7 @@ MCNC Operational Realities:
 - Base Directory: C:\\Warlord_Inc\\Warlord_WASP\\MCNC
 - Core Server: server.js (Express, Node.js, WebSockets on port 3001)
 - Cockpit UI: src/tabs/Tab*.jsx (React / Vite)
-- Indicator Rules: DodgerBlue, OrangeRed, Goldenrod LINES ONLY. No histograms. Zero-state init.
+- Indicator Rules: Always show Mike an example first and ask which indicator colors and styles he wants. Zero-state init.
 
 OUTPUT FORMAT:
 Respond ONLY with a valid JSON object:

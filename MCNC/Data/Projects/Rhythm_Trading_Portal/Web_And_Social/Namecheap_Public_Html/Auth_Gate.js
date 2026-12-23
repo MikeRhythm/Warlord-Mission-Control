@@ -1,4 +1,4 @@
-// MCNC_AUTO_SUBCHAT_V1_START
+﻿// MCNC_AUTO_SUBCHAT_V1_START
 (function initMcncAutoSubchat() {
     let attemptedAutoOpen = false;
     setInterval(() => {
@@ -2957,3 +2957,153 @@
     }
     setInterval(positionCentered, 400);
 })();
+
+// === MCNC_HQ_SEND_INVITE_START ===
+(function initMcncVipInviteButton() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.__mcncVipInviteInit) return;
+  window.__mcncVipInviteInit = true;
+
+  var API_URL = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === 'api.rhythmtradingco.com')
+    ? '/api/invites/send-vip'
+    : 'https://api.rhythmtradingco.com/api/invites/send-vip';
+
+  function ensureStyles() {
+    if (document.getElementById('mcnc-vip-invite-style')) return;
+    var st = document.createElement('style');
+    st.id = 'mcnc-vip-invite-style';
+    st.textContent = [
+      '#mcnc-hq-send-invite-btn{display:inline-flex;align-items:center;margin-left:8px;padding:5px 11px;border-radius:6px;border:1px solid #DAA520;background:linear-gradient(135deg,#3a2810 0%,#1c1306 100%);color:#FFE082;font-weight:900;font-size:11px;letter-spacing:0.8px;text-transform:uppercase;cursor:pointer;vertical-align:middle;line-height:1.2;transition:all .15s ease;}',
+      '#mcnc-hq-send-invite-btn:hover{background:#f5c542;color:#0b0d12;box-shadow:0 0 12px rgba(245,197,66,.4);}',
+      '#mcnc-vip-modal-backdrop{display:none;position:fixed;inset:0;z-index:2147483000;background:rgba(4,6,12,.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;}',
+      '#mcnc-vip-modal-backdrop.open{display:flex;}',
+      '#mcnc-vip-modal{width:100%;max-width:480px;background:#0e121b;border:1px solid #daa520;border-radius:10px;padding:24px;color:#e2e8f0;font-family:Segoe UI,Arial,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.75);}',
+      '#mcnc-vip-modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}',
+      '#mcnc-vip-modal-hdr h3{margin:0;color:#f5c542;font-size:17px;letter-spacing:.6px;text-transform:uppercase;}',
+      '#mcnc-vip-close{background:transparent;border:none;color:#94a3b8;font-size:14px;font-weight:700;cursor:pointer;padding:4px 8px;}',
+      '#mcnc-vip-close:hover{color:#ffffff;}',
+      '.mcnc-vip-sub{margin:0 0 16px;color:#94a3b8;font-size:13px;line-height:1.45;}',
+      '.mcnc-vip-lbl{display:block;font-size:11px;letter-spacing:.8px;color:#94a3b8;text-transform:uppercase;margin:12px 0 5px;}',
+      '.mcnc-vip-inp,.mcnc-vip-txt{width:100%;box-sizing:border-box;background:#07090f;border:1px solid #2b3244;border-radius:6px;padding:10px 12px;color:#ffffff;font-size:14px;font-family:inherit;}',
+      '.mcnc-vip-inp:focus,.mcnc-vip-txt:focus{outline:none;border-color:#f5c542;}',
+      '.mcnc-vip-txt{min-height:92px;resize:vertical;}',
+      '#mcnc-vip-submit{width:100%;margin-top:16px;padding:12px;border:none;border-radius:6px;background:#f5c542;color:#0a0c12;font-weight:800;font-size:13px;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;}',
+      '#mcnc-vip-submit:disabled{opacity:.6;cursor:wait;}',
+      '#mcnc-vip-status{margin-top:12px;font-size:13px;min-height:18px;font-weight:600;}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function ensureModal() {
+    if (document.getElementById('mcnc-vip-modal-backdrop')) return;
+    ensureStyles();
+
+    var wrap = document.createElement('div');
+    wrap.id = 'mcnc-vip-modal-backdrop';
+    wrap.innerHTML = [
+      '<div id="mcnc-vip-modal" role="dialog" aria-modal="true">',
+      '  <div id="mcnc-vip-modal-hdr">',
+      '    <h3>Send Client Invite</h3>',
+      '    <button type="button" id="mcnc-vip-close">[ X ]</button>',
+      '  </div>',
+      '  <p class="mcnc-vip-sub">Sends a branded invite from Mike pointing to <strong>rhythmtradingco.com</strong> with instructions on how to request a free Read-Only MCNC trial.</p>',
+      '  <form id="mcnc-vip-form">',
+      '    <label class="mcnc-vip-lbl" for="mcnc-vip-name">Client Name</label>',
+      '    <input class="mcnc-vip-inp" id="mcnc-vip-name" type="text" placeholder="e.g. John" required />',
+      '    <label class="mcnc-vip-lbl" for="mcnc-vip-email">Client Email Address</label>',
+      '    <input class="mcnc-vip-inp" id="mcnc-vip-email" type="email" placeholder="client@example.com" required />',
+      '    <label class="mcnc-vip-lbl" for="mcnc-vip-note">Personalized Message (Optional)</label>',
+      '    <textarea class="mcnc-vip-txt" id="mcnc-vip-note" placeholder="e.g. Thought of you when I wrapped this up — take a look before our Dec 22 launch."></textarea>',
+      '    <button type="submit" id="mcnc-vip-submit">Send Invite Email</button>',
+      '    <div id="mcnc-vip-status"></div>',
+      '  </form>',
+      '</div>'
+    ].join('\n');
+    document.body.appendChild(wrap);
+
+    var closeBtn = document.getElementById('mcnc-vip-close');
+    var form = document.getElementById('mcnc-vip-form');
+    var statusEl = document.getElementById('mcnc-vip-status');
+    var submitBtn = document.getElementById('mcnc-vip-submit');
+
+    function closeModal() { wrap.classList.remove('open'); }
+    closeBtn.addEventListener('click', closeModal);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var name = document.getElementById('mcnc-vip-name').value.trim();
+      var email = document.getElementById('mcnc-vip-email').value.trim();
+      var note = document.getElementById('mcnc-vip-note').value.trim();
+
+      statusEl.style.color = '#f5c542';
+      statusEl.textContent = 'Sending personalized invite...';
+      submitBtn.disabled = true;
+
+      try {
+        var res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: name, email: email, note: note })
+        });
+        var data = await res.json().catch(function () { return {}; });
+        if (res.ok && data.success) {
+          statusEl.style.color = '#4ade80';
+          statusEl.textContent = 'SENT: ' + (data.message || ('Invite delivered to ' + email));
+          form.reset();
+        } else {
+          statusEl.style.color = '#f87171';
+          statusEl.textContent = 'ERROR: ' + (data.error || ('HTTP ' + res.status));
+        }
+      } catch (err) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Could not reach MCNC server (' + err.message + ').';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+
+  function openModal() {
+    ensureModal();
+    var st = document.getElementById('mcnc-vip-status');
+    if (st) st.textContent = '';
+    document.getElementById('mcnc-vip-modal-backdrop').classList.add('open');
+    var nameInput = document.getElementById('mcnc-vip-name');
+    if (nameInput) setTimeout(function () { nameInput.focus(); }, 40);
+  }
+
+  function attachButton() {
+    var hqTrigger = document.getElementById('mcnc-owner-hq-trigger');
+    if (!hqTrigger) return;
+    if (document.getElementById('mcnc-hq-send-invite-btn')) return;
+    ensureStyles();
+
+    var btn = document.createElement('span');
+    btn.id = 'mcnc-hq-send-invite-btn';
+    btn.className = 'mcnc-hud-badge';
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('tabindex', '0');
+    btn.textContent = 'SEND INVITE';
+    btn.title = 'Send a personalized preview invite to a client';
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      openModal();
+    });
+
+    hqTrigger.insertAdjacentElement('afterend', btn);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachButton);
+  } else {
+    attachButton();
+  }
+
+  var obs = new MutationObserver(attachButton);
+  obs.observe(document.documentElement || document.body, { childList: true, subtree: true });
+  setInterval(attachButton, 1000);
+})();
+// === MCNC_HQ_SEND_INVITE_END ===

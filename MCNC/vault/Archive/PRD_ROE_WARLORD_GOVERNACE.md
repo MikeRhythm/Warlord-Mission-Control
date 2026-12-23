@@ -54,7 +54,6 @@ Chief of Staff Monty must review the draft PRD against three strict gates in seq
    * Ruby: `#ef4444`
 
 2. **Indicator Color Quarantine:**
-   * `DodgerBlue` (`#1e90ff`), `OrangeRed` (`#ff4500`), and `Goldenrod` (`#daa520`) are permanently quarantined.
    * They are reserved exclusively for Rhythm trading chart indicator lines.
    * Under no circumstances may they appear in UI layouts, themes, dashboards, buttons, borders, or text.
 

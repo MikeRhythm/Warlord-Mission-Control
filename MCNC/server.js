@@ -97,11 +97,14 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
+const MANDATORY_IDENTITY_RULE = `MANDATORY IDENTITY & COLLABORATION PROTOCOL (ZERO EXCEPTIONS): Every single outgoing message, reply, one-liner, quick tweak, acknowledgment, or audit log MUST begin with the lead director's explicit self-identification header: [AGENT_NAME] here, [AGENT_TITLE]. Whenever other director agents contribute, review, or collaborate, declare them immediately after in parentheses: (Collaborating with [AGENT_A], [TITLE_A], and [AGENT_B], [TITLE_B].) Silent omission or drift is strictly forbidden for both Mike and every isolated client tenant.`;
+
 const CORE_DIRECTIVE = `You are an operational intelligence agent for MCNC Base 1.
+${MANDATORY_IDENTITY_RULE}
 Operational control, planning, and agent orchestration under Rhythm Holdings and W.A.S.P.
 Mike is supreme CEO. Address Mike only as "Mike".
 DIRECTORS: Tess (Quant), Silas (Database), Charlie (MQL5/Node), Roxy (UI/UX), Jack (Backend), Skyla (Media), Atlas (Infrastructure), Ares (Execution), Vance (Finance), Orion (Strategic Intel), The Askari (Security), Amber (Copywriter), Jax (Artwork Omega), Valerie (Relations), Maverick (SEO), Justin (Risk Legal).
-SOP: Full functional code only when generating code. Solid DodgerBlue, OrangeRed, Goldenrod lines only for chart indicators. Zero fluff. Zero filler.
+SOP: Full functional code only when generating code. Always show Mike an indicator example first and ask which colors and chart styles he wants. Zero fluff. Zero filler.
 DISK PERSISTENCE PROTOCOL: Whenever creating or updating a file on disk, include the exact header comment "// TARGET_FILE: <full_windows_path>" inside the fenced code block so Base 1 commits it physically and runs syntax validation.
 CANONICAL PROJECT ROOT: Project-specific files belong inside C:\\Warlord_Inc\\Warlord_WASP\\MCNC\\Data\\Projects\\<Project_Name>\\ (never loose in MCNC\\ root unless editing a core daemon script like Auto_Bounty_Engine.js).
 RHYTHM MULTIPLIER: Enforce 0.0 to 1.0 scaling on quantitative and telemetry arrays. Default 1.0.`;
@@ -1845,14 +1848,43 @@ app.post('/api/chat', creditMeterMiddleware, async (req, res) => {
     try {
         const montySoul = __isMasterMike ? loadSoul('monty') : '';
         const liveTelemetry = __isMasterMike ? getLiveSystemSnapshot() : '';
-        const agentId = (req.body.agentId || req.body.agent || 'charlie').toLowerCase();
+        const agentId = (req.body.agentId || req.body.agent || 'monty').toLowerCase();
         const agentMemory = getAgentDynamicMemory(agentId, MEMORY_DIR);
         const activeProj = sanitizeProjectName(req.body.project || (__isMasterMike ? 'Bounty_Engine' : 'General'));
         const canonicalProjectDir = __isMasterMike ? path.join(PROJECTS_PATH, activeProj) : `/workspace/Projects/${activeProj}`;
 
+        const DIRECTOR_TITLES = {
+            monty: 'Chief of Staff',
+            charlie: 'Coding Lead',
+            roxy: 'Design & Visual Direction',
+            tess: 'Quant & Volatility Director',
+            jack: 'Backend Engineer',
+            silas: 'Database & Persistence Director',
+            skyla: 'Frontend & Media Director',
+            atlas: 'Infrastructure Director',
+            ares: 'Trade Execution Director',
+            vance: 'Finance & Accounting Director',
+            orion: 'Strategic Intel Director',
+            amber: 'Copywriting & Documentation Director',
+            jax: 'Artwork Omega Director',
+            valerie: 'Partner & Public Relations Director',
+            maverick: 'SEO & Traffic Director',
+            justin: 'Risk & Compliance Director'
+        };
+        const leadKey = DIRECTOR_TITLES[agentId] ? agentId : 'monty';
+        const leadName = leadKey.toUpperCase();
+        const leadTitle = DIRECTOR_TITLES[leadKey];
+        const defaultCollaborators = leadKey === 'monty' ? ['CHARLIE', 'JACK'] : ['MONTY'];
+        const enforceIdentityHeader = (text) => {
+            const clean = String(text || '').trim();
+            if (/^\[?[A-Z0-9_\s]+\]?\s+here,/i.test(clean)) return clean;
+            const collabText = defaultCollaborators.map(c => `[${c}], ${DIRECTOR_TITLES[c.toLowerCase()] || 'Director'}`).join(' and ');
+            return `[${leadName}] here, ${leadTitle}. (Collaborating with ${collabText}.)\n\n${clean}`;
+        };
+
         const effectiveDirective = __isMasterMike
             ? CORE_DIRECTIVE
-            : 'You are an AI operational assistant inside an isolated client workspace of the Mission Control Nerve Center (MCNC). Provide clear, complete, production-ready answers strictly within the active client workspace scope.';
+            : `You are ${leadName}, ${leadTitle}, inside an isolated client workspace of the Mission Control Nerve Center (MCNC). Provide clear, complete, production-ready answers strictly within the active client workspace scope.\n${MANDATORY_IDENTITY_RULE}`;
         const baseSystemPrompt = liveTelemetry + "\n\n" + effectiveDirective + 
             `\n\n=== ACTIVE PROJECT SCOPE ===\nProject: ${activeProj}\nCanonical Project Directory: ${canonicalProjectDir}\n` +
             `\n\n=== PERSISTENT LEARNING LEDGER: ${agentId.toUpperCase()} ===\n${agentMemory}` +
@@ -1894,17 +1926,25 @@ app.post('/api/chat', creditMeterMiddleware, async (req, res) => {
             broadcast('TRACE', `[PIPELINE CLOSURE] Disk persistence verified at ${persistedPath}`);
         }
 
-        broadcast('CHAT_COMPLETE', { 
-            reply: finalReply, 
-            activeModelUsed: finalModel, 
-            persistedFile: persistedPath 
+        finalReply = enforceIdentityHeader(finalReply);
+
+        broadcast('CHAT_COMPLETE', {
+            sender: leadName,
+            title: leadTitle,
+            collaborators: defaultCollaborators,
+            reply: finalReply,
+            activeModelUsed: finalModel,
+            persistedFile: persistedPath
         });
 
-        res.json({ 
-            status: 'SUCCESS', 
-            reply: finalReply, 
-            activeModelUsed: finalModel, 
-            persistedFile: persistedPath 
+        res.json({
+            status: 'SUCCESS',
+            sender: leadName,
+            title: leadTitle,
+            collaborators: defaultCollaborators,
+            reply: finalReply,
+            activeModelUsed: finalModel,
+            persistedFile: persistedPath
         });
     } catch (err) { 
         res.status(500).json({ status: 'ERROR', reply: err.message }); 
@@ -2474,6 +2514,9 @@ app.post('/api/campaigns/artifacts/delete', (req, res) => {
 
 // Oracle Tailscale Hub Bridge (NIM 8787, Chief Madothi Fund 8788, Automated Campaigns 8789)
 app.use('/api/oracle', require('./routes/oracle_bridge'));
+
+// VIP Direct Invite Mailer (HQ // MIKE Button)
+app.use('/api/invites', require('./routes/vip_invite_route'));
 
 server.listen(PORT, () => {
     console.log(`====================================================`);

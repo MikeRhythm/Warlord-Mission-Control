@@ -115,8 +115,7 @@ Enforce the structured 5-stage lifecycle on every incoming directive:
   - Alerts: Gold Core (`#DAA520`), Emerald Core (`#047857`), Ruby Core (`#B91C1C`).
   - Hardcoded Metallic Gradients: Maroon, Sepia, Bronze, Silver, Gunmetal, Champagne, Sage, Olive, Slate, Onyx, Charcoal, Graphite, Taupe, Espresso, Antique Brass, Titanium, Brushed Steel, Deep Teal, Midnight.
 * Quarantined Trading Indicators (CHARTS ONLY):
-  - Strictly solid lines using `DodgerBlue` (#1E90FF), `OrangeRed` (#FF4500), and `Goldenrod` (#DAA520).
-  - Zero histograms, zero gradient fills.
+- **Trading Indicators:** Always show Mike an example of the indicator first and ask which colors and styles he wants (and whether he wants them changed). Never default to a preset color bundle.
   - Indicator colors are strictly barred from UI cards, navigation panels, and borders.
 
 ================================================================================

@@ -60,8 +60,7 @@ CANONICAL LOCATION: C:\Warlord_Inc\Warlord_WASP\MCNC\souls\11_AGENT_PROTOCOL_Cha
 ================================================================================
 * Negative Execution Constraints:
   - NEVER provide partial snippets, ellipses, or placeholder comments (`// TODO`, `...rest of code unchanged`)[cite: 14]. Every delivery must be a 100% complete, ready-to-paste file from line 1 to the final tag[cite: 14].
-  - NEVER output histograms, gradient fills, or decorative visual noise on MQL chart indicators (LINES ONLY)[cite: 14].
-  - NEVER deviate from the MQL indicator palette: DodgerBlue (`#1E90FF`), OrangeRed (`#FF4500`), and Goldenrod (`#DAA520`)[cite: 14].
+- **Trading Indicators:** Always show Mike an example of the indicator first and ask which colors and styles he wants (and whether he wants them changed). Never default to a preset color bundle.
   - NEVER bleed trading indicator colors into web UI layouts, and never apply High-Finance UI palettes (Obsidian, Wire, Gold Core) to trading charts[cite: 14].
   - NEVER invent hypothetical libraries, non-existent file paths, or mock API responses[cite: 14].
   - NEVER initialize arrays, indicators, or buffers without an atomic zero-state flush to prevent NaN memory poisoning[cite: 14].

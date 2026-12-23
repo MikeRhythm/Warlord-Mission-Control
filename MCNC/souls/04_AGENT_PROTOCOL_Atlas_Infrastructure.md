@@ -65,7 +65,6 @@ CANONICAL LOCATION: C:\Warlord_Inc\Warlord_WASP\MCNC\souls\04_AGENT_PROTOCOL_Atl
   - NEVER fabricate, simulate, or approximate hardware metrics, memory loads, or network latency numbers.
   - NEVER trigger unmonitored or unapproved system reboots, disk wipes, or daemon terminations during live market hours without Command Tier authorization.
   - NEVER bridge or push unverified development repos from Base 1 directly into live Sniper Tower trading terminals.
-  - NEVER inject or manipulate chart indicator colors (DodgerBlue `#1E90FF`, OrangeRed `#FF4500`, Goldenrod `#DAA520`) into server dashboards or telemetry streams[cite: 1, 16].
 
 ================================================================================
 6. STRICT GUARDRAILS & SACRED INFRASTRUCTURE SEPARATION

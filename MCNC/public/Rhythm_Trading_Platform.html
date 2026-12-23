@@ -732,7 +732,183 @@
       </p>
     </div>
 
-    <section class="stages-grid" aria-label="How the Platform Works">
+    
+<!-- RTP-SHOWCASE-START -->
+<section id="rtp-platform-showcase" class="rtp-showcase">
+  <style>
+    .rtp-showcase {
+      max-width: 1200px;
+      margin: 48px auto;
+      padding: 0 20px;
+      font-family: inherit;
+      color: #f3f4f6;
+    }
+    .rtp-showcase-head {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .rtp-showcase-head h2 {
+      color: #f5c542;
+      font-size: 1.8rem;
+      margin: 0 0 8px;
+      letter-spacing: 0.5px;
+    }
+    .rtp-showcase-head p {
+      color: #cbd5e1;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    .rtp-img-wrap {
+      position: relative;
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0d0f14;
+      cursor: zoom-in;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .rtp-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .rtp-zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(13, 15, 20, 0.85);
+      color: #f5c542;
+      border: 1px solid rgba(245, 197, 66, 0.5);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.4px;
+      pointer-events: none;
+    }
+    .rtp-caption {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      margin: 10px 0 28px;
+      font-style: italic;
+    }
+    .rtp-zones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .rtp-zone-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(245, 197, 66, 0.22);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .rtp-zone-card h3 {
+      color: #f5c542;
+      font-size: 0.92rem;
+      margin: 0 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .rtp-zone-card p {
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .rtp-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(0, 0, 0, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .rtp-lightbox.open {
+      display: flex;
+    }
+    .rtp-lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border: 1px solid rgba(245, 197, 66, 0.45);
+      border-radius: 6px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    }
+    .rtp-lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      background: #0d0f14;
+      color: #f5c542;
+      border: 1px solid rgba(245, 197, 66, 0.6);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+  </style>
+
+  <div class="rtp-showcase-head">
+    <h2>Inside the Command Center</h2>
+    <p>Click the workspace screenshot to inspect every control, level, and indicator at full resolution.</p>
+  </div>
+
+  <div class="rtp-img-wrap" id="rtpZoomTrigger" role="button" tabindex="0" aria-label="Enlarge Rhythm Trading Platform screenshot">
+    <img src="assets/Rhythm_Trading_Platform/rhythm-trading-platform.png" alt="Rhythm Trading Platform v8.2x EURUSD H1 workspace screenshot" loading="lazy">
+    <span class="rtp-zoom-hint">Click to zoom</span>
+  </div>
+  <p class="rtp-caption">Rhythm Trading Platform v8.2x (EURUSD H1) — Live workspace layout showing manual, auto, scalping, and multi-timeframe analysis on a demo account.</p>
+
+  <div class="rtp-zones">
+    <div class="rtp-zone-card">
+      <h3>1. Top Mode Bar</h3>
+      <p>Instant switches for AUTO, RHYTHM, SCALPING, and MANUAL modes alongside daily target tracking, balance, and equity.</p>
+    </div>
+    <div class="rtp-zone-card">
+      <h3>2. Left Trade &amp; Risk Panel</h3>
+      <p>One-click BUY/SELL, Scalp, Pending, Lock In Profit, Move To Break-Even, directional locks, and live order breakdowns.</p>
+    </div>
+    <div class="rtp-zone-card">
+      <h3>3. Center Bar Chart &amp; Zones</h3>
+      <p>Price bars with Bollinger Bands, support/resistance blocks, Pivot and Fib levels, chart signals, and the Direction matrix.</p>
+    </div>
+    <div class="rtp-zone-card">
+      <h3>4. Right Multi-TF &amp; Black Box</h3>
+      <p>15M / 30M / H1 Direction, Momentum, and Cycle arrows paired with The Black Box sentiment and strength meter stack.</p>
+    </div>
+    <div class="rtp-zone-card">
+      <h3>5. Bottom Feature Toggles</h3>
+      <p>Toggle S/R, Pivots, Fibs, BBs, MAs, ZIP, Daily Targets, and Timers on or off with live Rhythm mini-charts and spread readout.</p>
+    </div>
+  </div>
+
+  <div class="rtp-lightbox" id="rtpLightbox" aria-hidden="true">
+    <button type="button" class="rtp-lightbox-close" id="rtpLightboxClose">ESC / Close</button>
+    <img src="assets/Rhythm_Trading_Platform/rhythm-trading-platform.png" alt="Rhythm Trading Platform full resolution">
+  </div>
+
+  <script>
+    (function () {
+      var trigger = document.getElementById('rtpZoomTrigger');
+      var box = document.getElementById('rtpLightbox');
+      var closeBtn = document.getElementById('rtpLightboxClose');
+      if (!trigger || !box) return;
+      function openBox() { box.classList.add('open'); box.setAttribute('aria-hidden', 'false'); }
+      function closeBox() { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); }
+      trigger.addEventListener('click', openBox);
+      trigger.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBox(); } });
+      box.addEventListener('click', closeBox);
+      if (closeBtn) closeBtn.addEventListener('click', function (e) { e.stopPropagation(); closeBox(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBox(); });
+    })();
+  </script>
+</section>
+<!-- RTP-SHOWCASE-END -->
+
+<section class="stages-grid" aria-label="How the Platform Works">
       <div class="stage-card">
         <span class="stage-tag">01 // MANUAL OR AUTO</span>
         <h2>Push-Button Control or Full Automation</h2>
@@ -756,11 +932,6 @@
         <h2>Manage Trades &amp; Stay in Profit</h2>
         <p>The Rhythm Trading Platform is an all-round platform built to manage your trades and keep you in profit.</p>
       </div>
-    </section>
-
-    <section class="visual-status-card" aria-label="Chart Captures Status">
-      <h3>Updated Interface Screenshots Coming Soon</h3>
-      <p>Verified chart captures and parameter walkthroughs for the modernized Rhythm Trading Platform will be published here once the current MT4 migration phase concludes.</p>
     </section>
 
     <section class="early-bird-card" id="early-bird">
@@ -798,7 +969,7 @@
     </section>
   </main>
 
-  <footer>
+<footer>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">

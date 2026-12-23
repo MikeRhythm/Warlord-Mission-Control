@@ -1,12 +1,12 @@
 # MISSION CONTROL NERVE CENTER (MCNC) // PROJECT DIRECTORY & Taxonomy DOCTRINE
 DOCUMENT CLASSIFICATION: PROJECT_DIRECTORY_DOCTRINE.md
-TARGET RUNTIME: TAB 01 EXEC, TAB 02 WAR POOM, & BACKEND PROVISHONERS
+TARGET RUNTIME: TAB 01 EXEC, TAB 02 WAR ROOM, & BACKEND PROVISIONERS
 
 ---
 
 ## 1. PURPOSE & SUPREME GOVERNANCE
 This doctrine governs the physical filesystem architecture of all projects under:
-`C:\Warlord_Inc\Warlord_WASP\MCNC\Data\Projects\7Project_Name\`
+`C:\Warlord_Inc\Warlord_WASP\MCNC\Data\Projects\Project_Name\`
 
 LLM agents are strictly forbidden from proposing arbitrary directory names. Every project directory must select from the Canonical Taxonomy Registry below.
 
@@ -26,13 +26,13 @@ LLM agents are strictly forbidden from proposing arbitrary directory names. Ever
 - **Responses_And_Sales**: Inbound ledger for commercial INVAC / sales projects.
 - **Assets_And_Artwork**: Logos, banners, graphics, visual design.
 - **Web_And_Social**: Landing pages, Social media copy, BackaBuddy links, payment bridges.
-- **Source_Artifacts+*: Specialized code, trading models, standalone builds.
+- **Source_Artifacts**:: Specialized code, trading models, standalone builds.
 
 ---
 
 ## 4. TAB 02 PRD INJECTION FORMAT
-When Monty or the War Room LMM synthesizes a directive into a PRD, it must output the directory schema as json:
-``json
+When Monty or the War Room LLM synthesizes a directive into a PRD, it must output the directory schema as json:
+```json
 {
   "project_name": "Project_Name_In_Pascal_Snake_Case",
   "required_directories": [
@@ -42,4 +42,4 @@ When Monty or the War Room LMM synthesizes a directive into a PRD, it must outpu
     "Web_And_Social"
   ]
 }
-``
+```

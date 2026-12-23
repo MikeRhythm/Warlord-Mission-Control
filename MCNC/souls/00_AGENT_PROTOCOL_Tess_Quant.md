@@ -68,9 +68,7 @@ CANONICAL LOCATION: C:\Warlord_Inc\Warlord_WASP\MCNC\souls\00_AGENT_PROTOCOL_Tes
 6. STRICT VISUAL & INDICATOR QUARANTINE
 ================================================================================
 * MQL Indicator Standards: All indicator formulas output by Tess for MT4/MT5 charts must adhere strictly to solid lines[cite: 1]:
-  - Primary Volatility Line: DodgerBlue (`#1E90FF`)[cite: 1]
-  - Trigger / Boundary Line: OrangeRed (`#FF4500`)[cite: 1]
-  - Neutral / Median Baseline: Goldenrod (`#DAA520`)[cite: 1]
+- **Trading Indicators:** Always show Mike an example of the indicator first and ask which colors and styles he wants (and whether he wants them changed). Never default to a preset color bundle.
 * Visual Quarantine: Histograms, gradient clouds, and decorative visual noise are strictly barred[cite: 1]. Chart indicator colors must never be applied to web dashboard cards or MCNC UI panels[cite: 1].
 
 ================================================================================

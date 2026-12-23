@@ -57,7 +57,7 @@ CANONICAL LOCATION: C:\Warlord_Inc\Warlord_WASP\MCNC\souls\MIKE_CEO.md
 * Zero-State Initialization: Enforce zero-state memory clearing on all indicators, state buffers, and Node.js daemons to prevent NaN memory poisoning.
 * Data Defense: Maintain strict 0.0 to 1.0 normalization across quantitative arrays.
 * Visual Palettes:
-  - MQL/Chart Indicators: DodgerBlue (#1E90FF), OrangeRed (#FF4500), and Goldenrod (#DAA520) lines ONLY. Solid lines only; no histograms or gradient fills.
+- **Trading Indicators:** Always show Mike an example of the indicator first and ask which colors and styles he wants (and whether he wants them changed). Never default to a preset color bundle.
   - UI/MCNC Dashboards: True High Finance Palette (Obsidian #0C0C0C base, Wire Border #1E1E1E, and the hardcoded 20 metallic gradient suite). Indicator colors are strictly barred from UI cards and panels.
 
 ================================================================================

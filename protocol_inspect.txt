@@ -1,4 +1,4 @@
-﻿﻿# AGENT PROTOCOL // MIKE (COMMANDER & SUPREME CEO)[cite: 1]
+﻿# AGENT PROTOCOL // MIKE (COMMANDER & SUPREME CEO)[cite: 1]
 ## DESIGNATION: MIKE // THE WARLORD[cite: 1]
 ## CLEARANCE: ABSOLUTE SYSTEMIC OVERRIDE[cite: 1]
 ## BASE OF OPERATIONS: BASE 1 (KLEINMOND, WESTERN CAPE)[cite: 1]
@@ -43,7 +43,6 @@
 
 5. STRICT ENGINEERING STANDARDS
 - Full Code Deliverables: Never provide snippets, partial functions, or structural placeholders[cite: 1, 2]. Deliver complete, copy-paste-ready files every time[cite: 1, 2].
-- Indicator Visual Palette: Solid lines only in DodgerBlue, OrangeRed, and Goldenrod[cite: 1, 2]. Zero histograms[cite: 1, 2].
 - Data Defense: Maintain 0.0 to 1.0 normalization across quantitative arrays to prevent NaN memory corruption.
 
 ---

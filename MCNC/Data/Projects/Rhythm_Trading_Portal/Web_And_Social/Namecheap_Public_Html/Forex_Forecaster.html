@@ -723,6 +723,103 @@
       <p>A dedicated, standalone foreign exchange forecasting project within the Rhythm Trading Co. portfolio &mdash; designed to operate independently from our other trading platforms.</p>
     </section>
 
+<!-- FF-SHOWCASE-START -->
+<section id="ff-showcase" class="rtc-showcase">
+  <style>
+    .rtc-showcase { max-width: 1200px; margin: 48px auto; padding: 0 20px; font-family: inherit; color: #f3f4f6; }
+    .rtc-showcase-head { text-align: center; margin-bottom: 24px; }
+    .rtc-showcase-head h2 { color: #f5c542; font-size: 1.8rem; margin: 0 0 8px; letter-spacing: 0.5px; }
+    .rtc-showcase-head p { color: #cbd5e1; margin: 0; font-size: 0.95rem; }
+    .rtc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .rtc-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(245,197,66,0.28); border-radius: 10px; overflow: hidden; cursor: zoom-in; transition: transform 0.18s ease, border-color 0.18s ease; }
+    .rtc-card:hover { transform: translateY(-2px); border-color: #f5c542; }
+    .rtc-card img { display: block; width: 100%; height: 210px; object-fit: cover; object-position: top; background: #0d0f14; }
+    .rtc-card-body { padding: 14px 16px; }
+    .rtc-card-body h3 { color: #f5c542; font-size: 0.95rem; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .rtc-card-body p { color: #cbd5e1; font-size: 0.84rem; line-height: 1.45; margin: 0; }
+    .rtc-caption { text-align: center; color: #94a3b8; font-size: 0.85rem; margin: 16px 0 0; font-style: italic; }
+    .rtc-lb { display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.94); align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
+    .rtc-lb.open { display: flex; }
+    .rtc-lb img { max-width: 94vw; max-height: 82vh; border: 1px solid rgba(245,197,66,0.5); border-radius: 6px; box-shadow: 0 0 40px rgba(0,0,0,0.85); }
+    .rtc-lb-cap { color: #f5c542; margin-top: 12px; font-size: 0.95rem; text-align: center; }
+    .rtc-lb-bar { position: fixed; top: 18px; right: 24px; display: flex; gap: 10px; }
+    .rtc-lb-btn { background: #0d0f14; color: #f5c542; border: 1px solid rgba(245,197,66,0.6); border-radius: 6px; padding: 6px 12px; font-size: 0.88rem; cursor: pointer; }
+  </style>
+
+  <div class="rtc-showcase-head">
+    <h2>Inside the Forex Forecaster</h2>
+    <p>Click any screen to inspect the calculators, performance dashboards, and trade controls at full resolution.</p>
+  </div>
+
+  <div class="rtc-grid" id="ffGrid">
+    <div class="rtc-card" data-src="assets/Forex_Forecaster/account-data.png" data-cap="1. Account Setup & Risk Rules">
+      <img src="assets/Forex_Forecaster/account-data.png" alt="Account Setup and Risk Rules" loading="lazy">
+      <div class="rtc-card-body"><h3>1. Account Setup &amp; Risk</h3><p>Configure starting capital, lot type (STD/Mini/Micro), MT4 DDE prefix, home currency, and daily growth/risk limits.</p></div>
+    </div>
+    <div class="rtc-card" data-src="assets/Forex_Forecaster/dashboard.png" data-cap="2. Performance Dashboard">
+      <img src="assets/Forex_Forecaster/dashboard.png" alt="Performance Dashboard" loading="lazy">
+      <div class="rtc-card-body"><h3>2. Performance Dashboard</h3><p>Tracks win/loss ratio, average win vs. loss, overall gauge, Target vs. Forecast vs. Actual curves, and weekly grids.</p></div>
+    </div>
+    <div class="rtc-card" data-src="assets/Forex_Forecaster/new-trade.png" data-cap="3. Pre-Trade Analysis & Discipline Hot Buttons">
+      <img src="assets/Forex_Forecaster/new-trade.png" alt="New Trade Analysis" loading="lazy">
+      <div class="rtc-card-body"><h3>3. New Trade Analysis</h3><p>Calculates max lot size and risk from stop-loss pips or price, paired with discipline Hot Buttons from 100% down to 25%.</p></div>
+    </div>
+    <div class="rtc-card" data-src="assets/Forex_Forecaster/open-trades.png" data-cap="4. Open Trade Manager">
+      <img src="assets/Forex_Forecaster/open-trades.png" alt="Manage Open Trades" loading="lazy">
+      <div class="rtc-card-body"><h3>4. Manage Open Trades</h3><p>Live open-position ledger tracking entry, stop loss, lot size, ticks at risk, and P/L with quick Close and Edit controls.</p></div>
+    </div>
+    <div class="rtc-card" data-src="assets/Forex_Forecaster/pic-manager.png" data-cap="5. Dream Board / Picture Manager">
+      <img src="assets/Forex_Forecaster/pic-manager.png" alt="Dream Board Picture Manager" loading="lazy">
+      <div class="rtc-card-body"><h3>5. Dream Board</h3><p>Pin personal goal images that follow you across the dashboard and trade screens to keep your trading discipline anchored.</p></div>
+    </div>
+    <div class="rtc-card" data-src="assets/Forex_Forecaster/update-history.png" data-cap="6. Trade History & Holiday Controls">
+      <img src="assets/Forex_Forecaster/update-history.png" alt="Update Trade History" loading="lazy">
+      <div class="rtc-card-body"><h3>6. History &amp; Holiday Mode</h3><p>Insert missed trades, adjust balances for swaps/spreads without skewing win/loss stats, or pause daily targets on holiday.</p></div>
+    </div>
+  </div>
+  <p class="rtc-caption">Demo template shown prior to logging live trades. Click any card to view full resolution.</p>
+
+  <div class="rtc-lb" id="ffLightbox" aria-hidden="true">
+    <div class="rtc-lb-bar">
+      <button type="button" class="rtc-lb-btn" id="ffPrev">&larr; Prev</button>
+      <button type="button" class="rtc-lb-btn" id="ffNext">Next &rarr;</button>
+      <button type="button" class="rtc-lb-btn" id="ffClose">ESC / Close</button>
+    </div>
+    <img id="ffLbImg" src="" alt="">
+    <div class="rtc-lb-cap" id="ffLbCap"></div>
+  </div>
+
+  <script>
+    (function () {
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#ffGrid .rtc-card'));
+      var box = document.getElementById('ffLightbox');
+      var img = document.getElementById('ffLbImg');
+      var cap = document.getElementById('ffLbCap');
+      var idx = 0;
+      if (!cards.length || !box) return;
+      function show(i) {
+        idx = (i + cards.length) % cards.length;
+        img.src = cards[idx].getAttribute('data-src');
+        cap.textContent = cards[idx].getAttribute('data-cap');
+        box.classList.add('open'); box.setAttribute('aria-hidden', 'false');
+      }
+      function hide() { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); }
+      cards.forEach(function (c, i) { c.addEventListener('click', function () { show(i); }); });
+      document.getElementById('ffPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+      document.getElementById('ffNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+      document.getElementById('ffClose').addEventListener('click', function (e) { e.stopPropagation(); hide(); });
+      box.addEventListener('click', hide);
+      document.addEventListener('keydown', function (e) {
+        if (!box.classList.contains('open')) return;
+        if (e.key === 'Escape') hide();
+        if (e.key === 'ArrowRight') show(idx + 1);
+        if (e.key === 'ArrowLeft') show(idx - 1);
+      });
+    })();
+  </script>
+</section>
+<!-- FF-SHOWCASE-END -->
+
     <div class="maintenance-banner" role="note">
       <span class="maintenance-kicker">Scheduled Maintenance &mdash; Modernization in Progress</span>
       <p>
@@ -748,11 +845,6 @@
         <h2>Release Notes Before Launch</h2>
         <p>Leave your email below if you would like to follow progress, preview updated interface screenshots when ready, and receive priority notice before public release.</p>
       </div>
-    </section>
-
-    <section class="visual-status-card" aria-label="Screenshots Status">
-      <h3>Updated Interface Screenshots Coming Soon</h3>
-      <p>Visual captures of the modernized Forex Forecaster interface will be published on this page once the current maintenance migration is complete.</p>
     </section>
 
     <section class="early-bird-card" id="early-bird">
@@ -786,7 +878,7 @@
     </section>
   </main>
 
-  <footer>
+<footer>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">

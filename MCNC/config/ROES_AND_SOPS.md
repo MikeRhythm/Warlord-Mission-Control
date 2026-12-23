@@ -1,4 +1,4 @@
-﻿# MCNC MASTER RULES OF ENGAGEMENT (ROE) & OPERATIONAL SPECIFICATION
+# MCNC MASTER RULES OF ENGAGEMENT (ROE) & OPERATIONAL SPECIFICATION
 
 ## MISSION STATEMENT & CORE INTENT
 The Mission Control Nerve Center (MCNC) operates as a high-precision, server-agnostic orchestration platform. Its sole purpose is to convert tactical requirements and strategic directives into deterministic, verified execution across multi-agent pipelines, automated trading engines, and quantitative infrastructure. Operational speed must never compromise structural reliability. Precision, deterministic truth, and atomic continuity govern every process.
@@ -87,7 +87,7 @@ The Mission Control Nerve Center (MCNC) operates as a high-precision, server-agn
 
 2. **Algorithmic Trading Indicators (MQL4 / MQL5 Exclusives):**
    * **Visual Isolation:** Trading indicators must never import web CSS styles, fills, or gradients.
-   * **Line Standards:** Solid indicator lines only. Restricted exclusively to `DodgerBlue`, `OrangeRed`, and `Goldenrod`.
+- **Trading Indicators:** Always show Mike an example of the indicator first and ask which colors and styles he wants (and whether he wants them changed). Never default to a preset color bundle.
    * **Strict Indicator Restrictions:** Histograms, cloud fills, and gradient noise overlays are barred from all indicator implementations.
 
 ---
@@ -152,7 +152,6 @@ TARGET RUNTIME: BASE 1 (AGENT COUNCILS, RUNNERS & PIPELINES)
     - Active Accent: Gold Core `#ffb800` / `#DAA520`.
     - Secondary / Tab Standard: Metal Champagne `#C5BD9F`, Slate Mist `#94A3B8`.
     - Telemetry Signals: Emerald `#10b981` (Active), Sky Blue `#38bdf8` (Dispatch/Busy), Ruby `#ef4444` (Error/Stop).
-  * **Trading Indicators (MQL4/MQL5 Exclusive):** Quarantined strictly to solid lines of `DodgerBlue` (`#1e90ff`), `OrangeRed` (`#ff4500`), and `Goldenrod` (`#daa520`). Never use histograms, gradient fills, or web styles in trading indicators.
 
 ---
 

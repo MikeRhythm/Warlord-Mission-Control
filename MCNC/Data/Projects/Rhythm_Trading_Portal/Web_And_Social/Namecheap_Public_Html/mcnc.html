@@ -733,7 +733,7 @@ header .brand img,
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow"><span class="dot"></span> Live Tomorrow (Dec 18) // Free Read-Only Access &amp; Early Bird Signup</div>
+      <div class="eyebrow"><span class="dot"></span> NOW LIVE // Free Read-Only Access &amp; Early Bird Signup</div>
 
       <div class="countdown" id="countdown">
         <div class="cd-box"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl">Days</div></div>
@@ -753,6 +753,91 @@ header .brand img,
         <button type="button" class="btn-secondary" data-open-modal="EARLY_BIRD">Join the Dec 23 Early Bird List</button>
       </div>
     </section>
+
+<!-- MCNC-SHOWCASE-START -->
+<section id="mcnc-showcase" class="mcnc-gal-wrap">
+  <style>
+    .mcnc-gal-wrap { max-width: 1240px; margin: 52px auto; padding: 0 20px; font-family: inherit; color: #f3f4f6; }
+    .mcnc-gal-head { text-align: center; margin-bottom: 26px; }
+    .mcnc-gal-head h2 { color: #f5c542; font-size: 1.85rem; margin: 0 0 8px; letter-spacing: 0.5px; }
+    .mcnc-gal-head p { color: #cbd5e1; margin: 0; font-size: 0.95rem; }
+    .mcnc-gal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .mcnc-gal-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(245,197,66,0.26); border-radius: 10px; overflow: hidden; cursor: zoom-in; transition: transform 0.16s ease, border-color 0.16s ease; }
+    .mcnc-gal-card:hover { transform: translateY(-2px); border-color: #f5c542; }
+    .mcnc-gal-card img { display: block; width: 100%; height: 165px; object-fit: cover; object-position: top; background: #0a0c10; }
+    .mcnc-gal-meta { padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mcnc-gal-meta span { color: #f5c542; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.4px; }
+    .mcnc-gal-meta small { color: #94a3b8; font-size: 0.76rem; }
+    .mcnc-lb { display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.95); align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
+    .mcnc-lb.open { display: flex; }
+    .mcnc-lb img { max-width: 95vw; max-height: 82vh; border: 1px solid rgba(245,197,66,0.55); border-radius: 6px; }
+    .mcnc-lb-cap { color: #f5c542; margin-top: 12px; font-size: 0.96rem; text-align: center; }
+    .mcnc-lb-bar { position: fixed; top: 18px; right: 24px; display: flex; gap: 10px; }
+    .mcnc-lb-btn { background: #0d0f14; color: #f5c542; border: 1px solid rgba(245,197,66,0.6); border-radius: 6px; padding: 6px 12px; font-size: 0.88rem; cursor: pointer; }
+  </style>
+
+  <div class="mcnc-gal-head">
+    <h2>Tour All 14 MCNC Stations</h2>
+    <p>Click any station screenshot to inspect the live Mission Control Nerve Center interface at full resolution.</p>
+  </div>
+
+  <div class="mcnc-gal-grid" id="mcncGrid">
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab01Exec.png" data-cap="01 EXEC — Master AI Command & Compute Engine Pool"><img src="assets/MCNC/Tab01Exec.png" alt="01 Exec" loading="lazy"><div class="mcnc-gal-meta"><span>01 EXEC</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab02WarRoom.png" data-cap="02 WAR ROOM — Multi-Agent Strategy & War Room"><img src="assets/MCNC/Tab02WarRoom.png" alt="02 War Room" loading="lazy"><div class="mcnc-gal-meta"><span>02 WAR ROOM</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab03Projects.png" data-cap="03 PROJECTS — Isolated Project Vaults & Workspaces"><img src="assets/MCNC/Tab03Projects.png" alt="03 Projects" loading="lazy"><div class="mcnc-gal-meta"><span>03 PROJECTS</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab04TaskBoard.png" data-cap="04 TASK BOARD — Execution Board & Sprint Tracking"><img src="assets/MCNC/Tab04TaskBoard.png" alt="04 Task Board" loading="lazy"><div class="mcnc-gal-meta"><span>04 TASK BOARD</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab05Calendar.png" data-cap="05 CALENDAR — Milestones, Launches & Schedule"><img src="assets/MCNC/Tab05Calendar.png" alt="05 Calendar" loading="lazy"><div class="mcnc-gal-meta"><span>05 CALENDAR</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab06LaunchPad.png" data-cap="06 LAUNCH-PAD — One-Click Deployments & Scripts"><img src="assets/MCNC/Tab06LaunchPad.png" alt="06 Launch-Pad" loading="lazy"><div class="mcnc-gal-meta"><span>06 LAUNCH-PAD</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab07Paperclip.png" data-cap="07 CEO ENGINE — Autonomous Operations & Triage"><img src="assets/MCNC/Tab07Paperclip.png" alt="07 CEO Engine" loading="lazy"><div class="mcnc-gal-meta"><span>07 CEO ENGINE</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab08Palettes.png" data-cap="08 PALETTES — Brand Styling & Visual Studio"><img src="assets/MCNC/Tab08Palettes.png" alt="08 Palettes" loading="lazy"><div class="mcnc-gal-meta"><span>08 PALETTES</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab09Previews.png" data-cap="09 PREVIEWS — Live Output & Asset Inspector"><img src="assets/MCNC/Tab09Previews.png" alt="09 Previews" loading="lazy"><div class="mcnc-gal-meta"><span>09 PREVIEWS</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab10Tokens.png" data-cap="10 TOKENS — API Spend & Compute Telemetry"><img src="assets/MCNC/Tab10Tokens.png" alt="10 Tokens" loading="lazy"><div class="mcnc-gal-meta"><span>10 TOKENS</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab11Campaigns.png" data-cap="11 CAMPAIGNS — Automated Multi-Project Campaigns"><img src="assets/MCNC/Tab11Campaigns.png" alt="11 Campaigns" loading="lazy"><div class="mcnc-gal-meta"><span>11 CAMPAIGNS</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab12Review.png" data-cap="12 REVIEW — QA Audit & Approval Gate"><img src="assets/MCNC/Tab12Review.png" alt="12 Review" loading="lazy"><div class="mcnc-gal-meta"><span>12 REVIEW</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab13Docs.png" data-cap="13 DOCS — Knowledge Base & 14-Chapter Manual"><img src="assets/MCNC/Tab13Docs.png" alt="13 Docs" loading="lazy"><div class="mcnc-gal-meta"><span>13 DOCS</span><small>Click to zoom</small></div></div>
+    <div class="mcnc-gal-card" data-src="assets/MCNC/Tab14PipeLine.png" data-cap="14 PIPE-LINE — End-to-End Automation Pipeline"><img src="assets/MCNC/Tab14PipeLine.png" alt="14 Pipe-Line" loading="lazy"><div class="mcnc-gal-meta"><span>14 PIPE-LINE</span><small>Click to zoom</small></div></div>
+  </div>
+
+  <div class="mcnc-lb" id="mcncLightbox" aria-hidden="true">
+    <div class="mcnc-lb-bar">
+      <button type="button" class="mcnc-lb-btn" id="mcncPrev">&larr; Prev</button>
+      <button type="button" class="mcnc-lb-btn" id="mcncNext">Next &rarr;</button>
+      <button type="button" class="mcnc-lb-btn" id="mcncClose">ESC / Close</button>
+    </div>
+    <img id="mcncLbImg" src="" alt="">
+    <div class="mcnc-lb-cap" id="mcncLbCap"></div>
+  </div>
+
+  <script>
+    (function () {
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#mcncGrid .mcnc-gal-card'));
+      var box = document.getElementById('mcncLightbox');
+      var img = document.getElementById('mcncLbImg');
+      var cap = document.getElementById('mcncLbCap');
+      var idx = 0;
+      if (!cards.length || !box) return;
+      function show(i) {
+        idx = (i + cards.length) % cards.length;
+        img.src = cards[idx].getAttribute('data-src');
+        cap.textContent = cards[idx].getAttribute('data-cap');
+        box.classList.add('open'); box.setAttribute('aria-hidden', 'false');
+      }
+      function hide() { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); }
+      cards.forEach(function (c, i) { c.addEventListener('click', function () { show(i); }); });
+      document.getElementById('mcncPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+      document.getElementById('mcncNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+      document.getElementById('mcncClose').addEventListener('click', function (e) { e.stopPropagation(); hide(); });
+      box.addEventListener('click', hide);
+      document.addEventListener('keydown', function (e) {
+        if (!box.classList.contains('open')) return;
+        if (e.key === 'Escape') hide();
+        if (e.key === 'ArrowRight') show(idx + 1);
+        if (e.key === 'ArrowLeft') show(idx - 1);
+      });
+    })();
+  </script>
+</section>
+<!-- MCNC-SHOWCASE-END -->
 
     <section>
       <div class="sec-head">Pre-Launch Rollout</div>
@@ -874,7 +959,7 @@ header .brand img,
     </section>
   </main>
 
-  <footer>
+<footer>
     Rhythm Trading Co. &nbsp;|&nbsp;
     <a href="mailto:support@rhythmtradingco.com">support@rhythmtradingco.com</a> &nbsp;|&nbsp;
     <a href="index.html">Home</a> &middot;
@@ -918,7 +1003,7 @@ header .brand img,
   </div>
 
   <script>
-    const API_ENDPOINT = '/api/invites/request';
+    const API_ENDPOINT = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '/api/invites/request' : 'https://api.rhythmtradingco.com/api/invites/request';
 
     // Countdown to Wednesday, Dec 23, 2026 09:00:00 UTC
     const launchTarget = new Date('2026-12-23T09:00:00Z').getTime();

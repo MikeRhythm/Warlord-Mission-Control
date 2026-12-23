@@ -720,6 +720,77 @@
       <p>A dedicated, standalone automated options trading project within the Rhythm Trading Co. portfolio &mdash; engineered and maintained separately from our Forex platforms.</p>
     </section>
 
+<!-- RO-SHOWCASE-START -->
+<section id="ro-showcase" class="ro-wrap">
+  <style>
+    .ro-wrap { max-width: 1140px; margin: 48px auto; padding: 0 20px; font-family: inherit; color: #f3f4f6; }
+    .ro-head { text-align: center; margin-bottom: 24px; }
+    .ro-head h2 { color: #f5c542; font-size: 1.8rem; margin: 0 0 8px; }
+    .ro-head p { color: #cbd5e1; margin: 0; font-size: 0.95rem; }
+    .ro-hero { border: 1px solid rgba(245,197,66,0.35); border-radius: 10px; overflow: hidden; background: #08090c; cursor: zoom-in; margin-bottom: 18px; }
+    .ro-hero img { display: block; width: 100%; height: auto; }
+    .ro-subgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: stretch; }
+    .ro-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(245,197,66,0.28); border-radius: 10px; overflow: hidden; cursor: zoom-in; display: flex; flex-direction: column; }
+    .ro-card:hover, .ro-hero:hover { border-color: #f5c542; }
+    .ro-card img { display: block; width: 100%; height: 280px; object-fit: contain; background: #0b0d12; padding: 10px; box-sizing: border-box; }
+    .ro-card-body { padding: 14px 16px; border-top: 1px solid rgba(245,197,66,0.16); }
+    .ro-card-body h3 { color: #f5c542; font-size: 0.95rem; margin: 0 0 6px; text-transform: uppercase; }
+    .ro-card-body p { color: #cbd5e1; font-size: 0.85rem; line-height: 1.45; margin: 0; }
+    .ro-lb { display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.94); align-items: center; justify-content: center; flex-direction: column; padding: 20px; cursor: zoom-out; }
+    .ro-lb.open { display: flex; }
+    .ro-lb img { max-width: 94vw; max-height: 84vh; border: 1px solid rgba(245,197,66,0.5); border-radius: 6px; }
+    .ro-lb-cap { color: #f5c542; margin-top: 12px; font-size: 0.95rem; }
+    .ro-lb-close { position: fixed; top: 18px; right: 24px; background: #0d0f14; color: #f5c542; border: 1px solid rgba(245,197,66,0.6); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  </style>
+
+  <div class="ro-head">
+    <h2>Rhythm Options — Session Command Center &amp; Trade Log</h2>
+    <p>Click any visual to inspect full resolution. Current live statistics rolling out soon.</p>
+  </div>
+
+  <div class="ro-hero ro-zoom" data-src="assets/Rhythm_Options/rhythm-options.jpeg" data-cap="Session Command Center — Charlie Auto-Pilot Active (360 Trades | 81% Strike Rate | R 658,030.23 Session P/L)">
+    <img src="assets/Rhythm_Options/rhythm-options.jpeg" alt="Rhythm Options Session Command Center" loading="lazy">
+  </div>
+
+  <div class="ro-subgrid">
+    <div class="ro-card ro-zoom" data-src="assets/Rhythm_Options/trade-log.jpeg" data-cap="Automated Execution Trade Log — EURUSD CALL/PUT entries">
+      <img src="assets/Rhythm_Options/trade-log.jpeg" alt="Rhythm Options Trade Log" loading="lazy">
+      <div class="ro-card-body"><h3>Automated Execution Log</h3><p>Timestamped EURUSD CALL/PUT entries executed automatically by Charlie Auto-Pilot with clear WIN/LOSS outcomes.</p></div>
+    </div>
+    <div class="ro-card ro-zoom" data-src="assets/Rhythm_Options/rhythm-icon.png" data-cap="Rhythm Trading Co. — Automated Options System">
+      <img src="assets/Rhythm_Options/rhythm-icon.png" alt="Rhythm Options Badge" loading="lazy">
+      <div class="ro-card-body"><h3>Totally Automated Execution</h3><p>Built for hands-free options execution — 360 trades logged at an 81% strike rate (R 658,030.23 session P/L shown above).</p></div>
+    </div>
+  </div>
+
+  <div class="ro-lb" id="roLightbox" aria-hidden="true">
+    <button type="button" class="ro-lb-close" id="roClose">ESC / Close</button>
+    <img id="roLbImg" src="" alt="">
+    <div class="ro-lb-cap" id="roLbCap"></div>
+  </div>
+
+  <script>
+    (function () {
+      var box = document.getElementById('roLightbox');
+      var img = document.getElementById('roLbImg');
+      var cap = document.getElementById('roLbCap');
+      if (!box) return;
+      function hide() { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); }
+      document.querySelectorAll('#ro-showcase .ro-zoom').forEach(function (el) {
+        el.addEventListener('click', function () {
+          img.src = el.getAttribute('data-src');
+          cap.textContent = el.getAttribute('data-cap');
+          box.classList.add('open'); box.setAttribute('aria-hidden', 'false');
+        });
+      });
+      box.addEventListener('click', hide);
+      document.getElementById('roClose').addEventListener('click', function (e) { e.stopPropagation(); hide(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    })();
+  </script>
+</section>
+<!-- RO-SHOWCASE-END -->
+
     <div class="maintenance-banner" role="note">
       <span class="maintenance-kicker">Scheduled Maintenance &mdash; Modernization in Progress</span>
       <p>
@@ -740,11 +811,6 @@
         <p>This is a totally automated options trading system. It is very powerful.</p>
       </div>
 </section>
-
-    <section class="visual-status-card" aria-label="Screenshots Status">
-      <h3>Updated Interface Screenshots Coming Soon</h3>
-      <p>Visual captures of the modernized Rhythm Options interface will be published on this page once the current maintenance phase wraps up.</p>
-    </section>
 
     <section class="early-bird-card" id="early-bird">
       <h2>Join the Early Bird List</h2>
@@ -777,7 +843,7 @@
     </section>
   </main>
 
-  <footer>
+<footer>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">

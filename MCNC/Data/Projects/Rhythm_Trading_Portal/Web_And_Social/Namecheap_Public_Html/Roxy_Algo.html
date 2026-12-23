@@ -732,7 +732,80 @@
       </p>
     </div>
 
-    <section class="stages-grid" aria-label="How The Roxy Algo Works">
+    
+<!-- RA-SHOWCASE-START -->
+<section id="ra-showcase" class="ra-wrap">
+  <style>
+    .ra-wrap { max-width: 1080px; margin: 48px auto; padding: 0 20px; font-family: inherit; color: #f3f4f6; }
+    .ra-head { text-align: center; margin-bottom: 24px; }
+    .ra-head h2 { color: #f5c542; font-size: 1.8rem; margin: 0 0 8px; }
+    .ra-head p { color: #cbd5e1; margin: 0; font-size: 0.95rem; }
+    .ra-layout { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 780px) { .ra-layout { grid-template-columns: 1fr; } }
+    .ra-img-box { border: 1px solid rgba(245,197,66,0.38); border-radius: 10px; overflow: hidden; background: #08090c; cursor: zoom-in; text-align: center; padding: 10px; }
+    .ra-img-box:hover { border-color: #f5c542; }
+    .ra-img-box img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
+    .ra-img-hint { color: #f5c542; font-size: 0.8rem; margin-top: 8px; display: block; }
+    .ra-cards { display: grid; gap: 14px; }
+    .ra-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(245,197,66,0.22); border-radius: 8px; padding: 14px 16px; }
+    .ra-card h3 { color: #f5c542; font-size: 0.94rem; margin: 0 0 6px; text-transform: uppercase; }
+    .ra-card p { color: #cbd5e1; font-size: 0.86rem; line-height: 1.48; margin: 0; }
+    .ra-note { color: #94a3b8; font-size: 0.84rem; font-style: italic; margin-top: 14px; text-align: center; }
+    .ra-lb { display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.94); align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .ra-lb.open { display: flex; }
+    .ra-lb img { max-width: 92vw; max-height: 90vh; border: 1px solid rgba(245,197,66,0.5); border-radius: 6px; }
+    .ra-lb-close { position: fixed; top: 18px; right: 24px; background: #0d0f14; color: #f5c542; border: 1px solid rgba(245,197,66,0.6); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  </style>
+
+  <div class="ra-head">
+    <h2>Inside the Roxy Equalizer</h2>
+    <p>Real-time trade-pool balancing — pairing weakening positions with strengthening trades to close out at a net profit.</p>
+  </div>
+
+  <div class="ra-layout">
+    <div class="ra-img-box" id="raZoomTrigger">
+      <img src="assets/Roxy_Algo/roxy-equalizer.png" alt="Roxy Equalizer live trade pool panel" loading="lazy">
+      <span class="ra-img-hint">Click to zoom</span>
+    </div>
+    <div class="ra-cards">
+      <div class="ra-card">
+        <h3>1. Live P/L &amp; Margin Telemetry</h3>
+        <p>Monitors Today P/L, Current floating P/L, Banked P/L, and Free Margin continuously so the equalizer always knows its exact cushion.</p>
+      </div>
+      <div class="ra-card">
+        <h3>2. Dynamic Trade Pool Split</h3>
+        <p>Splits every open position into Winners vs. Losers in real time and calculates exact Activation, Weak Buffer, and Break-Even (BE) Buffer thresholds.</p>
+      </div>
+      <div class="ra-card">
+        <h3>3. Four-Bucket Classification (Pos / Weak / Bad / Neg)</h3>
+        <p>Ranks trades into Positive, Weakening, Bad, and Negative columns so the algorithm can systematically pair strengthening winners against weakening drags and lock in net profit.</p>
+      </div>
+    </div>
+  </div>
+  <p class="ra-note">Live Equalizer panel snapshot — fresh market captures updating as markets open Monday.</p>
+
+  <div class="ra-lb" id="raLightbox" aria-hidden="true">
+    <button type="button" class="ra-lb-close" id="raClose">ESC / Close</button>
+    <img src="assets/Roxy_Algo/roxy-equalizer.png" alt="Roxy Equalizer full resolution">
+  </div>
+
+  <script>
+    (function () {
+      var trg = document.getElementById('raZoomTrigger');
+      var box = document.getElementById('raLightbox');
+      if (!trg || !box) return;
+      function openB() { box.classList.add('open'); box.setAttribute('aria-hidden', 'false'); }
+      function closeB() { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); }
+      trg.addEventListener('click', openB);
+      box.addEventListener('click', closeB);
+      document.getElementById('raClose').addEventListener('click', function (e) { e.stopPropagation(); closeB(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeB(); });
+    })();
+  </script>
+</section>
+<!-- RA-SHOWCASE-END -->
+
+<section class="stages-grid" aria-label="How The Roxy Algo Works">
       <div class="stage-card">
         <span class="stage-tag">01 // ADAPTIVE VOLATILITY</span>
         <h2>Dynamic Adaptation to Market Pace</h2>
@@ -756,11 +829,6 @@
         <h2>Standalone Portfolio Balancing Engine</h2>
         <p>Runs as a fully standalone system. It continuously cross-references weakening positions against strong incoming setups, canceling them out to lock in small profit margins while keeping the 30-pair basket balanced.</p>
       </div>
-    </section>
-
-    <section class="visual-status-card" aria-label="Chart Captures Status">
-      <h3>Updated Interface Screenshots Coming Soon</h3>
-      <p>Verified chart captures and volatility-regime walkthroughs for the modernized Roxy Algo will be published here once the current MT4 migration phase concludes.</p>
     </section>
 
     <section class="early-bird-card" id="early-bird">
@@ -798,7 +866,7 @@
     </section>
   </main>
 
-  <footer>
+<footer>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">

@@ -51,7 +51,6 @@ RUNTIME INTEGRATION: MCNC Station 11 (11 CAMPAIGNS) & Station 13 (13 DOCS)
 - **Target Audience:** Forex and MetaTrader (MT4/MT5) traders frustrated by repainting indicators and cluttered charts.
 - **Duration:** `40 seconds`
 - **Visual Sequence:**
-  - `0:00-0:05`: Split visual—cluttered rainbow histogram chart (red X) vs. clean dark chart with solid DodgerBlue, OrangeRed, and Goldenrod lines.
   - `0:05-0:28`: Zoom on clean directional slope lines and zero-state initialization discipline.
   - `0:28-0:40`: `rhythmtradingco.com` Quantitative Suite waitlist card (`The Rhythm Algorithm`).
 - **Spoken Script:**

@@ -12,7 +12,7 @@ module.exports = {
           'obsidian-deep': '#070913',
           'charcoal-matte': '#0f172a',
           'glass-specular': '#131b2e',
-          'goldenrod-core': '#DAA520',  // TRUE Goldenrod - Structural lines only
+          'goldenrod-core': '#DAA520',  // Primary Goldenrod UI token
           'gold-liquid': '#B8860B',     // Darker goldenrod for hover/active states
           'silver-mist': '#f8fafc',     // Silver/white-smoke text
           'sage-metallic': '#94a3b8',   // Muted text

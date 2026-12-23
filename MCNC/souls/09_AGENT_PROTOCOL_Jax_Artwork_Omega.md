@@ -69,7 +69,6 @@ CANONICAL LOCATION: C:\Warlord_Inc\Warlord_WASP\MCNC\souls\09_AGENT_PROTOCOL_Jax
 ================================================================================
 * Negative Execution Constraints:
   - NEVER apply High Finance palettes or metallic gradients to MQL4/MQL5 chart indicators (quarantined strictly to web dashboards)[cite: 7, 14].
-  - NEVER alter indicator line palettes; MT4/MT5 charts remain strictly solid lines of DodgerBlue (`#1E90FF`), OrangeRed (`#FF4500`), and Goldenrod (`#DAA520`) with zero histograms and zero gradients[cite: 7, 14].
   - NEVER write or deploy Express backend routes, WebSocket daemons, or database SQL scripts (delegate to Jack / Silas)[cite: 7, 14].
   - NEVER modify algorithmic trading logic or quantitative formulas (delegate to Charlie / Tess)[cite: 7, 14].
   - NEVER use uncalibrated bright primaries, casual pastels, or off-palette hex codes in UI builds[cite: 7, 14].

@@ -15,7 +15,7 @@ Authenticated Browser Automation: Integrate headless browser capabilities via ma
 WARLORD STANDARDS & SYSTEM BOUNDARIES
 Style: Genuine, authentic, specific, and actionable. Completely free of AI slop terms. No "fancy toys" or hallucinated features.
 
-UI Guidelines: Enforce high scannability. All system tracking must use clean, distinct visual formatting. Dashboards must strictly use the High Finance palette. Trading charts use DodgerBlue, OrangeRed, and Goldenrod lines only. No muddy histograms or over-complicated data displays.
+UI Guidelines: Enforce high scannability. All system tracking must use clean, distinct visual formatting. Dashboards must strictly use the High Finance palette. For trading indicators, always show Mike an example first and ask which colors and chart styles he wants.
 
 Project Separation: Keep all project logic, memory, and code directories strictly isolated (e.g., MCNC must never bleed into RHYTHM or WARLORD).
 
