@@ -1,4 +1,4 @@
-﻿// MCNC_AUTO_SUBCHAT_V1_START
+// MCNC_AUTO_SUBCHAT_V1_START
 (function initMcncAutoSubchat() {
     let attemptedAutoOpen = false;
     setInterval(() => {
@@ -2510,10 +2510,619 @@
         applyState();
     }, 600);
 })();
-// MCNC_SETTINGS_GEAR_V1: Consolidated ⚙ SETTINGS modal (Profile, [?] Help Toggle, ROIs/SOPs, Admin)
+// === MCNC_SETTINGS_GEAR_V2_START ===
+// Consolidated SETTINGS modal: 01 PROFILE, 02 DISPLAY, 03 BOARD & SOPs (Mission, 16 Directors + 90-Skill Categorized Library, ROEs/SOPs), 04 ADMIN
 (function initMcncSettingsGear() {
     const HELP_KEY = 'mcnc_hide_help_badges';
-    let activeTab = 'DISPLAY';
+    let activeTab = 'BOARD';
+    let activeBoardSub = 'DIRECTORS'; // 'MISSION' | 'DIRECTORS' | 'RULES'
+    let selectedDirectorId = 'monty';
+    let showSkillCatalog = false;
+    let catalogCategory = 'RECOMMENDED';
+    let catalogQuery = '';
+    let ruleFilter = 'ALL'; // 'ALL' | 'ROE' | 'SOP'
+    let editingRuleId = null;
+    let showAddRuleForm = false;
+    let statusBanner = { text: '', color: '#10b981' };
+
+    // 10-Category Searchable AI Agent Skill Catalog (90 skills w/ plain-English synonym tags)
+    const SKILL_CATALOG = [
+        // 1. GRAPHICS, UI & BRAND
+        { id: 'cat-gfx-1', cat: 'GRAPHICS & BRAND', seats: ['roxy', 'vera'], label: 'Design high-contrast dark-mode hero banners, cards, and executive layouts', tags: 'graphics design hero banner dark mode layout visual ui' },
+        { id: 'cat-gfx-2', cat: 'GRAPHICS & BRAND', seats: ['roxy', 'jax'], label: 'Direct scroll-stopping YouTube thumbnails, social graphics, and ad visuals', tags: 'graphics youtube thumbnail instagram post ad creative image photo' },
+        { id: 'cat-gfx-3', cat: 'GRAPHICS & BRAND', seats: ['roxy'], label: 'Lock brand color palettes, metallic gold/slate accents, and font hierarchy', tags: 'graphics brand kit colors palette fonts typography logo style' },
+        { id: 'cat-gfx-4', cat: 'GRAPHICS & BRAND', seats: ['roxy', 'gideon'], label: 'Check desktop (1920px), tablet (768px), and mobile (375px) screens for clipping', tags: 'graphics mobile responsive screen clipping overflow layout' },
+        { id: 'cat-gfx-5', cat: 'GRAPHICS & BRAND', seats: ['roxy', 'sloane'], label: 'Turn complex data or workflows into clean visual comparison tables and diagrams', tags: 'graphics infographic chart diagram table visual data' },
+        { id: 'cat-gfx-6', cat: 'GRAPHICS & BRAND', seats: ['roxy'], label: 'Write detailed image-generation prompts with lighting, framing, and brand mood', tags: 'graphics ai image prompt midjourney illustration photo mockup' },
+        { id: 'cat-gfx-7', cat: 'GRAPHICS & BRAND', seats: ['roxy', 'elena'], label: 'Simplify cluttered screens so non-technical users see one clear action per card', tags: 'graphics ux clean simple button clutter beginner friendly' },
+        { id: 'cat-gfx-8', cat: 'GRAPHICS & BRAND', seats: ['roxy', 'knox'], label: 'Create cohesive visual styling across flyers, email headers, and landing pages', tags: 'graphics flyer email header landing page branding' },
+        { id: 'cat-gfx-9', cat: 'GRAPHICS & BRAND', seats: ['roxy'], label: 'Standardize button states, hover highlights, badges, and crisp SVG icons', tags: 'graphics icons svg buttons hover ui polish' },
+        { id: 'cat-gfx-10', cat: 'GRAPHICS & BRAND', seats: ['roxy', 'vera'], label: 'Format OpenGraph social preview cards so shared links look sharp on WhatsApp & X', tags: 'graphics whatsapp preview opengraph link card share image' },
+
+        // 2. COPYWRITING & EMAILS
+        { id: 'cat-cpy-1', cat: 'COPY & EMAILS', seats: ['sloane', 'knox'], label: 'Write punchy direct-response landing page headlines and sub-headlines', tags: 'copywriting headline sales page hook marketing words' },
+        { id: 'cat-cpy-2', cat: 'COPY & EMAILS', seats: ['sloane', 'elena'], label: 'Draft warm, personal VIP invitation and client onboarding emails', tags: 'copywriting email invite onboarding newsletter welcome' },
+        { id: 'cat-cpy-3', cat: 'COPY & EMAILS', seats: ['sloane', 'knox'], label: 'Write concise WhatsApp, SMS, and DM outreach messages that sound human', tags: 'copywriting whatsapp sms dm message text chat' },
+        { id: 'cat-cpy-4', cat: 'COPY & EMAILS', seats: ['sloane', 'monty'], label: 'Strip out generic AI buzzwords, robotic openers, and repetitive filler', tags: 'copywriting humanize edit prune fluff anti-ai natural tone' },
+        { id: 'cat-cpy-5', cat: 'COPY & EMAILS', seats: ['sloane', 'vera'], label: 'Craft clear, high-converting Call-to-Action (CTA) button copy', tags: 'copywriting cta button click conversion action' },
+        { id: 'cat-cpy-6', cat: 'COPY & EMAILS', seats: ['sloane', 'elena'], label: 'Write plain-English FAQ sections that answer buyer doubts before checkout', tags: 'copywriting faq objections questions buyers trust' },
+        { id: 'cat-cpy-7', cat: 'COPY & EMAILS', seats: ['sloane', 'knox'], label: 'Create 5-part email follow-up sequences for leads and free-trial visitors', tags: 'copywriting email sequence drip campaign follow up nurture' },
+        { id: 'cat-cpy-8', cat: 'COPY & EMAILS', seats: ['sloane'], label: 'Adapt brand voice between executive authority and friendly everyday language', tags: 'copywriting tone voice brand personality rewrite' },
+        { id: 'cat-cpy-9', cat: 'COPY & EMAILS', seats: ['sloane', 'clara'], label: 'Turn rough voice-to-text transcripts into polished articles or client briefs', tags: 'copywriting voice dictation transcript clean up article' },
+
+        // 3. VIDEO, SHORTS & AUDIO
+        { id: 'cat-vid-1', cat: 'VIDEO & SHORTS', seats: ['jax', 'knox'], label: 'Pinpoint high-retention 30-to-60-second viral moments inside long videos', tags: 'video clipping shorts tiktok reels hooks viral timestamps' },
+        { id: 'cat-vid-2', cat: 'VIDEO & SHORTS', seats: ['jax', 'sloane'], label: 'Write 3-second scroll-stopping opening hooks for YouTube Shorts, Reels, and TikTok', tags: 'video hook intro scroll stopper tiktok youtube shorts' },
+        { id: 'cat-vid-3', cat: 'VIDEO & SHORTS', seats: ['jax', 'roxy'], label: 'Plan 9:16 vertical crop framing and dynamic burned-in caption pacing', tags: 'video vertical 9:16 crop subtitles captions mobile' },
+        { id: 'cat-vid-4', cat: 'VIDEO & SHORTS', seats: ['jax', 'sloane'], label: 'Generate curiosity-driven video titles, descriptions, and niche hashtag packs', tags: 'video title hashtags description youtube seo social' },
+        { id: 'cat-vid-5', cat: 'VIDEO & SHORTS', seats: ['jax'], label: 'Script 60-second screen-capture product demos and walkthrough videos', tags: 'video demo walkthrough screen recording tutorial product' },
+        { id: 'cat-vid-6', cat: 'VIDEO & SHORTS', seats: ['jax', 'elena'], label: 'Write natural spoken scripts calibrated for ElevenLabs AI voice synthesis', tags: 'video audio voiceover elevenlabs podcast narration script' },
+        { id: 'cat-vid-7', cat: 'VIDEO & SHORTS', seats: ['jax', 'knox'], label: 'Match clips against creator bounty rules (minimum length, watermarks, payout CPM)', tags: 'video whop vyro clipping bounty cpm views payout rules' },
+        { id: 'cat-vid-8', cat: 'VIDEO & SHORTS', seats: ['jax', 'orion'], label: 'Organize batch posting schedules across YouTube Shorts, TikTok, and Instagram', tags: 'video schedule batch upload social media calendar' },
+        { id: 'cat-vid-9', cat: 'VIDEO & SHORTS', seats: ['jax', 'clara'], label: 'Extract story arcs and emotional turning points from interviews or NDE stories', tags: 'video story storytelling interview podcast nde clips' },
+
+        // 4. GROWTH, ADS & FUNNELS
+        { id: 'cat-grw-1', cat: 'GROWTH & FUNNELS', seats: ['knox', 'vance'], label: 'Map end-to-end customer funnels from invite landing page to paid checkout', tags: 'growth funnel conversion landing page sales pipeline' },
+        { id: 'cat-grw-2', cat: 'GROWTH & FUNNELS', seats: ['knox', 'sterling'], label: 'Structure affiliate, referral, and commission partner programs', tags: 'growth affiliate referral commission partners promoters' },
+        { id: 'cat-grw-3', cat: 'GROWTH & FUNNELS', seats: ['knox', 'vera'], label: 'Tag all campaign links with clean UTM parameters to track where buyers come from', tags: 'growth utm tracking analytics links attribution source' },
+        { id: 'cat-grw-4', cat: 'GROWTH & FUNNELS', seats: ['knox', 'sloane'], label: 'Design Pinterest, YouTube, and organic social traffic-to-offer pipelines', tags: 'growth pinterest social traffic organic leads pins' },
+        { id: 'cat-grw-5', cat: 'GROWTH & FUNNELS', seats: ['knox'], label: 'Build lead-magnet offers (checklists, calculators, read-only previews) to grow email lists', tags: 'growth lead magnet freebie trial email list capture' },
+        { id: 'cat-grw-6', cat: 'GROWTH & FUNNELS', seats: ['knox', 'sloane'], label: 'Create A/B split-test variations for headlines, offers, and pricing angles', tags: 'growth ab test split testing experiment conversion' },
+        { id: 'cat-grw-7', cat: 'GROWTH & FUNNELS', seats: ['knox', 'elena'], label: 'Design win-back and reactivation outreach for inactive or overdue subscribers', tags: 'growth churn winback retention inactive subscribers' },
+        { id: 'cat-grw-8', cat: 'GROWTH & FUNNELS', seats: ['knox'], label: 'Scan funded creator and brand campaigns for high-RPM monetization angles', tags: 'growth monetize rpm campaigns bounties sponsorship' },
+        { id: 'cat-grw-9', cat: 'GROWTH & FUNNELS', seats: ['knox', 'vance'], label: 'Plan 14-day pre-launch and early-bird waitlist campaigns', tags: 'growth launch waitlist early bird countdown promo' },
+
+        // 5. WEB, SEO & LAUNCH
+        { id: 'cat-web-1', cat: 'WEB, SEO & LAUNCH', seats: ['vera', 'charlie'], label: 'Build self-contained, fast-loading HTML5 landing pages with inline CSS', tags: 'web html landing page website fast standalone' },
+        { id: 'cat-web-2', cat: 'WEB, SEO & LAUNCH', seats: ['vera'], label: 'Configure SEO title tags, meta descriptions, canonical URLs, and JSON-LD schema', tags: 'web seo google search ranking meta tags schema' },
+        { id: 'cat-web-3', cat: 'WEB, SEO & LAUNCH', seats: ['vera', 'jack'], label: 'Verify PayFast, PayPal, and Stripe checkout links and return URLs before go-live', tags: 'web payfast paypal stripe payment checkout billing zar' },
+        { id: 'cat-web-4', cat: 'WEB, SEO & LAUNCH', seats: ['vera', 'jack'], label: 'Audit DNS routing, SSL certificates, and Cloudflare cache purge steps', tags: 'web cloudflare namecheap cpanel dns ssl cache deploy' },
+        { id: 'cat-web-5', cat: 'WEB, SEO & LAUNCH', seats: ['vera', 'gideon'], label: 'Run pre-flight broken-link, missing-screenshot, and image-path audits', tags: 'web broken links missing images screenshots 404 check' },
+        { id: 'cat-web-6', cat: 'WEB, SEO & LAUNCH', seats: ['vera'], label: 'Simulate safe Dry-Run deployment checks before pushing updates to public_html', tags: 'web dry run staging deploy cpanel public_html safe' },
+        { id: 'cat-web-7', cat: 'WEB, SEO & LAUNCH', seats: ['vera', 'mercer'], label: 'Embed cookie, privacy, terms of service, and footer disclaimer links cleanly', tags: 'web footer privacy terms legal links website' },
+        { id: 'cat-web-8', cat: 'WEB, SEO & LAUNCH', seats: ['vera', 'knox'], label: 'Set up personalized URL query greetings (e.g. ?to=client) on invite landing pages', tags: 'web personalized url query parameter invite landing' },
+        { id: 'cat-web-9', cat: 'WEB, SEO & LAUNCH', seats: ['vera'], label: 'Optimize page images and assets for fast mobile loading on slow connections', tags: 'web speed mobile performance image size compression' },
+
+        // 6. FINANCE, PRICING & CFO
+        { id: 'cat-fin-1', cat: 'FINANCE & PRICING', seats: ['sterling', 'vance'], label: 'Model subscription tiers (BYO vs. Managed), gross margins, and break-even seat counts', tags: 'finance pricing subscription tiers margin profit break even' },
+        { id: 'cat-fin-2', cat: 'FINANCE & PRICING', seats: ['sterling'], label: 'Convert and reconcile pricing cleanly across ZAR, USD, EUR, and GBP', tags: 'finance zar rand usd currency conversion local pricing' },
+        { id: 'cat-fin-3', cat: 'FINANCE & PRICING', seats: ['sterling', 'monty'], label: 'Enforce AI token & compute cost guardrails (free/local tiers first, Pro only when needed)', tags: 'finance ai cost tokens credits budget guardrails free tier' },
+        { id: 'cat-fin-4', cat: 'FINANCE & PRICING', seats: ['sterling'], label: 'Track Monthly Recurring Revenue (MRR), churn risk, and overdue client renewals', tags: 'finance mrr revenue billing overdue renewals cashflow' },
+        { id: 'cat-fin-5', cat: 'FINANCE & PRICING', seats: ['sterling', 'jack'], label: 'Calculate VPS tenant density and storage slot costs (Contabo / Oracle / BYO)', tags: 'finance vps server hosting cost contabo storage capacity' },
+        { id: 'cat-fin-6', cat: 'FINANCE & PRICING', seats: ['sterling', 'tess'], label: 'Build clean cash-flow and 12-month runway projections with explicit assumptions', tags: 'finance cash flow forecast runway spreadsheet pnl budget' },
+        { id: 'cat-fin-7', cat: 'FINANCE & PRICING', seats: ['sterling'], label: 'Audit one-time add-on packs (extra storage, credit top-ups) for healthy markup', tags: 'finance addons upsell storage credits markup revenue' },
+        { id: 'cat-fin-8', cat: 'FINANCE & PRICING', seats: ['sterling'], label: 'Flag low-ROI campaigns or runaway API endpoints before they drain budget', tags: 'finance roi waste expense audit cost cutting' },
+        { id: 'cat-fin-9', cat: 'FINANCE & PRICING', seats: ['sterling', 'knox'], label: 'Structure fundraising or community philanthropy allocations transparently', tags: 'finance philanthropy fundraising charity backabuddy allocation' },
+
+        // 7. TRADING, QUANT & ODDS
+        { id: 'cat-trd-1', cat: 'TRADING & QUANT', seats: ['tess', 'charlie'], label: 'Validate indicator slope mechanics, entry triggers, and multi-timeframe confluence', tags: 'trading indicator slope signals mt4 mt5 forex options' },
+        { id: 'cat-trd-2', cat: 'TRADING & QUANT', seats: ['tess'], label: 'Compare 0-to-10 parameter sweeps to isolate highest-expectancy settings', tags: 'trading parameter optimization sweep mausbot backtest values' },
+        { id: 'cat-trd-3', cat: 'TRADING & QUANT', seats: ['tess', 'sterling'], label: 'Calculate position sizing, max drawdown exposure, and risk-to-reward ratios', tags: 'trading risk management drawdown lot size stop loss reward' },
+        { id: 'cat-trd-4', cat: 'TRADING & QUANT', seats: ['tess'], label: 'Analyze matched-betting back/lay odds spreads, qualifying loss, and free-bet retention', tags: 'trading matched betting odds bookmaker exchange arbitrage hedge' },
+        { id: 'cat-trd-5', cat: 'TRADING & QUANT', seats: ['tess', 'charlie'], label: 'Convert spreadsheet forecasting formulas into clean, testable web calculator logic', tags: 'trading excel spreadsheet forecaster calculator formula web app' },
+        { id: 'cat-trd-6', cat: 'TRADING & QUANT', seats: ['tess', 'mercer'], label: 'Flag curve-fitting, small-sample bias, or unrealistic win-rate assumptions', tags: 'trading overfit statistical bias sample size reality check' },
+        { id: 'cat-trd-7', cat: 'TRADING & QUANT', seats: ['tess', 'charlie'], label: 'Enforce clean chart visual standards (crisp lines only, zero cluttered histograms)', tags: 'trading chart lines dodgerblue orangered goldenrod indicators' },
+        { id: 'cat-trd-8', cat: 'TRADING & QUANT', seats: ['tess'], label: 'Summarize volatility regimes and session timing windows without predicting price moves', tags: 'trading volatility sessions london ny market scan quant' },
+        { id: 'cat-trd-9', cat: 'TRADING & QUANT', seats: ['tess', 'mercer'], label: 'Keep all trading & matched-betting outputs strictly analytical (zero gambling hype)', tags: 'trading compliance analytical educational non-gambling' },
+
+        // 8. CODING, DATA & APIS
+        { id: 'cat-cod-1', cat: 'CODING & APIS', seats: ['charlie'], label: 'Output complete, ready-to-paste files and scripts—never partial code snippets', tags: 'coding full code complete file script copy paste no snippets' },
+        { id: 'cat-cod-2', cat: 'CODING & APIS', seats: ['charlie', 'jack'], label: 'Write self-contained PowerShell automation scripts with automatic .bak backups', tags: 'coding powershell windows automation backup atomic replace' },
+        { id: 'cat-cod-3', cat: 'CODING & APIS', seats: ['charlie'], label: 'Preserve exact existing file paths, drive letters, and variable names', tags: 'coding file paths d drive folder structure safe refactor' },
+        { id: 'cat-cod-4', cat: 'CODING & APIS', seats: ['charlie'], label: 'Initialize all variables and buffers cleanly to prevent NaN or null crashes', tags: 'coding zero state init nan memory crash bug free mql4 mql5 js' },
+        { id: 'cat-cod-5', cat: 'CODING & APIS', seats: ['jack'], label: 'Build and secure Node.js Express API routes, JWT auth gates, and SQLite queries', tags: 'coding nodejs express api sqlite jwt auth backend database' },
+        { id: 'cat-cod-6', cat: 'CODING & APIS', seats: ['jack'], label: 'Enforce strict multi-tenant data isolation across every API call and folder', tags: 'coding multi-tenant security isolation workspace headers' },
+        { id: 'cat-cod-7', cat: 'CODING & APIS', seats: ['jack', 'orion'], label: 'Configure multi-key API provider pools with automatic RPM rate-limit failover', tags: 'coding api keys rotation failover rate limit gemini openrouter nim' },
+        { id: 'cat-cod-8', cat: 'CODING & APIS', seats: ['charlie', 'gideon'], label: 'Run syntax and compile checks (node --check / atomic stage verification) before finish', tags: 'coding syntax check compile test debug verify rollback' },
+        { id: 'cat-cod-9', cat: 'CODING & APIS', seats: ['jack'], label: 'Maintain WebSocket bridges, local port listeners, and Tailscale node conduits', tags: 'coding websocket port bridge tailscale localhost server' },
+
+        // 9. RESEARCH & DOCS
+        { id: 'cat-res-1', cat: 'RESEARCH & DOCS', seats: ['clara'], label: 'Distill long YouTube transcripts, PDFs, and articles into 1-page executive nuggets', tags: 'research summarize youtube transcript pdf article notes brief' },
+        { id: 'cat-res-2', cat: 'RESEARCH & DOCS', seats: ['clara', 'vance'], label: 'Conduct competitor teardowns comparing pricing, positioning, and missing features', tags: 'research competitor analysis market pricing features gap' },
+        { id: 'cat-res-3', cat: 'RESEARCH & DOCS', seats: ['clara', 'mercer'], label: 'Cross-check claims, dates, and statistics before including them in deliverables', tags: 'research fact check verify sources truth citations' },
+        { id: 'cat-res-4', cat: 'RESEARCH & DOCS', seats: ['clara', 'elena'], label: 'Format repeatable workflows into clean Markdown SOPs for the 13 DOCS vault', tags: 'research sop manual documentation markdown playbook guide' },
+        { id: 'cat-res-5', cat: 'RESEARCH & DOCS', seats: ['clara'], label: 'De-duplicate overlapping research notes so the knowledge vault stays lean', tags: 'research deduplicate clean organize archive library' },
+        { id: 'cat-res-6', cat: 'RESEARCH & DOCS', seats: ['vance', 'clara'], label: 'Draft structured Stage-1 Product Requirement Documents (PRDs) from rough notes', tags: 'research prd blueprint specification scope planning' },
+        { id: 'cat-res-7', cat: 'RESEARCH & DOCS', seats: ['clara', 'sloane'], label: 'Extract quotable stats, case studies, and proof points from raw source material', tags: 'research quotes stats proof case study nuggets' },
+        { id: 'cat-res-8', cat: 'RESEARCH & DOCS', seats: ['clara', 'monty'], label: 'End every research brief with 3 concrete options and a recommended next move', tags: 'research decision options recommendation executive summary' },
+
+        // 10. OPERATIONS, QA & CLIENT CARE
+        { id: 'cat-ops-1', cat: 'OPS, QA & CLIENTS', seats: ['monty', 'vance'], label: 'Coordinate multi-Director handoffs from 01 EXEC brainstorm to 02 WAR ROOM build', tags: 'ops orchestrate workflow handoff chief of staff router' },
+        { id: 'cat-ops-2', cat: 'OPS, QA & CLIENTS', seats: ['gideon'], label: 'Stress-test every form, login flow, button, and edge case before Floor-03 sign-off', tags: 'ops qa test bugs forms login redline quality check' },
+        { id: 'cat-ops-3', cat: 'OPS, QA & CLIENTS', seats: ['gideon', 'sloane'], label: 'Scan deliverables for leftover placeholder text, wrong URLs, or legacy brand names', tags: 'ops qa proofread placeholders typos legacy branding check' },
+        { id: 'cat-ops-4', cat: 'OPS, QA & CLIENTS', seats: ['orion', 'jack'], label: 'Schedule recurring SAST cron routines and monitor local service heartbeats', tags: 'ops cron schedule sast automation heartbeat ports background' },
+        { id: 'cat-ops-5', cat: 'OPS, QA & CLIENTS', seats: ['orion'], label: 'Design pause/resume-safe background jobs that never double-fire or overlap', tags: 'ops idempotent queue background worker safe retry' },
+        { id: 'cat-ops-6', cat: 'OPS, QA & CLIENTS', seats: ['elena'], label: 'Write calm, step-by-step onboarding checklists and [?] tooltips for beginners', tags: 'ops onboarding beginner help tooltips walkthrough support' },
+        { id: 'cat-ops-7', cat: 'OPS, QA & CLIENTS', seats: ['elena'], label: 'Triage client support tickets with empathetic, clear resolution steps', tags: 'ops customer support tickets helpdesk reply client care' },
+        { id: 'cat-ops-8', cat: 'OPS, QA & CLIENTS', seats: ['mercer'], label: 'Attach clear risk, financial, and educational disclaimers to public pages', tags: 'ops compliance legal disclaimer risk disclosure policy' },
+        { id: 'cat-ops-9', cat: 'OPS, QA & CLIENTS', seats: ['mercer', 'jack'], label: 'Block API keys, passwords, and private tenant paths from ever leaking into outputs', tags: 'ops security secrets api keys privacy redaction guard' }
+    ];
+
+    const CATALOG_CATEGORIES = [
+        'RECOMMENDED',
+        'ALL',
+        'GRAPHICS & BRAND',
+        'COPY & EMAILS',
+        'VIDEO & SHORTS',
+        'GROWTH & FUNNELS',
+        'WEB, SEO & LAUNCH',
+        'FINANCE & PRICING',
+        'TRADING & QUANT',
+        'CODING & APIS',
+        'RESEARCH & DOCS',
+        'OPS, QA & CLIENTS'
+    ];
+
+    const DEFAULT_DIRECTORS = [
+        {
+            id: 'monty', seat: '01', defaultName: 'Monty', role: 'Chief of Staff & Executive Router',
+            suggestions: ['Monty', 'Atlas', 'Jarvis', 'Vanguard'],
+            defaultSkills: [
+                'Translate plain-English owner goals into structured project briefs',
+                'Assign and coordinate the right specialist Directors for each stage',
+                'Route routine tasks to free/included engines first to protect credits',
+                'Enforce active Workspace Mission, ROEs, and SOPs across all outputs',
+                'Summarize progress with one clear recommended next step'
+            ]
+        },
+        {
+            id: 'charlie', seat: '02', defaultName: 'Charlie', role: 'Coding Lead & Systems Architect',
+            suggestions: ['Charlie', 'Neo', 'Forge', 'Vulcan'],
+            defaultSkills: [
+                'Deliver complete, ready-to-paste code files (no partial snippets)',
+                'Preserve existing file paths, variable names, and folder structures',
+                'Initialize clean default states to prevent runtime/memory errors',
+                'Build self-contained automation scripts with automatic backups',
+                'Verify syntax and stage builds step-by-step before deployment'
+            ]
+        },
+        {
+            id: 'tess', seat: '03', defaultName: 'Tess', role: 'Quant & Risk Analyst',
+            suggestions: ['Tess', 'Sigma', 'Quant', 'Athena'],
+            defaultSkills: [
+                'Validate math, probability assumptions, and risk-to-reward ratios',
+                'Analyze parameter sweeps and identify highest-expectancy thresholds',
+                'Flag drawdown exposure, edge cases, and over-fitted assumptions',
+                'Interpret volatility and slope triggers using verified numeric data',
+                'Present clear tabular comparisons without speculative guesswork'
+            ]
+        },
+        {
+            id: 'roxy', seat: '04', defaultName: 'Roxy', role: 'UI/UX & Creative Director',
+            suggestions: ['Roxy', 'Nova', 'Muse', 'Aura'],
+            defaultSkills: [
+                'High-contrast executive dashboard & clean visual layout design',
+                'Desktop, tablet, and mobile responsive spacing & overflow checks',
+                'Brand color palette, metallic accents, and typography consistency',
+                'Marketing visuals, landing page hierarchy, and social art direction',
+                'Friction-free user flows tailored for non-technical clients'
+            ]
+        },
+        {
+            id: 'jack', seat: '05', defaultName: 'Jack', role: 'Backend, APIs & Bridge Engineer',
+            suggestions: ['Jack', 'Nexus', 'Conduit', 'Bolt'],
+            defaultSkills: [
+                'Node.js API routing, authentication gates, and session security',
+                'SQLite database schema integrity and per-tenant data isolation',
+                'WebSocket & local service bridge health monitoring',
+                'Multi-key API pool rotation and automatic rate-limit failover',
+                'Clean error handling with clear diagnostic status messages'
+            ]
+        },
+        {
+            id: 'vance', seat: '06', defaultName: 'Vance', role: 'Strategy & Stage-1 PRD Architect',
+            suggestions: ['Vance', 'Apex', 'Strategos', 'Architect'],
+            defaultSkills: [
+                'Convert rough ideas into structured Stage-1 Product Blueprints (PRDs)',
+                'Define target customer, core value proposition, and offer structure',
+                'Break complex builds into clear, achievable milestones',
+                'Identify technical or commercial blockers before coding begins',
+                'Establish concrete acceptance criteria for Stage-2 builds'
+            ]
+        },
+        {
+            id: 'sloane', seat: '07', defaultName: 'Sloane', role: 'Direct-Response Copy & Messaging Lead',
+            suggestions: ['Sloane', 'Quill', 'Scribe', 'Sterling'],
+            defaultSkills: [
+                'Write high-converting landing page headlines and body copy',
+                'Draft warm, personal email invitations and onboarding sequences',
+                'Craft punchy calls-to-action free of generic AI clichés',
+                'Adapt tone between executive authority and friendly plain English',
+                'Tighten and prune wordy drafts for fast mobile reading'
+            ]
+        },
+        {
+            id: 'knox', seat: '08', defaultName: 'Knox', role: 'Growth & Automated Campaigns Director',
+            suggestions: ['Knox', 'Blaze', 'Vector', 'Pulse'],
+            defaultSkills: [
+                'Design multi-channel customer acquisition and launch campaigns',
+                'Structure referral, affiliate, and partner outreach funnels',
+                'Map UTM tracking and conversion checkpoints across links',
+                'Spot high-payout bounty and content distribution opportunities',
+                'Optimize follow-up cadences to lift trial-to-paid conversion'
+            ]
+        },
+        {
+            id: 'vera', seat: '09', defaultName: 'Vera', role: 'Edge SEO & Commercial Launch Director',
+            suggestions: ['Vera', 'Beacon', 'Orbit', 'Summit'],
+            defaultSkills: [
+                'Audit pre-flight go-live gates (SSL, DNS, links, and checkout)',
+                'Configure meta titles, OpenGraph social cards, and structured SEO',
+                'Manage Cloudflare cache purge and clean edge deployment checklists',
+                'Verify payment gateway callbacks (PayFast / PayPal / Stripe)',
+                'Run safe Dry-Run checks prior to public domain updates'
+            ]
+        },
+        {
+            id: 'sterling', seat: '10', defaultName: 'Sterling', role: 'CFO & Unit Economics Controller',
+            suggestions: ['Sterling', 'Ledger', 'Crown', 'Vault'],
+            defaultSkills: [
+                'Model subscription pricing tiers, gross margins, and break-even seats',
+                'Track monthly recurring revenue (MRR) and overdue renewal risk',
+                'Monitor AI token spend and enforce cost-protection guardrails',
+                'Compare managed VPS slot density vs. infrastructure costs',
+                'Flag unprofitable features or runaway API usage early'
+            ]
+        },
+        {
+            id: 'jax', seat: '11', defaultName: 'Jax', role: 'Short-Form Video & Viral Clipping Lead',
+            suggestions: ['Jax', 'Clip', 'Reel', 'Spark'],
+            defaultSkills: [
+                'Pinpoint high-retention 30-to-60-second hooks in long videos',
+                'Score opening 3-second scroll-stoppers for Shorts, Reels, and TikTok',
+                'Format punchy on-screen captions and vertical 9:16 framing cues',
+                'Write curiosity-driven titles, descriptions, and hashtag sets',
+                'Batch clip schedules for consistent daily social publishing'
+            ]
+        },
+        {
+            id: 'clara', seat: '12', defaultName: 'Clara', role: 'Research & Intelligence Harvester',
+            suggestions: ['Clara', 'Sage', 'Iris', 'Archive'],
+            defaultSkills: [
+                'Strip filler from long transcripts, podcasts, and articles',
+                'Extract verified facts, numbers, and actionable takeaways',
+                'De-duplicate overlapping notes before filing to 13 DOCS',
+                'Summarize competitor positioning, pricing, and feature gaps',
+                'Organize searchable reference dossiers with clear citations'
+            ]
+        },
+        {
+            id: 'mercer', seat: '13', defaultName: 'Mercer', role: 'Governance, Risk & Compliance Guard',
+            suggestions: ['Mercer', 'Shield', 'Aegis', 'Warden'],
+            defaultSkills: [
+                'Review marketing claims for accuracy and realistic expectations',
+                'Ensure proper financial, trading, and educational risk disclosures',
+                'Verify strict privacy boundaries and tenant workspace isolation',
+                'Check third-party platform terms before automating outreach',
+                'Block credentials, API keys, or sensitive data from public outputs'
+            ]
+        },
+        {
+            id: 'gideon', seat: '14', defaultName: 'Gideon', role: 'QA & Red-Line Deliverable Inspector',
+            suggestions: ['Gideon', 'Hawkeye', 'Audit', 'Veritas'],
+            defaultSkills: [
+                'Test generated pages for broken buttons, dead links, and form bugs',
+                'Inspect mobile (375px), tablet (768px), and desktop (1920px) views',
+                'Catch leftover placeholder text, wrong brand labels, or typos',
+                'Verify recovery flows, login gates, and error messages end-to-end',
+                'Issue clear Red-Line fix lists before Floor-03 human sign-off'
+            ]
+        },
+        {
+            id: 'orion', seat: '15', defaultName: 'Orion', role: 'Cron Daemons & Workflow Automation Lead',
+            suggestions: ['Orion', 'Chronos', 'Tempo', 'Relay'],
+            defaultSkills: [
+                'Schedule recurring background jobs and SAST daily execution windows',
+                'Monitor local port heartbeats and auto-flag stalled services',
+                'Keep AI model registries and provider health checks synced',
+                'Design pause/resume-safe automation loops with clean logs',
+                'Prevent duplicate or overlapping cron runs'
+            ]
+        },
+        {
+            id: 'elena', seat: '16', defaultName: 'Elena', role: 'Client Success & Onboarding Concierge',
+            suggestions: ['Elena', 'Grace', 'Harbor', 'Guide'],
+            defaultSkills: [
+                'Write warm, jargon-free onboarding guides and tooltips',
+                'Walk new clients through workspace setup step-by-step',
+                'Triage support tickets with clear, reassuring responses',
+                'Turn common client questions into reusable 13 DOCS playbooks',
+                'Keep every client touchpoint simple, calm, and confidence-building'
+            ]
+        }
+    ];
+
+    const DEFAULT_MISSION = 'Build resilient, high-margin digital products and automated workflows with plain-English clarity, strict cost discipline, and human sign-off on every live release.';
+
+    const MISSION_TEMPLATES = [
+        {
+            label: 'Trading & Quant Desk',
+            text: 'Develop and operate disciplined algorithmic trading, matched-betting analytics, and quantitative research workflows—prioritizing capital protection, verified data, and zero emotional guesswork.'
+        },
+        {
+            label: 'AI Media & Growth Agency',
+            text: 'Turn long-form knowledge into high-converting short-form media, automated funnels, and recurring client campaigns while keeping compute costs lean and quality human-verified.'
+        },
+        {
+            label: 'SaaS & Digital Brand Builder',
+            text: 'Launch and scale clean, customer-friendly subscription products with clear onboarding, reliable billing, and practical AI automation that saves hours every week.'
+        }
+    ];
+
+    const DEFAULT_RULES = [
+        {
+            id: 'roe-1', kind: 'ROE', active: true,
+            title: 'Mandatory Human Approval Before Live Deploy',
+            detail: 'No external website push, live payment change, or public broadcast executes without explicit owner sign-off.'
+        },
+        {
+            id: 'roe-2', kind: 'ROE', active: true,
+            title: 'Zero Hallucinations or Unverified Claims',
+            detail: 'Stick strictly to verified facts and disk/database truth. Never invent metrics, URLs, or speculative predictions.'
+        },
+        {
+            id: 'roe-3', kind: 'ROE', active: true,
+            title: 'Cost-First Compute Routing',
+            detail: 'Route routine drafting and triage through included/free engines first; reserve metered Pro credits for complex builds.'
+        },
+        {
+            id: 'sop-1', kind: 'SOP', active: true,
+            title: 'Stage-1 Blueprint Before Stage-2 Build',
+            detail: 'Lock a clear Stage-1 scope and checklist in War Room before generating full code or campaign deliverables.'
+        },
+        {
+            id: 'sop-2', kind: 'SOP', active: true,
+            title: 'Complete Ready-to-Use Deliverables Only',
+            detail: 'Deliver complete, self-contained outputs and full scripts rather than partial fragments or vague instructions.'
+        },
+        {
+            id: 'sop-3', kind: 'SOP', active: true,
+            title: 'Plain-English Executive Summaries',
+            detail: 'Lead every report or recommendation with a crisp, jargon-free summary and concrete next step.'
+        }
+    ];
+
+    function esc(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function getUser() {
+        try { return JSON.parse(sessionStorage.getItem('mcnc_user_profile') || 'null'); } catch (_) { return null; }
+    }
+
+    function getActiveTenantKey() {
+        const u = getUser();
+        if (!u) return 'default';
+        if (u.role === 'EXEC_ADMIN') {
+            return sessionStorage.getItem('mcnc_target_tenant') || u.tenantId || 'Mike';
+        }
+        return u.tenantId || u.username || 'default';
+    }
+
+    function storageKeyForTenant() {
+        return 'mcnc_board_config_v3_' + String(getActiveTenantKey()).toLowerCase();
+    }
+
+    function makeDefaultSkillObjects(dirDef) {
+        return (dirDef.defaultSkills || []).map((txt, idx) => ({
+            id: dirDef.id + '-sk-' + (idx + 1),
+            label: txt,
+            enabled: true,
+            custom: false
+        }));
+    }
+
+    function compileDirectorDirective(dirObj) {
+        const activeSkills = (dirObj.skills || []).filter((s) => s && s.enabled && s.label).map((s) => s.label.trim());
+        const parts = [];
+        if (activeSkills.length > 0) {
+            parts.push('ACTIVE SKILL SET:\n' + activeSkills.map((s) => '- ' + s).join('\n'));
+        }
+        if (dirObj.customNote && String(dirObj.customNote).trim()) {
+            parts.push('STANDING NOTE: ' + String(dirObj.customNote).trim());
+        }
+        return parts.join('\n');
+    }
+
+    function buildDefaultConfig(seedAliases) {
+        const aliases = seedAliases && typeof seedAliases === 'object' ? seedAliases : {};
+        return {
+            missionStatement: DEFAULT_MISSION,
+            directors: DEFAULT_DIRECTORS.map((d) => {
+                const skills = makeDefaultSkillObjects(d);
+                const obj = {
+                    id: d.id,
+                    seat: d.seat,
+                    defaultName: d.defaultName,
+                    name: (aliases[d.id] && String(aliases[d.id]).trim()) ? String(aliases[d.id]).trim() : d.defaultName,
+                    role: d.role,
+                    defaultRole: d.role,
+                    skills: skills,
+                    customNote: '',
+                    suggestions: d.suggestions.slice(),
+                    active: true
+                };
+                obj.directive = compileDirectorDirective(obj);
+                return obj;
+            }),
+            rules: DEFAULT_RULES.map((r) => Object.assign({}, r)),
+            updatedAt: null
+        };
+    }
+
+    function normalizeConfig(rawCfg, seedAliases) {
+        const base = buildDefaultConfig(seedAliases);
+        if (!rawCfg || typeof rawCfg !== 'object') return base;
+
+        if (typeof rawCfg.missionStatement === 'string' && rawCfg.missionStatement.trim()) {
+            base.missionStatement = rawCfg.missionStatement.trim();
+        }
+
+        if (Array.isArray(rawCfg.directors)) {
+            const byId = {};
+            rawCfg.directors.forEach((d) => { if (d && d.id) byId[d.id] = d; });
+            base.directors = base.directors.map((def) => {
+                const saved = byId[def.id];
+                if (!saved) return def;
+
+                let mergedSkills = def.skills;
+                if (Array.isArray(saved.skills) && saved.skills.length > 0) {
+                    mergedSkills = saved.skills
+                        .filter((s) => s && s.label && String(s.label).trim())
+                        .map((s, idx) => ({
+                            id: s.id || (def.id + '-sk-restored-' + idx),
+                            label: String(s.label).trim(),
+                            enabled: s.enabled !== false,
+                            custom: !!s.custom,
+                            cat: s.cat || ''
+                        }));
+                }
+
+                const next = Object.assign({}, def, {
+                    name: (saved.name && String(saved.name).trim()) ? String(saved.name).trim() : def.name,
+                    role: (saved.role && String(saved.role).trim()) ? String(saved.role).trim() : def.role,
+                    skills: mergedSkills,
+                    customNote: typeof saved.customNote === 'string' ? saved.customNote : '',
+                    active: saved.active !== false
+                });
+                next.directive = compileDirectorDirective(next);
+                return next;
+            });
+        }
+
+        if (Array.isArray(rawCfg.rules) && rawCfg.rules.length > 0) {
+            base.rules = rawCfg.rules
+                .filter((r) => r && r.title)
+                .map((r, idx) => ({
+                    id: r.id || ('rule-' + idx + '-' + Date.now()),
+                    kind: r.kind === 'SOP' ? 'SOP' : 'ROE',
+                    active: r.active !== false,
+                    title: String(r.title).trim(),
+                    detail: String(r.detail || '').trim()
+                }));
+        }
+
+        base.updatedAt = rawCfg.updatedAt || null;
+        return base;
+    }
+
+    function isDirectorCustomized(d) {
+        const def = DEFAULT_DIRECTORS.find((x) => x.id === d.id);
+        if (!def) return false;
+        if (d.name !== d.defaultName || d.role !== d.defaultRole) return true;
+        if (d.customNote && d.customNote.trim()) return true;
+        const skills = d.skills || [];
+        if (skills.length !== def.defaultSkills.length) return true;
+        return skills.some((s, i) => !s.enabled || s.custom || s.label !== def.defaultSkills[i]);
+    }
+
+    let boardState = null;
+    let loadedTenant = null;
+
+    function loadLocalBoardState() {
+        const u = getUser();
+        const seedAliases = (u && u.agentAliases) || {};
+        const tKey = getActiveTenantKey();
+        try {
+            const raw = localStorage.getItem(storageKeyForTenant());
+            boardState = normalizeConfig(raw ? JSON.parse(raw) : null, seedAliases);
+        } catch (_) {
+            boardState = buildDefaultConfig(seedAliases);
+        }
+        loadedTenant = tKey;
+        publishGlobalBoardHelpers();
+        return boardState;
+    }
+
+    function buildAliasesMap(cfg) {
+        const map = {};
+        (cfg.directors || []).forEach((d) => {
+            if (d && d.id && d.name) map[d.id] = d.name;
+        });
+        return map;
+    }
+
+    function publishGlobalBoardHelpers() {
+        if (!boardState) return;
+        window.MCNC_SKILL_CATALOG = SKILL_CATALOG.slice();
+        window.MCNC_GET_BOARD_CONFIG = function () {
+            return JSON.parse(JSON.stringify(boardState));
+        };
+        window.MCNC_GET_SYSTEM_DIRECTIVE = function (directorId) {
+            const cfg = boardState;
+            const activeRoes = (cfg.rules || []).filter((r) => r.active && r.kind === 'ROE').map((r) => '- [ROE] ' + r.title + ': ' + r.detail).join('\n');
+            const activeSops = (cfg.rules || []).filter((r) => r.active && r.kind === 'SOP').map((r) => '- [SOP] ' + r.title + ': ' + r.detail).join('\n');
+            const dir = directorId ? (cfg.directors || []).find((d) => d.id === String(directorId).toLowerCase()) : null;
+            return [
+                'WORKSPACE MISSION: ' + cfg.missionStatement,
+                dir ? ('ACTIVE DIRECTOR: ' + dir.name + ' (' + dir.role + ')\n' + compileDirectorDirective(dir)) : '',
+                activeRoes ? ('ACTIVE RULES OF ENGAGEMENT:\n' + activeRoes) : '',
+                activeSops ? ('ACTIVE STANDARD OPERATING PROCEDURES:\n' + activeSops) : ''
+            ].filter(Boolean).join('\n\n');
+        };
+    }
+
+    async function syncFromServerIfAvailable() {
+        const token = sessionStorage.getItem('mcnc_jwt_token');
+        if (!token) return;
+        try {
+            const res = await window.fetch('/api/auth/board-config');
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data && data.success && data.config && Object.keys(data.config).length > 0) {
+                boardState = normalizeConfig(data.config, data.agentAliases || {});
+                localStorage.setItem(storageKeyForTenant(), JSON.stringify(boardState));
+                publishGlobalBoardHelpers();
+                const modal = document.getElementById('mcnc-settings-modal');
+                if (modal && modal.classList.contains('open') && activeTab === 'BOARD') {
+                    renderModal();
+                }
+            }
+        } catch (_) {}
+    }
+
+    async function persistBoardState(feedbackText, keepFocusSelector) {
+        if (!boardState) loadLocalBoardState();
+        (boardState.directors || []).forEach((d) => { d.directive = compileDirectorDirective(d); });
+        boardState.updatedAt = new Date().toISOString();
+        const aliases = buildAliasesMap(boardState);
+
+        localStorage.setItem(storageKeyForTenant(), JSON.stringify(boardState));
+
+        const u = getUser();
+        if (u && (u.role !== 'EXEC_ADMIN' || getActiveTenantKey() === u.tenantId)) {
+            u.agentAliases = aliases;
+            sessionStorage.setItem('mcnc_user_profile', JSON.stringify(u));
+        }
+
+        publishGlobalBoardHelpers();
+        window.dispatchEvent(new CustomEvent('mcnc:board-config-updated', {
+            detail: { tenant: getActiveTenantKey(), config: boardState, agentAliases: aliases }
+        }));
+
+        let serverSaved = false;
+        try {
+            const res = await window.fetch('/api/auth/board-config', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ config: boardState, agentAliases: aliases })
+            });
+            if (res.ok) {
+                const d = await res.json().catch(() => ({}));
+                serverSaved = !!(d && d.success);
+            }
+        } catch (_) {}
+
+        statusBanner = {
+            color: '#10b981',
+            text: (feedbackText || 'Saved.') + (serverSaved ? ' Live in workspace & database.' : ' Live in active workspace.')
+        };
+        renderModal(keepFocusSelector);
+    }
 
     function isHelpHidden() {
         return localStorage.getItem(HELP_KEY) === '1';
@@ -2537,7 +3146,10 @@
             body.mcnc-hide-help-badges .mcnc-q-badge {
                 display: none !important;
             }
-            /* Collapse secondary floating HUD controls into ⚙ SETTINGS */
+            #mcnc-settings-modal .mcnc-q-badge,
+            #mcnc-settings-modal .mcnc-tab-info-badge {
+                display: none !important;
+            }
             #mcnc-floating-hud #mcnc-tenant-switcher,
             #mcnc-floating-hud #mcnc-invite-open-btn,
             #mcnc-floating-hud #mcnc-pwd-open-btn,
@@ -2558,16 +3170,12 @@
                 cursor: pointer;
                 text-transform: uppercase;
             }
-            #mcnc-settings-gear-btn:hover {
-                background: rgba(218, 165, 32, 0.18);
-                color: #FFE082;
-            }
             #mcnc-settings-modal {
                 position: fixed;
                 inset: 0;
                 z-index: 100020;
-                background: rgba(4, 6, 10, 0.72);
-                backdrop-filter: blur(5px);
+                background: rgba(4, 6, 10, 0.78);
+                backdrop-filter: blur(6px);
                 display: none;
                 align-items: center;
                 justify-content: center;
@@ -2577,29 +3185,31 @@
             #mcnc-settings-modal.open { display: flex; }
             .mcnc-set-card {
                 width: 100%;
-                max-width: 560px;
+                max-width: 900px;
+                max-height: 92vh;
+                overflow-y: auto;
                 background: linear-gradient(180deg, #10141d 0%, #090c12 100%);
                 border: 1px solid #DAA520;
                 border-top: 3px solid #ffb800;
                 border-radius: 8px;
                 padding: 20px;
                 color: #e2e8f0;
-                box-shadow: 0 24px 60px rgba(0,0,0,0.92);
+                box-shadow: 0 24px 60px rgba(0,0,0,0.94);
             }
             .mcnc-set-tabs {
                 display: grid;
                 grid-template-columns: repeat(4, 1fr);
                 gap: 6px;
-                margin: 14px 0;
+                margin: 12px 0 14px;
             }
             .mcnc-set-tab {
-                padding: 7px 6px;
+                padding: 8px 6px;
                 background: #080a0c;
                 border: 1px solid #1f242d;
                 border-radius: 4px;
                 color: #94a3b8;
                 font-family: inherit;
-                font-size: 9.5px;
+                font-size: 10px;
                 font-weight: 800;
                 cursor: pointer;
                 text-transform: uppercase;
@@ -2608,6 +3218,31 @@
                 background: rgba(218, 165, 32, 0.18);
                 border-color: #DAA520;
                 color: #FFE082;
+            }
+            .mcnc-sub-bar {
+                display: flex;
+                gap: 6px;
+                margin-bottom: 12px;
+                flex-wrap: wrap;
+                border-bottom: 1px solid #1f242d;
+                padding-bottom: 10px;
+            }
+            .mcnc-sub-pill {
+                padding: 6px 12px;
+                border-radius: 4px;
+                border: 1px solid #263042;
+                background: #0b0f17;
+                color: #94a3b8;
+                font-family: inherit;
+                font-size: 10px;
+                font-weight: 800;
+                cursor: pointer;
+                letter-spacing: 0.4px;
+            }
+            .mcnc-sub-pill.active {
+                border-color: #38bdf8;
+                background: rgba(56, 189, 248, 0.14);
+                color: #e0f2fe;
             }
             .mcnc-set-row {
                 display: flex;
@@ -2634,19 +3269,617 @@
                 white-space: nowrap;
             }
             .mcnc-set-action:hover { background: rgba(218, 165, 32, 0.22); }
+            .mcnc-set-action.primary {
+                background: #ffb800;
+                color: #080a0c;
+                border-color: #ffb800;
+            }
+            .mcnc-set-action.primary:hover { background: #DAA520; }
+            .mcnc-set-action.subtle {
+                border-color: #2c3544;
+                color: #cbd5e1;
+            }
             .mcnc-set-action.danger {
                 border-color: #ef4444;
                 color: #fca5a5;
+            }
+            .mcnc-dir-grid {
+                display: grid;
+                grid-template-columns: 240px 1fr;
+                gap: 12px;
+                align-items: start;
+            }
+            @media (max-width: 740px) {
+                .mcnc-dir-grid { grid-template-columns: 1fr; }
+            }
+            .mcnc-dir-list {
+                max-height: 490px;
+                overflow-y: auto;
+                border: 1px solid #1f242d;
+                border-radius: 6px;
+                background: #07090e;
+                padding: 5px;
+            }
+            .mcnc-dir-item {
+                width: 100%;
+                text-align: left;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 6px;
+                padding: 8px 9px;
+                margin-bottom: 3px;
+                border-radius: 4px;
+                border: 1px solid transparent;
+                background: transparent;
+                color: #cbd5e1;
+                font-family: inherit;
+                font-size: 10.5px;
+                cursor: pointer;
+            }
+            .mcnc-dir-item:hover { background: #111723; }
+            .mcnc-dir-item.active {
+                background: rgba(218, 165, 32, 0.16);
+                border-color: #DAA520;
+                color: #FFE082;
+            }
+            .mcnc-dir-editor {
+                background: #080a0c;
+                border: 1px solid #1f242d;
+                border-radius: 6px;
+                padding: 14px;
+            }
+            .mcnc-field-lbl {
+                display: block;
+                font-size: 10px;
+                font-weight: 800;
+                color: #C5BD9F;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 5px;
+            }
+            .mcnc-field-inp, .mcnc-field-txt {
+                width: 100%;
+                box-sizing: border-box;
+                background: #0d1119;
+                color: #f1f5f9;
+                border: 1px solid #263042;
+                border-radius: 4px;
+                padding: 8px 10px;
+                font-family: inherit;
+                font-size: 11px;
+                outline: none;
+            }
+            .mcnc-field-inp:focus, .mcnc-field-txt:focus {
+                border-color: #DAA520;
+            }
+            .mcnc-field-txt {
+                line-height: 1.45;
+                resize: vertical;
+            }
+            .mcnc-skill-list {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                max-height: 185px;
+                overflow-y: auto;
+                margin-bottom: 9px;
+                padding-right: 2px;
+            }
+            .mcnc-skill-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 7px 9px;
+                border-radius: 4px;
+                border: 1px solid #1e2636;
+                background: #0c1018;
+            }
+            .mcnc-skill-row.checked {
+                border-color: rgba(16, 185, 129, 0.42);
+                background: rgba(16, 185, 129, 0.06);
+            }
+            .mcnc-skill-row.unchecked {
+                opacity: 0.55;
+            }
+            .mcnc-skill-lbl {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                flex: 1;
+                cursor: pointer;
+                font-size: 11px;
+                color: #e2e8f0;
+                line-height: 1.35;
+            }
+            .mcnc-skill-cb {
+                width: 15px;
+                height: 15px;
+                accent-color: #10b981;
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+            .mcnc-vault-box {
+                margin: 8px 0 11px;
+                padding: 11px;
+                border-radius: 6px;
+                border: 1px solid #38bdf8;
+                background: linear-gradient(180deg, #0b1320 0%, #070b12 100%);
+            }
+            .mcnc-vault-cats {
+                display: flex;
+                gap: 5px;
+                flex-wrap: wrap;
+                margin: 8px 0;
+            }
+            .mcnc-vault-cat {
+                padding: 4px 8px;
+                border-radius: 4px;
+                border: 1px solid #243247;
+                background: #0d1522;
+                color: #94a3b8;
+                font-family: inherit;
+                font-size: 9.5px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+            .mcnc-vault-cat.active {
+                border-color: #DAA520;
+                background: rgba(218, 165, 32, 0.18);
+                color: #FFE082;
+            }
+            .mcnc-vault-results {
+                max-height: 210px;
+                overflow-y: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                padding-right: 2px;
+            }
+            .mcnc-vault-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                padding: 7px 9px;
+                border-radius: 4px;
+                background: #0b0f17;
+                border: 1px solid #1c2636;
+            }
+            .mcnc-chip {
+                padding: 3px 8px;
+                border-radius: 999px;
+                border: 1px solid #2c3544;
+                background: #111722;
+                color: #cbd5e1;
+                font-family: inherit;
+                font-size: 9.5px;
+                cursor: pointer;
+            }
+            .mcnc-chip:hover {
+                border-color: #DAA520;
+                color: #FFE082;
+            }
+            .mcnc-rule-card {
+                background: #080a0c;
+                border: 1px solid #1f242d;
+                border-radius: 6px;
+                padding: 11px 12px;
+                margin-bottom: 8px;
+            }
+            .mcnc-rule-card.paused { opacity: 0.62; }
+            .mcnc-badge-roe {
+                padding: 2px 6px;
+                border-radius: 3px;
+                font-size: 9px;
+                font-weight: 800;
+                background: rgba(245, 183, 0, 0.16);
+                border: 1px solid #DAA520;
+                color: #FFE082;
+            }
+            .mcnc-badge-sop {
+                padding: 2px 6px;
+                border-radius: 3px;
+                font-size: 9px;
+                font-weight: 800;
+                background: rgba(56, 189, 248, 0.15);
+                border: 1px solid #38bdf8;
+                color: #7dd3fc;
             }
         `;
         document.head.appendChild(style);
     }
 
-    function getUser() {
-        try { return JSON.parse(sessionStorage.getItem('mcnc_user_profile') || 'null'); } catch (_) { return null; }
+    function syncActiveDirectorDraftFromDom(modal, dirObj) {
+        if (!modal || !dirObj) return;
+        const nameEl = modal.querySelector('#mcnc-dir-name');
+        const roleEl = modal.querySelector('#mcnc-dir-role');
+        const noteEl = modal.querySelector('#mcnc-dir-note');
+        if (nameEl && nameEl.value.trim()) dirObj.name = nameEl.value.trim();
+        if (roleEl && roleEl.value.trim()) dirObj.role = roleEl.value.trim();
+        if (noteEl) dirObj.customNote = noteEl.value;
     }
 
-    function renderModal() {
+    function filterSkillCatalog(selDir) {
+        const q = String(catalogQuery || '').trim().toLowerCase();
+        const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+
+        return SKILL_CATALOG.filter((item) => {
+            // When user types a search query, search across ALL categories unless they picked a specific domain pill
+            if (!q) {
+                if (catalogCategory === 'RECOMMENDED') {
+                    return (item.seats || []).includes(selDir.id);
+                }
+                if (catalogCategory !== 'ALL' && item.cat !== catalogCategory) {
+                    return false;
+                }
+            } else if (catalogCategory !== 'ALL' && catalogCategory !== 'RECOMMENDED' && item.cat !== catalogCategory) {
+                return false;
+            }
+
+            if (terms.length === 0) return true;
+            const hay = (item.label + ' ' + item.cat + ' ' + (item.tags || '')).toLowerCase();
+            return terms.every((t) => hay.includes(t));
+        });
+    }
+
+    function buildVaultResultsHtml(selDir) {
+        const existingLabels = new Set((selDir.skills || []).map((s) => String(s.label || '').trim().toLowerCase()));
+        const matches = filterSkillCatalog(selDir);
+        const rawQuery = String(catalogQuery || '').trim();
+
+        const rows = matches.map((item) => {
+            const already = existingLabels.has(item.label.trim().toLowerCase());
+            return `
+                <div class="mcnc-vault-item">
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-size:10.5px;color:#f1f5f9;line-height:1.35;">${esc(item.label)}</div>
+                        <div style="font-size:9px;color:#38bdf8;margin-top:2px;">${esc(item.cat)}</div>
+                    </div>
+                    ${already
+                        ? `<span style="font-size:9.5px;color:#10b981;font-weight:800;padding:4px 8px;flex-shrink:0;">✓ ADDED</span>`
+                        : `<button type="button" class="mcnc-set-action" data-catadd="${esc(item.id)}" style="padding:4px 10px;font-size:9.5px;border-color:#10b981;color:#4ade80;">+ ADD</button>`
+                    }
+                </div>
+            `;
+        }).join('');
+
+        const customQuickAdd = (rawQuery.length >= 4 && !existingLabels.has(rawQuery.toLowerCase()))
+            ? `
+                <div class="mcnc-vault-item" style="border-color:#DAA520;background:rgba(218,165,32,0.08);">
+                    <div style="font-size:10.5px;color:#FFE082;">
+                        Don't see the exact wording? Add <strong>"${esc(rawQuery)}"</strong> as a custom skill for ${esc(selDir.name)}:
+                    </div>
+                    <button type="button" class="mcnc-set-action primary" id="mcnc-vault-add-query" style="padding:5px 10px;font-size:9.5px;">+ ADD CUSTOM</button>
+                </div>
+            `
+            : '';
+
+        if (!rows && !customQuickAdd) {
+            return `<div style="font-size:10.5px;color:#94a3b8;padding:10px;">No matching skills in this category—switch filter to <strong>ALL</strong> or type your own skill below.</div>`;
+        }
+        return customQuickAdd + rows;
+    }
+
+    function renderSkillVaultHtml(selDir) {
+        if (!showSkillCatalog) return '';
+
+        const catButtons = CATALOG_CATEGORIES.map((c) => {
+            const displayLabel = c === 'RECOMMENDED'
+                ? `★ FOR ${selDir.name.toUpperCase()}`
+                : (c === 'ALL' ? `ALL (${SKILL_CATALOG.length})` : c);
+            return `<button type="button" class="mcnc-vault-cat ${catalogCategory === c ? 'active' : ''}" data-vcat="${esc(c)}">${esc(displayLabel)}</button>`;
+        }).join('');
+
+        return `
+            <div class="mcnc-vault-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                    <div style="font-size:11px;font-weight:800;color:#7dd3fc;">
+                        SKILL VAULT // SEARCH BY OUTCOME OR BROWSE 10 CATEGORIES
+                    </div>
+                    <button type="button" class="mcnc-chip" id="mcnc-vault-close" style="color:#cbd5e1;">CLOSE VAULT ✕</button>
+                </div>
+                <input id="mcnc-vault-search" class="mcnc-field-inp" type="text" value="${esc(catalogQuery)}" placeholder="Search plain English (e.g. graphics, banner, tiktok, email, payfast, zar, forex, seo)..." />
+                <div class="mcnc-vault-cats">
+                    ${catButtons}
+                </div>
+                <div id="mcnc-vault-results-wrap" class="mcnc-vault-results">
+                    ${buildVaultResultsHtml(selDir)}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderBoardStudio() {
+        const curTenant = getActiveTenantKey();
+        if (!boardState || loadedTenant !== curTenant) {
+            loadLocalBoardState();
+        }
+
+        const dirCountCustomized = boardState.directors.filter(isDirectorCustomized).length;
+        const activeRuleCount = boardState.rules.filter((r) => r.active).length;
+
+        const subNavHtml = `
+            <div class="mcnc-sub-bar">
+                <button type="button" class="mcnc-sub-pill ${activeBoardSub === 'MISSION' ? 'active' : ''}" data-bsub="MISSION">
+                    1. MISSION STATEMENT
+                </button>
+                <button type="button" class="mcnc-sub-pill ${activeBoardSub === 'DIRECTORS' ? 'active' : ''}" data-bsub="DIRECTORS">
+                    2. 16 DIRECTORS (${dirCountCustomized ? dirCountCustomized + ' CUSTOM' : 'PRE-FILLED'})
+                </button>
+                <button type="button" class="mcnc-sub-pill ${activeBoardSub === 'RULES' ? 'active' : ''}" data-bsub="RULES">
+                    3. ROEs &amp; SOPs (${activeRuleCount} ACTIVE)
+                </button>
+            </div>
+        `;
+
+        let panelHtml = '';
+
+        if (activeBoardSub === 'MISSION') {
+            const tplChips = MISSION_TEMPLATES.map((t, i) =>
+                `<button type="button" class="mcnc-chip" data-mtpl="${i}">Use template: ${esc(t.label)}</button>`
+            ).join('');
+
+            panelHtml = `
+                <div class="mcnc-dir-editor">
+                    <div style="font-size:11.5px;font-weight:800;color:#FFE082;margin-bottom:4px;">WORKSPACE MISSION STATEMENT</div>
+                    <div style="font-size:10.5px;color:#94a3b8;margin-bottom:10px;line-height:1.45;">
+                        Every Director on your board reads this Mission Statement first so recommendations, copy, and code stay aligned with your business goals.
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                        ${tplChips}
+                    </div>
+                    <label class="mcnc-field-lbl" for="mcnc-mission-txt">Your Active Mission Statement</label>
+                    <textarea id="mcnc-mission-txt" class="mcnc-field-txt" rows="4" placeholder="Describe what your business builds, who you serve, and what matters most...">${esc(boardState.missionStatement)}</textarea>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="mcnc-set-action subtle" id="mcnc-mission-reset">RESTORE DEFAULT MISSION</button>
+                        <button type="button" class="mcnc-set-action primary" id="mcnc-mission-save">SAVE MISSION STATEMENT</button>
+                    </div>
+                </div>
+            `;
+        } else if (activeBoardSub === 'DIRECTORS') {
+            const sel = boardState.directors.find((d) => d.id === selectedDirectorId) || boardState.directors[0];
+            selectedDirectorId = sel.id;
+            const enabledCount = (sel.skills || []).filter((s) => s.enabled).length;
+            const totalSkills = (sel.skills || []).length;
+
+            const listItemsHtml = boardState.directors.map((d) => {
+                const isCustom = isDirectorCustomized(d);
+                const roleShort = d.role.split('&')[0].trim();
+                const onCount = (d.skills || []).filter((s) => s.enabled).length;
+                return `
+                    <button type="button" class="mcnc-dir-item ${d.id === sel.id ? 'active' : ''}" data-dirid="${esc(d.id)}">
+                        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                            <strong style="color:#ffb800;">${esc(d.seat)}</strong> ${esc(d.name)}
+                            <span style="color:#64748b;font-size:9.5px;"> · ${esc(roleShort)}</span>
+                        </span>
+                        <span style="font-size:9px;color:${isCustom ? '#10b981' : '#64748b'};flex-shrink:0;">${onCount}/${(d.skills || []).length}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const chipsHtml = (sel.suggestions || []).map((sug) =>
+                `<button type="button" class="mcnc-chip" data-namesug="${esc(sug)}">${esc(sug)}</button>`
+            ).join('');
+
+            const skillsRowsHtml = (sel.skills || []).map((sk) => `
+                <div class="mcnc-skill-row ${sk.enabled ? 'checked' : 'unchecked'}">
+                    <label class="mcnc-skill-lbl">
+                        <input type="checkbox" class="mcnc-skill-cb" data-sktoggle="${esc(sk.id)}" ${sk.enabled ? 'checked' : ''} />
+                        <span>
+                            ${esc(sk.label)}
+                            ${sk.cat ? `<em style="color:#7dd3fc;font-style:normal;font-size:9px;"> [${esc(sk.cat)}]</em>` : (sk.custom ? `<em style="color:#FFE082;font-style:normal;font-size:9px;"> [CUSTOM]</em>` : '')}
+                        </span>
+                    </label>
+                    <button type="button" class="mcnc-chip" data-skdel="${esc(sk.id)}" title="Remove skill" style="color:#fca5a5;padding:2px 6px;">✕</button>
+                </div>
+            `).join('');
+
+            panelHtml = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+                    <div style="font-size:10.5px;color:#94a3b8;">
+                        Check/uncheck active skills, search the <strong style="color:#7dd3fc;">90-Skill Categorized Library</strong>, or add your own custom skill anytime.
+                    </div>
+                    <button type="button" class="mcnc-set-action subtle" id="mcnc-dir-reset-all" style="padding:5px 9px;font-size:9.5px;">RESET ALL 16 TO DEFAULTS</button>
+                </div>
+                <div class="mcnc-dir-grid">
+                    <div class="mcnc-dir-list">
+                        ${listItemsHtml}
+                    </div>
+                    <div class="mcnc-dir-editor">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid #1f242d;padding-bottom:8px;">
+                            <div>
+                                <div style="font-size:11.5px;font-weight:800;color:#FFE082;">SEAT ${esc(sel.seat)} // ${esc(sel.name.toUpperCase())}</div>
+                                <div style="font-size:9.5px;color:#64748b;">Default Name: ${esc(sel.defaultName)} · Active Skills: <strong style="color:#10b981;">${enabledCount} of ${totalSkills}</strong> (Unlimited)</div>
+                            </div>
+                            <span class="mcnc-badge-roe">${sel.seat === '01' ? 'CHIEF OF STAFF' : 'DIRECTOR'}</span>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px;">
+                            <div>
+                                <label class="mcnc-field-lbl" for="mcnc-dir-name">Agent Display Name</label>
+                                <input id="mcnc-dir-name" class="mcnc-field-inp" type="text" maxlength="32" value="${esc(sel.name)}" />
+                            </div>
+                            <div>
+                                <label class="mcnc-field-lbl" for="mcnc-dir-role">Seat Title / Specialty</label>
+                                <input id="mcnc-dir-role" class="mcnc-field-inp" type="text" maxlength="64" value="${esc(sel.role)}" />
+                            </div>
+                        </div>
+
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:11px;">
+                            <span style="font-size:9.5px;color:#64748b;">Name Ideas:</span>
+                            ${chipsHtml}
+                        </div>
+
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                            <span class="mcnc-field-lbl" style="margin:0;">Active Skill Set (Check to Keep · Uncheck to Pause)</span>
+                            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                                <button type="button" class="mcnc-chip" id="mcnc-vault-toggle" style="border-color:#38bdf8;color:#7dd3fc;font-weight:800;">
+                                    ${showSkillCatalog ? 'HIDE SKILL LIBRARY' : '🔍 BROWSE SKILL LIBRARY (90)'}
+                                </button>
+                                <button type="button" class="mcnc-chip" id="mcnc-sk-all-on">Check All</button>
+                                <button type="button" class="mcnc-chip" id="mcnc-sk-all-off">Uncheck All</button>
+                            </div>
+                        </div>
+
+                        ${renderSkillVaultHtml(sel)}
+
+                        <div class="mcnc-skill-list">
+                            ${skillsRowsHtml}
+                        </div>
+
+                        <div style="display:flex;gap:6px;margin-bottom:10px;">
+                            <input id="mcnc-new-skill-inp" class="mcnc-field-inp" type="text" maxlength="160" placeholder="Or type your own custom skill for ${esc(sel.name)} and press Enter..." />
+                            <button type="button" class="mcnc-set-action" id="mcnc-add-skill-btn" style="border-color:#10b981;color:#4ade80;">+ ADD SKILL</button>
+                        </div>
+
+                        <label class="mcnc-field-lbl" for="mcnc-dir-note">Extra Standing Note (Optional)</label>
+                        <textarea id="mcnc-dir-note" class="mcnc-field-txt" rows="2" placeholder="Optional personal tone or standing reminder for ${esc(sel.name)}...">${esc(sel.customNote || '')}</textarea>
+
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap;">
+                            <button type="button" class="mcnc-set-action subtle" id="mcnc-dir-reset-one">RESTORE SEAT ${esc(sel.seat)} DEFAULTS</button>
+                            <button type="button" class="mcnc-set-action primary" id="mcnc-dir-save">SAVE SEAT ${esc(sel.seat)} PROFILE</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            const visibleRules = boardState.rules.filter((r) => ruleFilter === 'ALL' || r.kind === ruleFilter);
+
+            const addFormHtml = showAddRuleForm ? `
+                <div class="mcnc-dir-editor" style="margin-bottom:10px;border-color:#DAA520;">
+                    <div style="font-size:11px;font-weight:800;color:#FFE082;margin-bottom:8px;">NEW RULE OF ENGAGEMENT (ROE) OR SOP</div>
+                    <div style="display:grid;grid-template-columns:130px 1fr;gap:8px;margin-bottom:8px;">
+                        <div>
+                            <label class="mcnc-field-lbl" for="mcnc-new-rule-kind">Type</label>
+                            <select id="mcnc-new-rule-kind" class="mcnc-field-inp">
+                                <option value="ROE">ROE (Rule)</option>
+                                <option value="SOP">SOP (Procedure)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="mcnc-field-lbl" for="mcnc-new-rule-title">Short Title</label>
+                            <input id="mcnc-new-rule-title" class="mcnc-field-inp" type="text" placeholder="e.g. Always Quote Prices in ZAR" />
+                        </div>
+                    </div>
+                    <label class="mcnc-field-lbl" for="mcnc-new-rule-detail">Directive / Procedure Details</label>
+                    <textarea id="mcnc-new-rule-detail" class="mcnc-field-txt" rows="2" placeholder="Write the exact rule or step-by-step standard procedure in plain English..."></textarea>
+                    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+                        <button type="button" class="mcnc-set-action subtle" id="mcnc-new-rule-cancel">CANCEL</button>
+                        <button type="button" class="mcnc-set-action primary" id="mcnc-new-rule-save">ADD &amp; SAVE</button>
+                    </div>
+                </div>
+            ` : '';
+
+            const rulesListHtml = visibleRules.map((r) => {
+                if (editingRuleId === r.id) {
+                    return `
+                        <div class="mcnc-rule-card" style="border-color:#38bdf8;">
+                            <div style="display:grid;grid-template-columns:120px 1fr;gap:8px;margin-bottom:8px;">
+                                <select id="mcnc-edit-rule-kind" class="mcnc-field-inp">
+                                    <option value="ROE" ${r.kind === 'ROE' ? 'selected' : ''}>ROE</option>
+                                    <option value="SOP" ${r.kind === 'SOP' ? 'selected' : ''}>SOP</option>
+                                </select>
+                                <input id="mcnc-edit-rule-title" class="mcnc-field-inp" type="text" value="${esc(r.title)}" />
+                            </div>
+                            <textarea id="mcnc-edit-rule-detail" class="mcnc-field-txt" rows="2">${esc(r.detail)}</textarea>
+                            <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px;">
+                                <button type="button" class="mcnc-set-action subtle" data-rcancel="${esc(r.id)}">CANCEL</button>
+                                <button type="button" class="mcnc-set-action primary" data-rsave="${esc(r.id)}">SAVE RULE</button>
+                            </div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="mcnc-rule-card ${r.active ? '' : 'paused'}">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                            <div style="flex:1;">
+                                <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px;flex-wrap:wrap;">
+                                    <span class="${r.kind === 'SOP' ? 'mcnc-badge-sop' : 'mcnc-badge-roe'}">${esc(r.kind)}</span>
+                                    <strong style="font-size:11px;color:#f1f5f9;">${esc(r.title)}</strong>
+                                </div>
+                                <div style="font-size:10.5px;color:#94a3b8;line-height:1.45;">${esc(r.detail)}</div>
+                            </div>
+                            <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
+                                <button type="button" class="mcnc-chip" data-rtoggle="${esc(r.id)}" style="border-color:${r.active ? '#10b981' : '#475569'};color:${r.active ? '#4ade80' : '#94a3b8'};">
+                                    ${r.active ? 'ACTIVE' : 'PAUSED'}
+                                </button>
+                                <button type="button" class="mcnc-chip" data-redit="${esc(r.id)}">EDIT</button>
+                                <button type="button" class="mcnc-chip" data-rdel="${esc(r.id)}" style="color:#fca5a5;">✕</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            panelHtml = `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                    <div style="display:flex;gap:5px;">
+                        <button type="button" class="mcnc-chip" data-rfilter="ALL" style="${ruleFilter === 'ALL' ? 'border-color:#DAA520;color:#FFE082;' : ''}">ALL (${boardState.rules.length})</button>
+                        <button type="button" class="mcnc-chip" data-rfilter="ROE" style="${ruleFilter === 'ROE' ? 'border-color:#DAA520;color:#FFE082;' : ''}">ROEs ONLY</button>
+                        <button type="button" class="mcnc-chip" data-rfilter="SOP" style="${ruleFilter === 'SOP' ? 'border-color:#38bdf8;color:#7dd3fc;' : ''}">SOPs ONLY</button>
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" class="mcnc-set-action subtle" id="mcnc-rules-restore" style="padding:5px 9px;font-size:9.5px;">RESTORE DEFAULTS</button>
+                        <button type="button" class="mcnc-set-action primary" id="mcnc-rules-add-open" style="padding:5px 10px;font-size:9.5px;">+ ADD ROE / SOP</button>
+                    </div>
+                </div>
+                ${addFormHtml}
+                <div style="max-height:340px;overflow-y:auto;padding-right:2px;">
+                    ${rulesListHtml || '<div style="font-size:10.5px;color:#64748b;padding:12px;">No rules in this filter yet. Click + ADD ROE / SOP above.</div>'}
+                </div>
+            `;
+        }
+
+        return subNavHtml + panelHtml;
+    }
+
+    function wireVaultResultHandlers(modal) {
+        if (!modal) return;
+        const d = boardState.directors.find((x) => x.id === selectedDirectorId);
+        if (!d) return;
+
+        modal.querySelectorAll('[data-catadd]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                syncActiveDirectorDraftFromDom(modal, d);
+                const item = SKILL_CATALOG.find((x) => x.id === btn.getAttribute('data-catadd'));
+                if (!item) return;
+                const exists = (d.skills || []).some((s) => String(s.label || '').trim().toLowerCase() === item.label.trim().toLowerCase());
+                if (!exists) {
+                    d.skills = d.skills || [];
+                    d.skills.push({
+                        id: d.id + '-' + item.id + '-' + Date.now(),
+                        label: item.label,
+                        enabled: true,
+                        custom: true,
+                        cat: item.cat
+                    });
+                }
+                persistBoardState(`Added [${item.cat}] skill to ${d.name}.`, '#mcnc-vault-search');
+            });
+        });
+
+        const addQueryBtn = modal.querySelector('#mcnc-vault-add-query');
+        if (addQueryBtn) {
+            addQueryBtn.addEventListener('click', () => {
+                syncActiveDirectorDraftFromDom(modal, d);
+                const q = String(catalogQuery || '').trim();
+                if (!q) return;
+                d.skills = d.skills || [];
+                d.skills.push({
+                    id: d.id + '-custom-' + Date.now(),
+                    label: q,
+                    enabled: true,
+                    custom: true
+                });
+                catalogQuery = '';
+                persistBoardState(`Added custom skill to ${d.name}.`, '#mcnc-vault-search');
+            });
+        }
+    }
+
+    function renderModal(keepFocusSelector) {
         let modal = document.getElementById('mcnc-settings-modal');
         if (!modal) {
             modal = document.createElement('div');
@@ -2661,7 +3894,7 @@
         const isAdmin = user && user.role === 'EXEC_ADMIN';
         const helpHidden = isHelpHidden();
         const tenants = (user && Array.isArray(user.availableTenants)) ? user.availableTenants : ['Mike', 'Adine', 'Claire'];
-        const curTenant = sessionStorage.getItem('mcnc_target_tenant') || (user && user.tenantId) || 'Mike';
+        const curTenant = getActiveTenantKey();
 
         let bodyHtml = '';
         if (activeTab === 'PROFILE') {
@@ -2669,22 +3902,21 @@
                 <div class="mcnc-set-row">
                     <div>
                         <div style="font-size:11px;font-weight:800;color:#FFE082;">Account &amp; Password</div>
-                        <div style="font-size:10px;color:#94a3b8;">Signed in as ${user ? user.username : 'Operator'}.</div>
+                        <div style="font-size:10px;color:#94a3b8;">Signed in as ${esc(user ? user.username : 'Operator')} (Workspace: ${esc(curTenant)}).</div>
                     </div>
-                    <button type="button" class="mcnc-set-action" id="mcnc-set-pwd">PASSWORD</button>
+                    <button type="button" class="mcnc-set-action" id="mcnc-set-pwd">CHANGE PASSWORD</button>
                 </div>
-                ${!isAdmin ? `
                 <div class="mcnc-set-row">
                     <div>
-                        <div style="font-size:11px;font-weight:800;color:#FFE082;">Client Back-Office</div>
-                        <div style="font-size:10px;color:#94a3b8;">Profile, plan, storage &amp; support tickets.</div>
+                        <div style="font-size:11px;font-weight:800;color:#FFE082;">Profile, Plan &amp; Back-Office Details</div>
+                        <div style="font-size:10px;color:#94a3b8;">Update display name, business name, contact email, timezone, billing &amp; support.</div>
                     </div>
-                    <button type="button" class="mcnc-set-action" id="mcnc-set-account">OPEN PORTAL</button>
-                </div>` : ''}
+                    <button type="button" class="mcnc-set-action" id="mcnc-set-account">OPEN PROFILE PORTAL</button>
+                </div>
                 <div class="mcnc-set-row">
                     <div>
                         <div style="font-size:11px;font-weight:800;color:#fca5a5;">End Session</div>
-                        <div style="font-size:10px;color:#94a3b8;">Sign out of your MCNC workspace.</div>
+                        <div style="font-size:10px;color:#94a3b8;">Sign out of your MCNC workspace cleanly.</div>
                     </div>
                     <button type="button" class="mcnc-set-action danger" id="mcnc-set-logout">LOGOUT</button>
                 </div>
@@ -2694,64 +3926,370 @@
                 <div class="mcnc-set-row">
                     <div>
                         <div style="font-size:11px;font-weight:800;color:#FFE082;">Goldenrod [?] Help Icons</div>
-                        <div style="font-size:10px;color:#94a3b8;">Currently <strong style="color:${helpHidden ? '#94a3b8' : '#10b981'};">${helpHidden ? 'HIDDEN (Clean View)' : 'VISIBLE'}</strong> across all tabs &amp; drawers.</div>
+                        <div style="font-size:10px;color:#94a3b8;">Currently <strong style="color:${helpHidden ? '#94a3b8' : '#10b981'};">${helpHidden ? 'HIDDEN (Clean View)' : 'VISIBLE'}</strong> across all tabs &amp; controls.</div>
                     </div>
                     <button type="button" class="mcnc-set-action" id="mcnc-set-help-toggle">${helpHidden ? 'SHOW [?]' : 'HIDE [?]'}</button>
                 </div>
             `;
         } else if (activeTab === 'BOARD') {
-            bodyHtml = `
-                <div class="mcnc-set-row">
-                    <div>
-                        <div style="font-size:11px;font-weight:800;color:#FFE082;">16-Director Naming &amp; ROIs / SOPs</div>
-                        <div style="font-size:10px;color:#94a3b8;">Next module slot: rename your 16 Directors with suggestions, edit mission statement, and toggle/add ROIs &amp; SOPs.</div>
-                    </div>
-                </div>
-            `;
+            bodyHtml = renderBoardStudio();
         } else if (activeTab === 'ADMIN' && isAdmin) {
-            const opts = tenants.map((t) => `<option value="${t}" ${t === curTenant ? 'selected' : ''}>VIEW: ${String(t).toUpperCase()}</option>`).join('');
+            const opts = tenants.map((t) => `<option value="${esc(t)}" ${t === curTenant ? 'selected' : ''}>VIEW: ${esc(String(t).toUpperCase())}</option>`).join('');
             bodyHtml = `
                 <div class="mcnc-set-row">
                     <div>
                         <div style="font-size:11px;font-weight:800;color:#FFE082;">Active Tenant View</div>
-                        <div style="font-size:10px;color:#94a3b8;">Switch workspace context cleanly.</div>
+                        <div style="font-size:10px;color:#94a3b8;">Switch workspace context cleanly (also switches whose Board/SOPs you inspect).</div>
                     </div>
                     <select id="mcnc-set-tenant" style="background:#14171c;color:#e2e8f0;border:1px solid #DAA520;border-radius:4px;padding:6px 8px;font-family:inherit;font-size:10px;">${opts}</select>
                 </div>
                 <div class="mcnc-set-row">
                     <div>
                         <div style="font-size:11px;font-weight:800;color:#FFE082;">Client Invite Link</div>
-                        <div style="font-size:10px;color:#94a3b8;">Generate a single-use onboarding link.</div>
+                        <div style="font-size:10px;color:#94a3b8;">Generate a single-use onboarding link with a clean workspace.</div>
                     </div>
                     <button type="button" class="mcnc-set-action" id="mcnc-set-invite">+ INVITE</button>
                 </div>
             `;
         }
 
+        const bannerHtml = statusBanner.text
+            ? `<div style="margin-top:10px;padding:8px 10px;border-radius:4px;background:rgba(16,185,129,0.12);border:1px solid ${statusBanner.color};color:${statusBanner.color};font-size:10.5px;">${esc(statusBanner.text)}</div>`
+            : '';
+
         modal.innerHTML = `
             <div class="mcnc-set-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f242d;padding-bottom:10px;">
-                    <div style="color:#ffb800;font-size:12px;font-weight:900;letter-spacing:1px;">&#9881; MCNC // SETTINGS</div>
+                    <div>
+                        <div style="color:#ffb800;font-size:12.5px;font-weight:900;letter-spacing:1px;">&#9881; MCNC // WORKSPACE SETTINGS</div>
+                        <div style="color:#64748b;font-size:9.5px;margin-top:2px;">Active Workspace: <strong style="color:#cbd5e1;">${esc(curTenant)}</strong> · Hot-Sync Active (No Restart Needed)</div>
+                    </div>
                     <button type="button" id="mcnc-set-close" style="background:none;border:none;color:#94a3b8;font-family:inherit;font-size:12px;cursor:pointer;">[ X ]</button>
                 </div>
-                <div class="mcnc-set-tabs">
+                <div class="mcnc-set-tabs" style="grid-template-columns:repeat(${isAdmin ? 4 : 3}, 1fr);">
                     <button type="button" class="mcnc-set-tab ${activeTab === 'PROFILE' ? 'active' : ''}" data-stab="PROFILE">01 PROFILE</button>
                     <button type="button" class="mcnc-set-tab ${activeTab === 'DISPLAY' ? 'active' : ''}" data-stab="DISPLAY">02 DISPLAY</button>
-                    <button type="button" class="mcnc-set-tab ${activeTab === 'BOARD' ? 'active' : ''}" data-stab="BOARD">03 ROIs/SOPs</button>
+                    <button type="button" class="mcnc-set-tab ${activeTab === 'BOARD' ? 'active' : ''}" data-stab="BOARD">03 BOARD &amp; SOPs</button>
                     ${isAdmin ? `<button type="button" class="mcnc-set-tab ${activeTab === 'ADMIN' ? 'active' : ''}" data-stab="ADMIN">04 ADMIN</button>` : ''}
                 </div>
                 <div>${bodyHtml}</div>
+                ${bannerHtml}
             </div>
         `;
 
-        modal.querySelector('#mcnc-set-close').addEventListener('click', () => modal.classList.remove('open'));
+        modal.querySelector('#mcnc-set-close').addEventListener('click', () => {
+            statusBanner.text = '';
+            modal.classList.remove('open');
+        });
+
         modal.querySelectorAll('.mcnc-set-tab').forEach((btn) => {
             btn.addEventListener('click', () => {
+                statusBanner.text = '';
                 activeTab = btn.getAttribute('data-stab');
                 renderModal();
             });
         });
 
+        modal.querySelectorAll('[data-bsub]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                statusBanner.text = '';
+                activeBoardSub = btn.getAttribute('data-bsub');
+                renderModal();
+            });
+        });
+
+        // --- MISSION handlers ---
+        modal.querySelectorAll('[data-mtpl]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                const tpl = MISSION_TEMPLATES[Number(chip.getAttribute('data-mtpl'))];
+                const box = modal.querySelector('#mcnc-mission-txt');
+                if (tpl && box) box.value = tpl.text;
+            });
+        });
+        const missionSave = modal.querySelector('#mcnc-mission-save');
+        if (missionSave) {
+            missionSave.addEventListener('click', () => {
+                const val = (modal.querySelector('#mcnc-mission-txt').value || '').trim();
+                boardState.missionStatement = val || DEFAULT_MISSION;
+                persistBoardState('Mission Statement updated.');
+            });
+        }
+        const missionReset = modal.querySelector('#mcnc-mission-reset');
+        if (missionReset) {
+            missionReset.addEventListener('click', () => {
+                boardState.missionStatement = DEFAULT_MISSION;
+                persistBoardState('Default Mission Statement restored.');
+            });
+        }
+
+        // --- 16 DIRECTORS + SKILL VAULT + CHECKBOX SKILLS handlers ---
+        modal.querySelectorAll('[data-dirid]').forEach((item) => {
+            item.addEventListener('click', () => {
+                const curDir = boardState.directors.find((x) => x.id === selectedDirectorId);
+                syncActiveDirectorDraftFromDom(modal, curDir);
+                statusBanner.text = '';
+                selectedDirectorId = item.getAttribute('data-dirid');
+                if (catalogCategory === 'RECOMMENDED') catalogQuery = '';
+                renderModal();
+            });
+        });
+        modal.querySelectorAll('[data-namesug]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                const inp = modal.querySelector('#mcnc-dir-name');
+                if (inp) inp.value = chip.getAttribute('data-namesug');
+            });
+        });
+
+        const vaultToggle = modal.querySelector('#mcnc-vault-toggle');
+        if (vaultToggle) {
+            vaultToggle.addEventListener('click', () => {
+                const curDir = boardState.directors.find((x) => x.id === selectedDirectorId);
+                syncActiveDirectorDraftFromDom(modal, curDir);
+                showSkillCatalog = !showSkillCatalog;
+                renderModal(showSkillCatalog ? '#mcnc-vault-search' : null);
+            });
+        }
+        const vaultClose = modal.querySelector('#mcnc-vault-close');
+        if (vaultClose) {
+            vaultClose.addEventListener('click', () => {
+                const curDir = boardState.directors.find((x) => x.id === selectedDirectorId);
+                syncActiveDirectorDraftFromDom(modal, curDir);
+                showSkillCatalog = false;
+                renderModal();
+            });
+        }
+
+        modal.querySelectorAll('[data-vcat]').forEach((catBtn) => {
+            catBtn.addEventListener('click', () => {
+                const curDir = boardState.directors.find((x) => x.id === selectedDirectorId);
+                syncActiveDirectorDraftFromDom(modal, curDir);
+                catalogCategory = catBtn.getAttribute('data-vcat');
+                renderModal('#mcnc-vault-search');
+            });
+        });
+
+        const vaultSearch = modal.querySelector('#mcnc-vault-search');
+        if (vaultSearch) {
+            vaultSearch.addEventListener('input', () => {
+                catalogQuery = vaultSearch.value;
+                const selDir = boardState.directors.find((x) => x.id === selectedDirectorId) || boardState.directors[0];
+                const wrap = modal.querySelector('#mcnc-vault-results-wrap');
+                if (wrap && selDir) {
+                    wrap.innerHTML = buildVaultResultsHtml(selDir);
+                    wireVaultResultHandlers(modal);
+                }
+            });
+        }
+        wireVaultResultHandlers(modal);
+
+        modal.querySelectorAll('[data-sktoggle]').forEach((cb) => {
+            cb.addEventListener('change', () => {
+                const d = boardState.directors.find((x) => x.id === selectedDirectorId);
+                if (!d) return;
+                syncActiveDirectorDraftFromDom(modal, d);
+                const sk = (d.skills || []).find((s) => s.id === cb.getAttribute('data-sktoggle'));
+                if (!sk) return;
+                sk.enabled = !!cb.checked;
+                persistBoardState(`${d.name}: skill ${sk.enabled ? 'enabled' : 'paused'}.`);
+            });
+        });
+
+        modal.querySelectorAll('[data-skdel]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const d = boardState.directors.find((x) => x.id === selectedDirectorId);
+                if (!d) return;
+                syncActiveDirectorDraftFromDom(modal, d);
+                const skId = btn.getAttribute('data-skdel');
+                d.skills = (d.skills || []).filter((s) => s.id !== skId);
+                persistBoardState(`Removed skill from ${d.name}.`);
+            });
+        });
+
+        const allOnBtn = modal.querySelector('#mcnc-sk-all-on');
+        if (allOnBtn) {
+            allOnBtn.addEventListener('click', () => {
+                const d = boardState.directors.find((x) => x.id === selectedDirectorId);
+                if (!d) return;
+                syncActiveDirectorDraftFromDom(modal, d);
+                (d.skills || []).forEach((s) => { s.enabled = true; });
+                persistBoardState(`All skills enabled for ${d.name}.`);
+            });
+        }
+        const allOffBtn = modal.querySelector('#mcnc-sk-all-off');
+        if (allOffBtn) {
+            allOffBtn.addEventListener('click', () => {
+                const d = boardState.directors.find((x) => x.id === selectedDirectorId);
+                if (!d) return;
+                syncActiveDirectorDraftFromDom(modal, d);
+                (d.skills || []).forEach((s) => { s.enabled = false; });
+                persistBoardState(`All skills unchecked for ${d.name}.`);
+            });
+        }
+
+        function handleAddSkill() {
+            const d = boardState.directors.find((x) => x.id === selectedDirectorId);
+            const inp = modal.querySelector('#mcnc-new-skill-inp');
+            if (!d || !inp) return;
+            syncActiveDirectorDraftFromDom(modal, d);
+            const label = (inp.value || '').trim();
+            if (!label) {
+                showSkillCatalog = true;
+                catalogCategory = 'ALL';
+                statusBanner = { color: '#38bdf8', text: 'Browse or search the 90-Skill Library below, or type a custom skill above.' };
+                renderModal('#mcnc-vault-search');
+                return;
+            }
+            d.skills = d.skills || [];
+            d.skills.push({
+                id: d.id + '-custom-' + Date.now(),
+                label: label,
+                enabled: true,
+                custom: true
+            });
+            persistBoardState(`Added custom skill to ${d.name}.`, '#mcnc-new-skill-inp');
+        }
+
+        const addSkillBtn = modal.querySelector('#mcnc-add-skill-btn');
+        if (addSkillBtn) addSkillBtn.addEventListener('click', handleAddSkill);
+
+        const newSkillInp = modal.querySelector('#mcnc-new-skill-inp');
+        if (newSkillInp) {
+            newSkillInp.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAddSkill();
+                }
+            });
+        }
+
+        const dirSave = modal.querySelector('#mcnc-dir-save');
+        if (dirSave) {
+            dirSave.addEventListener('click', () => {
+                const d = boardState.directors.find((x) => x.id === selectedDirectorId);
+                if (!d) return;
+                d.name = (modal.querySelector('#mcnc-dir-name').value || '').trim() || d.defaultName;
+                d.role = (modal.querySelector('#mcnc-dir-role').value || '').trim() || d.defaultRole;
+                d.customNote = (modal.querySelector('#mcnc-dir-note').value || '').trim();
+                persistBoardState(`Seat ${d.seat} (${d.name}) profile & skill set saved.`);
+            });
+        }
+        const dirResetOne = modal.querySelector('#mcnc-dir-reset-one');
+        if (dirResetOne) {
+            dirResetOne.addEventListener('click', () => {
+                const d = boardState.directors.find((x) => x.id === selectedDirectorId);
+                const def = DEFAULT_DIRECTORS.find((x) => x.id === selectedDirectorId);
+                if (!d || !def) return;
+                d.name = d.defaultName;
+                d.role = d.defaultRole;
+                d.skills = makeDefaultSkillObjects(def);
+                d.customNote = '';
+                persistBoardState(`Seat ${d.seat} restored to default skills & name (${d.defaultName}).`);
+            });
+        }
+        const dirResetAll = modal.querySelector('#mcnc-dir-reset-all');
+        if (dirResetAll) {
+            dirResetAll.addEventListener('click', () => {
+                boardState.directors = buildDefaultConfig({}).directors;
+                persistBoardState('All 16 Directors restored to pre-checked default skill sets.');
+            });
+        }
+
+        // --- ROEs & SOPs handlers ---
+        modal.querySelectorAll('[data-rfilter]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                statusBanner.text = '';
+                ruleFilter = chip.getAttribute('data-rfilter');
+                renderModal();
+            });
+        });
+        const openAddRule = modal.querySelector('#mcnc-rules-add-open');
+        if (openAddRule) {
+            openAddRule.addEventListener('click', () => {
+                showAddRuleForm = true;
+                editingRuleId = null;
+                renderModal();
+            });
+        }
+        const cancelAddRule = modal.querySelector('#mcnc-new-rule-cancel');
+        if (cancelAddRule) {
+            cancelAddRule.addEventListener('click', () => {
+                showAddRuleForm = false;
+                renderModal();
+            });
+        }
+        const saveAddRule = modal.querySelector('#mcnc-new-rule-save');
+        if (saveAddRule) {
+            saveAddRule.addEventListener('click', () => {
+                const kind = modal.querySelector('#mcnc-new-rule-kind').value === 'SOP' ? 'SOP' : 'ROE';
+                const title = (modal.querySelector('#mcnc-new-rule-title').value || '').trim();
+                const detail = (modal.querySelector('#mcnc-new-rule-detail').value || '').trim();
+                if (!title) {
+                    statusBanner = { color: '#ef4444', text: 'Enter a short title for your new ' + kind + '.' };
+                    renderModal();
+                    return;
+                }
+                boardState.rules.unshift({
+                    id: kind.toLowerCase() + '-' + Date.now(),
+                    kind,
+                    active: true,
+                    title,
+                    detail: detail || title
+                });
+                showAddRuleForm = false;
+                persistBoardState(`Added ${kind}: "${title}".`);
+            });
+        }
+        modal.querySelectorAll('[data-rtoggle]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const r = boardState.rules.find((x) => x.id === btn.getAttribute('data-rtoggle'));
+                if (!r) return;
+                r.active = !r.active;
+                persistBoardState(`${r.kind} "${r.title}" ${r.active ? 'activated' : 'paused'}.`);
+            });
+        });
+        modal.querySelectorAll('[data-redit]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                editingRuleId = btn.getAttribute('data-redit');
+                showAddRuleForm = false;
+                renderModal();
+            });
+        });
+        modal.querySelectorAll('[data-rcancel]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                editingRuleId = null;
+                renderModal();
+            });
+        });
+        modal.querySelectorAll('[data-rsave]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const r = boardState.rules.find((x) => x.id === btn.getAttribute('data-rsave'));
+                if (!r) return;
+                r.kind = modal.querySelector('#mcnc-edit-rule-kind').value === 'SOP' ? 'SOP' : 'ROE';
+                r.title = (modal.querySelector('#mcnc-edit-rule-title').value || '').trim() || r.title;
+                r.detail = (modal.querySelector('#mcnc-edit-rule-detail').value || '').trim() || r.detail;
+                editingRuleId = null;
+                persistBoardState(`Updated ${r.kind}: "${r.title}".`);
+            });
+        }
+        );
+        modal.querySelectorAll('[data-rdel]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-rdel');
+                boardState.rules = boardState.rules.filter((x) => x.id !== id);
+                persistBoardState('Rule removed from board.');
+            });
+        });
+        const restoreRules = modal.querySelector('#mcnc-rules-restore');
+        if (restoreRules) {
+            restoreRules.addEventListener('click', () => {
+                boardState.rules = DEFAULT_RULES.map((r) => Object.assign({}, r));
+                editingRuleId = null;
+                showAddRuleForm = false;
+                persistBoardState('Default ROEs & SOPs restored.');
+            });
+        }
+
+        // --- PROFILE / DISPLAY / ADMIN handlers ---
         const helpBtn = modal.querySelector('#mcnc-set-help-toggle');
         if (helpBtn) {
             helpBtn.addEventListener('click', () => {
@@ -2760,7 +4298,6 @@
                 renderModal();
             });
         }
-
         const pwdBtn = modal.querySelector('#mcnc-set-pwd');
         if (pwdBtn) {
             pwdBtn.addEventListener('click', () => {
@@ -2769,16 +4306,20 @@
                 if (orig) orig.click();
             });
         }
-
         const accBtn = modal.querySelector('#mcnc-set-account');
         if (accBtn) {
             accBtn.addEventListener('click', () => {
                 modal.classList.remove('open');
                 const orig = document.getElementById('mcnc-usage-trigger');
-                if (orig) orig.click();
+                if (orig) {
+                    orig.click();
+                } else {
+                    statusBanner = { color: '#38bdf8', text: 'Switch to a client seat or use HQ // MIKE to inspect full client back-office billing.' };
+                    modal.classList.add('open');
+                    renderModal();
+                }
             });
         }
-
         const outBtn = modal.querySelector('#mcnc-set-logout');
         if (outBtn) {
             outBtn.addEventListener('click', () => {
@@ -2786,7 +4327,6 @@
                 if (orig) orig.click();
             });
         }
-
         const invBtn = modal.querySelector('#mcnc-set-invite');
         if (invBtn) {
             invBtn.addEventListener('click', () => {
@@ -2795,7 +4335,6 @@
                 if (orig) orig.click();
             });
         }
-
         const tSel = modal.querySelector('#mcnc-set-tenant');
         if (tSel) {
             tSel.addEventListener('change', (e) => {
@@ -2807,13 +4346,31 @@
                     sessionStorage.setItem('mcnc_target_tenant', e.target.value);
                     window.dispatchEvent(new CustomEvent('mcnc:tenant-changed', { detail: { tenant: e.target.value } }));
                 }
+                loadLocalBoardState();
+                syncFromServerIfAvailable();
+                renderModal();
             });
+        }
+
+        if (keepFocusSelector) {
+            const focusEl = modal.querySelector(keepFocusSelector);
+            if (focusEl) {
+                focusEl.focus();
+                if (typeof focusEl.setSelectionRange === 'function' && focusEl.value) {
+                    const len = focusEl.value.length;
+                    focusEl.setSelectionRange(len, len);
+                }
+            }
         }
     }
 
     function injectGear() {
         ensureStyles();
         applyHelpVisibility();
+        if (!boardState) {
+            loadLocalBoardState();
+            syncFromServerIfAvailable();
+        }
         const hud = document.getElementById('mcnc-floating-hud');
         if (!hud || document.getElementById('mcnc-settings-gear-btn')) return;
 
@@ -2821,15 +4378,23 @@
         gear.id = 'mcnc-settings-gear-btn';
         gear.type = 'button';
         gear.innerHTML = '&#9881; SETTINGS';
-        gear.title = 'Open Settings (Profile, [?] Help Toggle, ROIs/SOPs, Admin)';
+        gear.title = 'Open Settings (Profile, Display, 16-Director Board + 90-Skill Vault, Mission & ROEs/SOPs)';
         gear.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
+            statusBanner.text = '';
+            loadLocalBoardState();
+            syncFromServerIfAvailable();
             renderModal();
             document.getElementById('mcnc-settings-modal').classList.add('open');
         });
         hud.appendChild(gear);
     }
+
+    window.addEventListener('mcnc:tenant-changed', () => {
+        loadLocalBoardState();
+        syncFromServerIfAvailable();
+    });
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', injectGear);
@@ -2838,6 +4403,7 @@
     }
     setInterval(injectGear, 500);
 })();
+// === MCNC_SETTINGS_GEAR_V2_END ===
 // MCNC_SETTINGS_STYLE_V2: Low-key slate/gray Settings button placed LEFT of HQ // MIKE
 (function refineMcncSettingsButton() {
     function applyCss() {

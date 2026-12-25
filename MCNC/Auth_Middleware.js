@@ -409,6 +409,71 @@ module.exports = function registerAuthAndTenants(app, DATA_PATH) {
         });
     });
 
+    // === MCNC_BOARD_CONFIG_API_START ===
+    let __mcncBoardColEnsured = false;
+    function ensureBoardConfigColumn() {
+        if (__mcncBoardColEnsured) return;
+        try {
+            db.exec("ALTER TABLE Users ADD COLUMN Board_Config_JSON TEXT DEFAULT '{}'");
+        } catch (_) {}
+        __mcncBoardColEnsured = true;
+    }
+
+    app.get('/api/auth/board-config', requireAuth, (req, res) => {
+        try {
+            ensureBoardConfigColumn();
+            const tenant = (req.mcncAuth && (req.mcncAuth.effectiveTenant || req.mcncAuth.homeTenant)) || '';
+            let row = tenant
+                ? db.prepare('SELECT User_ID, Tenant_ID, Agent_Aliases_JSON, Board_Config_JSON FROM Users WHERE Tenant_ID = ?').get(tenant)
+                : null;
+            if (!row && req.mcncAuth && req.mcncAuth.userId) {
+                row = db.prepare('SELECT User_ID, Tenant_ID, Agent_Aliases_JSON, Board_Config_JSON FROM Users WHERE User_ID = ?').get(req.mcncAuth.userId);
+            }
+            if (!row) {
+                return res.json({ success: true, config: {}, agentAliases: {} });
+            }
+            let config = {};
+            let agentAliases = {};
+            try { config = JSON.parse(row.Board_Config_JSON || '{}'); } catch (_) { config = {}; }
+            try { agentAliases = JSON.parse(row.Agent_Aliases_JSON || '{}'); } catch (_) { agentAliases = {}; }
+            return res.json({ success: true, tenantId: row.Tenant_ID, config, agentAliases });
+        } catch (err) {
+            return res.status(500).json({ success: false, error: err.message });
+        }
+    });
+
+    app.post('/api/auth/board-config', requireAuth, (req, res) => {
+        try {
+            if (req.mcncAuth && req.mcncAuth.role === 'GUEST') {
+                return res.status(403).json({ success: false, error: 'Read-only guest sessions cannot modify board settings' });
+            }
+            ensureBoardConfigColumn();
+            const { config, agentAliases } = req.body || {};
+            if (!config || typeof config !== 'object') {
+                return res.status(400).json({ success: false, error: 'Valid board config payload required' });
+            }
+            const tenant = (req.mcncAuth && (req.mcncAuth.effectiveTenant || req.mcncAuth.homeTenant)) || '';
+            let row = tenant
+                ? db.prepare('SELECT User_ID, Tenant_ID FROM Users WHERE Tenant_ID = ?').get(tenant)
+                : null;
+            if (!row && req.mcncAuth && req.mcncAuth.userId) {
+                row = db.prepare('SELECT User_ID, Tenant_ID FROM Users WHERE User_ID = ?').get(req.mcncAuth.userId);
+            }
+            if (!row) {
+                return res.status(404).json({ success: false, error: 'Workspace user record not found' });
+            }
+            const cfgStr = JSON.stringify(config);
+            const aliasStr = JSON.stringify(agentAliases && typeof agentAliases === 'object' ? agentAliases : {});
+            db.prepare('UPDATE Users SET Board_Config_JSON = ?, Agent_Aliases_JSON = ? WHERE User_ID = ?').run(cfgStr, aliasStr, row.User_ID);
+            if (typeof logAudit === 'function') {
+                logAudit(row.User_ID, row.Tenant_ID, 'BOARD_CONFIG_UPDATED', '/api/auth/board-config');
+            }
+            return res.json({ success: true, message: 'Board configuration saved to workspace ledger.' });
+        } catch (err) {
+            return res.status(500).json({ success: false, error: err.message });
+        }
+    });
+    // === MCNC_BOARD_CONFIG_API_END ===
     // 3. Self-Service Password Rotation Endpoint
     app.post('/api/auth/change-password', requireAuth, (req, res) => {
         if (req.mcncAuth.role === 'GUEST_OBSERVER') {
