@@ -2,9 +2,37 @@
   "enabled": true,
   "autoSuspendAfterDays": 38,
   "autoSuspendEnabled": false,
-  "lastRunAt": "2026-12-25T16:16:46.723Z",
+  "lastRunAt": "2026-12-25T17:16:46.715Z",
   "lastAlertsCount": 0,
   "history": [
+    {
+      "ts": "2026-12-25T17:16:46.715Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-25T17:01:46.712Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-25T16:46:46.717Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
+    {
+      "ts": "2026-12-25T16:31:46.714Z",
+      "trigger": "CRON_15M",
+      "criticalCount": 0,
+      "summary": "Nominal — no critical exceptions",
+      "autoCutoffs": []
+    },
     {
       "ts": "2026-12-25T16:16:46.723Z",
       "trigger": "CRON_15M",
@@ -112,34 +140,6 @@
     },
     {
       "ts": "2026-12-25T12:16:03.428Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-25T12:01:03.432Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-25T11:46:03.430Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-25T11:31:03.433Z",
-      "trigger": "CRON_15M",
-      "criticalCount": 0,
-      "summary": "Nominal — no critical exceptions",
-      "autoCutoffs": []
-    },
-    {
-      "ts": "2026-12-25T11:16:03.420Z",
       "trigger": "CRON_15M",
       "criticalCount": 0,
       "summary": "Nominal — no critical exceptions",

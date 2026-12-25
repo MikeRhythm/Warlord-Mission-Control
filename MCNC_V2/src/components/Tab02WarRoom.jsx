@@ -870,11 +870,17 @@ export default function Tab02WarRoom({ ws }) {
   };
 
   const dispatchAndWait = async (payload) => {
+    const _liveBoardDir = (typeof window !== 'undefined' && typeof window.MCNC_GET_SYSTEM_DIRECTIVE === 'function')
+      ? window.MCNC_GET_SYSTEM_DIRECTIVE((payload && payload.director) || undefined)
+      : '';
+    const _finalPayload = (_liveBoardDir && payload && typeof payload.prompt === 'string')
+      ? { ...payload, prompt: _liveBoardDir + '\n\n---\n\n' + payload.prompt }
+      : payload;
     const res = await fetch('http://127.0.0.1:8081/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: abortControllerRef.current?.signal,
-      body: JSON.stringify(payload)
+      body: JSON.stringify(_finalPayload)
     });
     const initialData = await res.json();
     

@@ -815,7 +815,8 @@ export default function Tab01Exec({ ws }) {
 
     try {
       const rawTranscript = chatLog.map((m) => '[' + m.sender + ']: ' + m.text).join('\n\n');
-      const distillationTask = 'You are MONTY, Chief of Staff.\nAnalyze the following conversation exchange with Mike. Distill it into an executable directive for the War Room:\n' + rawTranscript;
+      const _liveMontyDir = (typeof window !== 'undefined' && typeof window.MCNC_GET_SYSTEM_DIRECTIVE === 'function') ? window.MCNC_GET_SYSTEM_DIRECTIVE('monty') : '';
+      const distillationTask = (_liveMontyDir ? (_liveMontyDir + '\n\n---\n\n') : '') + 'Analyze the following conversation exchange. Distill it into an executable directive for the War Room:\n' + rawTranscript;
 
       const response = await fetch('http://localhost:8081/api/chat', {
         method: 'POST',
@@ -904,7 +905,7 @@ export default function Tab01Exec({ ws }) {
         body: JSON.stringify({
           model: dispatchModel,
           mode: activeMode,
-          prompt: payloadText,
+          prompt: ((typeof window !== 'undefined' && typeof window.MCNC_GET_SYSTEM_DIRECTIVE === 'function') ? (window.MCNC_GET_SYSTEM_DIRECTIVE('monty') + '\n\n---\n\n') : '') + payloadText,
           project: activeProject,
           chatId: activeChatId,
           attachments: currentFiles,
