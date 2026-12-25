@@ -52,6 +52,25 @@ function normalizeProjectKey(name) {
   return String(name || '').trim().replace(/[\s_]+/g, '_').toLowerCase();
 }
 
+
+// Dynamic Seat 01 name helper (reads from Board & SOPs config if available)
+const getSeat01Name = () => {
+  try {
+    if (typeof window !== 'undefined') {
+      if (typeof window.MCNC_GET_BOARD_CONFIG === 'function') {
+        const cfg = window.MCNC_GET_BOARD_CONFIG();
+        const seat = cfg && Array.isArray(cfg.directors) ? cfg.directors.find(d => d.id === 'monty' || d.seat === 1 || d.seat === '01') : null;
+        if (seat && seat.name && String(seat.name).trim()) return String(seat.name).trim().toUpperCase();
+      }
+      if (typeof window.MCNC_GET_SYSTEM_DIRECTIVE === 'function') {
+        const dir = window.MCNC_GET_SYSTEM_DIRECTIVE('monty') || '';
+        const m = dir.match(/(?:You are|Display Name:|Name:)\s*([A-Za-z0-9_-]+)/i);
+        if (m && m[1]) return m[1].trim().toUpperCase();
+      }
+    }
+  } catch (e) {}
+  return 'MONTY';
+};
 export default function Tab01Exec({ ws }) {
   // --- Active Operational Discipline Mode (Persisted) ---
   const [activeMode, setActiveModeState] = useState(() => {
@@ -348,7 +367,7 @@ export default function Tab01Exec({ ws }) {
       if (data.success) {
         setChatLog([
           {
-            sender: 'MONTY',
+            sender: getSeat01Name(),
             collaborators: ['CHARLIE', 'JACK'],
             title: 'Chief of Staff',
             time: 'SYNCED',
@@ -401,7 +420,7 @@ export default function Tab01Exec({ ws }) {
     const chatTitle = newChatTitle.trim();
     const initialMsg = [
       {
-        sender: 'MONTY',
+        sender: getSeat01Name(),
         collaborators: ['CHARLIE'],
         title: 'Chief of Staff',
         time: new Date().toLocaleTimeString(),
@@ -634,7 +653,7 @@ export default function Tab01Exec({ ws }) {
 
     const finalMessages = cleaned.length > 0 ? cleaned : [
       {
-        sender: 'MONTY',
+        sender: getSeat01Name(),
         collaborators: ['CHARLIE'],
         title: 'Chief of Staff',
         time: new Date().toLocaleTimeString(),
@@ -669,7 +688,7 @@ export default function Tab01Exec({ ws }) {
     const updated = chatLog.filter((_, idx) => idx !== indexToDelete);
     const finalMessages = updated.length > 0 ? updated : [
       {
-        sender: 'MONTY',
+        sender: getSeat01Name(),
         collaborators: ['CHARLIE'],
         title: 'Chief of Staff',
         time: new Date().toLocaleTimeString(),
@@ -806,7 +825,7 @@ export default function Tab01Exec({ ws }) {
 
   const handleCreatePrompt = async () => {
     if (chatLog.length <= 1) {
-      alert('Conversation log is empty. Exchange requirements with Monty first.');
+      alert('Conversation log is empty. Exchange requirements with ' + getSeat01Name() + ' first.');
       return;
     }
 
@@ -837,7 +856,7 @@ export default function Tab01Exec({ ws }) {
         setChatLog((prev) => [
           ...prev,
           {
-            sender: 'MONTY [PROMPT CREATED]',
+            sender: getSeat01Name() + ' [PROMPT CREATED]',
             collaborators: ['CHARLIE'],
             title: 'Chief of Staff',
             time: new Date().toLocaleTimeString(),
@@ -925,7 +944,7 @@ export default function Tab01Exec({ ws }) {
       }
 
       const aiMsg = {
-        sender: data.sender || 'MONTY',
+        sender: (!data.sender || data.sender === 'MONTY') ? getSeat01Name() : data.sender,
         collaborators: data.collaborators || ['CHARLIE', 'JACK'],
         title: data.title || 'Chief of Staff',
         time: new Date().toLocaleTimeString(),
@@ -952,7 +971,7 @@ export default function Tab01Exec({ ws }) {
         setChatLog((prev) => [
           ...prev,
           {
-            sender: 'MONTY [FAIL]',
+            sender: getSeat01Name() + ' [FAIL]',
             collaborators: ['CHARLIE', 'JACK'],
             title: 'Chief of Staff',
             time: new Date().toLocaleTimeString(),
@@ -1549,7 +1568,7 @@ export default function Tab01Exec({ ws }) {
             placeholder={
               isMasterChat
                 ? "Master Chat is read-only. Select or create an active sub-chat thread on the left."
-                : 'Enter command for Monty dispatch via ' + selectedBrain + '...'
+                : 'Enter command for ' + getSeat01Name() + ' dispatch via ' + selectedBrain + '...'
             }
             className={'w-full bg-[#080a0c] border rounded p-2 text-[11px] text-gray-200 font-mono outline-none resize-none transition-all ' + (
               isMasterChat || activeChatId === null
