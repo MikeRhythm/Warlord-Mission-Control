@@ -1476,7 +1476,7 @@
                             <span style="color:#64748b;font-size:10px;">ROBOFORM READY</span>
                         </div>
                         <div id="mcnc-login-err" class="mcnc-auth-err"></div>
-                    </form>
+                    </div>
 
                     <form id="mcnc-reset-form" name="mcnc_password_reset" action="#" method="post" autocomplete="on" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid #1f242d;">
                         <div class="mcnc-auth-title" style="font-size:11px;color:#38bdf8;">EMAIL PASSWORD RECOVERY</div>
@@ -1493,7 +1493,7 @@
                         <input id="mcnc-rec-newpass" name="password" class="mcnc-auth-input" type="password" minlength="8" autocomplete="new-password" />
                         <button type="submit" class="mcnc-auth-btn" style="background:#10b981;">2. RESET & SAVE PASSWORD</button>
                         <div id="mcnc-rec-msg" class="mcnc-auth-err"></div>
-                    </form>
+                    </div>
                 </div>
             `;
             document.body.appendChild(overlay);
@@ -1762,7 +1762,7 @@
                         <button id="mcnc-prof-pwd-btn" type="button" class="mcnc-hud-btn" style="padding:10px 12px;border-color:#DAA520;color:#FFE082;">CHANGE PASSWORD</button>
                     </div>
                     <div id="mcnc-prof-msg" class="mcnc-auth-err" style="margin-top:0;margin-bottom:10px;"></div>
-                </form>
+                </div>
 
                 <div style="border-top:1px solid #1f242d;padding-top:12px;">
                     <div class="mcnc-auth-label" style="color:#DAA520;">LOGIN SCREEN AVATAR (SHOWN ONLY ON SIGN-IN POPUP)</div>
@@ -1827,7 +1827,7 @@
                         <input id="mcnc-host-proxy" class="mcnc-auth-input" type="url" value="${escHtml(u.proxyUrl || '')}" placeholder="https://your-vps.rhythmtradingco.com" style="margin-bottom:8px;" />
                         <button id="mcnc-host-save" type="submit" class="mcnc-auth-btn" style="background:#38bdf8;">SAVE HOSTING CONFIGURATION</button>
                         <div id="mcnc-host-msg" class="mcnc-auth-err" style="margin-top:6px;"></div>
-                    </form>
+                    </div>
                 </div>
             `;
 
@@ -1919,7 +1919,7 @@
                     <textarea id="mcnc-sup-msg" class="mcnc-auth-input" rows="3" placeholder="Describe your request..." required style="margin-bottom:8px;resize:vertical;"></textarea>
                     <button id="mcnc-sup-submit" type="submit" class="mcnc-auth-btn">DISPATCH SUPPORT TICKET</button>
                     <div id="mcnc-sup-status" class="mcnc-auth-err" style="margin-top:6px;"></div>
-                </form>
+                </div>
 
                 <div>
                     <div class="mcnc-auth-label" style="margin-bottom:6px;">YOUR SUPPORT TICKET LEDGER (${tickets.length})</div>
@@ -2205,7 +2205,7 @@
                         <button type="button" id="mcnc-pwd-cancel" class="mcnc-hud-btn" style="padding:10px 14px;">CANCEL</button>
                     </div>
                     <div id="mcnc-pwd-msg" class="mcnc-auth-err"></div>
-                </form>
+                </div>
             </div>
         `;
         document.body.appendChild(modal);
@@ -2268,7 +2268,7 @@
                     </div>
                     <input id="mcnc-inv-output" class="mcnc-auth-input" type="text" readonly style="margin-top:12px;display:none;color:#10b981;border-color:#10b981;" />
                     <div id="mcnc-inv-msg" class="mcnc-auth-err"></div>
-                </form>
+                </div>
             </div>
         `;
         document.body.appendChild(modal);
@@ -2327,7 +2327,7 @@
                     <input id="mcnc-claim-ai" class="mcnc-auth-input" type="text" placeholder="e.g. Monty, Nova, Atlas" />
                     <button type="submit" class="mcnc-auth-btn">ACTIVATE MY WORKSPACE</button>
                     <div id="mcnc-claim-err" class="mcnc-auth-err"></div>
-                </form>
+                </div>
             </div>
         `;
         document.body.appendChild(overlay);
@@ -3076,6 +3076,17 @@
             if (data && data.success && data.config && Object.keys(data.config).length > 0) {
                 boardState = normalizeConfig(data.config, data.agentAliases || {});
                 localStorage.setItem(storageKeyForTenant(), JSON.stringify(boardState));
+                if (data.config.ownerDossier && typeof data.config.ownerDossier === 'object') {
+                    localStorage.setItem('MCNC_OWNER_DOSSIER', JSON.stringify(data.config.ownerDossier));
+                }
+                if (data.config.displayPrefs && typeof data.config.displayPrefs === 'object') {
+                    localStorage.setItem('MCNC_DISPLAY_PREFS', JSON.stringify(data.config.displayPrefs));
+                    const _tMap = { gold: '#f59e0b', blue: '#38bdf8', emerald: '#10b981', slate: '#cbd5e1' };
+                    const _sMap = { compact: '0.92', standard: '1', comfortable: '1.08' };
+                    const _dp = data.config.displayPrefs;
+                    if (_tMap[_dp.theme]) document.documentElement.style.setProperty('--mcnc-accent', _tMap[_dp.theme]);
+                    if (_sMap[_dp.scale]) document.documentElement.style.zoom = _sMap[_dp.scale];
+                }
                 publishGlobalBoardHelpers();
                 const modal = document.getElementById('mcnc-settings-modal');
                 if (modal && modal.classList.contains('open') && activeTab === 'BOARD') {
@@ -3089,6 +3100,12 @@
         if (!boardState) loadLocalBoardState();
         (boardState.directors || []).forEach((d) => { d.directive = compileDirectorDirective(d); });
         boardState.updatedAt = new Date().toISOString();
+        try {
+            const _dRaw = localStorage.getItem('MCNC_OWNER_DOSSIER');
+            if (_dRaw) boardState.ownerDossier = JSON.parse(_dRaw);
+            const _pRaw = localStorage.getItem('MCNC_DISPLAY_PREFS');
+            if (_pRaw) boardState.displayPrefs = JSON.parse(_pRaw);
+        } catch (e) {}
         const aliases = buildAliasesMap(boardState);
 
         localStorage.setItem(storageKeyForTenant(), JSON.stringify(boardState));
@@ -3898,7 +3915,64 @@
 
         let bodyHtml = '';
         if (activeTab === 'PROFILE') {
+            let _dossier = { brand: '', tone: 'Direct & blunt', currency: 'ZAR', timezone: 'Africa/Johannesburg' };
+            try {
+                const _rawD = localStorage.getItem('MCNC_OWNER_DOSSIER');
+                if (_rawD) _dossier = Object.assign(_dossier, JSON.parse(_rawD));
+            } catch (e) {}
+            if (typeof window !== 'undefined' && !window.MCNC_GET_OWNER_DOSSIER) {
+                window.MCNC_GET_OWNER_DOSSIER = function() {
+                    try {
+                        const r = localStorage.getItem('MCNC_OWNER_DOSSIER');
+                        return r ? JSON.parse(r) : { brand: '', tone: 'Direct & blunt', currency: 'ZAR', timezone: 'Africa/Johannesburg' };
+                    } catch (e) { return { brand: '', tone: 'Direct & blunt', currency: 'ZAR', timezone: 'Africa/Johannesburg' }; }
+                };
+            }
+            const _toneOpts = ['Direct & blunt', 'Executive summary', 'Step-by-step coach', 'Conversational']
+                .map(t => `<option value="${esc(t)}" ${_dossier.tone === t ? 'selected' : ''}>${esc(t)}</option>`).join('');
+            const _curOpts = ['ZAR', 'USD', 'EUR', 'GBP']
+                .map(c => `<option value="${esc(c)}" ${_dossier.currency === c ? 'selected' : ''}>${esc(c)}</option>`).join('');
+            const _tzOpts = ['Africa/Johannesburg', 'UTC', 'Europe/London', 'Europe/Berlin', 'America/New_York', 'America/Los_Angeles']
+                .map(z => `<option value="${esc(z)}" ${_dossier.timezone === z ? 'selected' : ''}>${esc(z)}</option>`).join('');
             bodyHtml = `
+                <div class="mcnc-set-row" style="flex-direction:column;align-items:stretch;gap:10px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div>
+                            <div style="font-size:11px;font-weight:800;color:#FFE082;">Owner Dossier</div>
+                            <div style="font-size:10px;color:#94a3b8;">Workspace context saved locally for your AI Directors (no restart needed).</div>
+                        </div>
+                        <button type="button" class="mcnc-set-action" id="mcnc-dossier-save">SAVE DOSSIER</button>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <label style="font-size:10px;color:#94a3b8;display:flex;flex-direction:column;gap:4px;">
+                            BUSINESS / BRAND NAME
+                            <input id="mcnc-dossier-brand" type="text" value="${esc(_dossier.brand)}" placeholder="e.g. Rhythm Trading Co." style="background:#0f172a;border:1px solid #334155;color:#f8fafc;border-radius:6px;padding:6px 8px;font-size:11px;" />
+                        </label>
+                        <label style="font-size:10px;color:#94a3b8;display:flex;flex-direction:column;gap:4px;">
+                            PREFERRED AI TONE
+                            <select id="mcnc-dossier-tone" style="background:#0f172a;border:1px solid #334155;color:#f8fafc;border-radius:6px;padding:6px 8px;font-size:11px;">${_toneOpts}</select>
+                        </label>
+                        <label style="font-size:10px;color:#94a3b8;display:flex;flex-direction:column;gap:4px;">
+                            DEFAULT CURRENCY
+                            <select id="mcnc-dossier-currency" style="background:#0f172a;border:1px solid #334155;color:#f8fafc;border-radius:6px;padding:6px 8px;font-size:11px;">${_curOpts}</select>
+                        </label>
+                        <label style="font-size:10px;color:#94a3b8;display:flex;flex-direction:column;gap:4px;">
+                            TIMEZONE
+                            <select id="mcnc-dossier-tz" style="background:#0f172a;border:1px solid #334155;color:#f8fafc;border-radius:6px;padding:6px 8px;font-size:11px;">${_tzOpts}</select>
+                        </label>
+                    </div>
+                </div>
+                <div class="mcnc-set-row">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;color:#FFE082;">Workspace Backup &amp; Restore</div>
+                        <div style="font-size:10px;color:#94a3b8;">Export or import your Owner Dossier and saved workspace settings as JSON.</div>
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" class="mcnc-set-action" id="mcnc-ws-export">EXPORT .JSON</button>
+                        <button type="button" class="mcnc-set-action" id="mcnc-ws-import">IMPORT .JSON</button>
+                        <input type="file" id="mcnc-ws-import-file" accept=".json,application/json" style="display:none;" />
+                    </div>
+                </div>
                 <div class="mcnc-set-row">
                     <div>
                         <div style="font-size:11px;font-weight:800;color:#FFE082;">Account &amp; Password</div>
@@ -3921,7 +3995,102 @@
                     <button type="button" class="mcnc-set-action danger" id="mcnc-set-logout">LOGOUT</button>
                 </div>
             `;
+            setTimeout(() => {
+                const saveBtn = document.getElementById('mcnc-dossier-save');
+                if (saveBtn) saveBtn.onclick = () => {
+                    const payload = {
+                        brand: (document.getElementById('mcnc-dossier-brand')?.value || '').trim(),
+                        tone: document.getElementById('mcnc-dossier-tone')?.value || 'Direct & blunt',
+                        currency: document.getElementById('mcnc-dossier-currency')?.value || 'ZAR',
+                        timezone: document.getElementById('mcnc-dossier-tz')?.value || 'Africa/Johannesburg'
+                    };
+                    localStorage.setItem('MCNC_OWNER_DOSSIER', JSON.stringify(payload));
+                    persistBoardState('Owner Dossier saved & synced across devices.');
+                    setTimeout(() => { saveBtn.textContent = 'SAVE DOSSIER'; }, 1500);
+                };
+                const expBtn = document.getElementById('mcnc-ws-export');
+                if (expBtn) expBtn.onclick = () => {
+                    const dump = { exportedAt: new Date().toISOString(), workspace: curTenant, storage: {} };
+                    for (let i = 0; i < localStorage.length; i++) {
+                        const k = localStorage.key(i);
+                        if (k && /^MCNC_/i.test(k)) dump.storage[k] = localStorage.getItem(k);
+                    }
+                    const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(blob);
+                    a.download = `mcnc-workspace-${curTenant}-${new Date().toISOString().slice(0,10)}.json`;
+                    a.click();
+                    URL.revokeObjectURL(a.href);
+                };
+                const impBtn = document.getElementById('mcnc-ws-import');
+                const impFile = document.getElementById('mcnc-ws-import-file');
+                if (impBtn && impFile) {
+                    impBtn.onclick = () => impFile.click();
+                    impFile.onchange = (ev) => {
+                        const f = ev.target.files && ev.target.files[0];
+                        if (!f) return;
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                            try {
+                                const parsed = JSON.parse(String(reader.result || '{}'));
+                                const src = parsed && parsed.storage ? parsed.storage : parsed;
+                                let count = 0;
+                                Object.keys(src || {}).forEach(k => {
+                                    if (/^MCNC_/i.test(k) && typeof src[k] === 'string') {
+                                        localStorage.setItem(k, src[k]);
+                                        count++;
+                                    }
+                                });
+                                impBtn.textContent = `IMPORTED (${count})`;
+                                setTimeout(() => { renderModal(); }, 900);
+                            } catch (err) {
+                                alert('Invalid JSON backup file.');
+                            }
+                        };
+                        reader.readAsText(f);
+                    };
+                }
+            }, 0);
         } else if (activeTab === 'DISPLAY') {
+            let _disp = { theme: 'gold', scale: 'standard' };
+            try {
+                const _rawDisp = localStorage.getItem('MCNC_DISPLAY_PREFS');
+                if (_rawDisp) _disp = Object.assign(_disp, JSON.parse(_rawDisp));
+            } catch (e) {}
+            const _themes = [
+                { id: 'gold', label: 'Warlord Gold', color: '#f59e0b' },
+                { id: 'blue', label: 'Electric Blue', color: '#38bdf8' },
+                { id: 'emerald', label: 'Emerald', color: '#10b981' },
+                { id: 'slate', label: 'Slate Silver', color: '#cbd5e1' }
+            ];
+            const _scales = [
+                { id: 'compact', label: 'Compact (92%)', val: '0.92' },
+                { id: 'standard', label: 'Standard (100%)', val: '1' },
+                { id: 'comfortable', label: 'Comfortable (108%)', val: '1.08' }
+            ];
+            const _activeTheme = _themes.find(t => t.id === _disp.theme) || _themes[0];
+            const _applyDisplay = (next) => {
+                try {
+                    localStorage.setItem('MCNC_DISPLAY_PREFS', JSON.stringify(next));
+                    const _t = _themes.find(x => x.id === next.theme) || _themes[0];
+                    const _s = _scales.find(x => x.id === next.scale) || _scales[1];
+                    document.documentElement.style.setProperty('--mcnc-accent', _t.color);
+                    document.documentElement.style.zoom = _s.val;
+                    persistBoardState('Display theme & scale synced across devices.');
+                } catch (e) {}
+            };
+            const _themeBtns = _themes.map(t => `
+                <button type="button" class="mcnc-set-action mcnc-theme-btn" data-theme="${t.id}"
+                    style="border-color:${_disp.theme === t.id ? t.color : '#334155'};color:${_disp.theme === t.id ? t.color : '#cbd5e1'};background:${_disp.theme === t.id ? 'rgba(15,23,42,0.95)' : 'transparent'};">
+                    <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${t.color};margin-right:6px;"></span>${t.label}
+                </button>
+            `).join('');
+            const _scaleBtns = _scales.map(s => `
+                <button type="button" class="mcnc-set-action mcnc-scale-btn" data-scale="${s.id}"
+                    style="border-color:${_disp.scale === s.id ? _activeTheme.color : '#334155'};color:${_disp.scale === s.id ? _activeTheme.color : '#cbd5e1'};">
+                    ${s.label}
+                </button>
+            `).join('');
             bodyHtml = `
                 <div class="mcnc-set-row">
                     <div>
@@ -3930,11 +4099,54 @@
                     </div>
                     <button type="button" class="mcnc-set-action" id="mcnc-set-help-toggle">${helpHidden ? 'SHOW [?]' : 'HIDE [?]'}</button>
                 </div>
+                <div class="mcnc-set-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;color:#FFE082;">Accent Theme</div>
+                        <div style="font-size:10px;color:#94a3b8;">Swap your workspace accent color instantly (saved locally).</div>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;">${_themeBtns}</div>
+                </div>
+                <div class="mcnc-set-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;color:#FFE082;">UI Density &amp; Scale</div>
+                        <div style="font-size:10px;color:#94a3b8;">Tune spacing and text size for laptop or large-monitor setups.</div>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;">${_scaleBtns}</div>
+                </div>
+                <div class="mcnc-set-row" style="flex-direction:column;align-items:stretch;gap:6px;border-color:${_activeTheme.color};">
+                    <div style="font-size:10px;font-weight:800;color:${_activeTheme.color};letter-spacing:0.06em;">LIVE PREVIEW // ${_activeTheme.label.toUpperCase()} · ${_disp.scale.toUpperCase()}</div>
+                    <div style="font-size:11px;color:#e2e8f0;background:#0b1120;border:1px solid #1e293b;border-radius:6px;padding:8px 10px;">
+                        <span style="color:${_activeTheme.color};font-weight:800;">[MONTY]</span> Active theme and UI scale applied cleanly across your workspace.
+                    </div>
+                </div>
             `;
+            setTimeout(() => {
+                document.querySelectorAll('.mcnc-theme-btn').forEach(btn => {
+                    btn.onclick = () => {
+                        _disp.theme = btn.getAttribute('data-theme') || 'gold';
+                        _applyDisplay(_disp);
+                        renderModal();
+                    };
+                });
+                document.querySelectorAll('.mcnc-scale-btn').forEach(btn => {
+                    btn.onclick = () => {
+                        _disp.scale = btn.getAttribute('data-scale') || 'standard';
+                        _applyDisplay(_disp);
+                        renderModal();
+                    };
+                });
+            }, 0);
         } else if (activeTab === 'BOARD') {
             bodyHtml = renderBoardStudio();
         } else if (activeTab === 'ADMIN' && isAdmin) {
             const opts = tenants.map((t) => `<option value="${esc(t)}" ${t === curTenant ? 'selected' : ''}>VIEW: ${esc(String(t).toUpperCase())}</option>`).join('');
+            let _mcncKeyCount = 0;
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (k && /^MCNC_/i.test(k)) _mcncKeyCount++;
+                }
+            } catch (e) {}
             bodyHtml = `
                 <div class="mcnc-set-row">
                     <div>
@@ -3950,7 +4162,86 @@
                     </div>
                     <button type="button" class="mcnc-set-action" id="mcnc-set-invite">+ INVITE</button>
                 </div>
+                <div class="mcnc-set-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <div>
+                            <div style="font-size:11px;font-weight:800;color:#FFE082;">Live Daemon Health Ping</div>
+                            <div style="font-size:10px;color:#94a3b8;">Quick browser check for local Core (8081) and Chats (8082) services.</div>
+                        </div>
+                        <div style="display:flex;gap:6px;">
+                            <button type="button" class="mcnc-set-action" id="mcnc-admin-heartbeat-btn">OPEN HEARTBEAT</button>
+                            <button type="button" class="mcnc-set-action" id="mcnc-admin-ping-btn">PING NOW</button>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:10px;">
+                        <span id="mcnc-ping-8081" style="padding:4px 8px;border-radius:4px;border:1px solid #334155;background:#0b1120;color:#94a3b8;">&#9679; PORT 8081 (CORE): UNCHECKED</span>
+                        <span id="mcnc-ping-8082" style="padding:4px 8px;border-radius:4px;border:1px solid #334155;background:#0b1120;color:#94a3b8;">&#9679; PORT 8082 (CHATS): UNCHECKED</span>
+                    </div>
+                </div>
+                <div class="mcnc-set-row">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;color:#FFE082;">Workspace Snapshot &amp; Reset</div>
+                        <div style="font-size:10px;color:#94a3b8;">Local storage holds <strong style="color:#e2e8f0;">${_mcncKeyCount}</strong> saved MCNC keys for quick recovery.</div>
+                    </div>
+                    <button type="button" class="mcnc-set-action danger" id="mcnc-admin-reset-prefs">RESET DISPLAY &amp; DOSSIER</button>
+                </div>
             `;
+            setTimeout(() => {
+                const hbBtn = document.getElementById('mcnc-admin-heartbeat-btn');
+                if (hbBtn) {
+                    hbBtn.onclick = () => {
+                        const target = Array.from(document.querySelectorAll('button')).find((b) =>
+                            b.id !== 'mcnc-admin-heartbeat-btn' &&
+                            (b.textContent || '').toUpperCase().includes('HEARTBEAT')
+                        );
+                        modal.classList.remove('open');
+                        if (target) {
+                            target.click();
+                        } else {
+                            alert('Heartbeat button not found on the active bar.');
+                        }
+                    };
+                }
+                const pingBtn = document.getElementById('mcnc-admin-ping-btn');
+                if (pingBtn) {
+                    const checkPort = async (url, elId, label) => {
+                        const el = document.getElementById(elId);
+                        if (!el) return;
+                        el.style.color = '#38bdf8';
+                        el.style.borderColor = '#38bdf8';
+                        el.innerHTML = `&#9679; ${label}: CHECKING...`;
+                        try {
+                            const ctrl = new AbortController();
+                            const t = setTimeout(() => ctrl.abort(), 2500);
+                            await fetch(url, { mode: 'no-cors', signal: ctrl.signal });
+                            clearTimeout(t);
+                            el.style.color = '#4ade80';
+                            el.style.borderColor = '#10b981';
+                            el.innerHTML = `&#9679; ${label}: ONLINE`;
+                        } catch (err) {
+                            el.style.color = '#f87171';
+                            el.style.borderColor = '#ef4444';
+                            el.innerHTML = `&#9679; ${label}: OFFLINE`;
+                        }
+                    };
+                    pingBtn.onclick = () => {
+                        checkPort('http://127.0.0.1:8081/api/status', 'mcnc-ping-8081', 'PORT 8081 (CORE)');
+                        checkPort('http://127.0.0.1:8082/api/status', 'mcnc-ping-8082', 'PORT 8082 (CHATS)');
+                    };
+                }
+                const resetBtn = document.getElementById('mcnc-admin-reset-prefs');
+                if (resetBtn) {
+                    resetBtn.onclick = () => {
+                        if (!confirm('Reset Owner Dossier and Display theme/scale back to defaults? (Your 16 Directors & SOPs will stay untouched.)')) return;
+                        localStorage.removeItem('MCNC_OWNER_DOSSIER');
+                        localStorage.removeItem('MCNC_DISPLAY_PREFS');
+                        document.documentElement.style.zoom = '1';
+                        document.documentElement.style.removeProperty('--mcnc-accent');
+                        statusBanner = { color: '#10b981', text: 'Display & Owner Dossier reset to defaults.' };
+                        renderModal();
+                    };
+                }
+            }, 0);
         }
 
         const bannerHtml = statusBanner.text
@@ -3964,7 +4255,7 @@
                         <div style="color:#ffb800;font-size:12.5px;font-weight:900;letter-spacing:1px;">&#9881; MCNC // WORKSPACE SETTINGS</div>
                         <div style="color:#64748b;font-size:9.5px;margin-top:2px;">Active Workspace: <strong style="color:#cbd5e1;">${esc(curTenant)}</strong> · Hot-Sync Active (No Restart Needed)</div>
                     </div>
-                    <button type="button" id="mcnc-set-close" style="background:none;border:none;color:#94a3b8;font-family:inherit;font-size:12px;cursor:pointer;">[ X ]</button>
+                    <button type="button" id="mcnc-set-close" style="background:none;border:none;color:#94a3b8;font-family:inherit;font-size:12px;cursor:pointer;">CLOSE</button>
                 </div>
                 <div class="mcnc-set-tabs" style="grid-template-columns:repeat(${isAdmin ? 4 : 3}, 1fr);">
                     <button type="button" class="mcnc-set-tab ${activeTab === 'PROFILE' ? 'active' : ''}" data-stab="PROFILE">01 PROFILE</button>
@@ -4133,8 +4424,10 @@
             syncActiveDirectorDraftFromDom(modal, d);
             const label = (inp.value || '').trim();
             if (!label) {
-                statusBanner = { color: '#ef4444', text: 'Type a short skill description first, then click + ADD SKILL.' };
-                renderModal();
+                showSkillCatalog = true;
+                catalogCategory = 'ALL';
+                statusBanner = { color: '#38bdf8', text: 'Browse or search the 90-Skill Library below, or type a custom skill above.' };
+                renderModal('#mcnc-vault-search');
                 return;
             }
             d.skills = d.skills || [];
@@ -4568,19 +4861,19 @@
       '<div id="mcnc-vip-modal" role="dialog" aria-modal="true">',
       '  <div id="mcnc-vip-modal-hdr">',
       '    <h3>Send Client Invite</h3>',
-      '    <button type="button" id="mcnc-vip-close">[ X ]</button>',
+      '    <button type="button" id="mcnc-vip-close">CLOSE</button>',
       '  </div>',
-      '  <p class="mcnc-vip-sub">Sends a branded invite from Mike pointing to <strong>rhythmtradingco.com</strong> with instructions on how to request a free Read-Only MCNC trial.</p>',
-      '  <form id="mcnc-vip-form">',
+      '  <p class="mcnc-vip-sub">Sends a branded invite from Mike pointing to <strong>rhythmtradingco.com</strong> with instructions on how to request a free Read-Only MCNC trial. <span style="color:#4ade80;font-weight:600;">[V2]</span></p>',
+      '  <div id="mcnc-vip-form" role="group" data-form-type="other">',
       '    <label class="mcnc-vip-lbl" for="mcnc-vip-name">Client Name</label>',
-      '    <input class="mcnc-vip-inp" id="mcnc-vip-name" type="text" placeholder="e.g. John" required />',
+      '    <input class="mcnc-vip-inp" id="mcnc-vip-name" type="text" autocomplete="off" data-lpignore="true" data-form-type="other" placeholder="e.g. John" required />',
       '    <label class="mcnc-vip-lbl" for="mcnc-vip-email">Client Email Address</label>',
-      '    <input class="mcnc-vip-inp" id="mcnc-vip-email" type="email" placeholder="client@example.com" required />',
+      '    <input class="mcnc-vip-inp" id="mcnc-vip-email" type="email" autocomplete="off" data-lpignore="true" data-form-type="other" placeholder="client@example.com" required />',
       '    <label class="mcnc-vip-lbl" for="mcnc-vip-note">Personalized Message (Optional)</label>',
-      '    <textarea class="mcnc-vip-txt" id="mcnc-vip-note" placeholder="e.g. Thought of you when I wrapped this up — take a look before our Dec 22 launch."></textarea>',
-      '    <button type="submit" id="mcnc-vip-submit">Send Invite Email</button>',
+      '    <textarea class="mcnc-vip-txt" id="mcnc-vip-note" placeholder="e.g. Thought of you when I wrapped this up — take a look before our Jan 3 launch."></textarea>',
+      '    <button type="button" id="mcnc-vip-submit">Send Invite Email</button>',
       '    <div id="mcnc-vip-status"></div>',
-      '  </form>',
+      '  </div>',
       '</div>'
     ].join('\n');
     document.body.appendChild(wrap);
@@ -4589,13 +4882,38 @@
     var form = document.getElementById('mcnc-vip-form');
     var statusEl = document.getElementById('mcnc-vip-status');
     var submitBtn = document.getElementById('mcnc-vip-submit');
+    ['mcnc-vip-name', 'mcnc-vip-email'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) {
+        ['input', 'change'].forEach(function (ev) {
+          el.addEventListener(ev, function () {
+            window.__mcncLastFill = Date.now();
+            if (statusEl && statusEl.textContent.indexOf('SENT:') === 0) {
+              statusEl.textContent = '';
+            }
+          });
+        });
+      }
+    });
 
     function closeModal() { wrap.classList.remove('open'); }
     closeBtn.addEventListener('click', closeModal);
     wrap.addEventListener('click', function (e) { if (e.target === wrap) closeModal(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
-    form.addEventListener('submit', async function (e) {
+    form.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+      }
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    submitBtn.addEventListener('click', async function (e) {
+      if (!e.isTrusted) return;
+      if (window.__mcncLastFill && (Date.now() - window.__mcncLastFill < 1500)) {
+        statusEl.style.color = '#f5c542';
+        statusEl.textContent = 'Ready — add your message, then click Send Invite Email.';
+        return;
+      }
       e.preventDefault();
       var name = document.getElementById('mcnc-vip-name').value.trim();
       var email = document.getElementById('mcnc-vip-email').value.trim();
@@ -4615,7 +4933,7 @@
         if (res.ok && data.success) {
           statusEl.style.color = '#4ade80';
           statusEl.textContent = 'SENT: ' + (data.message || ('Invite delivered to ' + email));
-          form.reset();
+          document.getElementById('mcnc-vip-name').value = ''; document.getElementById('mcnc-vip-email').value = ''; document.getElementById('mcnc-vip-note').value = '';
         } else {
           statusEl.style.color = '#f87171';
           statusEl.textContent = 'ERROR: ' + (data.error || ('HTTP ' + res.status));
@@ -4671,3 +4989,21 @@
   setInterval(attachButton, 1000);
 })();
 // === MCNC_HQ_SEND_INVITE_END ===
+
+
+// MCNC_HIDE_TOP_HEARTBEAT_V1: Hide top-bar [ HEARTBEAT ] (now launched from 04 ADMIN)
+(function hideTopBarHeartbeat() {
+    const hideIt = () => {
+        document.querySelectorAll('button').forEach((b) => {
+            if (b.id === 'mcnc-admin-heartbeat-btn') return;
+            if (b.closest('#mcnc-settings-modal')) return;
+            const txt = (b.textContent || '').toUpperCase();
+            if (txt.includes('HEARTBEAT') && b.getBoundingClientRect().top < 120) {
+                b.style.setProperty('display', 'none', 'important');
+            }
+        });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hideIt);
+    else hideIt();
+    setInterval(hideIt, 500);
+})();

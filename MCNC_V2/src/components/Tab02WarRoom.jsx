@@ -135,7 +135,39 @@ function formatCanonicalProjectName(name) {
   return String(name || '').trim().replace(/\s+/g, '_');
 }
 
+function buildLiveDirectorBoard() {
+  try {
+    if (typeof window !== 'undefined' && typeof window.MCNC_GET_BOARD_CONFIG === 'function') {
+      const cfg = window.MCNC_GET_BOARD_CONFIG();
+      if (cfg && Array.isArray(cfg.directors) && cfg.directors.length > 0) {
+        return DIRECTOR_BOARD_CONFIG.map((base, idx) => {
+          const live = cfg.directors[idx];
+          if (!live || !live.name) return base;
+          const shortRole = (live.role || '').split('&')[0].trim().toUpperCase();
+          const baseRole = base.name.includes(' // ') ? base.name.split(' // ')[1] : '';
+          return {
+            ...base,
+            id: live.id || base.id,
+            name: `${String(live.name).trim().toUpperCase()} // ${shortRole || baseRole}`
+          };
+        });
+      }
+    }
+  } catch (e) {}
+  return DIRECTOR_BOARD_CONFIG;
+}
+
 export default function Tab02WarRoom({ ws }) {
+  const [boardDirectors, setBoardDirectors] = useState(() => buildLiveDirectorBoard());
+  useEffect(() => {
+    const refreshBoard = () => setBoardDirectors(buildLiveDirectorBoard());
+    window.addEventListener('mcnc:board-config-updated', refreshBoard);
+    window.addEventListener('mcnc:tenant-changed', refreshBoard);
+    return () => {
+      window.removeEventListener('mcnc:board-config-updated', refreshBoard);
+      window.removeEventListener('mcnc:tenant-changed', refreshBoard);
+    };
+  }, []);
   const [assignedDirectors, setAssignedDirectors] = useState([]);
   const [isMultiAgentExecuting, setIsMultiAgentExecuting] = useState(false);
 
@@ -1653,7 +1685,7 @@ ${activeDirective}`;
                   </span>
                 </button>
 
-                {DIRECTOR_BOARD_CONFIG.map(agentObj => {
+                {boardDirectors.map(agentObj => {
                   const agentName = agentObj.name;
                   const isSelectedTarget = selectedAgentDropdown === agentName;
                   const isAssigned = assignedDirectors.includes(agentName);
@@ -2164,7 +2196,7 @@ ${activeDirective}`;
                 }} disabled={isAnyExecuting} className="bg-transparent text-[#ffb800] font-bold text-[11px] px-2 py-1.5 focus:outline-none cursor-pointer disabled:opacity-50">
                   <option value="5-TURN ROUND-ROBIN CASCADE">[ ASSIGN: 5-TURN ROUND-ROBIN ]</option>
                   <option value="ALL DIRECTORS // AUTO-ROUTING">[ ASSIGN: ALL DIRECTORS // AUTO-ROUTING ]</option>
-                  {DIRECTOR_BOARD_CONFIG.map(a => <option key={a.name} value={a.name} className="bg-[#0d0f12] text-[#e2e8f0]">[ TARGET: {a.name} ]</option>)}
+                  {boardDirectors.map(a => <option key={a.name} value={a.name} className="bg-[#0d0f12] text-[#e2e8f0]">[ TARGET: {a.name} ]</option>)}
                 </select>
                 {assignedDirectors.length > 0 && (
                   <div className="flex items-center gap-1 px-2 border-l border-[#232832] text-[#10b981] font-bold text-[10px]">

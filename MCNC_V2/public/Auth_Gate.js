@@ -1476,7 +1476,7 @@
                             <span style="color:#64748b;font-size:10px;">ROBOFORM READY</span>
                         </div>
                         <div id="mcnc-login-err" class="mcnc-auth-err"></div>
-                    </form>
+                    </div>
 
                     <form id="mcnc-reset-form" name="mcnc_password_reset" action="#" method="post" autocomplete="on" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid #1f242d;">
                         <div class="mcnc-auth-title" style="font-size:11px;color:#38bdf8;">EMAIL PASSWORD RECOVERY</div>
@@ -1493,7 +1493,7 @@
                         <input id="mcnc-rec-newpass" name="password" class="mcnc-auth-input" type="password" minlength="8" autocomplete="new-password" />
                         <button type="submit" class="mcnc-auth-btn" style="background:#10b981;">2. RESET & SAVE PASSWORD</button>
                         <div id="mcnc-rec-msg" class="mcnc-auth-err"></div>
-                    </form>
+                    </div>
                 </div>
             `;
             document.body.appendChild(overlay);
@@ -1762,7 +1762,7 @@
                         <button id="mcnc-prof-pwd-btn" type="button" class="mcnc-hud-btn" style="padding:10px 12px;border-color:#DAA520;color:#FFE082;">CHANGE PASSWORD</button>
                     </div>
                     <div id="mcnc-prof-msg" class="mcnc-auth-err" style="margin-top:0;margin-bottom:10px;"></div>
-                </form>
+                </div>
 
                 <div style="border-top:1px solid #1f242d;padding-top:12px;">
                     <div class="mcnc-auth-label" style="color:#DAA520;">LOGIN SCREEN AVATAR (SHOWN ONLY ON SIGN-IN POPUP)</div>
@@ -1827,7 +1827,7 @@
                         <input id="mcnc-host-proxy" class="mcnc-auth-input" type="url" value="${escHtml(u.proxyUrl || '')}" placeholder="https://your-vps.rhythmtradingco.com" style="margin-bottom:8px;" />
                         <button id="mcnc-host-save" type="submit" class="mcnc-auth-btn" style="background:#38bdf8;">SAVE HOSTING CONFIGURATION</button>
                         <div id="mcnc-host-msg" class="mcnc-auth-err" style="margin-top:6px;"></div>
-                    </form>
+                    </div>
                 </div>
             `;
 
@@ -1919,7 +1919,7 @@
                     <textarea id="mcnc-sup-msg" class="mcnc-auth-input" rows="3" placeholder="Describe your request..." required style="margin-bottom:8px;resize:vertical;"></textarea>
                     <button id="mcnc-sup-submit" type="submit" class="mcnc-auth-btn">DISPATCH SUPPORT TICKET</button>
                     <div id="mcnc-sup-status" class="mcnc-auth-err" style="margin-top:6px;"></div>
-                </form>
+                </div>
 
                 <div>
                     <div class="mcnc-auth-label" style="margin-bottom:6px;">YOUR SUPPORT TICKET LEDGER (${tickets.length})</div>
@@ -2205,7 +2205,7 @@
                         <button type="button" id="mcnc-pwd-cancel" class="mcnc-hud-btn" style="padding:10px 14px;">CANCEL</button>
                     </div>
                     <div id="mcnc-pwd-msg" class="mcnc-auth-err"></div>
-                </form>
+                </div>
             </div>
         `;
         document.body.appendChild(modal);
@@ -2268,7 +2268,7 @@
                     </div>
                     <input id="mcnc-inv-output" class="mcnc-auth-input" type="text" readonly style="margin-top:12px;display:none;color:#10b981;border-color:#10b981;" />
                     <div id="mcnc-inv-msg" class="mcnc-auth-err"></div>
-                </form>
+                </div>
             </div>
         `;
         document.body.appendChild(modal);
@@ -2327,7 +2327,7 @@
                     <input id="mcnc-claim-ai" class="mcnc-auth-input" type="text" placeholder="e.g. Monty, Nova, Atlas" />
                     <button type="submit" class="mcnc-auth-btn">ACTIVATE MY WORKSPACE</button>
                     <div id="mcnc-claim-err" class="mcnc-auth-err"></div>
-                </form>
+                </div>
             </div>
         `;
         document.body.appendChild(overlay);
@@ -3076,6 +3076,17 @@
             if (data && data.success && data.config && Object.keys(data.config).length > 0) {
                 boardState = normalizeConfig(data.config, data.agentAliases || {});
                 localStorage.setItem(storageKeyForTenant(), JSON.stringify(boardState));
+                if (data.config.ownerDossier && typeof data.config.ownerDossier === 'object') {
+                    localStorage.setItem('MCNC_OWNER_DOSSIER', JSON.stringify(data.config.ownerDossier));
+                }
+                if (data.config.displayPrefs && typeof data.config.displayPrefs === 'object') {
+                    localStorage.setItem('MCNC_DISPLAY_PREFS', JSON.stringify(data.config.displayPrefs));
+                    const _tMap = { gold: '#f59e0b', blue: '#38bdf8', emerald: '#10b981', slate: '#cbd5e1' };
+                    const _sMap = { compact: '0.92', standard: '1', comfortable: '1.08' };
+                    const _dp = data.config.displayPrefs;
+                    if (_tMap[_dp.theme]) document.documentElement.style.setProperty('--mcnc-accent', _tMap[_dp.theme]);
+                    if (_sMap[_dp.scale]) document.documentElement.style.zoom = _sMap[_dp.scale];
+                }
                 publishGlobalBoardHelpers();
                 const modal = document.getElementById('mcnc-settings-modal');
                 if (modal && modal.classList.contains('open') && activeTab === 'BOARD') {
@@ -3089,6 +3100,12 @@
         if (!boardState) loadLocalBoardState();
         (boardState.directors || []).forEach((d) => { d.directive = compileDirectorDirective(d); });
         boardState.updatedAt = new Date().toISOString();
+        try {
+            const _dRaw = localStorage.getItem('MCNC_OWNER_DOSSIER');
+            if (_dRaw) boardState.ownerDossier = JSON.parse(_dRaw);
+            const _pRaw = localStorage.getItem('MCNC_DISPLAY_PREFS');
+            if (_pRaw) boardState.displayPrefs = JSON.parse(_pRaw);
+        } catch (e) {}
         const aliases = buildAliasesMap(boardState);
 
         localStorage.setItem(storageKeyForTenant(), JSON.stringify(boardState));
@@ -3988,7 +4005,7 @@
                         timezone: document.getElementById('mcnc-dossier-tz')?.value || 'Africa/Johannesburg'
                     };
                     localStorage.setItem('MCNC_OWNER_DOSSIER', JSON.stringify(payload));
-                    saveBtn.textContent = 'SAVED';
+                    persistBoardState('Owner Dossier saved & synced across devices.');
                     setTimeout(() => { saveBtn.textContent = 'SAVE DOSSIER'; }, 1500);
                 };
                 const expBtn = document.getElementById('mcnc-ws-export');
@@ -4059,6 +4076,7 @@
                     const _s = _scales.find(x => x.id === next.scale) || _scales[1];
                     document.documentElement.style.setProperty('--mcnc-accent', _t.color);
                     document.documentElement.style.zoom = _s.val;
+                    persistBoardState('Display theme & scale synced across devices.');
                 } catch (e) {}
             };
             const _themeBtns = _themes.map(t => `
@@ -4237,7 +4255,7 @@
                         <div style="color:#ffb800;font-size:12.5px;font-weight:900;letter-spacing:1px;">&#9881; MCNC // WORKSPACE SETTINGS</div>
                         <div style="color:#64748b;font-size:9.5px;margin-top:2px;">Active Workspace: <strong style="color:#cbd5e1;">${esc(curTenant)}</strong> · Hot-Sync Active (No Restart Needed)</div>
                     </div>
-                    <button type="button" id="mcnc-set-close" style="background:none;border:none;color:#94a3b8;font-family:inherit;font-size:12px;cursor:pointer;">[ X ]</button>
+                    <button type="button" id="mcnc-set-close" style="background:none;border:none;color:#94a3b8;font-family:inherit;font-size:12px;cursor:pointer;">CLOSE</button>
                 </div>
                 <div class="mcnc-set-tabs" style="grid-template-columns:repeat(${isAdmin ? 4 : 3}, 1fr);">
                     <button type="button" class="mcnc-set-tab ${activeTab === 'PROFILE' ? 'active' : ''}" data-stab="PROFILE">01 PROFILE</button>
@@ -4843,19 +4861,19 @@
       '<div id="mcnc-vip-modal" role="dialog" aria-modal="true">',
       '  <div id="mcnc-vip-modal-hdr">',
       '    <h3>Send Client Invite</h3>',
-      '    <button type="button" id="mcnc-vip-close">[ X ]</button>',
+      '    <button type="button" id="mcnc-vip-close">CLOSE</button>',
       '  </div>',
-      '  <p class="mcnc-vip-sub">Sends a branded invite from Mike pointing to <strong>rhythmtradingco.com</strong> with instructions on how to request a free Read-Only MCNC trial.</p>',
-      '  <form id="mcnc-vip-form">',
+      '  <p class="mcnc-vip-sub">Sends a branded invite from Mike pointing to <strong>rhythmtradingco.com</strong> with instructions on how to request a free Read-Only MCNC trial. <span style="color:#4ade80;font-weight:600;">[V2]</span></p>',
+      '  <div id="mcnc-vip-form" role="group" data-form-type="other">',
       '    <label class="mcnc-vip-lbl" for="mcnc-vip-name">Client Name</label>',
-      '    <input class="mcnc-vip-inp" id="mcnc-vip-name" type="text" placeholder="e.g. John" required />',
+      '    <input class="mcnc-vip-inp" id="mcnc-vip-name" type="text" autocomplete="off" data-lpignore="true" data-form-type="other" placeholder="e.g. John" required />',
       '    <label class="mcnc-vip-lbl" for="mcnc-vip-email">Client Email Address</label>',
-      '    <input class="mcnc-vip-inp" id="mcnc-vip-email" type="email" placeholder="client@example.com" required />',
+      '    <input class="mcnc-vip-inp" id="mcnc-vip-email" type="email" autocomplete="off" data-lpignore="true" data-form-type="other" placeholder="client@example.com" required />',
       '    <label class="mcnc-vip-lbl" for="mcnc-vip-note">Personalized Message (Optional)</label>',
-      '    <textarea class="mcnc-vip-txt" id="mcnc-vip-note" placeholder="e.g. Thought of you when I wrapped this up — take a look before our Dec 22 launch."></textarea>',
-      '    <button type="submit" id="mcnc-vip-submit">Send Invite Email</button>',
+      '    <textarea class="mcnc-vip-txt" id="mcnc-vip-note" placeholder="e.g. Thought of you when I wrapped this up — take a look before our Jan 3 launch."></textarea>',
+      '    <button type="button" id="mcnc-vip-submit">Send Invite Email</button>',
       '    <div id="mcnc-vip-status"></div>',
-      '  </form>',
+      '  </div>',
       '</div>'
     ].join('\n');
     document.body.appendChild(wrap);
@@ -4864,13 +4882,38 @@
     var form = document.getElementById('mcnc-vip-form');
     var statusEl = document.getElementById('mcnc-vip-status');
     var submitBtn = document.getElementById('mcnc-vip-submit');
+    ['mcnc-vip-name', 'mcnc-vip-email'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) {
+        ['input', 'change'].forEach(function (ev) {
+          el.addEventListener(ev, function () {
+            window.__mcncLastFill = Date.now();
+            if (statusEl && statusEl.textContent.indexOf('SENT:') === 0) {
+              statusEl.textContent = '';
+            }
+          });
+        });
+      }
+    });
 
     function closeModal() { wrap.classList.remove('open'); }
     closeBtn.addEventListener('click', closeModal);
     wrap.addEventListener('click', function (e) { if (e.target === wrap) closeModal(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
-    form.addEventListener('submit', async function (e) {
+    form.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+      }
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    submitBtn.addEventListener('click', async function (e) {
+      if (!e.isTrusted) return;
+      if (window.__mcncLastFill && (Date.now() - window.__mcncLastFill < 1500)) {
+        statusEl.style.color = '#f5c542';
+        statusEl.textContent = 'Ready — add your message, then click Send Invite Email.';
+        return;
+      }
       e.preventDefault();
       var name = document.getElementById('mcnc-vip-name').value.trim();
       var email = document.getElementById('mcnc-vip-email').value.trim();
@@ -4890,7 +4933,7 @@
         if (res.ok && data.success) {
           statusEl.style.color = '#4ade80';
           statusEl.textContent = 'SENT: ' + (data.message || ('Invite delivered to ' + email));
-          form.reset();
+          document.getElementById('mcnc-vip-name').value = ''; document.getElementById('mcnc-vip-email').value = ''; document.getElementById('mcnc-vip-note').value = '';
         } else {
           statusEl.style.color = '#f87171';
           statusEl.textContent = 'ERROR: ' + (data.error || ('HTTP ' + res.status));

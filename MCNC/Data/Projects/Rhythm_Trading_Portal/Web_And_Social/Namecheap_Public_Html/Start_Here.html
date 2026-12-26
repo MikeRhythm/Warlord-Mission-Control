@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RhythmTradingCo // Welcome &amp; Quick Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --onyx: #0b0e13;
+  --charcoal: #0e1116;
+  --surface: #12161d;
+  --wire: rgba(205, 194, 165, 0.14);
+  --wire-bright: rgba(226, 211, 166, 0.38);
+
+  /* High Finance Metallics */
+  --champagne-light: #efe8cb;
+  --champagne-mid: #c5bd9f;
+  --champagne-dark: #746b4d;
+  --brass-light: #dfcc8f;
+  --brass-dark: #635327;
+  --teal-light: #89bccb;
+  --teal-dark: #184252;
+  --sage-light: #a6c4b1;
+  --sage-dark: #2c4a3a;
+  --maroon-light: #c9685d;
+  --maroon-dark: #541d18;
+
+  --text-main: #d8d2c2;
+  --text-muted: #9299a6;
+  --text-white: #d2cdc0;
+
+  font-size: clamp(14px, 0.78vw + 4px, 16.5px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--onyx);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -8%, rgba(197, 189, 159, 0.14), transparent 68%),
+    radial-gradient(ellipse 45% 38% at 92% 28%, rgba(24, 66, 82, 0.22), transparent 65%),
+    radial-gradient(ellipse 45% 40% at 6% 74%, rgba(84, 29, 24, 0.14), transparent 65%);
+  color: var(--text-main);
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Subtle fine diagonal weave texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(214,206,184,0.052) 0px, rgba(214,206,184,0.052) 1px, transparent 1px, transparent 10px),
+    repeating-linear-gradient(-45deg, rgba(214,206,184,0.042) 0px, rgba(214,206,184,0.042) 1px, transparent 1px, transparent 10px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 1.75rem 1.4rem 4.2rem;
+}
+
+/* Top Bar */
+.top-bar {
+  background: #0b0e13;
+  padding: 0.9rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--wire);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.15rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--wire);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+.brand-gem {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--champagne-light), var(--champagne-dark));
+  box-shadow: 0 0 14px rgba(218, 165, 32, 0.45);
+}
+.brand-name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-white);
+  letter-spacing: 0.03em;
+}
+.top-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+.top-links a {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.16s;
+}
+.top-links a:hover { color: var(--champagne-light); }
+
+/* Hero */
+.hero {
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto 3.6rem;
+}
+.mono-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.73rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--champagne-mid);
+  padding: 0.35rem 1rem;
+  border-radius: 99px;
+  border: 1px solid var(--wire-bright);
+  background: linear-gradient(180deg, #1b1d22 0%, #0e1014 100%);
+  margin-bottom: 1.45rem;
+}
+.hero h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -0.01em;
+  color: var(--text-white);
+  margin-bottom: 1.15rem;
+}
+.metallic-text {
+  background: linear-gradient(180deg, #d4bf7a 0%, #9b8544 50%, #5e4f26 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: normal;
+}
+.hero p {
+  font-size: 1.04rem;
+  color: var(--text-muted);
+  max-width: 690px;
+  margin: 0 auto 2rem;
+}
+
+/* Brushed Metallic Hardware Buttons */
+.cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.95rem;
+}
+.btn-metal {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.94rem;
+  letter-spacing: 0.02em;
+  color: #f5f1e6;
+  padding: 0.88rem 1.85rem;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #c2ad6b 0%, #87733a 52%, #4a3e1f 100%);
+  border: 1px solid #d4bf7a;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(245,241,230,0.28);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-metal::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+}
+.btn-metal:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 34px rgba(197, 189, 159, 0.22), inset 0 1px 0 rgba(255,255,255,0.95);
+}
+.btn-metal:hover::after { left: 145%; }
+
+.btn-onyx {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--champagne-light);
+  padding: 0.88rem 1.55rem;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #1f242e 0%, #0e1116 100%);
+  border: 1px solid var(--wire-bright);
+  transition: transform 0.16s, border-color 0.2s, color 0.2s;
+}
+.btn-onyx:hover {
+  transform: translateY(-2px);
+  border-color: var(--champagne-light);
+  color: var(--text-white);
+}
+
+/* Section Headers */
+.sec-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.35rem;
+}
+.sec-kicker {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--champagne-mid);
+  margin-bottom: 0.25rem;
+}
+.sec-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-weight: 600;
+  color: var(--text-white);
+}
+
+/* Metallic Swatch Card Architecture (Matches High Finance Metallics) */
+.metal-card {
+  position: relative;
+  border-radius: 12px;
+  background: var(--charcoal);
+  border: 1px solid var(--wire);
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+.metal-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--wire-bright);
+}
+.metal-crown {
+  height: 54px;
+  padding: 0 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.crown-champagne { background: linear-gradient(180deg, #eae3c3 0%, #9b916c 52%, #1e1c15 100%); }
+.crown-brass     { background: linear-gradient(180deg, #d7c485 0%, #7d6c38 54%, #1a170f 100%); }
+.crown-sage      { background: linear-gradient(180deg, #b8d1c2 0%, #567362 54%, #121a16 100%); }
+.crown-teal      { background: linear-gradient(180deg, #8ec0d1 0%, #265f73 54%, #0f1a20 100%); }
+.crown-maroon    { background: linear-gradient(180deg, #bcc493 0%, #6c7347 54%, #191c11 100%); }
+
+.crown-pill {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f8f6f0;
+  background: rgba(7, 8, 11, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.24rem 0.68rem;
+  border-radius: 5px;
+}
+.crown-code {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: rgba(11, 13, 17, 0.85);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* MCNC Spotlight Layout */
+.spotlight-body {
+  padding: 1.75rem 1.85rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.8rem;
+  align-items: center;
+}
+@media (max-width: 840px) {
+  .spotlight-body { grid-template-columns: 1fr; }
+}
+.spotlight-body h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  font-weight: 600;
+  color: var(--text-white);
+  margin-bottom: 0.65rem;
+}
+.spotlight-body p {
+  color: var(--text-main);
+  font-size: 0.96rem;
+  margin-bottom: 1.25rem;
+}
+.capability-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.35rem;
+}
+.cap-tag {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.73rem;
+  color: var(--champagne-mid);
+  background: transparent;
+  border: none;
+  padding: 0;
+  letter-spacing: 0.06em;
+}
+.cap-tag:not(:last-child)::after {
+  content: "  •";
+  color: var(--champagne-dark);
+  margin-left: 0.5rem;
+}
+.mcnc-diagram {
+  background: radial-gradient(circle at 50% 50%, #151922 0%, #090b0f 100%);
+  border: 1px solid var(--wire);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+/* 4-Tool Metallic Grid */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 3.4rem;
+}
+@media (max-width: 780px) {
+  .tools-grid { grid-template-columns: 1fr; }
+}
+.tool-body {
+  padding: 1.35rem 1.45rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 205px;
+}
+.tool-body h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--text-white);
+  margin-bottom: 0.55rem;
+}
+.tool-body p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+}
+.crazy-line {
+  color: #b5bd8d;
+  font-weight: 700;
+}
+.card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--champagne-light);
+  text-decoration: none;
+  transition: gap 0.15s, color 0.15s;
+}
+.card-action:hover {
+  gap: 0.7rem;
+  color: var(--text-white);
+}
+
+/* 3-Step Experience Row */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 3.4rem;
+}
+@media (max-width: 820px) {
+  .steps-grid { grid-template-columns: 1fr; }
+}
+.step-box {
+  background: linear-gradient(180deg, rgba(20, 24, 32, 0.85) 0%, rgba(10, 12, 16, 0.96) 100%);
+  border: 1px solid var(--wire);
+  border-top: 2px solid var(--champagne-dark);
+  border-radius: 10px;
+  padding: 1.4rem 1.45rem;
+}
+.step-index {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--champagne-mid);
+  letter-spacing: 0.12em;
+  margin-bottom: 0.55rem;
+}
+.step-box h4 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.18rem;
+  color: var(--text-white);
+  margin-bottom: 0.45rem;
+}
+.step-box p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Closing Invitation */
+.closing-panel {
+  text-align: center;
+  padding: 2.7rem 1.6rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(197, 189, 159, 0.15), transparent 70%),
+    linear-gradient(180deg, #13171f 0%, #090b0f 100%);
+  border: 1px solid var(--wire-bright);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.55);
+}
+.closing-panel h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.6rem, 2.7vw, 2.25rem);
+  color: var(--text-white);
+  margin-bottom: 0.6rem;
+}
+.closing-panel p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  max-width: 560px;
+  margin: 0 auto 1.6rem;
+}
+.footer-bar {
+  margin-top: 2.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--wire);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.74rem;
+  color: #6b7280;
+}
+.footer-bar a {
+  color: var(--champagne-mid);
+  text-decoration: none;
+}
+.footer-bar a:hover { color: var(--champagne-light); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <a class="brand" href="https://rhythmtradingco.com/Overview.html">
+      <span class="brand-gem"></span>
+      <span class="brand-name">RhythmTradingCo</span>
+    </a>
+    <nav class="top-links">
+      <a href="#mcnc">MCNC // AI</a>
+      <a href="#suite">The Suite</a>
+      <a href="https://rhythmtradingco.com/About.html">About Us</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="mono-tag">WELCOME ABOARD // QUICK ORIENTATION</div>
+    <h1>Trading Tools, AI Builders &amp; <span class="metallic-text">Smart Automation</span></h1>
+    <p>
+      There's a lot packed into RhythmTradingCo &mdash; from an all-in-one AI workspace for building apps and online businesses, to hands-free trading systems and complex workflows and business solutions. Take a quick look around here first so you know what's waiting inside.
+    </p>
+    <div class="cta-group">
+      <a class="btn-metal" href="https://rhythmtradingco.com/Overview.html">
+        <span>Step Inside RhythmTradingCo</span>
+        <span>&rarr;</span>
+      </a>
+      <a class="btn-onyx" href="#mcnc">
+        <span>Tour the Lineup</span>
+        <span>&darr;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FLAGSHIP SPOTLIGHT: MCNC -->
+  <section id="mcnc" style="margin-bottom:2.8rem;">
+    <div class="sec-header">
+      <div>
+        <div class="sec-kicker">01 // FLAGSHIP AI WORKSPACE</div>
+        <h2 class="sec-title">Start With the MCNC Dashboard</h2>
+      </div>
+    </div>
+
+    <div class="metal-card">
+      <div class="metal-crown crown-champagne">
+        <span class="crown-pill">All-In-One AI Solution</span>
+        <span class="crown-code">MCNC // 14-STATION CORE</span>
+      </div>
+
+      <div class="spotlight-body">
+        <div>
+          <h3>Build Apps, Launch Online Businesses &amp; Run Complex Workflows</h3>
+          <p>
+            The MCNC Dashboard brings AI creation and automation under one roof. Use it to build custom apps, launch quick online businesses, and wire up complicated workflows and end-to-end business solutions &mdash; without juggling ten disconnected tools.
+          </p>
+          <div class="capability-tags">
+            <span class="cap-tag">CUSTOM APPS</span>
+            <span class="cap-tag">ONLINE BUSINESSES</span>
+            <span class="cap-tag">COMPLEX WORKFLOWS</span>
+            <span class="cap-tag">BUSINESS SOLUTIONS</span>
+          </div>
+          <a class="card-action" href="https://rhythmtradingco.com/mcnc.html">Explore the MCNC Dashboard &rarr;</a>
+        </div>
+
+        <div class="mcnc-diagram" aria-hidden="true">
+          <svg viewBox="0 0 360 198" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="metalArc" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#efe8cb"/>
+                <stop offset="50%" stop-color="#89bccb"/>
+                <stop offset="100%" stop-color="#a6c4b1"/>
+              </linearGradient>
+              <linearGradient id="hubFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2c281c"/>
+                <stop offset="100%" stop-color="#0d0f14"/>
+              </linearGradient>
+            </defs>
+            <path d="M76 54 L180 99 L284 54" stroke="url(#metalArc)" stroke-width="1.6" fill="none" opacity="0.72"/>
+            <path d="M76 144 L180 99 L284 144" stroke="url(#metalArc)" stroke-width="1.6" fill="none" opacity="0.72"/>
+            <line x1="76" y1="54" x2="76" y2="144" stroke="rgba(197,189,159,0.22)" stroke-dasharray="3,4"/>
+            <line x1="284" y1="54" x2="284" y2="144" stroke="rgba(197,189,159,0.22)" stroke-dasharray="3,4"/>
+
+            <rect x="24" y="34" width="104" height="38" rx="6" fill="#12161f" stroke="rgba(137,188,203,0.45)"/>
+            <text x="76" y="57" fill="#efe8cb" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" text-anchor="middle">APPS</text>
+
+            <rect x="24" y="126" width="104" height="38" rx="6" fill="#12161f" stroke="rgba(166,196,177,0.45)"/>
+            <text x="76" y="149" fill="#efe8cb" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" text-anchor="middle">WORKFLOWS</text>
+
+            <rect x="232" y="34" width="104" height="38" rx="6" fill="#12161f" stroke="rgba(223,204,143,0.5)"/>
+            <text x="284" y="57" fill="#efe8cb" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" text-anchor="middle">BUSINESSES</text>
+
+            <rect x="232" y="126" width="104" height="38" rx="6" fill="#12161f" stroke="rgba(197,189,159,0.45)"/>
+            <text x="284" y="149" fill="#efe8cb" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" text-anchor="middle">SOLUTIONS</text>
+
+            <circle cx="180" cy="99" r="39" fill="url(#hubFill)" stroke="#c5bd9f" stroke-width="1.8"/>
+            <circle cx="180" cy="99" r="31" fill="none" stroke="rgba(239,232,203,0.35)" stroke-dasharray="4,3"/>
+            <text x="180" y="96" fill="#f8f6f0" font-family="Playfair Display, Georgia, serif" font-size="13.5" font-weight="600" text-anchor="middle">MCNC</text>
+            <text x="180" y="111" fill="#c5bd9f" font-family="JetBrains Mono, monospace" font-size="8.2" letter-spacing="1.2" text-anchor="middle">AI CORE</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE TRADING & AUTOMATION SUITE -->
+  <section id="suite">
+    <div class="sec-header">
+      <div>
+        <div class="sec-kicker">02 // TRADING &amp; AUTOMATION SUITE</div>
+        <h2 class="sec-title">Everything Else Waiting Inside</h2>
+      </div>
+    </div>
+
+    <div class="tools-grid">
+      <!-- Rhythm Trading Platform -->
+      <article class="metal-card">
+        <div class="metal-crown crown-brass">
+          <span class="crown-pill">Total Trading Platform</span>
+          <span class="crown-code">AUTO / MANUAL / SCALP</span>
+        </div>
+        <div class="tool-body">
+          <div>
+            <h3>Rhythm Trading Platform</h3>
+            <p>
+              A total trading platform that manages your trades from entry to exit. Run it completely on auto, trade manually, scalp fast moves, or blend both styles together with one-click trading tools such as trailing stops and trade management. It's something that you need to look at to understand the power of this platform.
+            </p>
+          </div>
+          <a class="card-action" href="https://rhythmtradingco.com/Rhythm_Trading_Platform.html">View Rhythm Platform &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Forex4caster -->
+      <article class="metal-card">
+        <div class="metal-crown crown-sage">
+          <span class="crown-pill">Risk, Targets &amp; Journal</span>
+          <span class="crown-code">STANDALONE COMPANION</span>
+        </div>
+        <div class="tool-body">
+          <div>
+            <h3>Forex<span style="font-variant-numeric: lining-nums; font-size: 1.15em; line-height: 1; font-weight: 700; display: inline-block; margin: 0 0.02em;">4</span>caster</h3>
+            <p>
+            The Forex4caster keeps you laser focused on your daily targets to achieve your projected goal. Knowing exactly where you are on your path to reaching your daily target every day is a critical tool to have &mdash; and I say this from experience. It handles safe lot sizing, keeps a live motivational Rev Counter in front of you, and houses your trading journal &mdash; running completely on its own or syncing with the Rhythm Trading Platform.
+          </p>
+          </div>
+          <a class="card-action" href="https://rhythmtradingco.com/Forex_Forecaster.html">Explore Forex4caster &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Roxy Algo & Rhythm Options -->
+      <article class="metal-card">
+        <div class="metal-crown crown-teal">
+          <span class="crown-pill">Hands-Free Algorithms</span>
+          <span class="crown-code">TOTALLY AUTOMATED</span>
+        </div>
+        <div class="tool-body">
+          <div>
+            <h3>Roxy Algo &amp; Rhythm Options</h3>
+            <p>
+              Standalone, totally automated, personalized trading algorithms. Set them up around your preferences and let them trade autonomously without needing to sit glued to your screen.
+            </p>
+          </div>
+          <a class="card-action" href="https://rhythmtradingco.com/Roxy_Algo.html">See Roxy Algo &amp; Options &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Rhythm Matched Betting -->
+      <article class="metal-card">
+        <div class="metal-crown crown-maroon">
+          <span class="crown-pill">Wildcard System</span>
+          <span class="crown-code">MATCHED BETTING</span>
+        </div>
+        <div class="tool-body">
+          <div>
+            <h3>Rhythm Matched Betting</h3>
+            <p>
+            <strong>Stop guessing winners.</strong> Rhythm Matched Betting introduces structured matched betting &mdash; covering both sides of an outcome so you can turn bookmaker bonuses, free bets, and price boosts into trackable, repeatable returns while keeping every bet and bookie balance organized in one place.
+          </p>
+          </div>
+          <a class="card-action" href="https://rhythmtradingco.com/Overview.html">Discover It Inside &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- WHAT HAPPENS NEXT -->
+  <section>
+    <div class="sec-header">
+      <div>
+        <div class="sec-kicker">03 // WHAT HAPPENS NEXT</div>
+        <h2 class="sec-title">Once You Click Through</h2>
+      </div>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-box">
+        <div class="step-index">STEP 01 //</div>
+        <h4>Explore the Full Lineup</h4>
+        <p>You'll arrive on the Overview page with every platform, algorithm, and AI workspace laid out side by side. Knock around and learn more about how our systems work.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-index">STEP 02 //</div>
+        <h4>Test the Tools</h4>
+        <p>Look through the different tabs and see how each system runs, and sign up for free trials so you can get hands-on info and familiarize yourself with everything.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-index">STEP 03 //</div>
+        <h4>Relax &amp; Play Around</h4>
+        <p>Try not to be overwhelmed with all the different tools and info. Focus on what interests you, delve deeper, and watch one or two of the videos to get a better idea of what each tool does.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="closing-panel">
+    <h3>Ready to take a look around?</h3>
+    <p>Jump straight into the Overview page, test-drive what catches your eye, and knock around a bit.</p>
+    <a class="btn-metal" href="https://rhythmtradingco.com/Overview.html">
+      <span>Take Me to RhythmTradingCo</span>
+      <span>&rarr;</span>
+    </a>
+  </section>
+
+  <footer class="footer-bar">
+    <span>RHYTHMTRADINGCO // HIGH FINANCE &amp; AI AUTOMATION</span>
+    <div>
+      <a href="https://rhythmtradingco.com/About.html">Our Story</a> &nbsp;&bull;&nbsp;
+      <a href="https://rhythmtradingco.com/Philanthropy.html">Chief Madothi Fund &amp; Beck's Soccer Academy</a>
+    </div>
+  </footer>
+
+</div>
+<!-- RHYTHM AFFILIATE 90-DAY ATTRIBUTION TRACKER -->
+<script>
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var ref = (params.get('ref') || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+    var src = (params.get('src') || 'aff').trim().slice(0, 40);
+    if (!ref) return;
+
+    var maxAge = 60 * 60 * 24 * 90; // 90 days
+    document.cookie = 'rtc_ref=' + encodeURIComponent(ref) + '; path=/; max-age=' + maxAge + '; SameSite=Lax';
+    try { localStorage.setItem('rtc_ref', ref); } catch (_) {}
+
+    var apiBase = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+      ? (window.location.port === '8081' ? '' : 'http://127.0.0.1:8081')
+      : 'https://api.rhythmtradingco.com';
+
+    fetch(apiBase + '/api/affiliate/click', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: ref, src: src, page: window.location.pathname || '/Start_Here.html' }),
+      keepalive: true
+    }).catch(function () {});
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>

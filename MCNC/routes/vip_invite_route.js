@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 const express = require('express');
 const fs = require('fs');
@@ -75,7 +75,7 @@ router.post('/send-vip', async (req, res) => {
     }
 
     const refSlug = encodeURIComponent(name.toLowerCase().replace(/[^a-z0-9]/g, '') || 'vip');
-    const siteUrl = `https://rhythmtradingco.com/?src=vip_invite&ref=${refSlug}`;
+    const siteUrl = `https://rhythmtradingco.com/Start_Here.html?src=vip_invite&ref=${refSlug}`;
     const mcncUrl = `https://rhythmtradingco.com/mcnc.html?src=vip_invite&ref=${refSlug}`;
     const subject = `Personal Preview Invite for ${name} — Rhythm Trading Co. & MCNC (Launch Dec 22)`;
 
@@ -87,10 +87,10 @@ router.post('/send-vip', async (req, res) => {
       textParts.push(note, '');
     }
     textParts.push(
-      'I am opening up early preview access to Rhythm Trading Co. ahead of our official Founder Launch on Tuesday, December 22.',
+      'I am opening up early preview access to Rhythm Trading Co. ahead of our official Founder Launch on Sunday, January 3.',
       '',
       'HOW TO ACCESS THE SITE (NO LOGIN REQUIRED):',
-      `1. Open https://rhythmtradingco.com/?src=vip_invite&ref=${refSlug}`,
+      `1. Open https://rhythmtradingco.com/Start_Here.html?src=vip_invite&ref=${refSlug}`,
       '2. Explore the full lineup: Rhythm Trading Platform, Forex Forecaster, Rhythm Options, Roxy Algo (Equalizer), and our 14-Station MCNC Dashboard.',
       '',
       'HOW TO REQUEST YOUR FREE READ-ONLY MCNC TRIAL:',
@@ -99,7 +99,7 @@ router.post('/send-vip', async (req, res) => {
       '3. No payment is required — your request is logged straight to my desk and we will send your preview details right away.',
       '',
       'EARLY BIRD / FOUNDER LAUNCH:',
-      'Official launch is Tuesday, December 22, with Early Bird / Founder discounts open through December 31. Fresh walkthrough videos and live updates are rolling out all week.',
+      'Official launch is Sunday, January 3, with Early Bird / Founder discounts open through December 31. Fresh walkthrough videos and live updates are rolling out all week.',
       '',
       'If you have any questions, just hit reply directly to this email.',
       '',
@@ -119,7 +119,7 @@ router.post('/send-vip', async (req, res) => {
     <div style="font-size:11px;letter-spacing:1.4px;color:#f5c542;text-transform:uppercase;margin-bottom:6px;">Rhythm Trading Co. // Personal Preview Invite</div>
     <h2 style="margin:0 0 16px;color:#ffffff;font-size:21px;font-weight:600;">Hi ${escapeHtml(name)},</h2>
     ${noteHtml}
-    <p style="margin:0 0 16px;color:#cbd5e1;">I&rsquo;m opening up early preview access to <strong style="color:#ffffff;">rhythmtradingco.com</strong> ahead of our official <strong style="color:#f5c542;">Founder Launch on Tuesday, December 22</strong>.</p>
+    <p style="margin:0 0 16px;color:#cbd5e1;">I&rsquo;m opening up early preview access to <strong style="color:#ffffff;">rhythmtradingco.com</strong> ahead of our official <strong style="color:#f5c542;">Founder Launch on Sunday, January 3</strong>.</p>
 
     <div style="margin:18px 0;padding:16px;background:#0d1018;border:1px solid rgba(245,197,66,0.28);border-radius:6px;">
       <div style="color:#f5c542;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">How to Access &amp; Request Your Free Read-Only Trial</div>
@@ -131,12 +131,11 @@ router.post('/send-vip', async (req, res) => {
     </div>
 
     <div style="margin:22px 0;">
-      <a href="${siteUrl}" style="display:inline-block;background:#f5c542;color:#0a0c12;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:6px;font-size:14px;margin-right:10px;">Open rhythmtradingco.com &rarr;</a>
-      <a href="${mcncUrl}" style="display:inline-block;background:#1a2030;color:#f5c542;border:1px solid #f5c542;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:6px;font-size:14px;">Request MCNC Trial</a>
-    </div>
+      <a href="${siteUrl}" style="display:inline-block;background:#f5c542;color:#0a0c12;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:6px;font-size:14px;margin-right:10px;">Go to Landing Page</a>
+      </div>
 
     <p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;"><strong>What&rsquo;s inside:</strong> Rhythm Trading Platform, Forex Forecaster, Rhythm Options, Roxy Algo (Equalizer), and the 14-station MCNC AI Command Dashboard.</p>
-    <p style="margin:0 0 18px;color:#cbd5e1;font-size:14px;"><strong style="color:#f5c542;">Early Bird / Founder discounts</strong> run from <strong>December 22 through December 31</strong>, with fresh walkthrough videos dropping throughout the week. Just reply directly to this email if you have any questions.</p>
+    <p style="margin:0 0 18px;color:#cbd5e1;font-size:14px;"><strong style="color:#f5c542;">Early Bird / Founder discounts</strong> run from <strong>January 3 through January 12</strong>, with fresh walkthrough videos dropping throughout the week. Just reply directly to this email if you have any questions.</p>
     <p style="margin:0;color:#94a3b8;font-size:14px;">Cheers,<br><strong style="color:#ffffff;">Mike</strong><br>Rhythm Trading Co.</p>
   </div>
 </body>

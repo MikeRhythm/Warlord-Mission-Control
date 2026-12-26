@@ -169,7 +169,7 @@ function getNextMonthlyBillingDate() {
     return d.toISOString().slice(0, 10);
 }
 
-function buildCheckoutEntries(plan, email, tenantName, pf, apiBaseUrl, portalBaseUrl) {
+function buildCheckoutEntries(plan, email, tenantName, pf, apiBaseUrl, portalBaseUrl, refSlug = '') {
     const safeTenant = sanitizeTenantId(tenantName || email.split('@')[0] || 'member');
     const mPaymentId = `MCNC-${plan.id}-${Date.now()}`;
 
@@ -189,6 +189,7 @@ function buildCheckoutEntries(plan, email, tenantName, pf, apiBaseUrl, portalBas
         ['custom_str1', plan.id],
         ['custom_str2', safeTenant],
         ['custom_str3', 'SUBSCRIPTION'],
+        ...(refSlug ? [['custom_str4', String(refSlug).trim().toLowerCase().slice(0, 24)]] : []),
         ['subscription_type', '1'],
         ['billing_date', getNextMonthlyBillingDate()],
         ['recurring_amount', plan.amountZar],
@@ -308,7 +309,8 @@ module.exports = function mountPayFastBilling(app, dataPath) {
             const apiBaseUrl = getApiPublicUrl();
             const portalBaseUrl = getFrontendPortalUrl();
 
-            const { mPaymentId, safeTenant, signedEntries } = buildCheckoutEntries(plan, email, tenantName, pf, apiBaseUrl, portalBaseUrl);
+            const refSlug = String(req.query.ref || '').trim();
+            const { mPaymentId, safeTenant, signedEntries } = buildCheckoutEntries(plan, email, tenantName, pf, apiBaseUrl, portalBaseUrl, refSlug);
 
             db.prepare(`
                 INSERT OR REPLACE INTO payfast_orders (m_payment_id, email, tenant_name, plan_id, amount_zar, quota_mb, status, created_at)
@@ -387,7 +389,7 @@ module.exports = function mountPayFastBilling(app, dataPath) {
                 });
             }
 
-            const { planId, email, tenantName } = req.body || {};
+            const { planId, email, tenantName, ref: refSlug = '' } = req.body || {};
             const plans = getPlanCatalog();
             const plan = plans[planId];
             if (!plan) return res.status(400).json({ success: false, error: 'Invalid planId (use BYO_49, MANAGED_79, or TEAM_189).' });
@@ -396,7 +398,7 @@ module.exports = function mountPayFastBilling(app, dataPath) {
             const cleanEmail = String(email).trim().toLowerCase();
             const apiBaseUrl = getApiPublicUrl();
             const portalBaseUrl = getFrontendPortalUrl();
-            const { mPaymentId, safeTenant, fields, signedEntries } = buildCheckoutEntries(plan, cleanEmail, tenantName, pf, apiBaseUrl, portalBaseUrl);
+            const { mPaymentId, safeTenant, fields, signedEntries } = buildCheckoutEntries(plan, cleanEmail, tenantName, pf, apiBaseUrl, portalBaseUrl, refSlug);
 
             db.prepare(`
                 INSERT OR REPLACE INTO payfast_orders (m_payment_id, email, tenant_name, plan_id, amount_zar, quota_mb, status, created_at)
@@ -462,11 +464,28 @@ module.exports = function mountPayFastBilling(app, dataPath) {
             const tenantName = String(body.custom_str2 || 'member').trim();
             const safeTenantId = sanitizeTenantId(tenantName);
             const orderKind = String(body.custom_str3 || 'SUBSCRIPTION').trim().toUpperCase();
+            const refSlug = String(body.custom_str4 || '').trim().toLowerCase();
             const quotaMb = Number(body.custom_int1 || 0);
             const creditCents = Number(body.custom_int2 || 0);
             const buyerEmail = String(body.email_address || '').trim().toLowerCase();
 
             if (paymentStatus === 'COMPLETE') {
+                if (app.locals && app.locals.affiliateEngine && orderKind !== 'ADDON') {
+                    try {
+                        const commRes = app.locals.affiliateEngine.recordCommission({
+                            referredEmail: buyerEmail,
+                            refSlug,
+                            paymentRef: pfPaymentId || mPaymentId,
+                            productCode: planId,
+                            grossAmount: Number(body.amount_gross || 0),
+                            currency: 'ZAR',
+                            category: orderKind
+                        });
+                        console.log('[PAYFAST ITN] Affiliate commission hook:', commRes);
+                    } catch (affErr) {
+                        console.error('[PAYFAST ITN] Affiliate commission warning:', affErr.message);
+                    }
+                }
                 db.prepare(`
                     UPDATE payfast_orders
                     SET status = 'COMPLETE', pf_payment_id = ?, token = ?, paid_at = ?

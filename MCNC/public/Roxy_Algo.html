@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -673,7 +673,7 @@
       <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
         <a href="Roxy_Algo.html" class="active">Roxy Algo</a>
       <a href="Rhythm_Options.html">Rhythm Options</a>
-      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Matched Betting</a>
 
         <div class="nav-dropdown" id="rhythmAiDropdown">
           <button type="button" class="nav-dropdown-trigger" onclick="toggleDropdown(event, 'rhythmAiDropdown')">
@@ -708,7 +708,7 @@
       <a href="Rhythm_Trading_Platform.html">Rhythm Platform</a>
       <a href="Roxy_Algo.html" class="active">Roxy Algo</a>
       <a href="Rhythm_Options.html">Rhythm Options</a>
-      <a href="Rhythm_Sports_Betting.html">Rhythm Sports Betting</a>
+      <a href="Rhythm_Sports_Betting.html">Rhythm Matched Betting</a>
       <a href="Rhythm_AI.html">Rhythm AI (All)</a>
       <a href="Rhythm_AI.html#mcnc-dashboard" class="sub-link">&rarr; The MCNC Dashboard</a>
       <a href="Trading_AI_Tools.html#ai-tools">&rarr; AI Tools</a>
@@ -956,154 +956,5 @@
       }
     }
   </script>
-<!-- rtc-foundation-gate -->
-<style id="rtc-foundation-gate-style">
-  #rtc-gate-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(6, 9, 13, 0.88);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    font-family: inherit;
-  }
-  #rtc-gate-box {
-    width: 100%;
-    max-width: 560px;
-    background: #0d1218;
-    border: 1px solid rgba(218, 165, 32, 0.55);
-    border-radius: 12px;
-    padding: 28px 30px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-    color: #e6e9ef;
-    line-height: 1.55;
-  }
-  #rtc-gate-badge {
-    display: inline-block;
-    font-size: 11px;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: goldenrod;
-    border: 1px solid rgba(218, 165, 32, 0.4);
-    border-radius: 999px;
-    padding: 4px 12px;
-    margin-bottom: 14px;
-  }
-  #rtc-gate-box h2 {
-    margin: 0 0 12px;
-    font-size: 22px;
-    color: #f5c84c;
-    letter-spacing: 0.3px;
-  }
-  #rtc-gate-box p {
-    margin: 0 0 12px;
-    font-size: 14.5px;
-    color: #cfd6e0;
-  }
-  #rtc-gate-check-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin: 18px 0 20px;
-    padding: 12px 14px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    color: #f0f2f5;
-  }
-  #rtc-gate-check-row input {
-    margin-top: 3px;
-    width: 17px;
-    height: 17px;
-    accent-color: #f5c84c;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-  #rtc-gate-btn {
-    width: 100%;
-    padding: 13px 18px;
-    border: none;
-    border-radius: 8px;
-    font-size: 13.5px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    background: #f5c84c;
-    color: #0b0f14;
-    cursor: pointer;
-    transition: opacity 0.2s ease, transform 0.1s ease;
-  }
-  #rtc-gate-btn:disabled {
-    opacity: 0.38;
-    cursor: not-allowed;
-  }
-  #rtc-gate-btn:not(:disabled):hover {
-    opacity: 0.92;
-  }
-</style>
-<script id="rtc-foundation-gate-script">
-  (function () {
-    var KEY = 'rtc_foundation_ack_v1';
-    try {
-      if (localStorage.getItem(KEY) === '1') return;
-    } catch (e) {}
-
-    function mountGate() {
-      if (document.getElementById('rtc-gate-overlay')) return;
-      var prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-
-      var overlay = document.createElement('div');
-      overlay.id = 'rtc-gate-overlay';
-      overlay.setAttribute('role', 'dialog');
-      overlay.setAttribute('aria-modal', 'true');
-      overlay.setAttribute('aria-labelledby', 'rtc-gate-title');
-
-      overlay.innerHTML =
-        '<div id="rtc-gate-box">' +
-          '<div id="rtc-gate-badge">Before You Continue</div>' +
-          '<h2 id="rtc-gate-title">A Quick Reality Check</h2>' +
-          '<p>We give you the structure, the tools, and step-by-step guidance&mdash;including how to access free LLMs and set up your own free VPS. We do not set up your accounts or generate your API keys for you.</p>' +
-          '<p>Expect to put in a short amount of focused homework to build your own foundation. Once it is set up, you own it and control it.</p>' +
-          '<label id="rtc-gate-check-row">' +
-            '<input type="checkbox" id="rtc-gate-checkbox" />' +
-            '<span>I understand that I need to set up my own foundation (including my free VPS, free LLM access, and API keys) using the provided walkthroughs.</span>' +
-          '</label>' +
-          '<button type="button" id="rtc-gate-btn" disabled>I Agree &amp; Continue</button>' +
-        '</div>';
-
-      document.body.appendChild(overlay);
-
-      var cb = document.getElementById('rtc-gate-checkbox');
-      var btn = document.getElementById('rtc-gate-btn');
-
-      cb.addEventListener('change', function () {
-        btn.disabled = !cb.checked;
-      });
-
-      btn.addEventListener('click', function () {
-        if (!cb.checked) return;
-        try {
-          localStorage.setItem(KEY, '1');
-        } catch (e) {}
-        overlay.remove();
-        document.body.style.overflow = prevOverflow || '';
-      });
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', mountGate);
-    } else {
-      mountGate();
-    }
-  })();
-</script>
-<!-- /rtc-foundation-gate -->
 </body>
 </html>

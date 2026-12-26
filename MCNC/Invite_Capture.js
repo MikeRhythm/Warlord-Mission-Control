@@ -197,6 +197,7 @@ module.exports = function registerInviteCapture(app, DATA_PATH, requireExecAdmin
       const name = String(req.body?.name || '').trim();
       const email = String(req.body?.email || '').trim().toLowerCase();
       const source = String(req.body?.source || 'website').trim();
+      const refSlug = String(req.body?.ref || req.body?.refSlug || '').trim();
       const question = String(req.body?.question || '').trim();
       const useCase = String(req.body?.useCase || req.body?.pack || '').trim() || 'MCNC 14-Station Walkthrough';
 
@@ -311,6 +312,19 @@ module.exports = function registerInviteCapture(app, DATA_PATH, requireExecAdmin
       }
 
       console.log(`[INVITE_CAPTURE] Logged ${record.category}: ${record.email} (${record.name}) | EmailSent=${record.emailSent}`);
+      if (refSlug && app.locals && app.locals.affiliateEngine) {
+        try {
+          const refRes = app.locals.affiliateEngine.recordReferral({
+            refSlug,
+            email: record.email,
+            name: record.name,
+            planStatus: record.category
+          });
+          console.log('[INVITE_CAPTURE] Affiliate attribution:', refRes);
+        } catch (affErr) {
+          console.error('[INVITE_CAPTURE] Affiliate attribution warning:', affErr.message);
+        }
+      }
       return res.json({
         success: true,
         leadId: record.id,

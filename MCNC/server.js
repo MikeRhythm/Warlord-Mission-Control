@@ -2472,6 +2472,7 @@ const PORT = process.env.PORT || 8081;
 
 require('./Owner_HQ')(app, DATA_PATH, requireExecAdmin, broadcast);
 require('./PayFast_Billing')(app, DATA_PATH);
+require('./Affiliate_Engine')(app, DATA_PATH, requireExecAdmin);
 require('./Auth_Middleware')(app, DATA_PATH);
 require('./Comms_Triage')(app, DATA_PATH, requireExecAdmin);
 require('./Invite_Capture')(app, DATA_PATH, requireExecAdmin);
